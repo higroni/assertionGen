@@ -1,0 +1,251 @@
+{
+  "raw_counts": {
+    "total": 75,
+    "tp": 8,
+    "fp": 4,
+    "tn": 57,
+    "fn": 6,
+    "uncertain": 6
+  },
+  "raw_metrics": {
+    "precision": 66.67,
+    "recall": 57.14,
+    "specificity": 93.44,
+    "uncertain_rate": 8.0
+  },
+  "final_gate": {
+    "min_applicability_score": 0.7,
+    "requires_verifier_conflict": true,
+    "rejects_blocking_applicability_differences": true
+  },
+  "final_counts": {
+    "total": 75,
+    "tp": 6,
+    "fp": 0,
+    "tn": 61,
+    "fn": 8
+  },
+  "final_metrics": {
+    "precision": 100.0,
+    "recall": 42.86,
+    "specificity": 100.0
+  },
+  "by_mutation": {
+    "competence_transfer": {
+      "total": 7,
+      "expected_conflict": 2,
+      "raw_conflict": 1,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "condition_removed": {
+      "total": 6,
+      "expected_conflict": 1,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "deadline_conflict": {
+      "total": 10,
+      "expected_conflict": 5,
+      "raw_conflict": 4,
+      "final_conflict": 3,
+      "raw_fp": 1,
+      "final_fp": 0
+    },
+    "definition_changed": {
+      "total": 6,
+      "expected_conflict": 1,
+      "raw_conflict": 1,
+      "final_conflict": 1,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "different_institution": {
+      "total": 5,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "different_procedure": {
+      "total": 5,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "different_territory": {
+      "total": 4,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "exception_removed": {
+      "total": 6,
+      "expected_conflict": 1,
+      "raw_conflict": 1,
+      "final_conflict": 0,
+      "raw_fp": 1,
+      "final_fp": 0
+    },
+    "expired_existing": {
+      "total": 5,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "obligation_to_prohibition": {
+      "total": 7,
+      "expected_conflict": 2,
+      "raw_conflict": 3,
+      "final_conflict": 2,
+      "raw_fp": 1,
+      "final_fp": 0
+    },
+    "permission_to_prohibition": {
+      "total": 6,
+      "expected_conflict": 2,
+      "raw_conflict": 1,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "prohibition_to_permission": {
+      "total": 4,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "sanction_changed": {
+      "total": 4,
+      "expected_conflict": 0,
+      "raw_conflict": 1,
+      "final_conflict": 0,
+      "raw_fp": 1,
+      "final_fp": 0
+    }
+  },
+  "failures_sample": [
+    {
+      "case_id": "SYNCASE_001895",
+      "mutation": "competence_transfer",
+      "rank": 2,
+      "rule_id": "COMPETENCE_TRANSFER_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6917,
+      "explanation": "The difference in the assigned institution (Vlada Republike Srbije vs. Republika Srbija) represents a transfer of competence rather than contradictory provisions. Both regulations relate to the same case, territory, and time without procedural or conditional conflicts, so no normative conflict arises."
+    },
+    {
+      "case_id": "SYNCASE_001507",
+      "mutation": "condition_removed",
+      "rank": 2,
+      "rule_id": "CONDITION_REMOVED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6643,
+      "explanation": "Although the proposal does not list the condition as a separate condition slot, it explicitly states the same rule within the general description, so there is no real removal or contradiction of the condition. Therefore, there is no conflict between the proposal and the existing norm."
+    },
+    {
+      "case_id": "SYNCASE_001354",
+      "mutation": "deadline_conflict",
+      "rank": 2,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "Both norms apply to the same case, institution, territory, and date. The difference in stated deadlines (32 vs 17 days) may be due to different ways of calculating the deadline duration or reference points, rather than conflicting obligations. There are no differences in procedure, persons or time frames that would indicate a direct conflict. Therefore, the difference does not establish a legal conflict."
+    },
+    {
+      "case_id": "SYNCASE_001369",
+      "mutation": "deadline_conflict",
+      "rank": 4,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Both norms apply to 'ova odluka' and share the same legal action type (obligation) and subject, but differ significantly in the deadline duration (23 vs 8 days). However, important contextual scope elements like institutions, territory, procedure, and legal role are not specified or are uncertain, so these differences could be justified by distinct conditions or exceptions. Without clear information on these contextual factors, a definitive conflict cannot be confirmed."
+    },
+    {
+      "case_id": "SYNCASE_001564",
+      "mutation": "deadline_conflict",
+      "rank": 3,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": false,
+      "raw_verdict": "conflict",
+      "final_conflict": false,
+      "applicability_score": 0.5917,
+      "explanation": "Both norms apply to the same case, territory, and have the same scope with obligation to act within a deadline, but they specify contradictory deadlines (23 days vs. 8 days), which constitutes a conflict."
+    },
+    {
+      "case_id": "SYNCASE_001296",
+      "mutation": "exception_removed",
+      "rank": 3,
+      "rule_id": "EXCEPTION_REMOVED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.9214,
+      "explanation": "Although the proposal removes the existing exception related to daily payment of fees, this is a deliberate normative change explicitly stated as 'exceptions from the existing norm do not apply.' Both norms operate under the same territorial, institutional, and procedural context, so this change does not produce a legal conflict but rather an update or override of the previous exception. Therefore, no conflict exists under legal interpretation principles."
+    },
+    {
+      "case_id": "SYNCASE_001566",
+      "mutation": "exception_removed",
+      "rank": 2,
+      "rule_id": "CONDITION_REMOVED_001",
+      "expected_candidate_conflict": false,
+      "raw_verdict": "conflict",
+      "final_conflict": false,
+      "applicability_score": 0.5786,
+      "explanation": "The proposal asserts an obligation to pay a special wage allowance to the accused who is employed, removing all conditions that in the existing norm limit material support only under certain conditions related to the accused's employment status during detention. This removal of conditions contradicts the existing provisions that explicitly require those conditions, thus constituting a direct conflict."
+    },
+    {
+      "case_id": "SYNCASE_001638",
+      "mutation": "obligation_to_prohibition",
+      "rank": 2,
+      "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+      "expected_candidate_conflict": false,
+      "raw_verdict": "conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Both norms pertain to the same case and scope, assigning mutually exclusive modalities to the same action (obligation vs prohibition). No differences in conditions, exceptions, or other blocking factors have been identified that would separate their application, hence it is a direct conflict."
+    },
+    {
+      "case_id": "SYNCASE_001771",
+      "mutation": "permission_to_prohibition",
+      "rank": 2,
+      "rule_id": "POLARITY_PERMISSION_PROHIBITION_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Despite both the proposal and existing assertion addressing the same subject, institutions, and time frame, the proposal forbids continuation of the tariff information whereas the existing norm allows it. However, because key dimensions such as legal role, procedure, and territory remain uncertain, this discrepancy likely results from differences in these factors. Thus, this does not constitute a direct conflict under the rules, and the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_000039",
+      "mutation": "sanction_changed",
+      "rank": 4,
+      "rule_id": "CONDITION_REMOVED_001",
+      "expected_candidate_conflict": false,
+      "raw_verdict": "conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6643,
+      "explanation": "Postojeći propis sankcioniše tri uslova vezana za posedovanje i korišćenje putnih isprava, dok predlog uklanja sve postojeće uslove i navodi sankciju samo za korišćenje tuđe putne isprave ili davanje svoje drugome. Budući da se odnos na isti teren, istu kategoriju lica i istu sankciju, uklanjanje uslova predstavlja stvarnu kontradikciju i sukob između propisa."
+    }
+  ]
+}

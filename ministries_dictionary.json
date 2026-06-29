@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source_note": "Seed list provided by the user; verify against the currently applicable law before production use.",
+  "canonical_language": "sr-Latn",
+  "entries": [
+    {"name": "Ministarstvo finansija", "url": "http://www.mfin.gov.rs/", "keywords": ["finansije", "budzet", "porez", "carina", "trezor", "javne finansije"]},
+    {"name": "Ministarstvo privrede", "url": "http://www.privreda.gov.rs/", "keywords": ["privreda", "privredna drustva", "preduzetnistvo", "stecaj", "industrija"]},
+    {"name": "Ministarstvo poljoprivrede, šumarstva i vodoprivrede", "url": "https://minpolj.gov.rs/", "keywords": ["poljoprivreda", "sumarstvo", "vodoprivreda", "vode", "veterina", "bilje", "ruralni razvoj"]},
+    {"name": "Ministarstvo zaštite životne sredine", "url": "http://www.ekologija.gov.rs/", "keywords": ["zivotna sredina", "ekologija", "otpad", "zastita prirode", "zagadjenje", "klimatske promene"]},
+    {"name": "Ministarstvo građevinarstva, saobraćaja i infrastrukture", "url": "http://www.mgsi.gov.rs/", "keywords": ["gradjevinarstvo", "saobracaj", "infrastruktura", "putevi", "zeleznica", "urbanizam", "planiranje i izgradnja"]},
+    {"name": "Ministarstvo rudarstva i energetike", "url": "http://www.mre.gov.rs/", "keywords": ["rudarstvo", "energetika", "energija", "elektricna energija", "gas", "nafta", "obnovljivi izvori"]},
+    {"name": "Ministarstvo unutrašnje i spoljne trgovine", "url": "https://must.gov.rs/", "keywords": ["trgovina", "unutrasnja trgovina", "spoljna trgovina", "trziste", "potrosaci", "cene"]},
+    {"name": "Ministarstvo pravde", "url": "http://www.mpravde.gov.rs/", "keywords": ["pravda", "pravosudje", "sudovi", "tuzilastvo", "izvrsenje", "krivicno", "parnicni postupak"]},
+    {"name": "Ministarstvo državne uprave i lokalne samouprave", "url": "http://www.mduls.gov.rs/", "keywords": ["drzavna uprava", "lokalna samouprava", "maticne knjige", "upravni postupak", "javna uprava"]},
+    {"name": "Ministarstvo za ljudska i manjinska prava i društveni dijalog", "url": "http://www.minljmpdd.gov.rs/", "keywords": ["ljudska prava", "manjinska prava", "ravnopravnost", "diskriminacija", "drustveni dijalog"]},
+    {"name": "Ministarstvo unutrašnjih poslova", "url": "http://www.mup.gov.rs/", "keywords": ["unutrasnji poslovi", "policija", "javna bezbednost", "licna karta", "putne isprave", "stranci"]},
+    {"name": "Ministarstvo odbrane", "url": "http://www.mod.gov.rs/", "keywords": ["odbrana", "vojska", "vojna obaveza", "bezbednost", "mobilizacija"]},
+    {"name": "Ministarstvo spoljnih poslova", "url": "http://www.mfa.gov.rs/sr/index.php", "keywords": ["spoljni poslovi", "diplomatija", "konzularni", "medjunarodni odnosi", "ambasada"]},
+    {"name": "Ministarstvo za evropske integracije", "url": "http://www.mei.gov.rs/", "keywords": ["evropske integracije", "evropska unija", "pregovori sa eu", "ipa"]},
+    {"name": "Ministarstvo prosvete", "url": "http://www.mpn.gov.rs/", "keywords": ["prosveta", "obrazovanje", "skola", "ucenici", "nastavnici", "visoko obrazovanje"]},
+    {"name": "Ministarstvo zdravlja", "url": "http://www.zdravlje.gov.rs/", "keywords": ["zdravlje", "zdravstvena zastita", "lekovi", "pacijenti", "bolnica", "javno zdravlje"]},
+    {"name": "Ministarstvo za rad, zapošljavanje, boračka i socijalna pitanja", "url": "http://www.minrzs.gov.rs/", "keywords": ["rad", "zaposljavanje", "socijalna zastita", "penzijsko", "boracka prava", "bezbednost i zdravlje na radu"]},
+    {"name": "Ministarstvo za brigu o porodici i demografiju", "url": "http://www.minbpd.gov.rs/", "keywords": ["porodica", "demografija", "deca", "roditeljstvo", "natalitet"]},
+    {"name": "Ministarstvo sporta", "url": "http://www.mos.gov.rs/", "keywords": ["sport", "sportske organizacije", "sportisti"]},
+    {"name": "Ministarstvo kulture", "url": "https://kultura.gov.rs/", "keywords": ["kultura", "kulturna dobra", "muzej", "biblioteka", "arhiv", "umetnost"]},
+    {"name": "Ministarstvo za brigu o selu", "url": "http://www.mbs.gov.rs/", "keywords": ["selo", "ruralna podrucja", "seoska domacinstva", "zadruge"]},
+    {"name": "Ministarstvo nauke, tehnološkog razvoja i inovacija", "url": "https://nitra.gov.rs/", "keywords": ["nauka", "tehnoloski razvoj", "inovacije", "istrazivanje", "fond za nauku"]},
+    {"name": "Ministarstvo turizma i omladine", "url": "https://mto.gov.rs/", "keywords": ["turizam", "omladina", "ugostiteljstvo", "turisticka organizacija", "mladi"]},
+    {"name": "Ministarstvo informisanja i telekomunikacija", "url": "https://mit.gov.rs/", "keywords": ["informisanje", "telekomunikacije", "elektronske komunikacije", "mediji", "javno informisanje", "postanske usluge"]},
+    {"name": "Ministarstvo za javna ulaganja", "url": "http://www.obnova.gov.rs/cirilica", "keywords": ["javna ulaganja", "obnova", "projekti", "infrastrukturni projekti"]}
+  ]
+}

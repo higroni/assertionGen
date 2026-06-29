@@ -1,0 +1,1358 @@
+{
+  "total": 126,
+  "type_accuracy": 11.11,
+  "category_accuracy": 45.24,
+  "by_category": {
+    "definitional": {
+      "total": 15,
+      "type_correct": 0,
+      "category_correct": 5,
+      "type_accuracy": 0.0,
+      "category_accuracy": 33.33
+    },
+    "hierarchical": {
+      "total": 18,
+      "type_correct": 1,
+      "category_correct": 14,
+      "type_accuracy": 5.56,
+      "category_accuracy": 77.78
+    },
+    "implementation": {
+      "total": 15,
+      "type_correct": 3,
+      "category_correct": 7,
+      "type_accuracy": 20.0,
+      "category_accuracy": 46.67
+    },
+    "interpretive": {
+      "total": 16,
+      "type_correct": 0,
+      "category_correct": 8,
+      "type_accuracy": 0.0,
+      "category_accuracy": 50.0
+    },
+    "normative": {
+      "total": 16,
+      "type_correct": 3,
+      "category_correct": 3,
+      "type_accuracy": 18.75,
+      "category_accuracy": 18.75
+    },
+    "other": {
+      "total": 1,
+      "type_correct": 0,
+      "category_correct": 0,
+      "type_accuracy": 0.0,
+      "category_accuracy": 0.0
+    },
+    "procedural": {
+      "total": 16,
+      "type_correct": 3,
+      "category_correct": 5,
+      "type_accuracy": 18.75,
+      "category_accuracy": 31.25
+    },
+    "scope": {
+      "total": 14,
+      "type_correct": 2,
+      "category_correct": 3,
+      "type_accuracy": 14.29,
+      "category_accuracy": 21.43
+    },
+    "temporal": {
+      "total": 15,
+      "type_correct": 2,
+      "category_correct": 12,
+      "type_accuracy": 13.33,
+      "category_accuracy": 80.0
+    }
+  },
+  "top_confusions": [
+    {
+      "expected": "contradictory_obligation",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "contradictory_permission",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "overlapping_scope",
+      "predicted": "superior_regulation_conflict",
+      "count": 1
+    },
+    {
+      "expected": "conflicting_jurisdiction",
+      "predicted": "superior_regulation_conflict",
+      "count": 1
+    },
+    {
+      "expected": "conflicting_standard",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "contradictory_requirement",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "conflicting_exception",
+      "predicted": "application_scope_conflict",
+      "count": 1
+    },
+    {
+      "expected": "incompatible_limitation",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "conflicting_eligibility",
+      "predicted": "personal_scope_conflict",
+      "count": 1
+    },
+    {
+      "expected": "contradictory_qualification",
+      "predicted": "conflicting_definition",
+      "count": 1
+    },
+    {
+      "expected": "incompatible_certification",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "conflicting_authorization",
+      "predicted": "conflicting_jurisdiction",
+      "count": 1
+    },
+    {
+      "expected": "contradictory_delegation",
+      "predicted": "conflicting_jurisdiction",
+      "count": 1
+    },
+    {
+      "expected": "retroactive_application_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "transitional_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "grace_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "expiration_conflict",
+      "predicted": "contradictory_permission",
+      "count": 1
+    },
+    {
+      "expected": "renewal_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "suspension_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "waiting_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "notice_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "reporting_frequency_conflict",
+      "predicted": "application_procedure_conflict",
+      "count": 1
+    },
+    {
+      "expected": "review_cycle_conflict",
+      "predicted": "compliance_requirement_conflict",
+      "count": 1
+    },
+    {
+      "expected": "validity_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "statute_of_limitations_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "prescription_period_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "constitutional_violation",
+      "predicted": "contradictory_prohibition",
+      "count": 1
+    },
+    {
+      "expected": "international_law_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "eu_directive_conflict",
+      "predicted": "deadline_conflict",
+      "count": 1
+    },
+    {
+      "expected": "primary_law_conflict",
+      "predicted": "superior_regulation_conflict",
+      "count": 1
+    }
+  ],
+  "predictions": [
+    {
+      "case_id": "CTYPE_0001_contradictory_obligation",
+      "expected_type": "contradictory_obligation",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0002_contradictory_prohibition",
+      "expected_type": "contradictory_prohibition",
+      "predicted_type": "contradictory_prohibition",
+      "expected_category": "normative",
+      "predicted_category": "normative",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0003_contradictory_permission",
+      "expected_type": "contradictory_permission",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0004_conflicting_definition",
+      "expected_type": "conflicting_definition",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "normative",
+      "predicted_category": "definitional",
+      "type_ok": true,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0005_overlapping_scope",
+      "expected_type": "overlapping_scope",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "normative",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0006_conflicting_jurisdiction",
+      "expected_type": "conflicting_jurisdiction",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "normative",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0007_incompatible_procedure",
+      "expected_type": "incompatible_procedure",
+      "predicted_type": "incompatible_procedure",
+      "expected_category": "normative",
+      "predicted_category": "procedural",
+      "type_ok": true,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0008_conflicting_standard",
+      "expected_type": "conflicting_standard",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0009_contradictory_requirement",
+      "expected_type": "contradictory_requirement",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0010_conflicting_exception",
+      "expected_type": "conflicting_exception",
+      "predicted_type": "application_scope_conflict",
+      "expected_category": "normative",
+      "predicted_category": "scope",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0011_incompatible_limitation",
+      "expected_type": "incompatible_limitation",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0012_conflicting_eligibility",
+      "expected_type": "conflicting_eligibility",
+      "predicted_type": "personal_scope_conflict",
+      "expected_category": "normative",
+      "predicted_category": "scope",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0013_contradictory_qualification",
+      "expected_type": "contradictory_qualification",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "normative",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0014_incompatible_certification",
+      "expected_type": "incompatible_certification",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "normative",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0015_conflicting_authorization",
+      "expected_type": "conflicting_authorization",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "normative",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0016_contradictory_delegation",
+      "expected_type": "contradictory_delegation",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "normative",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0017_retroactive_application_conflict",
+      "expected_type": "retroactive_application_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0018_conflicting_effective_date",
+      "expected_type": "conflicting_effective_date",
+      "predicted_type": "conflicting_effective_date",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0019_deadline_conflict",
+      "expected_type": "deadline_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0020_transitional_period_conflict",
+      "expected_type": "transitional_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0021_grace_period_conflict",
+      "expected_type": "grace_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0022_expiration_conflict",
+      "expected_type": "expiration_conflict",
+      "predicted_type": "contradictory_permission",
+      "expected_category": "temporal",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0023_renewal_conflict",
+      "expected_type": "renewal_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0024_suspension_period_conflict",
+      "expected_type": "suspension_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0025_waiting_period_conflict",
+      "expected_type": "waiting_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0026_notice_period_conflict",
+      "expected_type": "notice_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0027_reporting_frequency_conflict",
+      "expected_type": "reporting_frequency_conflict",
+      "predicted_type": "application_procedure_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0028_review_cycle_conflict",
+      "expected_type": "review_cycle_conflict",
+      "predicted_type": "compliance_requirement_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0029_validity_period_conflict",
+      "expected_type": "validity_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0030_statute_of_limitations_conflict",
+      "expected_type": "statute_of_limitations_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0031_prescription_period_conflict",
+      "expected_type": "prescription_period_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "temporal",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0032_constitutional_violation",
+      "expected_type": "constitutional_violation",
+      "predicted_type": "contradictory_prohibition",
+      "expected_category": "hierarchical",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0033_international_law_conflict",
+      "expected_type": "international_law_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0034_eu_directive_conflict",
+      "expected_type": "eu_directive_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0035_primary_law_conflict",
+      "expected_type": "primary_law_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0036_framework_law_conflict",
+      "expected_type": "framework_law_conflict",
+      "predicted_type": "incompatible_procedure",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0037_organic_law_conflict",
+      "expected_type": "organic_law_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0038_enabling_act_conflict",
+      "expected_type": "enabling_act_conflict",
+      "predicted_type": "conflicting_authorization",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0039_superior_regulation_conflict",
+      "expected_type": "superior_regulation_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0040_ministerial_order_conflict",
+      "expected_type": "ministerial_order_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0041_local_ordinance_conflict",
+      "expected_type": "local_ordinance_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0042_delegated_legislation_conflict",
+      "expected_type": "delegated_legislation_conflict",
+      "predicted_type": "conflicting_authorization",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0043_subsidiary_legislation_conflict",
+      "expected_type": "subsidiary_legislation_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0044_administrative_rule_conflict",
+      "expected_type": "administrative_rule_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0045_executive_order_conflict",
+      "expected_type": "executive_order_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0046_decree_conflict",
+      "expected_type": "decree_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0047_resolution_conflict",
+      "expected_type": "resolution_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0048_guideline_conflict",
+      "expected_type": "guideline_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0049_circular_conflict",
+      "expected_type": "circular_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "hierarchical",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0050_application_procedure_conflict",
+      "expected_type": "application_procedure_conflict",
+      "predicted_type": "application_procedure_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "procedural",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0051_appeal_procedure_conflict",
+      "expected_type": "appeal_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0052_review_procedure_conflict",
+      "expected_type": "review_procedure_conflict",
+      "predicted_type": "application_procedure_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0053_approval_procedure_conflict",
+      "expected_type": "approval_procedure_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "procedural",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0054_registration_procedure_conflict",
+      "expected_type": "registration_procedure_conflict",
+      "predicted_type": "registration_procedure_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "procedural",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0055_notification_procedure_conflict",
+      "expected_type": "notification_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0056_consultation_procedure_conflict",
+      "expected_type": "consultation_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0057_hearing_procedure_conflict",
+      "expected_type": "hearing_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0058_investigation_procedure_conflict",
+      "expected_type": "investigation_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0059_inspection_procedure_conflict",
+      "expected_type": "inspection_procedure_conflict",
+      "predicted_type": "inspection_procedure_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "procedural",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0060_audit_procedure_conflict",
+      "expected_type": "audit_procedure_conflict",
+      "predicted_type": "compliance_requirement_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0061_complaint_procedure_conflict",
+      "expected_type": "complaint_procedure_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "procedural",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0062_dispute_resolution_conflict",
+      "expected_type": "dispute_resolution_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0063_enforcement_procedure_conflict",
+      "expected_type": "enforcement_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0064_remediation_procedure_conflict",
+      "expected_type": "remediation_procedure_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0065_decision_procedure_conflict",
+      "expected_type": "decision_procedure_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "procedural",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0066_term_definition_conflict",
+      "expected_type": "term_definition_conflict",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "definitional",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0067_scope_definition_conflict",
+      "expected_type": "scope_definition_conflict",
+      "predicted_type": "application_scope_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "scope",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0068_classification_conflict",
+      "expected_type": "classification_conflict",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "definitional",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0069_categorization_conflict",
+      "expected_type": "categorization_conflict",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "definitional",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0070_interpretation_conflict",
+      "expected_type": "interpretation_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0071_meaning_conflict",
+      "expected_type": "meaning_conflict",
+      "predicted_type": "conflicting_definition",
+      "expected_category": "definitional",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0072_reference_conflict",
+      "expected_type": "reference_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0073_citation_conflict",
+      "expected_type": "citation_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0074_cross_reference_conflict",
+      "expected_type": "cross_reference_conflict",
+      "predicted_type": "superior_regulation_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "hierarchical",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0075_terminology_conflict",
+      "expected_type": "terminology_conflict",
+      "predicted_type": "term_definition_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "definitional",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0076_concept_conflict",
+      "expected_type": "concept_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0077_principle_conflict",
+      "expected_type": "principle_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0078_standard_definition_conflict",
+      "expected_type": "standard_definition_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0079_criteria_definition_conflict",
+      "expected_type": "criteria_definition_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0080_threshold_definition_conflict",
+      "expected_type": "threshold_definition_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "definitional",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0081_territorial_scope_conflict",
+      "expected_type": "territorial_scope_conflict",
+      "predicted_type": "territorial_scope_conflict",
+      "expected_category": "scope",
+      "predicted_category": "scope",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0082_personal_scope_conflict",
+      "expected_type": "personal_scope_conflict",
+      "predicted_type": "application_scope_conflict",
+      "expected_category": "scope",
+      "predicted_category": "scope",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0083_material_scope_conflict",
+      "expected_type": "material_scope_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0084_temporal_scope_conflict",
+      "expected_type": "temporal_scope_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0085_subject_matter_conflict",
+      "expected_type": "subject_matter_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0086_application_scope_conflict",
+      "expected_type": "application_scope_conflict",
+      "predicted_type": "application_scope_conflict",
+      "expected_category": "scope",
+      "predicted_category": "scope",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0087_jurisdiction_scope_conflict",
+      "expected_type": "jurisdiction_scope_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "scope",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0088_authority_scope_conflict",
+      "expected_type": "authority_scope_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "scope",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0089_competence_scope_conflict",
+      "expected_type": "competence_scope_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "scope",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0090_coverage_conflict",
+      "expected_type": "coverage_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0091_inclusion_exclusion_conflict",
+      "expected_type": "inclusion_exclusion_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0092_exemption_scope_conflict",
+      "expected_type": "exemption_scope_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0093_exception_scope_conflict",
+      "expected_type": "exception_scope_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0094_limitation_scope_conflict",
+      "expected_type": "limitation_scope_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "scope",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0095_literal_purposive_conflict",
+      "expected_type": "literal_purposive_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0096_strict_liberal_conflict",
+      "expected_type": "strict_liberal_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0097_narrow_broad_conflict",
+      "expected_type": "narrow_broad_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0098_textual_contextual_conflict",
+      "expected_type": "textual_contextual_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0099_grammatical_logical_conflict",
+      "expected_type": "grammatical_logical_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0100_historical_contemporary_conflict",
+      "expected_type": "historical_contemporary_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0101_systematic_teleological_conflict",
+      "expected_type": "systematic_teleological_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0102_formal_substantive_conflict",
+      "expected_type": "formal_substantive_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0103_explicit_implicit_conflict",
+      "expected_type": "explicit_implicit_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0104_express_implied_conflict",
+      "expected_type": "express_implied_conflict",
+      "predicted_type": "contradictory_permission",
+      "expected_category": "interpretive",
+      "predicted_category": "normative",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0105_direct_indirect_conflict",
+      "expected_type": "direct_indirect_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0106_primary_secondary_meaning_conflict",
+      "expected_type": "primary_secondary_meaning_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0107_ordinary_technical_conflict",
+      "expected_type": "ordinary_technical_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0108_general_specific_meaning_conflict",
+      "expected_type": "general_specific_meaning_conflict",
+      "predicted_type": "interpretation_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "interpretive",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0109_abstract_concrete_conflict",
+      "expected_type": "abstract_concrete_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0110_principle_rule_conflict",
+      "expected_type": "principle_rule_conflict",
+      "predicted_type": "application_scope_conflict",
+      "expected_category": "interpretive",
+      "predicted_category": "scope",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0111_enforcement_mechanism_conflict",
+      "expected_type": "enforcement_mechanism_conflict",
+      "predicted_type": "conflicting_jurisdiction",
+      "expected_category": "implementation",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0112_compliance_requirement_conflict",
+      "expected_type": "compliance_requirement_conflict",
+      "predicted_type": "compliance_requirement_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0113_monitoring_conflict",
+      "expected_type": "monitoring_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0114_reporting_requirement_conflict",
+      "expected_type": "reporting_requirement_conflict",
+      "predicted_type": "application_procedure_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0115_documentation_conflict",
+      "expected_type": "documentation_conflict",
+      "predicted_type": "documentation_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0116_record_keeping_conflict",
+      "expected_type": "record_keeping_conflict",
+      "predicted_type": "compliance_requirement_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0117_verification_conflict",
+      "expected_type": "verification_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0118_audit_requirement_conflict",
+      "expected_type": "audit_requirement_conflict",
+      "predicted_type": "compliance_requirement_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0119_inspection_requirement_conflict",
+      "expected_type": "inspection_requirement_conflict",
+      "predicted_type": "inspection_procedure_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0120_penalty_conflict",
+      "expected_type": "penalty_conflict",
+      "predicted_type": "penalty_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": true,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0121_sanction_conflict",
+      "expected_type": "sanction_conflict",
+      "predicted_type": "penalty_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "implementation",
+      "type_ok": false,
+      "category_ok": true
+    },
+    {
+      "case_id": "CTYPE_0122_remedy_conflict",
+      "expected_type": "remedy_conflict",
+      "predicted_type": "appeal_procedure_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "procedural",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0123_compensation_conflict",
+      "expected_type": "compensation_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0124_restitution_conflict",
+      "expected_type": "restitution_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0125_implementation_timeline_conflict",
+      "expected_type": "implementation_timeline_conflict",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "implementation",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    },
+    {
+      "case_id": "CTYPE_0126_semantic_similarity",
+      "expected_type": "semantic_similarity",
+      "predicted_type": "deadline_conflict",
+      "expected_category": "other",
+      "predicted_category": "temporal",
+      "type_ok": false,
+      "category_ok": false
+    }
+  ]
+}

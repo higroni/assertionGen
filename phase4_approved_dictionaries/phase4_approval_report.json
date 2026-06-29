@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-06-28T11:23:06",
+  "dictionaries": {
+    "roles_approved_dictionary.json": {
+      "approved": 15,
+      "review": 3406,
+      "rejected": 0
+    },
+    "procedures_approved_dictionary.json": {
+      "approved": 569,
+      "review": 1060,
+      "rejected": 1
+    },
+    "legal_areas_approved_dictionary.json": {
+      "approved": 704,
+      "review": 2875,
+      "rejected": 0
+    },
+    "persons_approved_dictionary.json": {
+      "approved": 47,
+      "review": 4485,
+      "rejected": 0
+    },
+    "territories_approved_dictionary.json": {
+      "approved": 24,
+      "review": 740,
+      "rejected": 0
+    },
+    "sanctions_approved_dictionary.json": {
+      "approved": 14,
+      "review": 0,
+      "rejected": 0
+    },
+    "institutions_approved_dictionary.json": {
+      "approved": 210,
+      "review": 2758,
+      "rejected": 0
+    }
+  }
+}

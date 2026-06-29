@@ -1,0 +1,6526 @@
+{
+  "unknown_discrete_values": {
+    "action.action_type": [
+      {
+        "value": "definition",
+        "count": 2823
+      },
+      {
+        "value": "competence",
+        "count": 2809
+      },
+      {
+        "value": "obligation",
+        "count": 2651
+      },
+      {
+        "value": "permission",
+        "count": 2368
+      },
+      {
+        "value": "terminacija",
+        "count": 759
+      },
+      {
+        "value": "kompetencija",
+        "count": 477
+      },
+      {
+        "value": "sanction",
+        "count": 435
+      },
+      {
+        "value": "prohibition",
+        "count": 172
+      },
+      {
+        "value": "modifikacija",
+        "count": 82
+      },
+      {
+        "value": "termination",
+        "count": 80
+      },
+      {
+        "value": "terminates",
+        "count": 76
+      },
+      {
+        "value": "modifies",
+        "count": 22
+      },
+      {
+        "value": "temporal",
+        "count": 20
+      },
+      {
+        "value": "ukidanje",
+        "count": 19
+      },
+      {
+        "value": "kompetenca",
+        "count": 14
+      },
+      {
+        "value": "norma",
+        "count": 10
+      },
+      {
+        "value": "modification",
+        "count": 8
+      },
+      {
+        "value": "procedure",
+        "count": 8
+      },
+      {
+        "value": "izuzetak",
+        "count": 7
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "kazna",
+        "count": 5
+      },
+      {
+        "value": "dozvoljeno",
+        "count": 4
+      },
+      {
+        "value": "terminiranje",
+        "count": 4
+      },
+      {
+        "value": "dovoljenje",
+        "count": 4
+      },
+      {
+        "value": "prestanak važenja",
+        "count": 3
+      },
+      {
+        "value": "činjenica",
+        "count": 3
+      },
+      {
+        "value": "normativni akt",
+        "count": 3
+      },
+      {
+        "value": "other",
+        "count": 3
+      },
+      {
+        "value": "pravni efekat",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 2
+      },
+      {
+        "value": "dovoljeno i zabrana",
+        "count": 2
+      },
+      {
+        "value": "sankcija",
+        "count": 2
+      },
+      {
+        "value": "prekid važenja",
+        "count": 2
+      },
+      {
+        "value": "prognosis",
+        "count": 2
+      },
+      {
+        "value": "terminated",
+        "count": 2
+      },
+      {
+        "value": "dozvola",
+        "count": 2
+      },
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      },
+      {
+        "value": "pravna_norma",
+        "count": 1
+      },
+      {
+        "value": "prekid vazenja",
+        "count": 1
+      },
+      {
+        "value": "stupanje na snagu",
+        "count": 1
+      },
+      {
+        "value": "objasnjenje",
+        "count": 1
+      },
+      {
+        "value": "compentence",
+        "count": 1
+      },
+      {
+        "value": "dopust",
+        "count": 1
+      },
+      {
+        "value": "dovoljnje",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "informacija",
+        "count": 1
+      },
+      {
+        "value": "normative",
+        "count": 1
+      },
+      {
+        "value": "zabrana i obaveza",
+        "count": 1
+      },
+      {
+        "value": "obaveza i zabrana",
+        "count": 1
+      },
+      {
+        "value": "efekat",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "terminira",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "dopuštenje",
+        "count": 1
+      },
+      {
+        "value": "norma_regulativa",
+        "count": 1
+      },
+      {
+        "value": "terminat",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "dodela",
+        "count": 1
+      },
+      {
+        "value": "odredba",
+        "count": 1
+      },
+      {
+        "value": "condition",
+        "count": 1
+      },
+      {
+        "value": "terminatio n",
+        "count": 1
+      },
+      {
+        "value": "ograničenje",
+        "count": 1
+      },
+      {
+        "value": "обавеза",
+        "count": 1
+      },
+      {
+        "value": "zadavanje",
+        "count": 1
+      },
+      {
+        "value": "posledica",
+        "count": 1
+      },
+      {
+        "value": "right",
+        "count": 1
+      },
+      {
+        "value": "exemption",
+        "count": 1
+      },
+      {
+        "value": "aktivacija",
+        "count": 1
+      },
+      {
+        "value": "izuzeće",
+        "count": 1
+      },
+      {
+        "value": "događaj",
+        "count": 1
+      },
+      {
+        "value": "entry_into_force",
+        "count": 1
+      },
+      {
+        "value": "permisija",
+        "count": 1
+      },
+      {
+        "value": "execution",
+        "count": 1
+      },
+      {
+        "value": "duty",
+        "count": 1
+      },
+      {
+        "value": "obrada",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "obligation",
+        "count": 4080
+      },
+      {
+        "value": "obaveza",
+        "count": 1615
+      },
+      {
+        "value": "dovoljeno",
+        "count": 1590
+      },
+      {
+        "value": "permission",
+        "count": 736
+      },
+      {
+        "value": "prohibition",
+        "count": 159
+      },
+      {
+        "value": "zabrana",
+        "count": 78
+      },
+      {
+        "value": "dopušteno",
+        "count": 66
+      },
+      {
+        "value": "competence",
+        "count": 53
+      },
+      {
+        "value": "dopusteno",
+        "count": 51
+      },
+      {
+        "value": "obligatorno",
+        "count": 47
+      },
+      {
+        "value": "definition",
+        "count": 34
+      },
+      {
+        "value": "sanction",
+        "count": 19
+      },
+      {
+        "value": "obligacija",
+        "count": 17
+      },
+      {
+        "value": "definisano",
+        "count": 14
+      },
+      {
+        "value": "pravo",
+        "count": 12
+      },
+      {
+        "value": "kompetencija",
+        "count": 10
+      },
+      {
+        "value": "nie_definisano",
+        "count": 9
+      },
+      {
+        "value": "sankcija",
+        "count": 8
+      },
+      {
+        "value": "definicija",
+        "count": 5
+      },
+      {
+        "value": "permitovano",
+        "count": 5
+      },
+      {
+        "value": "dopustjeno",
+        "count": 5
+      },
+      {
+        "value": "obedvezno",
+        "count": 4
+      },
+      {
+        "value": "zabranjeno i obavezno",
+        "count": 4
+      },
+      {
+        "value": "obavezno uz saglasnost",
+        "count": 4
+      },
+      {
+        "value": "dovoljno",
+        "count": 3
+      },
+      {
+        "value": "dostupno",
+        "count": 3
+      },
+      {
+        "value": "obligated",
+        "count": 3
+      },
+      {
+        "value": "moguće",
+        "count": 3
+      },
+      {
+        "value": "restriktivno",
+        "count": 3
+      },
+      {
+        "value": "zatraženo",
+        "count": 2
+      },
+      {
+        "value": "nepoželjno",
+        "count": 2
+      },
+      {
+        "value": "permision",
+        "count": 2
+      },
+      {
+        "value": "ovlašćeno",
+        "count": 2
+      },
+      {
+        "value": "ograničeno",
+        "count": 2
+      },
+      {
+        "value": "obavezano",
+        "count": 2
+      },
+      {
+        "value": "izvrsno",
+        "count": 2
+      },
+      {
+        "value": "potencijalno_dozaovoljeno",
+        "count": 2
+      },
+      {
+        "value": "izričito_zabranjeno",
+        "count": 2
+      },
+      {
+        "value": "uslovno",
+        "count": 2
+      },
+      {
+        "value": "izvršenje",
+        "count": 2
+      },
+      {
+        "value": "definitivno",
+        "count": 2
+      },
+      {
+        "value": "sankcionisano",
+        "count": 2
+      },
+      {
+        "value": "istično",
+        "count": 1
+      },
+      {
+        "value": "permission, prohibition",
+        "count": 1
+      },
+      {
+        "value": "nekažnjivo",
+        "count": 1
+      },
+      {
+        "value": "prohibicija",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz naknadu",
+        "count": 1
+      },
+      {
+        "value": "niejedefinisano",
+        "count": 1
+      },
+      {
+        "value": "prohibirano",
+        "count": 1
+      },
+      {
+        "value": "izuzeto",
+        "count": 1
+      },
+      {
+        "value": "dopušteno osim",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslov",
+        "count": 1
+      },
+      {
+        "value": "dopušteno ili zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslove",
+        "count": 1
+      },
+      {
+        "value": "obaveza i ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "permission and prohibition",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i ograničeno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "nijedno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i obaveza",
+        "count": 1
+      },
+      {
+        "value": "ukida se",
+        "count": 1
+      },
+      {
+        "value": "dozvoljeno uz saglasnost",
+        "count": 1
+      },
+      {
+        "value": "samo u svrhu",
+        "count": 1
+      },
+      {
+        "value": "termination",
+        "count": 1
+      },
+      {
+        "value": "ne_propisuje",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa rešenjem o kategorizaciji",
+        "count": 1
+      },
+      {
+        "value": "obligaciono",
+        "count": 1
+      },
+      {
+        "value": "definisan",
+        "count": 1
+      },
+      {
+        "value": "terminates",
+        "count": 1
+      },
+      {
+        "value": "izuzetak",
+        "count": 1
+      },
+      {
+        "value": "ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "neophodno",
+        "count": 1
+      },
+      {
+        "value": "definiranje",
+        "count": 1
+      },
+      {
+        "value": "nije_obavezno",
+        "count": 1
+      },
+      {
+        "value": "prohibited",
+        "count": 1
+      },
+      {
+        "value": "potrebno odobrenje",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je potrebno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je odobreno",
+        "count": 1
+      },
+      {
+        "value": "obavezno sa nalogom",
+        "count": 1
+      },
+      {
+        "value": "obavezno uz razloge iz člana 11 stava 1",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i dozvoljeno",
+        "count": 1
+      },
+      {
+        "value": "obavezno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "modifies",
+        "count": 1
+      },
+      {
+        "value": "zahteva se",
+        "count": 1
+      },
+      {
+        "value": "обавезно",
+        "count": 1
+      },
+      {
+        "value": "kompetentno ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "povoljno",
+        "count": 1
+      },
+      {
+        "value": "permitivno",
+        "count": 1
+      },
+      {
+        "value": "nemože se",
+        "count": 1
+      },
+      {
+        "value": "zabrana primene",
+        "count": 1
+      },
+      {
+        "value": "ukidanje",
+        "count": 1
+      },
+      {
+        "value": "pozitivno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz prethodnu saglasnost",
+        "count": 1
+      },
+      {
+        "value": "obveza",
+        "count": 1
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "value": "agreement",
+        "count": 20
+      },
+      {
+        "value": "code",
+        "count": 13
+      },
+      {
+        "value": "other",
+        "count": 12
+      },
+      {
+        "value": "competence",
+        "count": 7
+      },
+      {
+        "value": "'law, plan or strategy implied'",
+        "count": 1
+      },
+      {
+        "value": "'plan, strateški dokument implied'",
+        "count": 1
+      }
+    ],
+    "norm_polarity": [
+      {
+        "value": "terminates",
+        "count": 376
+      },
+      {
+        "value": "termination",
+        "count": 237
+      },
+      {
+        "value": "terminacija",
+        "count": 104
+      },
+      {
+        "value": "modification",
+        "count": 29
+      },
+      {
+        "value": "modifies",
+        "count": 17
+      },
+      {
+        "value": "temporal",
+        "count": 8
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "norma",
+        "count": 6
+      },
+      {
+        "value": "modifikacija",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "procedure",
+        "count": 2
+      },
+      {
+        "value": "terminus",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 1
+      },
+      {
+        "value": "kompetencija",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "normativni_akt",
+        "count": 1
+      },
+      {
+        "value": "terminated",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "terminatio",
+        "count": 1
+      }
+    ],
+    "sanction.type": [
+      {
+        "value": "prohibition",
+        "count": 24
+      },
+      {
+        "value": "novcana_kazna_zatvor",
+        "count": 21
+      },
+      {
+        "value": "novcana_kazna_prekrsaj",
+        "count": 18
+      },
+      {
+        "value": "novcana_kazna_zastitna_mera",
+        "count": 12
+      },
+      {
+        "value": "novcana_kazna_privredni_prestup",
+        "count": 6
+      },
+      {
+        "value": "privredni_prestup_prekrsaj_krivicno_delo",
+        "count": 6
+      },
+      {
+        "value": "disciplinska_mera",
+        "count": 5
+      },
+      {
+        "value": "disciplinska_sankcija",
+        "count": 5
+      },
+      {
+        "value": "disciplinska_odgovornost",
+        "count": 5
+      },
+      {
+        "value": "novcana_kaznaprekrsaj",
+        "count": 4
+      },
+      {
+        "value": "administrativna_mera",
+        "count": 4
+      },
+      {
+        "value": "nistavost",
+        "count": 3
+      },
+      {
+        "value": "pravna_posledica",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje_ovlascenja",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_prekrsaj_zastitna_mera",
+        "count": 3
+      },
+      {
+        "value": "zabrana_polaganja_ispita",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_i_zastitna_mera",
+        "count": 3
+      },
+      {
+        "value": "odgovornost_za_stetu",
+        "count": 3
+      },
+      {
+        "value": null,
+        "count": 3
+      },
+      {
+        "value": "neuspeh_na_ispitu",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_rad_u_javnom_interesu",
+        "count": 3
+      },
+      {
+        "value": "finansijska_sankcija",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje_licence",
+        "count": 3
+      },
+      {
+        "value": "tuzba_za_naknadu_stete",
+        "count": 3
+      },
+      {
+        "value": "administrativna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "krivicna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "kazna_zatvora",
+        "count": 2
+      },
+      {
+        "value": "nistavost_pravnog_posla",
+        "count": 2
+      },
+      {
+        "value": "uskracivanje_saglasnosti",
+        "count": 2
+      },
+      {
+        "value": "novcana_kazna_i_druge_mere",
+        "count": 2
+      },
+      {
+        "value": "zatezna_kamata",
+        "count": 2
+      },
+      {
+        "value": "iskljucenje_sa_ispita",
+        "count": 2
+      },
+      {
+        "value": "pravna_nistavost",
+        "count": 2
+      },
+      {
+        "value": "prestanak_radnog_odnosa",
+        "count": 2
+      },
+      {
+        "value": "mere",
+        "count": 2
+      },
+      {
+        "value": "zatvor_novcana_kazna",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna_mera",
+        "count": 2
+      },
+      {
+        "value": "prestanak_prava",
+        "count": 2
+      },
+      {
+        "value": "zapisnicki_podatak",
+        "count": 1
+      },
+      {
+        "value": "postupak",
+        "count": 1
+      },
+      {
+        "value": "zabrana_rada",
+        "count": 1
+      },
+      {
+        "value": "mera_opomene",
+        "count": 1
+      },
+      {
+        "value": "kazna_gubitka_prava",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_i_druge_zakonom_propisane_mere",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje_sa_polaganja_testa",
+        "count": 1
+      },
+      {
+        "value": "ostalna_mera",
+        "count": 1
+      },
+      {
+        "value": "mandatna_kazna_prekrsaj_krivicno_delo_privredni_prestup_privremeno_naredjenje_zabrana",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_restitucija",
+        "count": 1
+      },
+      {
+        "value": "raskid_ugovora",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_povracaj_sredstava_privremena_zabrana_koriscenja_sredstava",
+        "count": 1
+      },
+      {
+        "value": "sankcija_uskracivanja_finansiranja",
+        "count": 1
+      },
+      {
+        "value": "prekrsajna_prijava",
+        "count": 1
+      },
+      {
+        "value": "uskracivanje_prava",
+        "count": 1
+      },
+      {
+        "value": "mogucnost_oduzimanja_licence",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje_sa_ispita",
+        "count": 1
+      },
+      {
+        "value": "nictavost",
+        "count": 1
+      },
+      {
+        "value": "naknada_stete",
+        "count": 1
+      },
+      {
+        "value": "zabrana_obavljanja_delatnosti",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_ili_kazna_zatvora",
+        "count": 1
+      },
+      {
+        "value": "novcana_kaznapovracaj_sredstava",
+        "count": 1
+      },
+      {
+        "value": "novcana_kaznaprestanak_ugovora",
+        "count": 1
+      },
+      {
+        "value": "novcana_naknada",
+        "count": 1
+      },
+      {
+        "value": "prekrsaj_privredni_prestup",
+        "count": 1
+      },
+      {
+        "value": "terminacija_akta",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje_ili_oduzimanje_licence",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje_licence_oduzimanje_licence",
+        "count": 1
+      },
+      {
+        "value": "sankcije",
+        "count": 1
+      },
+      {
+        "value": "novcana_taksa",
+        "count": 1
+      },
+      {
+        "value": "finansijska_obaveza",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_za_prekrsaj",
+        "count": 1
+      },
+      {
+        "value": "obaveza_nadoknade_stete",
+        "count": 1
+      },
+      {
+        "value": "pravna_zabrana",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_zabrana_delatnosti_prestanak_pravnog_lica",
+        "count": 1
+      },
+      {
+        "value": "smena_sa_duznosti",
+        "count": 1
+      },
+      {
+        "value": "obaveza_naknade_troskova",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_ili_zatvor",
+        "count": 1
+      },
+      {
+        "value": "disciplinarna_prekrsajna_i_krivicna_odgovornost",
+        "count": 1
+      },
+      {
+        "value": "postupak_sankcionisanja",
+        "count": 1
+      },
+      {
+        "value": "pravo_na_zalbu",
+        "count": 1
+      },
+      {
+        "value": "sudski_postupak",
+        "count": 1
+      },
+      {
+        "value": "mera_odgovornosti",
+        "count": 1
+      },
+      {
+        "value": "povreda_sluzbene_duznosti",
+        "count": 1
+      },
+      {
+        "value": "rad_u_javnom_interesu_zatvor",
+        "count": 1
+      },
+      {
+        "value": "zatvor_i_novcana_kazna",
+        "count": 1
+      },
+      {
+        "value": "zabrana_ulaska",
+        "count": 1
+      },
+      {
+        "value": "disciplinski_prekrsaj",
+        "count": 1
+      },
+      {
+        "value": "iskljucenje_neocenjivanje",
+        "count": 1
+      },
+      {
+        "value": "udaljenje_sa_ispita_iskljucenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje_prijave",
+        "count": 1
+      },
+      {
+        "value": "razresenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje_predloga",
+        "count": 1
+      },
+      {
+        "value": "uskrata_prava",
+        "count": 1
+      },
+      {
+        "value": "privremena_zabrana",
+        "count": 1
+      },
+      {
+        "value": "udaljenje_sa_ispita_i_neuspeh",
+        "count": 1
+      },
+      {
+        "value": "disciplinski_prestup",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_zatvor_prekrsaj",
+        "count": 1
+      },
+      {
+        "value": "krivicno_gonjenje",
+        "count": 1
+      },
+      {
+        "value": "krivicno_delo_novcana_kazna_zatvor",
+        "count": 1
+      },
+      {
+        "value": "krivicno_delo_zatvor",
+        "count": 1
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "DOC",
+        "count": 60
+      },
+      {
+        "value": "LAW",
+        "count": 38
+      },
+      {
+        "value": "TIME",
+        "count": 20
+      },
+      {
+        "value": "EVENT",
+        "count": 13
+      },
+      {
+        "value": "ORG_PER",
+        "count": 13
+      },
+      {
+        "value": "ACTION",
+        "count": 11
+      },
+      {
+        "value": null,
+        "count": 8
+      },
+      {
+        "value": "ACT",
+        "count": 7
+      },
+      {
+        "value": "PROCEDURE",
+        "count": 4
+      },
+      {
+        "value": "MONEY",
+        "count": 4
+      },
+      {
+        "value": "DATE",
+        "count": 3
+      },
+      {
+        "value": "PER_ORG",
+        "count": 3
+      },
+      {
+        "value": "TERRITORY",
+        "count": 2
+      },
+      {
+        "value": "PROC",
+        "count": 2
+      },
+      {
+        "value": "FINANCE",
+        "count": 2
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "PERSON",
+        "count": 1
+      },
+      {
+        "value": "ORG-PER",
+        "count": 1
+      },
+      {
+        "value": "PER_ORD",
+        "count": 1
+      },
+      {
+        "value": "ORG/PER",
+        "count": 1
+      },
+      {
+        "value": "LEGAL_ACT",
+        "count": 1
+      },
+      {
+        "value": "CONTRACT",
+        "count": 1
+      },
+      {
+        "value": "DECISION",
+        "count": 1
+      }
+    ]
+  },
+  "discrete_values": {
+    "action.action_type": [
+      {
+        "value": "obaveza",
+        "count": 35851
+      },
+      {
+        "value": "definicija",
+        "count": 18436
+      },
+      {
+        "value": "dovoljeno",
+        "count": 3803
+      },
+      {
+        "value": "zabrana",
+        "count": 3228
+      },
+      {
+        "value": "definition",
+        "count": 2823
+      },
+      {
+        "value": "competence",
+        "count": 2809
+      },
+      {
+        "value": "obligation",
+        "count": 2651
+      },
+      {
+        "value": "permission",
+        "count": 2368
+      },
+      {
+        "value": "terminacija",
+        "count": 759
+      },
+      {
+        "value": "kompetencija",
+        "count": 477
+      },
+      {
+        "value": "sanction",
+        "count": 435
+      },
+      {
+        "value": "prohibition",
+        "count": 172
+      },
+      {
+        "value": "modifikacija",
+        "count": 82
+      },
+      {
+        "value": "termination",
+        "count": 80
+      },
+      {
+        "value": "terminates",
+        "count": 76
+      },
+      {
+        "value": "",
+        "count": 63
+      },
+      {
+        "value": "modifies",
+        "count": 22
+      },
+      {
+        "value": "temporal",
+        "count": 20
+      },
+      {
+        "value": "ukidanje",
+        "count": 19
+      },
+      {
+        "value": "kompetenca",
+        "count": 14
+      },
+      {
+        "value": "norma",
+        "count": 10
+      },
+      {
+        "value": "modification",
+        "count": 8
+      },
+      {
+        "value": "procedure",
+        "count": 8
+      },
+      {
+        "value": "izuzetak",
+        "count": 7
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "kazna",
+        "count": 5
+      },
+      {
+        "value": "dozvoljeno",
+        "count": 4
+      },
+      {
+        "value": "terminiranje",
+        "count": 4
+      },
+      {
+        "value": "dovoljenje",
+        "count": 4
+      },
+      {
+        "value": "prestanak važenja",
+        "count": 3
+      },
+      {
+        "value": "činjenica",
+        "count": 3
+      },
+      {
+        "value": "normativni akt",
+        "count": 3
+      },
+      {
+        "value": "other",
+        "count": 3
+      },
+      {
+        "value": "pravni efekat",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 2
+      },
+      {
+        "value": "dovoljeno i zabrana",
+        "count": 2
+      },
+      {
+        "value": "sankcija",
+        "count": 2
+      },
+      {
+        "value": "prekid važenja",
+        "count": 2
+      },
+      {
+        "value": "prognosis",
+        "count": 2
+      },
+      {
+        "value": "terminated",
+        "count": 2
+      },
+      {
+        "value": "dozvola",
+        "count": 2
+      },
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      },
+      {
+        "value": "pravna_norma",
+        "count": 1
+      },
+      {
+        "value": "prekid vazenja",
+        "count": 1
+      },
+      {
+        "value": "stupanje na snagu",
+        "count": 1
+      },
+      {
+        "value": "objasnjenje",
+        "count": 1
+      },
+      {
+        "value": "compentence",
+        "count": 1
+      },
+      {
+        "value": "dopust",
+        "count": 1
+      },
+      {
+        "value": "dovoljnje",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "informacija",
+        "count": 1
+      },
+      {
+        "value": "normative",
+        "count": 1
+      },
+      {
+        "value": "zabrana i obaveza",
+        "count": 1
+      },
+      {
+        "value": "obaveza i zabrana",
+        "count": 1
+      },
+      {
+        "value": "efekat",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "terminira",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "dopuštenje",
+        "count": 1
+      },
+      {
+        "value": "norma_regulativa",
+        "count": 1
+      },
+      {
+        "value": "terminat",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "dodela",
+        "count": 1
+      },
+      {
+        "value": "odredba",
+        "count": 1
+      },
+      {
+        "value": "condition",
+        "count": 1
+      },
+      {
+        "value": "terminatio n",
+        "count": 1
+      },
+      {
+        "value": "ograničenje",
+        "count": 1
+      },
+      {
+        "value": "обавеза",
+        "count": 1
+      },
+      {
+        "value": "zadavanje",
+        "count": 1
+      },
+      {
+        "value": "posledica",
+        "count": 1
+      },
+      {
+        "value": "right",
+        "count": 1
+      },
+      {
+        "value": "exemption",
+        "count": 1
+      },
+      {
+        "value": "aktivacija",
+        "count": 1
+      },
+      {
+        "value": "izuzeće",
+        "count": 1
+      },
+      {
+        "value": "događaj",
+        "count": 1
+      },
+      {
+        "value": "entry_into_force",
+        "count": 1
+      },
+      {
+        "value": "permisija",
+        "count": 1
+      },
+      {
+        "value": "execution",
+        "count": 1
+      },
+      {
+        "value": "duty",
+        "count": 1
+      },
+      {
+        "value": "obrada",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "nije_definisano",
+        "count": 53239
+      },
+      {
+        "value": "obavezno",
+        "count": 8088
+      },
+      {
+        "value": "obligation",
+        "count": 4080
+      },
+      {
+        "value": "zabranjeno",
+        "count": 3073
+      },
+      {
+        "value": "obaveza",
+        "count": 1615
+      },
+      {
+        "value": "dovoljeno",
+        "count": 1590
+      },
+      {
+        "value": "dozvoljeno",
+        "count": 1195
+      },
+      {
+        "value": "permission",
+        "count": 736
+      },
+      {
+        "value": "prohibition",
+        "count": 159
+      },
+      {
+        "value": "zabrana",
+        "count": 78
+      },
+      {
+        "value": "dopušteno",
+        "count": 66
+      },
+      {
+        "value": "competence",
+        "count": 53
+      },
+      {
+        "value": "dopusteno",
+        "count": 51
+      },
+      {
+        "value": "obligatorno",
+        "count": 47
+      },
+      {
+        "value": "definition",
+        "count": 34
+      },
+      {
+        "value": "sanction",
+        "count": 19
+      },
+      {
+        "value": "obligacija",
+        "count": 17
+      },
+      {
+        "value": "definisano",
+        "count": 14
+      },
+      {
+        "value": "pravo",
+        "count": 12
+      },
+      {
+        "value": "kompetencija",
+        "count": 10
+      },
+      {
+        "value": "nie_definisano",
+        "count": 9
+      },
+      {
+        "value": "sankcija",
+        "count": 8
+      },
+      {
+        "value": "definicija",
+        "count": 5
+      },
+      {
+        "value": "permitovano",
+        "count": 5
+      },
+      {
+        "value": "dopustjeno",
+        "count": 5
+      },
+      {
+        "value": "obedvezno",
+        "count": 4
+      },
+      {
+        "value": "zabranjeno i obavezno",
+        "count": 4
+      },
+      {
+        "value": "obavezno uz saglasnost",
+        "count": 4
+      },
+      {
+        "value": "dovoljno",
+        "count": 3
+      },
+      {
+        "value": "dostupno",
+        "count": 3
+      },
+      {
+        "value": "obligated",
+        "count": 3
+      },
+      {
+        "value": "moguće",
+        "count": 3
+      },
+      {
+        "value": "restriktivno",
+        "count": 3
+      },
+      {
+        "value": "zatraženo",
+        "count": 2
+      },
+      {
+        "value": "nepoželjno",
+        "count": 2
+      },
+      {
+        "value": "permision",
+        "count": 2
+      },
+      {
+        "value": "ovlašćeno",
+        "count": 2
+      },
+      {
+        "value": "ograničeno",
+        "count": 2
+      },
+      {
+        "value": "obavezano",
+        "count": 2
+      },
+      {
+        "value": "izvrsno",
+        "count": 2
+      },
+      {
+        "value": "potencijalno_dozaovoljeno",
+        "count": 2
+      },
+      {
+        "value": "izričito_zabranjeno",
+        "count": 2
+      },
+      {
+        "value": "uslovno",
+        "count": 2
+      },
+      {
+        "value": "izvršenje",
+        "count": 2
+      },
+      {
+        "value": "definitivno",
+        "count": 2
+      },
+      {
+        "value": "sankcionisano",
+        "count": 2
+      },
+      {
+        "value": "istično",
+        "count": 1
+      },
+      {
+        "value": "permission, prohibition",
+        "count": 1
+      },
+      {
+        "value": "nekažnjivo",
+        "count": 1
+      },
+      {
+        "value": "prohibicija",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz naknadu",
+        "count": 1
+      },
+      {
+        "value": "niejedefinisano",
+        "count": 1
+      },
+      {
+        "value": "prohibirano",
+        "count": 1
+      },
+      {
+        "value": "izuzeto",
+        "count": 1
+      },
+      {
+        "value": "dopušteno osim",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslov",
+        "count": 1
+      },
+      {
+        "value": "dopušteno ili zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslove",
+        "count": 1
+      },
+      {
+        "value": "obaveza i ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "permission and prohibition",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i ograničeno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "nijedno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i obaveza",
+        "count": 1
+      },
+      {
+        "value": "ukida se",
+        "count": 1
+      },
+      {
+        "value": "dozvoljeno uz saglasnost",
+        "count": 1
+      },
+      {
+        "value": "samo u svrhu",
+        "count": 1
+      },
+      {
+        "value": "termination",
+        "count": 1
+      },
+      {
+        "value": "ne_propisuje",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa rešenjem o kategorizaciji",
+        "count": 1
+      },
+      {
+        "value": "obligaciono",
+        "count": 1
+      },
+      {
+        "value": "definisan",
+        "count": 1
+      },
+      {
+        "value": "terminates",
+        "count": 1
+      },
+      {
+        "value": "izuzetak",
+        "count": 1
+      },
+      {
+        "value": "ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "neophodno",
+        "count": 1
+      },
+      {
+        "value": "definiranje",
+        "count": 1
+      },
+      {
+        "value": "nije_obavezno",
+        "count": 1
+      },
+      {
+        "value": "prohibited",
+        "count": 1
+      },
+      {
+        "value": "potrebno odobrenje",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je potrebno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je odobreno",
+        "count": 1
+      },
+      {
+        "value": "obavezno sa nalogom",
+        "count": 1
+      },
+      {
+        "value": "obavezno uz razloge iz člana 11 stava 1",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i dozvoljeno",
+        "count": 1
+      },
+      {
+        "value": "obavezno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "modifies",
+        "count": 1
+      },
+      {
+        "value": "zahteva se",
+        "count": 1
+      },
+      {
+        "value": "обавезно",
+        "count": 1
+      },
+      {
+        "value": "kompetentno ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "povoljno",
+        "count": 1
+      },
+      {
+        "value": "permitivno",
+        "count": 1
+      },
+      {
+        "value": "nemože se",
+        "count": 1
+      },
+      {
+        "value": "zabrana primene",
+        "count": 1
+      },
+      {
+        "value": "ukidanje",
+        "count": 1
+      },
+      {
+        "value": "pozitivno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz prethodnu saglasnost",
+        "count": 1
+      },
+      {
+        "value": "obveza",
+        "count": 1
+      }
+    ],
+    "action.negation": [
+      {
+        "value": false,
+        "count": 72007
+      },
+      {
+        "value": true,
+        "count": 2307
+      }
+    ],
+    "conditional.is_conditional": [
+      {
+        "value": false,
+        "count": 60021
+      },
+      {
+        "value": true,
+        "count": 14293
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "value": "bylaw",
+        "count": 29988
+      },
+      {
+        "value": "law",
+        "count": 20247
+      },
+      {
+        "value": "decision",
+        "count": 18535
+      },
+      {
+        "value": "rulebook",
+        "count": 3753
+      },
+      {
+        "value": "",
+        "count": 1441
+      },
+      {
+        "value": "constitution",
+        "count": 296
+      },
+      {
+        "value": "agreement",
+        "count": 20
+      },
+      {
+        "value": "code",
+        "count": 13
+      },
+      {
+        "value": "other",
+        "count": 12
+      },
+      {
+        "value": "competence",
+        "count": 7
+      },
+      {
+        "value": "'law, plan or strategy implied'",
+        "count": 1
+      },
+      {
+        "value": "'plan, strateški dokument implied'",
+        "count": 1
+      }
+    ],
+    "norm_polarity": [
+      {
+        "value": "obligation",
+        "count": 39605
+      },
+      {
+        "value": "definition",
+        "count": 19415
+      },
+      {
+        "value": "permission",
+        "count": 6463
+      },
+      {
+        "value": "competence",
+        "count": 3980
+      },
+      {
+        "value": "prohibition",
+        "count": 3422
+      },
+      {
+        "value": "sanction",
+        "count": 589
+      },
+      {
+        "value": "terminates",
+        "count": 376
+      },
+      {
+        "value": "termination",
+        "count": 237
+      },
+      {
+        "value": "terminacija",
+        "count": 104
+      },
+      {
+        "value": "",
+        "count": 40
+      },
+      {
+        "value": "modification",
+        "count": 29
+      },
+      {
+        "value": "modifies",
+        "count": 17
+      },
+      {
+        "value": "temporal",
+        "count": 8
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "norma",
+        "count": 6
+      },
+      {
+        "value": "modifikacija",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "procedure",
+        "count": 2
+      },
+      {
+        "value": "terminus",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 1
+      },
+      {
+        "value": "kompetencija",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "normativni_akt",
+        "count": 1
+      },
+      {
+        "value": "terminated",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "terminatio",
+        "count": 1
+      }
+    ],
+    "sanction.exists": [
+      {
+        "value": false,
+        "count": 73236
+      },
+      {
+        "value": true,
+        "count": 1078
+      }
+    ],
+    "sanction.type": [
+      {
+        "value": "",
+        "count": 73226
+      },
+      {
+        "value": "novcana_kazna",
+        "count": 617
+      },
+      {
+        "value": "sanction",
+        "count": 88
+      },
+      {
+        "value": "prekrsaj",
+        "count": 40
+      },
+      {
+        "value": "zatvor",
+        "count": 37
+      },
+      {
+        "value": "prohibition",
+        "count": 24
+      },
+      {
+        "value": "novcana_kazna_zatvor",
+        "count": 21
+      },
+      {
+        "value": "novcana_kazna_prekrsaj",
+        "count": 18
+      },
+      {
+        "value": "zastitna_mera",
+        "count": 17
+      },
+      {
+        "value": "novcana_kazna_zastitna_mera",
+        "count": 12
+      },
+      {
+        "value": "novcana_kazna_privredni_prestup",
+        "count": 6
+      },
+      {
+        "value": "privredni_prestup_prekrsaj_krivicno_delo",
+        "count": 6
+      },
+      {
+        "value": "disciplinska_mera",
+        "count": 5
+      },
+      {
+        "value": "disciplinska_sankcija",
+        "count": 5
+      },
+      {
+        "value": "disciplinska_odgovornost",
+        "count": 5
+      },
+      {
+        "value": "novcana_kaznaprekrsaj",
+        "count": 4
+      },
+      {
+        "value": "administrativna_mera",
+        "count": 4
+      },
+      {
+        "value": "nistavost",
+        "count": 3
+      },
+      {
+        "value": "pravna_posledica",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje_ovlascenja",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_prekrsaj_zastitna_mera",
+        "count": 3
+      },
+      {
+        "value": "zabrana_polaganja_ispita",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_i_zastitna_mera",
+        "count": 3
+      },
+      {
+        "value": "odgovornost_za_stetu",
+        "count": 3
+      },
+      {
+        "value": null,
+        "count": 3
+      },
+      {
+        "value": "neuspeh_na_ispitu",
+        "count": 3
+      },
+      {
+        "value": "novcana_kazna_rad_u_javnom_interesu",
+        "count": 3
+      },
+      {
+        "value": "finansijska_sankcija",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje_licence",
+        "count": 3
+      },
+      {
+        "value": "tuzba_za_naknadu_stete",
+        "count": 3
+      },
+      {
+        "value": "administrativna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "krivicna_sankcija",
+        "count": 2
+      },
+      {
+        "value": "kazna_zatvora",
+        "count": 2
+      },
+      {
+        "value": "nistavost_pravnog_posla",
+        "count": 2
+      },
+      {
+        "value": "uskracivanje_saglasnosti",
+        "count": 2
+      },
+      {
+        "value": "novcana_kazna_i_druge_mere",
+        "count": 2
+      },
+      {
+        "value": "zatezna_kamata",
+        "count": 2
+      },
+      {
+        "value": "iskljucenje_sa_ispita",
+        "count": 2
+      },
+      {
+        "value": "pravna_nistavost",
+        "count": 2
+      },
+      {
+        "value": "prestanak_radnog_odnosa",
+        "count": 2
+      },
+      {
+        "value": "mere",
+        "count": 2
+      },
+      {
+        "value": "zatvor_novcana_kazna",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna_mera",
+        "count": 2
+      },
+      {
+        "value": "prestanak_prava",
+        "count": 2
+      },
+      {
+        "value": "zapisnicki_podatak",
+        "count": 1
+      },
+      {
+        "value": "postupak",
+        "count": 1
+      },
+      {
+        "value": "zabrana_rada",
+        "count": 1
+      },
+      {
+        "value": "mera_opomene",
+        "count": 1
+      },
+      {
+        "value": "kazna_gubitka_prava",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_i_druge_zakonom_propisane_mere",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje_sa_polaganja_testa",
+        "count": 1
+      },
+      {
+        "value": "ostalna_mera",
+        "count": 1
+      },
+      {
+        "value": "mandatna_kazna_prekrsaj_krivicno_delo_privredni_prestup_privremeno_naredjenje_zabrana",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_restitucija",
+        "count": 1
+      },
+      {
+        "value": "raskid_ugovora",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_povracaj_sredstava_privremena_zabrana_koriscenja_sredstava",
+        "count": 1
+      },
+      {
+        "value": "sankcija_uskracivanja_finansiranja",
+        "count": 1
+      },
+      {
+        "value": "prekrsajna_prijava",
+        "count": 1
+      },
+      {
+        "value": "uskracivanje_prava",
+        "count": 1
+      },
+      {
+        "value": "mogucnost_oduzimanja_licence",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje_sa_ispita",
+        "count": 1
+      },
+      {
+        "value": "nictavost",
+        "count": 1
+      },
+      {
+        "value": "naknada_stete",
+        "count": 1
+      },
+      {
+        "value": "zabrana_obavljanja_delatnosti",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_ili_kazna_zatvora",
+        "count": 1
+      },
+      {
+        "value": "novcana_kaznapovracaj_sredstava",
+        "count": 1
+      },
+      {
+        "value": "novcana_kaznaprestanak_ugovora",
+        "count": 1
+      },
+      {
+        "value": "novcana_naknada",
+        "count": 1
+      },
+      {
+        "value": "prekrsaj_privredni_prestup",
+        "count": 1
+      },
+      {
+        "value": "terminacija_akta",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje_ili_oduzimanje_licence",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje_licence_oduzimanje_licence",
+        "count": 1
+      },
+      {
+        "value": "sankcije",
+        "count": 1
+      },
+      {
+        "value": "novcana_taksa",
+        "count": 1
+      },
+      {
+        "value": "finansijska_obaveza",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_za_prekrsaj",
+        "count": 1
+      },
+      {
+        "value": "obaveza_nadoknade_stete",
+        "count": 1
+      },
+      {
+        "value": "pravna_zabrana",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_zabrana_delatnosti_prestanak_pravnog_lica",
+        "count": 1
+      },
+      {
+        "value": "smena_sa_duznosti",
+        "count": 1
+      },
+      {
+        "value": "obaveza_naknade_troskova",
+        "count": 1
+      },
+      {
+        "value": "novcana_kazna_ili_zatvor",
+        "count": 1
+      },
+      {
+        "value": "disciplinarna_prekrsajna_i_krivicna_odgovornost",
+        "count": 1
+      },
+      {
+        "value": "postupak_sankcionisanja",
+        "count": 1
+      },
+      {
+        "value": "pravo_na_zalbu",
+        "count": 1
+      },
+      {
+        "value": "sudski_postupak",
+        "count": 1
+      },
+      {
+        "value": "mera_odgovornosti",
+        "count": 1
+      },
+      {
+        "value": "povreda_sluzbene_duznosti",
+        "count": 1
+      },
+      {
+        "value": "rad_u_javnom_interesu_zatvor",
+        "count": 1
+      },
+      {
+        "value": "zatvor_i_novcana_kazna",
+        "count": 1
+      },
+      {
+        "value": "zabrana_ulaska",
+        "count": 1
+      },
+      {
+        "value": "disciplinski_prekrsaj",
+        "count": 1
+      },
+      {
+        "value": "iskljucenje_neocenjivanje",
+        "count": 1
+      },
+      {
+        "value": "udaljenje_sa_ispita_iskljucenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje_prijave",
+        "count": 1
+      },
+      {
+        "value": "razresenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje_predloga",
+        "count": 1
+      },
+      {
+        "value": "uskrata_prava",
+        "count": 1
+      },
+      {
+        "value": "privremena_zabrana",
+        "count": 1
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "OTHER",
+        "count": 39342
+      },
+      {
+        "value": "ORG",
+        "count": 20399
+      },
+      {
+        "value": "PER",
+        "count": 14371
+      },
+      {
+        "value": "DOC",
+        "count": 60
+      },
+      {
+        "value": "LAW",
+        "count": 38
+      },
+      {
+        "value": "TIME",
+        "count": 20
+      },
+      {
+        "value": "EVENT",
+        "count": 13
+      },
+      {
+        "value": "ORG_PER",
+        "count": 13
+      },
+      {
+        "value": "ACTION",
+        "count": 11
+      },
+      {
+        "value": null,
+        "count": 8
+      },
+      {
+        "value": "ACT",
+        "count": 7
+      },
+      {
+        "value": "",
+        "count": 4
+      },
+      {
+        "value": "PROCEDURE",
+        "count": 4
+      },
+      {
+        "value": "MONEY",
+        "count": 4
+      },
+      {
+        "value": "DATE",
+        "count": 3
+      },
+      {
+        "value": "PER_ORG",
+        "count": 3
+      },
+      {
+        "value": "TERRITORY",
+        "count": 2
+      },
+      {
+        "value": "PROC",
+        "count": 2
+      },
+      {
+        "value": "FINANCE",
+        "count": 2
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "PERSON",
+        "count": 1
+      },
+      {
+        "value": "ORG-PER",
+        "count": 1
+      },
+      {
+        "value": "PER_ORD",
+        "count": 1
+      },
+      {
+        "value": "ORG/PER",
+        "count": 1
+      },
+      {
+        "value": "LEGAL_ACT",
+        "count": 1
+      },
+      {
+        "value": "CONTRACT",
+        "count": 1
+      },
+      {
+        "value": "DECISION",
+        "count": 1
+      }
+    ]
+  },
+  "normalization_top_values": {
+    "action.action_type": [
+      {
+        "value": "obaveza",
+        "count": 35851
+      },
+      {
+        "value": "definicija",
+        "count": 18436
+      },
+      {
+        "value": "dovoljeno",
+        "count": 3803
+      },
+      {
+        "value": "zabrana",
+        "count": 3228
+      },
+      {
+        "value": "definition",
+        "count": 2823
+      },
+      {
+        "value": "competence",
+        "count": 2809
+      },
+      {
+        "value": "obligation",
+        "count": 2651
+      },
+      {
+        "value": "permission",
+        "count": 2368
+      },
+      {
+        "value": "terminacija",
+        "count": 759
+      },
+      {
+        "value": "kompetencija",
+        "count": 477
+      },
+      {
+        "value": "sanction",
+        "count": 435
+      },
+      {
+        "value": "prohibition",
+        "count": 172
+      },
+      {
+        "value": "modifikacija",
+        "count": 82
+      },
+      {
+        "value": "termination",
+        "count": 80
+      },
+      {
+        "value": "terminates",
+        "count": 76
+      },
+      {
+        "value": "modifies",
+        "count": 22
+      },
+      {
+        "value": "temporal",
+        "count": 20
+      },
+      {
+        "value": "ukidanje",
+        "count": 19
+      },
+      {
+        "value": "kompetenca",
+        "count": 14
+      },
+      {
+        "value": "norma",
+        "count": 10
+      },
+      {
+        "value": "modification",
+        "count": 8
+      },
+      {
+        "value": "procedure",
+        "count": 8
+      },
+      {
+        "value": "izuzetak",
+        "count": 7
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "kazna",
+        "count": 5
+      },
+      {
+        "value": "dozvoljeno",
+        "count": 4
+      },
+      {
+        "value": "terminiranje",
+        "count": 4
+      },
+      {
+        "value": "dovoljenje",
+        "count": 4
+      },
+      {
+        "value": "prestanak važenja",
+        "count": 3
+      },
+      {
+        "value": "činjenica",
+        "count": 3
+      },
+      {
+        "value": "normativni akt",
+        "count": 3
+      },
+      {
+        "value": "other",
+        "count": 3
+      },
+      {
+        "value": "pravni efekat",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 2
+      },
+      {
+        "value": "dovoljeno i zabrana",
+        "count": 2
+      },
+      {
+        "value": "sankcija",
+        "count": 2
+      },
+      {
+        "value": "prekid važenja",
+        "count": 2
+      },
+      {
+        "value": "prognosis",
+        "count": 2
+      },
+      {
+        "value": "terminated",
+        "count": 2
+      },
+      {
+        "value": "dozvola",
+        "count": 2
+      },
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      },
+      {
+        "value": "pravna_norma",
+        "count": 1
+      },
+      {
+        "value": "prekid vazenja",
+        "count": 1
+      },
+      {
+        "value": "stupanje na snagu",
+        "count": 1
+      },
+      {
+        "value": "objasnjenje",
+        "count": 1
+      },
+      {
+        "value": "compentence",
+        "count": 1
+      },
+      {
+        "value": "dopust",
+        "count": 1
+      },
+      {
+        "value": "dovoljnje",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "informacija",
+        "count": 1
+      },
+      {
+        "value": "normative",
+        "count": 1
+      },
+      {
+        "value": "zabrana i obaveza",
+        "count": 1
+      },
+      {
+        "value": "obaveza i zabrana",
+        "count": 1
+      },
+      {
+        "value": "efekat",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "terminira",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "dopuštenje",
+        "count": 1
+      },
+      {
+        "value": "norma_regulativa",
+        "count": 1
+      },
+      {
+        "value": "terminat",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "dodela",
+        "count": 1
+      },
+      {
+        "value": "odredba",
+        "count": 1
+      },
+      {
+        "value": "condition",
+        "count": 1
+      },
+      {
+        "value": "terminatio n",
+        "count": 1
+      },
+      {
+        "value": "ograničenje",
+        "count": 1
+      },
+      {
+        "value": "обавеза",
+        "count": 1
+      },
+      {
+        "value": "zadavanje",
+        "count": 1
+      },
+      {
+        "value": "posledica",
+        "count": 1
+      },
+      {
+        "value": "right",
+        "count": 1
+      },
+      {
+        "value": "exemption",
+        "count": 1
+      },
+      {
+        "value": "aktivacija",
+        "count": 1
+      },
+      {
+        "value": "izuzeće",
+        "count": 1
+      },
+      {
+        "value": "događaj",
+        "count": 1
+      },
+      {
+        "value": "entry_into_force",
+        "count": 1
+      },
+      {
+        "value": "permisija",
+        "count": 1
+      },
+      {
+        "value": "execution",
+        "count": 1
+      },
+      {
+        "value": "duty",
+        "count": 1
+      },
+      {
+        "value": "obrada",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "nije_definisano",
+        "count": 53239
+      },
+      {
+        "value": "obavezno",
+        "count": 8088
+      },
+      {
+        "value": "obligation",
+        "count": 4080
+      },
+      {
+        "value": "zabranjeno",
+        "count": 3073
+      },
+      {
+        "value": "obaveza",
+        "count": 1615
+      },
+      {
+        "value": "dovoljeno",
+        "count": 1590
+      },
+      {
+        "value": "dozvoljeno",
+        "count": 1195
+      },
+      {
+        "value": "permission",
+        "count": 736
+      },
+      {
+        "value": "prohibition",
+        "count": 159
+      },
+      {
+        "value": "zabrana",
+        "count": 78
+      },
+      {
+        "value": "dopušteno",
+        "count": 66
+      },
+      {
+        "value": "competence",
+        "count": 53
+      },
+      {
+        "value": "dopusteno",
+        "count": 51
+      },
+      {
+        "value": "obligatorno",
+        "count": 47
+      },
+      {
+        "value": "definition",
+        "count": 34
+      },
+      {
+        "value": "sanction",
+        "count": 19
+      },
+      {
+        "value": "obligacija",
+        "count": 17
+      },
+      {
+        "value": "definisano",
+        "count": 14
+      },
+      {
+        "value": "pravo",
+        "count": 12
+      },
+      {
+        "value": "kompetencija",
+        "count": 10
+      },
+      {
+        "value": "nie_definisano",
+        "count": 9
+      },
+      {
+        "value": "sankcija",
+        "count": 8
+      },
+      {
+        "value": "definicija",
+        "count": 5
+      },
+      {
+        "value": "permitovano",
+        "count": 5
+      },
+      {
+        "value": "dopustjeno",
+        "count": 5
+      },
+      {
+        "value": "obedvezno",
+        "count": 4
+      },
+      {
+        "value": "zabranjeno i obavezno",
+        "count": 4
+      },
+      {
+        "value": "obavezno uz saglasnost",
+        "count": 4
+      },
+      {
+        "value": "dovoljno",
+        "count": 3
+      },
+      {
+        "value": "dostupno",
+        "count": 3
+      },
+      {
+        "value": "obligated",
+        "count": 3
+      },
+      {
+        "value": "moguće",
+        "count": 3
+      },
+      {
+        "value": "restriktivno",
+        "count": 3
+      },
+      {
+        "value": "zatraženo",
+        "count": 2
+      },
+      {
+        "value": "nepoželjno",
+        "count": 2
+      },
+      {
+        "value": "permision",
+        "count": 2
+      },
+      {
+        "value": "ovlašćeno",
+        "count": 2
+      },
+      {
+        "value": "ograničeno",
+        "count": 2
+      },
+      {
+        "value": "obavezano",
+        "count": 2
+      },
+      {
+        "value": "izvrsno",
+        "count": 2
+      },
+      {
+        "value": "potencijalno_dozaovoljeno",
+        "count": 2
+      },
+      {
+        "value": "izričito_zabranjeno",
+        "count": 2
+      },
+      {
+        "value": "uslovno",
+        "count": 2
+      },
+      {
+        "value": "izvršenje",
+        "count": 2
+      },
+      {
+        "value": "definitivno",
+        "count": 2
+      },
+      {
+        "value": "sankcionisano",
+        "count": 2
+      },
+      {
+        "value": "istično",
+        "count": 1
+      },
+      {
+        "value": "permission, prohibition",
+        "count": 1
+      },
+      {
+        "value": "nekažnjivo",
+        "count": 1
+      },
+      {
+        "value": "prohibicija",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz naknadu",
+        "count": 1
+      },
+      {
+        "value": "niejedefinisano",
+        "count": 1
+      },
+      {
+        "value": "prohibirano",
+        "count": 1
+      },
+      {
+        "value": "izuzeto",
+        "count": 1
+      },
+      {
+        "value": "dopušteno osim",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslov",
+        "count": 1
+      },
+      {
+        "value": "dopušteno ili zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "dopušteno uz uslove",
+        "count": 1
+      },
+      {
+        "value": "obaveza i ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "permission and prohibition",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i ograničeno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "nijedno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i obaveza",
+        "count": 1
+      },
+      {
+        "value": "ukida se",
+        "count": 1
+      },
+      {
+        "value": "dozvoljeno uz saglasnost",
+        "count": 1
+      },
+      {
+        "value": "samo u svrhu",
+        "count": 1
+      },
+      {
+        "value": "termination",
+        "count": 1
+      },
+      {
+        "value": "ne_propisuje",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "obavezno u skladu sa rešenjem o kategorizaciji",
+        "count": 1
+      },
+      {
+        "value": "obligaciono",
+        "count": 1
+      },
+      {
+        "value": "definisan",
+        "count": 1
+      },
+      {
+        "value": "terminates",
+        "count": 1
+      },
+      {
+        "value": "izuzetak",
+        "count": 1
+      },
+      {
+        "value": "ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "neophodno",
+        "count": 1
+      },
+      {
+        "value": "definiranje",
+        "count": 1
+      },
+      {
+        "value": "nije_obavezno",
+        "count": 1
+      },
+      {
+        "value": "prohibited",
+        "count": 1
+      },
+      {
+        "value": "potrebno odobrenje",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je potrebno",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno osim ako je odobreno",
+        "count": 1
+      },
+      {
+        "value": "obavezno sa nalogom",
+        "count": 1
+      },
+      {
+        "value": "obavezno uz razloge iz člana 11 stava 1",
+        "count": 1
+      },
+      {
+        "value": "zabranjeno i dozvoljeno",
+        "count": 1
+      },
+      {
+        "value": "obavezno i zabranjeno",
+        "count": 1
+      },
+      {
+        "value": "modifies",
+        "count": 1
+      },
+      {
+        "value": "zahteva se",
+        "count": 1
+      },
+      {
+        "value": "обавезно",
+        "count": 1
+      },
+      {
+        "value": "kompetentno ovlašćenje",
+        "count": 1
+      },
+      {
+        "value": "povoljno",
+        "count": 1
+      },
+      {
+        "value": "permitivno",
+        "count": 1
+      },
+      {
+        "value": "nemože se",
+        "count": 1
+      },
+      {
+        "value": "zabrana primene",
+        "count": 1
+      },
+      {
+        "value": "ukidanje",
+        "count": 1
+      },
+      {
+        "value": "pozitivno",
+        "count": 1
+      },
+      {
+        "value": "dovoljeno uz prethodnu saglasnost",
+        "count": 1
+      },
+      {
+        "value": "obveza",
+        "count": 1
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "value": "bylaw",
+        "count": 29988
+      },
+      {
+        "value": "law",
+        "count": 20247
+      },
+      {
+        "value": "decision",
+        "count": 18535
+      },
+      {
+        "value": "rulebook",
+        "count": 3753
+      },
+      {
+        "value": "constitution",
+        "count": 296
+      },
+      {
+        "value": "agreement",
+        "count": 20
+      },
+      {
+        "value": "code",
+        "count": 13
+      },
+      {
+        "value": "other",
+        "count": 12
+      },
+      {
+        "value": "competence",
+        "count": 7
+      },
+      {
+        "value": "'law, plan or strategy implied'",
+        "count": 1
+      },
+      {
+        "value": "'plan, strateški dokument implied'",
+        "count": 1
+      }
+    ],
+    "legal_areas": [
+      {
+        "value": "javni prihodi",
+        "count": 4907
+      },
+      {
+        "value": "privredno pravo",
+        "count": 4482
+      },
+      {
+        "value": "zaštita prirode",
+        "count": 3941
+      },
+      {
+        "value": "životna sredina",
+        "count": 3886
+      },
+      {
+        "value": "uprava",
+        "count": 3007
+      },
+      {
+        "value": "finansijsko poslovanje",
+        "count": 2628
+      },
+      {
+        "value": "državno uređenje",
+        "count": 2450
+      },
+      {
+        "value": "radni odnosi",
+        "count": 2282
+      },
+      {
+        "value": "pravosuđe",
+        "count": 2236
+      },
+      {
+        "value": "prostorno planiranje",
+        "count": 2224
+      },
+      {
+        "value": "finansijsko pravo",
+        "count": 1734
+      },
+      {
+        "value": "državna uprava",
+        "count": 1733
+      },
+      {
+        "value": "finansije",
+        "count": 1676
+      },
+      {
+        "value": "zaštita životne sredine",
+        "count": 1531
+      },
+      {
+        "value": "carinska tarifa",
+        "count": 1502
+      },
+      {
+        "value": "monetarni sistem",
+        "count": 1375
+      },
+      {
+        "value": "porezi",
+        "count": 1372
+      },
+      {
+        "value": "upravno pravo",
+        "count": 1257
+      },
+      {
+        "value": "odbrana",
+        "count": 1241
+      },
+      {
+        "value": "budžetski sistem",
+        "count": 980
+      },
+      {
+        "value": "metrologija",
+        "count": 936
+      },
+      {
+        "value": "građevinarstvo",
+        "count": 891
+      },
+      {
+        "value": "trgovina",
+        "count": 873
+      },
+      {
+        "value": "bezbednost",
+        "count": 859
+      },
+      {
+        "value": "upravljanje otpadom",
+        "count": 808
+      },
+      {
+        "value": "standardizacija",
+        "count": 800
+      },
+      {
+        "value": "vanredne situacije",
+        "count": 796
+      },
+      {
+        "value": "informacione tehnologije",
+        "count": 774
+      },
+      {
+        "value": "izborno pravo",
+        "count": 758
+      },
+      {
+        "value": "javna uprava",
+        "count": 758
+      },
+      {
+        "value": "inspekcijski nadzor",
+        "count": 727
+      },
+      {
+        "value": "radno pravo",
+        "count": 684
+      },
+      {
+        "value": "turizam",
+        "count": 671
+      },
+      {
+        "value": "bankarstvo",
+        "count": 660
+      },
+      {
+        "value": "carina",
+        "count": 608
+      },
+      {
+        "value": "izbori",
+        "count": 595
+      },
+      {
+        "value": "računovodstvo",
+        "count": 579
+      },
+      {
+        "value": "administracija",
+        "count": 571
+      },
+      {
+        "value": "administrativno pravo",
+        "count": 566
+      },
+      {
+        "value": "zaštita od požara",
+        "count": 566
+      },
+      {
+        "value": "administrativni postupak",
+        "count": 563
+      },
+      {
+        "value": "bezbednost i zdravlje na radu",
+        "count": 550
+      },
+      {
+        "value": "bezbednost hrane",
+        "count": 535
+      },
+      {
+        "value": "zapošljavanje",
+        "count": 514
+      },
+      {
+        "value": "obrazovanje",
+        "count": 513
+      },
+      {
+        "value": "upravljanje",
+        "count": 508
+      },
+      {
+        "value": "privredno društvo",
+        "count": 502
+      },
+      {
+        "value": "državna pomoć",
+        "count": 501
+      },
+      {
+        "value": "postupak",
+        "count": 498
+      },
+      {
+        "value": "igre na sreću",
+        "count": 491
+      },
+      {
+        "value": "privatizacija",
+        "count": 468
+      },
+      {
+        "value": "krivično pravo",
+        "count": 461
+      },
+      {
+        "value": "osiguranje",
+        "count": 449
+      },
+      {
+        "value": "energetika",
+        "count": 442
+      },
+      {
+        "value": "regionalni razvoj",
+        "count": 423
+      },
+      {
+        "value": "zdravstvo",
+        "count": 419
+      },
+      {
+        "value": "lovstvo",
+        "count": 419
+      },
+      {
+        "value": "lokalna samouprava",
+        "count": 410
+      },
+      {
+        "value": "spoljni poslovi",
+        "count": 406
+      },
+      {
+        "value": "finansiranje",
+        "count": 405
+      },
+      {
+        "value": "privredni propisi",
+        "count": 393
+      },
+      {
+        "value": "privredna društva",
+        "count": 390
+      },
+      {
+        "value": "ugovorno pravo",
+        "count": 385
+      },
+      {
+        "value": "zaštita potrošača",
+        "count": 384
+      },
+      {
+        "value": "upravljanje zaštićenim područjima",
+        "count": 379
+      },
+      {
+        "value": "zaštita na radu",
+        "count": 369
+      },
+      {
+        "value": "saobraćaj",
+        "count": 367
+      },
+      {
+        "value": "šumarstvo",
+        "count": 362
+      },
+      {
+        "value": "ugostiteljstvo",
+        "count": 358
+      },
+      {
+        "value": "revizija",
+        "count": 344
+      },
+      {
+        "value": "autorsko pravo",
+        "count": 334
+      },
+      {
+        "value": "javne finansije",
+        "count": 333
+      },
+      {
+        "value": "devizno poslovanje",
+        "count": 332
+      },
+      {
+        "value": "izveštavanje",
+        "count": 327
+      },
+      {
+        "value": "budžet",
+        "count": 325
+      },
+      {
+        "value": "javni zajmovi",
+        "count": 322
+      },
+      {
+        "value": "poljoprivreda",
+        "count": 318
+      },
+      {
+        "value": "civilna zaštita",
+        "count": 317
+      },
+      {
+        "value": "zaštita podataka o ličnosti",
+        "count": 316
+      },
+      {
+        "value": "zaštita podataka",
+        "count": 315
+      },
+      {
+        "value": "međunarodna trgovina",
+        "count": 314
+      },
+      {
+        "value": "socijalna zaštita",
+        "count": 312
+      },
+      {
+        "value": "planiranje i izgradnja",
+        "count": 310
+      },
+      {
+        "value": "boravak stranaca",
+        "count": 299
+      },
+      {
+        "value": "policija",
+        "count": 298
+      },
+      {
+        "value": "vodoprivreda",
+        "count": 294
+      },
+      {
+        "value": "izvršenje krivičnih sankcija",
+        "count": 291
+      },
+      {
+        "value": "carine",
+        "count": 289
+      },
+      {
+        "value": "carinska regulativa",
+        "count": 288
+      },
+      {
+        "value": "urbanizam",
+        "count": 281
+      },
+      {
+        "value": "informaciona bezbednost",
+        "count": 280
+      },
+      {
+        "value": "vojska",
+        "count": 274
+      },
+      {
+        "value": "ekonomski odnosi",
+        "count": 272
+      },
+      {
+        "value": "nadzor",
+        "count": 271
+      },
+      {
+        "value": "nuklearna sigurnost",
+        "count": 270
+      },
+      {
+        "value": "pravni propisi",
+        "count": 269
+      },
+      {
+        "value": "platni sistem",
+        "count": 269
+      },
+      {
+        "value": "zaštita od zračenja",
+        "count": 264
+      },
+      {
+        "value": "referendum",
+        "count": 263
+      },
+      {
+        "value": "carinsko pravo",
+        "count": 262
+      }
+    ],
+    "norm_polarity": [
+      {
+        "value": "obligation",
+        "count": 39605
+      },
+      {
+        "value": "definition",
+        "count": 19412
+      },
+      {
+        "value": "permission",
+        "count": 6455
+      },
+      {
+        "value": "competence",
+        "count": 3980
+      },
+      {
+        "value": "prohibition",
+        "count": 3378
+      },
+      {
+        "value": "sanction",
+        "count": 589
+      },
+      {
+        "value": "terminates",
+        "count": 376
+      },
+      {
+        "value": "termination",
+        "count": 237
+      },
+      {
+        "value": "terminacija",
+        "count": 104
+      },
+      {
+        "value": "zabrana",
+        "count": 44
+      },
+      {
+        "value": "modification",
+        "count": 29
+      },
+      {
+        "value": "modifies",
+        "count": 17
+      },
+      {
+        "value": "dovoljeno",
+        "count": 8
+      },
+      {
+        "value": "temporal",
+        "count": 8
+      },
+      {
+        "value": "legal_effect",
+        "count": 6
+      },
+      {
+        "value": "norma",
+        "count": 6
+      },
+      {
+        "value": "modifikacija",
+        "count": 3
+      },
+      {
+        "value": "definicija",
+        "count": 3
+      },
+      {
+        "value": "terminating",
+        "count": 2
+      },
+      {
+        "value": "procedure",
+        "count": 2
+      },
+      {
+        "value": "terminus",
+        "count": 2
+      },
+      {
+        "value": "effect",
+        "count": 1
+      },
+      {
+        "value": "kompetencija",
+        "count": 1
+      },
+      {
+        "value": "terminate",
+        "count": 1
+      },
+      {
+        "value": "prestanak",
+        "count": 1
+      },
+      {
+        "value": "normativni akt",
+        "count": 1
+      },
+      {
+        "value": "terminated",
+        "count": 1
+      },
+      {
+        "value": "terminacja",
+        "count": 1
+      },
+      {
+        "value": "terminatio",
+        "count": 1
+      }
+    ],
+    "sanction.type": [
+      {
+        "value": "novčana kazna",
+        "count": 617
+      },
+      {
+        "value": "sankcija",
+        "count": 53
+      },
+      {
+        "value": "prekršaj",
+        "count": 40
+      },
+      {
+        "value": "zatvor",
+        "count": 37
+      },
+      {
+        "value": "sanction",
+        "count": 30
+      },
+      {
+        "value": "zabrana",
+        "count": 24
+      },
+      {
+        "value": "novčana kazna, zatvor",
+        "count": 21
+      },
+      {
+        "value": "novčana kazna, prekršaj",
+        "count": 18
+      },
+      {
+        "value": "zaštitna mera",
+        "count": 17
+      },
+      {
+        "value": "novčana kazna, zaštitna mera",
+        "count": 12
+      },
+      {
+        "value": "novčana kazna, privredni prestup",
+        "count": 6
+      },
+      {
+        "value": "disciplinska mera",
+        "count": 5
+      },
+      {
+        "value": "kazna",
+        "count": 5
+      },
+      {
+        "value": "disciplinska sankcija",
+        "count": 5
+      },
+      {
+        "value": "disciplinska odgovornost",
+        "count": 5
+      },
+      {
+        "value": "novčana kazna/prekršaj",
+        "count": 4
+      },
+      {
+        "value": "administrativna mera",
+        "count": 4
+      },
+      {
+        "value": "privredni prestup, prekršaj, krivično delo",
+        "count": 4
+      },
+      {
+        "value": "ništavost",
+        "count": 3
+      },
+      {
+        "value": "pravna posledica",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje ovlašćenja",
+        "count": 3
+      },
+      {
+        "value": "novčana kazna, prekršaj, zaštitna mera",
+        "count": 3
+      },
+      {
+        "value": "zabrana polaganja ispita",
+        "count": 3
+      },
+      {
+        "value": "novčana kazna i zaštitna mera",
+        "count": 3
+      },
+      {
+        "value": "odgovornost za štetu",
+        "count": 3
+      },
+      {
+        "value": "neuspeh na ispitu",
+        "count": 3
+      },
+      {
+        "value": "novčana kazna, rad u javnom interesu",
+        "count": 3
+      },
+      {
+        "value": "finansijska sankcija",
+        "count": 3
+      },
+      {
+        "value": "oduzimanje licence",
+        "count": 3
+      },
+      {
+        "value": "tužba za naknadu štete",
+        "count": 3
+      },
+      {
+        "value": "administrativna sankcija",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna sankcija",
+        "count": 2
+      },
+      {
+        "value": "krivična sankcija",
+        "count": 2
+      },
+      {
+        "value": "kazna zatvora",
+        "count": 2
+      },
+      {
+        "value": "ništavost pravnog posla",
+        "count": 2
+      },
+      {
+        "value": "uskraćivanje saglasnosti",
+        "count": 2
+      },
+      {
+        "value": "novčana kazna i druge mere",
+        "count": 2
+      },
+      {
+        "value": "zatezna kamata",
+        "count": 2
+      },
+      {
+        "value": "isključenje sa ispita",
+        "count": 2
+      },
+      {
+        "value": "pravna ništavost",
+        "count": 2
+      },
+      {
+        "value": "privredni prestup prekršaj krivično delo",
+        "count": 2
+      },
+      {
+        "value": "prestanak radnog odnosa",
+        "count": 2
+      },
+      {
+        "value": "mere",
+        "count": 2
+      },
+      {
+        "value": "zatvor, novčana kazna",
+        "count": 2
+      },
+      {
+        "value": "disciplinarna mera",
+        "count": 2
+      },
+      {
+        "value": "prestanak prava",
+        "count": 2
+      },
+      {
+        "value": "zapisnički podatak",
+        "count": 1
+      },
+      {
+        "value": "postupak",
+        "count": 1
+      },
+      {
+        "value": "zabrana rada",
+        "count": 1
+      },
+      {
+        "value": "mera opomene",
+        "count": 1
+      },
+      {
+        "value": "kazna gubitka prava",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna i druge zakonom propisane mere",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje sa polaganja testa",
+        "count": 1
+      },
+      {
+        "value": "ostalna mera",
+        "count": 1
+      },
+      {
+        "value": "mandatna kazna, prekršaj, krivično delo, privredni prestup, privremeno naređenje, zabrana",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna / restitucija",
+        "count": 1
+      },
+      {
+        "value": "raskid ugovora",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna, povraćaj sredstava, privremena zabrana korišćenja sredstava",
+        "count": 1
+      },
+      {
+        "value": "sankcija uskraćivanja finansiranja",
+        "count": 1
+      },
+      {
+        "value": "prekršajna prijava",
+        "count": 1
+      },
+      {
+        "value": "uskraćivanje prava",
+        "count": 1
+      },
+      {
+        "value": "mogucnost oduzimanja licence",
+        "count": 1
+      },
+      {
+        "value": "udaljavanje sa ispita",
+        "count": 1
+      },
+      {
+        "value": "ničtavost",
+        "count": 1
+      },
+      {
+        "value": "naknada štete",
+        "count": 1
+      },
+      {
+        "value": "zabrana obavljanja delatnosti",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna ili kazna zatvora",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna/povraćaj sredstava",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna/prestanak ugovora",
+        "count": 1
+      },
+      {
+        "value": "novčana naknada",
+        "count": 1
+      },
+      {
+        "value": "prekršaj, privredni prestup",
+        "count": 1
+      },
+      {
+        "value": "terminacija akta",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje ili oduzimanje licence",
+        "count": 1
+      },
+      {
+        "value": "suspendovanje licence, oduzimanje licence",
+        "count": 1
+      },
+      {
+        "value": "sankcije",
+        "count": 1
+      },
+      {
+        "value": "novčana taksa",
+        "count": 1
+      },
+      {
+        "value": "finansijska obaveza",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna za prekršaj",
+        "count": 1
+      },
+      {
+        "value": "obaveza nadoknade štete",
+        "count": 1
+      },
+      {
+        "value": "pravna zabrana",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna, zabrana delatnosti, prestanak pravnog lica",
+        "count": 1
+      },
+      {
+        "value": "smena sa dužnosti",
+        "count": 1
+      },
+      {
+        "value": "obaveza naknade troškova",
+        "count": 1
+      },
+      {
+        "value": "novčana kazna ili zatvor",
+        "count": 1
+      },
+      {
+        "value": "disciplinarna, prekršajna i krivična odgovornost",
+        "count": 1
+      },
+      {
+        "value": "postupak sankcionisanja",
+        "count": 1
+      },
+      {
+        "value": "pravo na žalbu",
+        "count": 1
+      },
+      {
+        "value": "sudski postupak",
+        "count": 1
+      },
+      {
+        "value": "mera odgovornosti",
+        "count": 1
+      },
+      {
+        "value": "povreda službene dužnosti",
+        "count": 1
+      },
+      {
+        "value": "rad u javnom interesu, zatvor",
+        "count": 1
+      },
+      {
+        "value": "zatvor i novčana kazna",
+        "count": 1
+      },
+      {
+        "value": "zabrana ulaska",
+        "count": 1
+      },
+      {
+        "value": "disciplinski prekršaj",
+        "count": 1
+      },
+      {
+        "value": "isključenje, neocenjivanje",
+        "count": 1
+      },
+      {
+        "value": "udaljenje sa ispita, isključenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje prijave",
+        "count": 1
+      },
+      {
+        "value": "razrešenje",
+        "count": 1
+      },
+      {
+        "value": "odbacivanje predloga",
+        "count": 1
+      },
+      {
+        "value": "uskrata prava",
+        "count": 1
+      }
+    ],
+    "scope.institutions": [
+      {
+        "value": "Vlada Republike Srbije",
+        "count": 810
+      },
+      {
+        "value": "Narodna banka Srbije",
+        "count": 582
+      },
+      {
+        "value": "Ministarstvo unutrašnjih poslova",
+        "count": 572
+      },
+      {
+        "value": "Društvo",
+        "count": 561
+      },
+      {
+        "value": "Komisija",
+        "count": 471
+      },
+      {
+        "value": "vlada",
+        "count": 460
+      },
+      {
+        "value": "Vlada",
+        "count": 459
+      },
+      {
+        "value": "narodna banka srbije",
+        "count": 377
+      },
+      {
+        "value": "Republika Srbija",
+        "count": 365
+      },
+      {
+        "value": "nadležni organ",
+        "count": 356
+      },
+      {
+        "value": "Ministarstvo",
+        "count": 343
+      },
+      {
+        "value": "ministarstvo",
+        "count": 340
+      },
+      {
+        "value": "Upravljač",
+        "count": 335
+      },
+      {
+        "value": "carinski organi država članica",
+        "count": 309
+      },
+      {
+        "value": "Ministarstvo finansija",
+        "count": 294
+      },
+      {
+        "value": "komisija",
+        "count": 294
+      },
+      {
+        "value": "Poreska uprava",
+        "count": 285
+      },
+      {
+        "value": "Komisija za hartije od vrednosti",
+        "count": 282
+      },
+      {
+        "value": "Republička izborna komisija",
+        "count": 279
+      },
+      {
+        "value": "Radna grupa",
+        "count": 274
+      },
+      {
+        "value": "društvo",
+        "count": 269
+      },
+      {
+        "value": "banka",
+        "count": 217
+      },
+      {
+        "value": "jedinice lokalne samouprave",
+        "count": 201
+      },
+      {
+        "value": "Službeni glasnik Republike Srbije",
+        "count": 200
+      },
+      {
+        "value": "Skupština Društva",
+        "count": 190
+      },
+      {
+        "value": "Agencija",
+        "count": 188
+      },
+      {
+        "value": "republika srbija",
+        "count": 176
+      },
+      {
+        "value": "jedinica lokalne samouprave",
+        "count": 171
+      },
+      {
+        "value": "vlada republike srbije",
+        "count": 168
+      },
+      {
+        "value": "javna preduzeća",
+        "count": 166
+      },
+      {
+        "value": "Ministarstvo građevinarstva, saobraćaja i infrastrukture",
+        "count": 164
+      },
+      {
+        "value": "Osnivač",
+        "count": 159
+      },
+      {
+        "value": "javno preduzeće",
+        "count": 157
+      },
+      {
+        "value": "Agencija za privredne registre",
+        "count": 156
+      },
+      {
+        "value": "upravljač",
+        "count": 156
+      },
+      {
+        "value": "Visoki savet tužilaštva",
+        "count": 152
+      },
+      {
+        "value": "posebne organizacije",
+        "count": 152
+      },
+      {
+        "value": "državni organi",
+        "count": 151
+      },
+      {
+        "value": "osnivač",
+        "count": 151
+      },
+      {
+        "value": "poslodavac",
+        "count": 147
+      },
+      {
+        "value": "Savet",
+        "count": 142
+      },
+      {
+        "value": "skupština društva",
+        "count": 140
+      },
+      {
+        "value": "države članice Evropske unije",
+        "count": 139
+      },
+      {
+        "value": "organizacije",
+        "count": 127
+      },
+      {
+        "value": "banke",
+        "count": 125
+      },
+      {
+        "value": "sud",
+        "count": 120
+      },
+      {
+        "value": "Narodna skupština",
+        "count": 119
+      },
+      {
+        "value": "nadležni organi",
+        "count": 119
+      },
+      {
+        "value": "agencija",
+        "count": 117
+      },
+      {
+        "value": "ministarstva",
+        "count": 116
+      },
+      {
+        "value": "ustanove",
+        "count": 114
+      },
+      {
+        "value": "Ministarstvo odbrane",
+        "count": 112
+      },
+      {
+        "value": "Javno preduzeće za gazdovanje šumama Srbijašume",
+        "count": 112
+      },
+      {
+        "value": "Ministarstvo privrede",
+        "count": 110
+      },
+      {
+        "value": "Vojska Srbije",
+        "count": 109
+      },
+      {
+        "value": "Uprava carina",
+        "count": 109
+      },
+      {
+        "value": "Sokoj",
+        "count": 107
+      },
+      {
+        "value": "ministarstvo nadležno za poslove zaštite životne sredine",
+        "count": 105
+      },
+      {
+        "value": "Narodna skupština Republike Srbije",
+        "count": 104
+      },
+      {
+        "value": "Agencija za sprečavanje korupcije",
+        "count": 103
+      },
+      {
+        "value": "ministarstvo nadležno za poslove privrede",
+        "count": 102
+      },
+      {
+        "value": "Uprava carina Republike Srbije",
+        "count": 101
+      },
+      {
+        "value": "Javno preduzeće",
+        "count": 100
+      },
+      {
+        "value": "Ministarstvo spoljnih poslova",
+        "count": 99
+      },
+      {
+        "value": "Agencija za prostorno planiranje i urbanizam Republike Srbije",
+        "count": 99
+      },
+      {
+        "value": "Zavod za zaštitu prirode Srbije",
+        "count": 93
+      },
+      {
+        "value": "Ministarstvo građevinarstva saobraćaja i infrastrukture",
+        "count": 92
+      },
+      {
+        "value": "Privredna komora Srbije",
+        "count": 88
+      },
+      {
+        "value": "Uprava za igre na sreću",
+        "count": 88
+      },
+      {
+        "value": "Ministarstvo pravde",
+        "count": 86
+      },
+      {
+        "value": "narodna banka jugoslavije",
+        "count": 86
+      },
+      {
+        "value": "Komitet za Harmonizovani sistem Svetske carinske organizacije",
+        "count": 85
+      },
+      {
+        "value": "organ",
+        "count": 80
+      },
+      {
+        "value": "budžet Republike Srbije",
+        "count": 80
+      },
+      {
+        "value": "drugi zainteresovani organi i organizacije",
+        "count": 80
+      },
+      {
+        "value": "ministarstvo nadležno za poslove finansija",
+        "count": 79
+      },
+      {
+        "value": "radna grupa",
+        "count": 78
+      },
+      {
+        "value": "Uprava",
+        "count": 77
+      },
+      {
+        "value": "centralni registar",
+        "count": 77
+      },
+      {
+        "value": "Republička agencija za prostorno planiranje",
+        "count": 77
+      },
+      {
+        "value": "Narodna banka Jugoslavije",
+        "count": 76
+      },
+      {
+        "value": "Ministarstvo zaštite životne sredine",
+        "count": 74
+      },
+      {
+        "value": "organi državne uprave",
+        "count": 72
+      },
+      {
+        "value": "ministarstvo nadležno za poslove prostornog planiranja",
+        "count": 72
+      },
+      {
+        "value": "Centralni registar",
+        "count": 68
+      },
+      {
+        "value": "nadležno ministarstvo",
+        "count": 67
+      },
+      {
+        "value": "ministarstvo nadležno za zaštitu životne sredine",
+        "count": 67
+      },
+      {
+        "value": "ministarstvo finansija",
+        "count": 66
+      },
+      {
+        "value": "zavod",
+        "count": 65
+      },
+      {
+        "value": "organi",
+        "count": 65
+      },
+      {
+        "value": "Ministarstvo rudarstva i energetike",
+        "count": 64
+      },
+      {
+        "value": "Ministarstvo spoljnih poslova preduzeće potrebne mere za sprovođenje ove odluke",
+        "count": 64
+      },
+      {
+        "value": "carinski organ",
+        "count": 64
+      },
+      {
+        "value": "Ministarstvo zdravlja",
+        "count": 60
+      },
+      {
+        "value": "Agencija za licenciranje stečajnih upravnika",
+        "count": 60
+      },
+      {
+        "value": "Generalni sekretarijat Vlade",
+        "count": 58
+      },
+      {
+        "value": "Uprava za izvršenje krivičnih sankcija",
+        "count": 58
+      },
+      {
+        "value": "ministar",
+        "count": 57
+      },
+      {
+        "value": "organi javne vlasti",
+        "count": 57
+      },
+      {
+        "value": "autonomna pokrajina",
+        "count": 56
+      }
+    ],
+    "scope.persons": [
+      {
+        "value": "zaposleni",
+        "count": 443
+      },
+      {
+        "value": "pravna lica",
+        "count": 398
+      },
+      {
+        "value": "preduzetnici",
+        "count": 324
+      },
+      {
+        "value": "podnosilac zahteva",
+        "count": 304
+      },
+      {
+        "value": "fizička lica",
+        "count": 278
+      },
+      {
+        "value": "kandidat",
+        "count": 275
+      },
+      {
+        "value": "imalac obavezujuće tarifne informacije",
+        "count": 269
+      },
+      {
+        "value": "pravno lice",
+        "count": 249
+      },
+      {
+        "value": "preduzetnik",
+        "count": 248
+      },
+      {
+        "value": "korisnici",
+        "count": 240
+      },
+      {
+        "value": "korisnik",
+        "count": 227
+      },
+      {
+        "value": "banka",
+        "count": 226
+      },
+      {
+        "value": "posetioci",
+        "count": 219
+      },
+      {
+        "value": "javnost",
+        "count": 212
+      },
+      {
+        "value": "fizičko lice",
+        "count": 204
+      },
+      {
+        "value": "proizvođači",
+        "count": 200
+      },
+      {
+        "value": "direktor društva",
+        "count": 176
+      },
+      {
+        "value": "proizvođač",
+        "count": 175
+      },
+      {
+        "value": "poslodavac",
+        "count": 174
+      },
+      {
+        "value": "građani",
+        "count": 161
+      },
+      {
+        "value": "društvo",
+        "count": 161
+      },
+      {
+        "value": "osnivač",
+        "count": 161
+      },
+      {
+        "value": "Društvo",
+        "count": 155
+      },
+      {
+        "value": "poreski obveznik",
+        "count": 153
+      },
+      {
+        "value": "direktor",
+        "count": 150
+      },
+      {
+        "value": "investitor",
+        "count": 147
+      },
+      {
+        "value": "Upravljač",
+        "count": 146
+      },
+      {
+        "value": "policijski službenici",
+        "count": 143
+      },
+      {
+        "value": "kandidati",
+        "count": 139
+      },
+      {
+        "value": "privredno društvo",
+        "count": 138
+      },
+      {
+        "value": "uvoznici",
+        "count": 129
+      },
+      {
+        "value": "upravljač",
+        "count": 123
+      },
+      {
+        "value": "drugo pravno lice",
+        "count": 122
+      },
+      {
+        "value": "stranac",
+        "count": 115
+      },
+      {
+        "value": "lice",
+        "count": 111
+      },
+      {
+        "value": "obveznik",
+        "count": 109
+      },
+      {
+        "value": "uvoznik",
+        "count": 106
+      },
+      {
+        "value": "priređivač",
+        "count": 105
+      },
+      {
+        "value": "podnosilac prijave",
+        "count": 104
+      },
+      {
+        "value": "banke",
+        "count": 103
+      },
+      {
+        "value": "obveznik naknade",
+        "count": 91
+      },
+      {
+        "value": "privredna društva",
+        "count": 90
+      },
+      {
+        "value": "osuđeni",
+        "count": 90
+      },
+      {
+        "value": "članovi Komisije",
+        "count": 87
+      },
+      {
+        "value": "poslodavci",
+        "count": 83
+      },
+      {
+        "value": "Radna grupa",
+        "count": 83
+      },
+      {
+        "value": "privredni subjekti",
+        "count": 81
+      },
+      {
+        "value": "skupština društva",
+        "count": 78
+      },
+      {
+        "value": "policijski službenik",
+        "count": 76
+      },
+      {
+        "value": "podnosioci zahteva",
+        "count": 75
+      },
+      {
+        "value": "distributeri",
+        "count": 74
+      },
+      {
+        "value": "posrednik",
+        "count": 73
+      },
+      {
+        "value": "subjekti u poslovanju hranom",
+        "count": 72
+      },
+      {
+        "value": "Direktor",
+        "count": 72
+      },
+      {
+        "value": "carinski službenik",
+        "count": 71
+      },
+      {
+        "value": "Skupština Društva",
+        "count": 71
+      },
+      {
+        "value": "javni beležnik",
+        "count": 70
+      },
+      {
+        "value": "Osnivač",
+        "count": 68
+      },
+      {
+        "value": "predsednik komisije",
+        "count": 67
+      },
+      {
+        "value": "ovlašćeno lice",
+        "count": 66
+      },
+      {
+        "value": "dužnik",
+        "count": 66
+      },
+      {
+        "value": "članovi komisije",
+        "count": 65
+      },
+      {
+        "value": "članovi Radne grupe",
+        "count": 65
+      },
+      {
+        "value": "staralac",
+        "count": 62
+      },
+      {
+        "value": "odgovorno lice u pravnom licu",
+        "count": 61
+      },
+      {
+        "value": "druga pravna lica",
+        "count": 61
+      },
+      {
+        "value": "član društva",
+        "count": 61
+      },
+      {
+        "value": "investitori",
+        "count": 60
+      },
+      {
+        "value": "narodni poslanik",
+        "count": 57
+      },
+      {
+        "value": "obveznik fiskalizacije",
+        "count": 57
+      },
+      {
+        "value": "odgovorno lice",
+        "count": 55
+      },
+      {
+        "value": "organizacije",
+        "count": 53
+      },
+      {
+        "value": "nameštenici",
+        "count": 53
+      },
+      {
+        "value": "korisnici zaštićenog područja",
+        "count": 53
+      },
+      {
+        "value": "korisnik obavezujućeg obaveštenja o svrstavanju",
+        "count": 53
+      },
+      {
+        "value": "državni službenici",
+        "count": 52
+      },
+      {
+        "value": "obveznici naknade",
+        "count": 52
+      },
+      {
+        "value": "vlada",
+        "count": 51
+      },
+      {
+        "value": "državni organi",
+        "count": 50
+      },
+      {
+        "value": "predsednik Radne grupe",
+        "count": 50
+      },
+      {
+        "value": "vlasnici zemljišta i drugih nepokretnosti",
+        "count": 50
+      },
+      {
+        "value": "izvoznici",
+        "count": 50
+      },
+      {
+        "value": "učesnici na tržištu",
+        "count": 50
+      },
+      {
+        "value": "stečajni upravnici",
+        "count": 50
+      },
+      {
+        "value": "Republika Srbija",
+        "count": 49
+      },
+      {
+        "value": "direktor kancelarije",
+        "count": 49
+      },
+      {
+        "value": "direktor Društva",
+        "count": 49
+      },
+      {
+        "value": "predsednik Komisije",
+        "count": 48
+      },
+      {
+        "value": "Vlada Republike Srbije",
+        "count": 47
+      },
+      {
+        "value": "javno preduzeće",
+        "count": 47
+      },
+      {
+        "value": "pružalac usluga",
+        "count": 46
+      },
+      {
+        "value": "rezidenti",
+        "count": 46
+      },
+      {
+        "value": "jedinice lokalne samouprave",
+        "count": 45
+      },
+      {
+        "value": "naručilac",
+        "count": 45
+      },
+      {
+        "value": "ministar",
+        "count": 44
+      },
+      {
+        "value": "članovi upravnog odbora",
+        "count": 44
+      },
+      {
+        "value": "sva lica",
+        "count": 44
+      },
+      {
+        "value": "klijent",
+        "count": 44
+      },
+      {
+        "value": "narodni poslanici",
+        "count": 43
+      },
+      {
+        "value": "ministar finansija",
+        "count": 43
+      }
+    ],
+    "scope.procedure": [
+      {
+        "value": "izrada Strateške procene",
+        "count": 70
+      },
+      {
+        "value": "vođenje evidencije",
+        "count": 63
+      },
+      {
+        "value": "podnošenje zahteva",
+        "count": 50
+      },
+      {
+        "value": "postupak overavanja",
+        "count": 47
+      },
+      {
+        "value": "objavljivanje u Službenom glasniku Republike Srbije",
+        "count": 46
+      },
+      {
+        "value": "disciplinski postupak",
+        "count": 45
+      },
+      {
+        "value": "dostavljanje izveštaja",
+        "count": 41
+      },
+      {
+        "value": "polaganje stručnog ispita",
+        "count": 40
+      },
+      {
+        "value": "polaganje ispita",
+        "count": 36
+      },
+      {
+        "value": "postupak javne nabavke",
+        "count": 35
+      },
+      {
+        "value": "izveštavanje",
+        "count": 34
+      },
+      {
+        "value": "javni uvid",
+        "count": 34
+      },
+      {
+        "value": "razmatranje Izveštaja o strateškoj proceni",
+        "count": 34
+      },
+      {
+        "value": "inspekcijski nadzor",
+        "count": 32
+      },
+      {
+        "value": "postupku",
+        "count": 32
+      },
+      {
+        "value": "upis u registar",
+        "count": 32
+      },
+      {
+        "value": "podnošenje poreske prijave",
+        "count": 32
+      },
+      {
+        "value": "objavljivanje odluke",
+        "count": 31
+      },
+      {
+        "value": "objavljivanje u Službenom glasniku",
+        "count": 29
+      },
+      {
+        "value": "podnošenje prijave",
+        "count": 28
+      },
+      {
+        "value": "izrada strateške procene",
+        "count": 28
+      },
+      {
+        "value": "postupak posredovanja",
+        "count": 26
+      },
+      {
+        "value": "zaključivanje ugovora",
+        "count": 25
+      },
+      {
+        "value": "imenovanje",
+        "count": 25
+      },
+      {
+        "value": "izradu Strateške procene",
+        "count": 25
+      },
+      {
+        "value": "dostavljanje podataka",
+        "count": 24
+      },
+      {
+        "value": "postupak",
+        "count": 23
+      },
+      {
+        "value": "objedinjena procedura",
+        "count": 23
+      },
+      {
+        "value": "prekršajni postupak",
+        "count": 22
+      },
+      {
+        "value": "postupak izbora strateškog partnera",
+        "count": 22
+      },
+      {
+        "value": "upravni postupak",
+        "count": 21
+      },
+      {
+        "value": "podnošenje izveštaja",
+        "count": 21
+      },
+      {
+        "value": "podnošenje prigovora",
+        "count": 20
+      },
+      {
+        "value": "javna rasprava",
+        "count": 20
+      },
+      {
+        "value": "postupak oduzimanja licence",
+        "count": 20
+      },
+      {
+        "value": "izricanje sankcija",
+        "count": 20
+      },
+      {
+        "value": "postupak mirnog rešavanja radnih sporova",
+        "count": 20
+      },
+      {
+        "value": "stupanje na snagu odluke",
+        "count": 19
+      },
+      {
+        "value": "donošenje odluka",
+        "count": 18
+      },
+      {
+        "value": "postupak mirnog rešavanja radnog spora",
+        "count": 18
+      },
+      {
+        "value": "izdavanje uverenja",
+        "count": 17
+      },
+      {
+        "value": "postupak ocenjivanja",
+        "count": 17
+      },
+      {
+        "value": "svrstavanje robe u carinsku tarifu",
+        "count": 17
+      },
+      {
+        "value": "uzimanje uzoraka",
+        "count": 17
+      },
+      {
+        "value": "javni uvid u Nacrt Prostornog plana",
+        "count": 16
+      },
+      {
+        "value": "javno nadmetanje",
+        "count": 16
+      },
+      {
+        "value": "svrstavanje robe u skladu sa Odlukama Komiteta i Zakonom o Carinskoj tarifi",
+        "count": 16
+      },
+      {
+        "value": "usaglašavanje opštih akata",
+        "count": 16
+      },
+      {
+        "value": "javni konkurs",
+        "count": 15
+      },
+      {
+        "value": "stupanje na snagu pravilnika",
+        "count": 15
+      },
+      {
+        "value": "postupak za raspravljanje zaostavštine",
+        "count": 15
+      },
+      {
+        "value": "postupak registracije",
+        "count": 14
+      },
+      {
+        "value": "nadzor",
+        "count": 14
+      },
+      {
+        "value": "izdavanje potvrde",
+        "count": 14
+      },
+      {
+        "value": "izrada strateške procene uticaja na životnu sredinu",
+        "count": 14
+      },
+      {
+        "value": "zaključenje ugovora",
+        "count": 14
+      },
+      {
+        "value": "institucionalno posredovanje u finansijskom restrukturiranju",
+        "count": 14
+      },
+      {
+        "value": "objavljivanje",
+        "count": 13
+      },
+      {
+        "value": "uređenje biračkog mesta",
+        "count": 13
+      },
+      {
+        "value": "vođenje zapisnika",
+        "count": 13
+      },
+      {
+        "value": "upravni spor",
+        "count": 13
+      },
+      {
+        "value": "upis u matičnu knjigu rođenih",
+        "count": 13
+      },
+      {
+        "value": "stručni nadzor",
+        "count": 13
+      },
+      {
+        "value": "postupak oduzimanja ovlašćenja",
+        "count": 13
+      },
+      {
+        "value": "istraživanje tržišta",
+        "count": 13
+      },
+      {
+        "value": "sprovođenje odluke",
+        "count": 12
+      },
+      {
+        "value": "objavljivanje dokumenata",
+        "count": 12
+      },
+      {
+        "value": "krivični postupak",
+        "count": 12
+      },
+      {
+        "value": "ocena studije",
+        "count": 12
+      },
+      {
+        "value": "stečajni postupak",
+        "count": 12
+      },
+      {
+        "value": "vansudsko rešavanje potrošačkih sporova",
+        "count": 12
+      },
+      {
+        "value": "centralizovane javne nabavke",
+        "count": 12
+      },
+      {
+        "value": "parnični postupak",
+        "count": 12
+      },
+      {
+        "value": "postupak izdavanja licence",
+        "count": 12
+      },
+      {
+        "value": "postupak stečaja",
+        "count": 12
+      },
+      {
+        "value": "nadzor državne granice",
+        "count": 12
+      },
+      {
+        "value": "carinski postupak",
+        "count": 12
+      },
+      {
+        "value": "oglašavanje",
+        "count": 12
+      },
+      {
+        "value": "overavanje merila",
+        "count": 12
+      },
+      {
+        "value": "odluka Skupštine Društva",
+        "count": 12
+      },
+      {
+        "value": "postupak nadzora",
+        "count": 11
+      },
+      {
+        "value": "postupak dodele sredstava",
+        "count": 11
+      },
+      {
+        "value": "postupak imenovanja",
+        "count": 11
+      },
+      {
+        "value": "podnošenje zahteva za izdavanje licence",
+        "count": 11
+      },
+      {
+        "value": "izdavanje saglasnosti",
+        "count": 11
+      },
+      {
+        "value": "dostavljanje dokumentacije",
+        "count": 11
+      },
+      {
+        "value": "postupak ocenjivanja usaglašenosti",
+        "count": 11
+      },
+      {
+        "value": "granična provera",
+        "count": 11
+      },
+      {
+        "value": "žalbeni postupak",
+        "count": 11
+      },
+      {
+        "value": "postupak eksproprijacije",
+        "count": 11
+      },
+      {
+        "value": "registracija promene pravne forme",
+        "count": 11
+      },
+      {
+        "value": "sazivanje sednice",
+        "count": 10
+      },
+      {
+        "value": "stupanje na snagu",
+        "count": 10
+      },
+      {
+        "value": "objavljivanje rešenja",
+        "count": 10
+      },
+      {
+        "value": "republički referendum radi potvrđivanja Akta o promeni Ustava Republike Srbije",
+        "count": 10
+      },
+      {
+        "value": "objava odluke",
+        "count": 10
+      },
+      {
+        "value": "postupak procene uticaja na životnu sredinu",
+        "count": 10
+      },
+      {
+        "value": "izradu strateške procene",
+        "count": 10
+      },
+      {
+        "value": "izrada strateške procene uticaja",
+        "count": 10
+      },
+      {
+        "value": "izrada izmena i dopuna Prostornog plana",
+        "count": 10
+      }
+    ],
+    "scope.territory": [
+      {
+        "value": "Republika Srbija",
+        "count": 11867
+      },
+      {
+        "value": "republika srbija",
+        "count": 1845
+      },
+      {
+        "value": "države članice Evropske unije",
+        "count": 563
+      },
+      {
+        "value": "Savezna Republika Jugoslavija",
+        "count": 154
+      },
+      {
+        "value": "države članice EU",
+        "count": 131
+      },
+      {
+        "value": "teritorija Republike Srbije",
+        "count": 100
+      },
+      {
+        "value": "u Republici Srbiji",
+        "count": 78
+      },
+      {
+        "value": "zaštićeno područje",
+        "count": 77
+      },
+      {
+        "value": "Srbija",
+        "count": 71
+      },
+      {
+        "value": "države članice Evropskih zajednica",
+        "count": 66
+      },
+      {
+        "value": "područje Spomenika prirode",
+        "count": 61
+      },
+      {
+        "value": "Socijalistička Federativna Republika Jugoslavija",
+        "count": 61
+      },
+      {
+        "value": "Beograd",
+        "count": 59
+      },
+      {
+        "value": "Jugoslavija",
+        "count": 59
+      },
+      {
+        "value": "teritorija republike srbije",
+        "count": 54
+      },
+      {
+        "value": "Kosovo i Metohija",
+        "count": 53
+      },
+      {
+        "value": "države članice Evropske zajednice",
+        "count": 50
+      },
+      {
+        "value": "inostranstvo",
+        "count": 49
+      },
+      {
+        "value": "republika Srbija",
+        "count": 42
+      },
+      {
+        "value": "kosovo i metohija",
+        "count": 39
+      },
+      {
+        "value": "autonomne pokrajine",
+        "count": 37
+      },
+      {
+        "value": "Strogi rezervat prirode Tesne Jaruge",
+        "count": 37
+      },
+      {
+        "value": "područje Spomenika prirode Promuklica",
+        "count": 37
+      },
+      {
+        "value": "Strogi rezervat prirode Mustafa",
+        "count": 37
+      },
+      {
+        "value": "Socijalistička Republika Srbija",
+        "count": 36
+      },
+      {
+        "value": "Nacionalni park Kopaonik",
+        "count": 34
+      },
+      {
+        "value": "savezna republika jugoslavija",
+        "count": 34
+      },
+      {
+        "value": "Evropska unija",
+        "count": 32
+      },
+      {
+        "value": "na teritoriji Republike Srbije",
+        "count": 31
+      },
+      {
+        "value": "Strogi rezervat prirode Jarešnik",
+        "count": 31
+      },
+      {
+        "value": "Autonomna pokrajina Kosovo i Metohija",
+        "count": 29
+      },
+      {
+        "value": "srbija",
+        "count": 28
+      },
+      {
+        "value": "Strogi rezervat prirode Felješana",
+        "count": 28
+      },
+      {
+        "value": "SFRJ",
+        "count": 28
+      },
+      {
+        "value": "grad Beograd",
+        "count": 26
+      },
+      {
+        "value": "Specijalni rezervat prirode Slano kopovo",
+        "count": 26
+      },
+      {
+        "value": "Specijalni rezervat prirode Mojstirsko-Draške planine",
+        "count": 25
+      },
+      {
+        "value": "područje Spomenika prirode Prerasti u kanjonu Vratne",
+        "count": 25
+      },
+      {
+        "value": "Specijalni rezervat prirode Paljevine",
+        "count": 25
+      },
+      {
+        "value": "Specijalni rezervat prirode Suva planina",
+        "count": 24
+      },
+      {
+        "value": "Specijalni rezervat prirode Klisura reke Mileševke",
+        "count": 23
+      },
+      {
+        "value": "područje Spomenika prirode Klokočevac",
+        "count": 22
+      },
+      {
+        "value": "Opšti rezervat prirode Danilova kosa",
+        "count": 21
+      },
+      {
+        "value": "Republika Srbija i inostranstvo",
+        "count": 20
+      },
+      {
+        "value": "republika",
+        "count": 20
+      },
+      {
+        "value": "jugoslavija",
+        "count": 20
+      },
+      {
+        "value": "Spomenik prirode Kanjon reke Vučjanke",
+        "count": 20
+      },
+      {
+        "value": "specijalni rezervat prirode mala jasenova glava",
+        "count": 20
+      },
+      {
+        "value": "Specijalni rezervat prirode Carska bara",
+        "count": 20
+      },
+      {
+        "value": "područje Spomenika prirode Vrelo Mlave",
+        "count": 20
+      },
+      {
+        "value": "Područje Rezervata Jerma",
+        "count": 20
+      },
+      {
+        "value": "teritorija jedinice lokalne samouprave",
+        "count": 19
+      },
+      {
+        "value": "područje Prostornog plana",
+        "count": 19
+      },
+      {
+        "value": "podrucje rezervata prirode prokop",
+        "count": 19
+      },
+      {
+        "value": "Park prirode Zlatibor",
+        "count": 19
+      },
+      {
+        "value": "van granica Republike Srbije",
+        "count": 19
+      },
+      {
+        "value": "područje graničnog prelaza",
+        "count": 19
+      },
+      {
+        "value": "sve države članice Evropske unije",
+        "count": 19
+      },
+      {
+        "value": "Republika",
+        "count": 18
+      },
+      {
+        "value": "strog rezervat prirode zelenika",
+        "count": 18
+      },
+      {
+        "value": "Strogi rezervat prirode Kukavica",
+        "count": 18
+      },
+      {
+        "value": "Specijalni rezervat prirode Goč-Gvozdac",
+        "count": 18
+      },
+      {
+        "value": "Opšti rezervat prirode Bukovo",
+        "count": 18
+      },
+      {
+        "value": "SRJ",
+        "count": 18
+      },
+      {
+        "value": "Park prirode Golija",
+        "count": 17
+      },
+      {
+        "value": "područje Spomenika prirode Prerast Šuplja stena",
+        "count": 17
+      },
+      {
+        "value": "specijalni rezervat prirode okanj bara",
+        "count": 17
+      },
+      {
+        "value": "Park prirode Šargan–Mokra gora",
+        "count": 17
+      },
+      {
+        "value": "Predeo izuzetnih odlika Lepterija Sokograd",
+        "count": 17
+      },
+      {
+        "value": "Dunavski park",
+        "count": 17
+      },
+      {
+        "value": "područje Begečke jame",
+        "count": 17
+      },
+      {
+        "value": "opštine",
+        "count": 16
+      },
+      {
+        "value": "autonomne pokrajine i jedinice lokalne samouprave",
+        "count": 16
+      },
+      {
+        "value": "opštine Preševo, Bujanovac i Medveđa",
+        "count": 16
+      },
+      {
+        "value": "Federativna Narodna Republika Jugoslavija",
+        "count": 16
+      },
+      {
+        "value": "Strogi rezervat prirode Kalenić",
+        "count": 16
+      },
+      {
+        "value": "površine sa režimom zaštite II stepena",
+        "count": 16
+      },
+      {
+        "value": "Specijalni rezervat prirode Pašnjaci velike droplje",
+        "count": 16
+      },
+      {
+        "value": "Specijalni rezervat prirode Ritovi donjeg Potisja",
+        "count": 16
+      },
+      {
+        "value": "Specijalni rezervat prirode Jerma",
+        "count": 16
+      },
+      {
+        "value": "Predeo izuzetnih odlika Kamena Gora",
+        "count": 16
+      },
+      {
+        "value": "Predelo izuzetnih odlika Subotička peščara",
+        "count": 16
+      },
+      {
+        "value": "područje specijalnog rezervata jelašnička klisura",
+        "count": 16
+      },
+      {
+        "value": "Specijalni rezervat prirode Jelašnička klisura",
+        "count": 16
+      },
+      {
+        "value": "SR Jugoslavija",
+        "count": 16
+      },
+      {
+        "value": "sve države članice EU",
+        "count": 16
+      },
+      {
+        "value": "Srbija Kosovo i Metohija",
+        "count": 15
+      },
+      {
+        "value": "Predel izuzetnih odlika Stolovi",
+        "count": 15
+      },
+      {
+        "value": "specijalni rezervat prirode Osredak",
+        "count": 15
+      },
+      {
+        "value": "Specijalni rezervat prirode Rtanj",
+        "count": 15
+      },
+      {
+        "value": "Specijalni rezervat prirode Selevenjske pustare",
+        "count": 15
+      },
+      {
+        "value": "Opšti rezervat prirode Vinatovača",
+        "count": 15
+      },
+      {
+        "value": "zemlje članice Evropske unije",
+        "count": 15
+      },
+      {
+        "value": "teritorija AP Kosovo i Metohija",
+        "count": 14
+      },
+      {
+        "value": "Predelo izuzetnih odlika Potamišje",
+        "count": 14
+      },
+      {
+        "value": "Predeo izuzetnih odlika Ozren - Jadovnik",
+        "count": 14
+      },
+      {
+        "value": "Specijalni rezervat prirode Bagremara",
+        "count": 14
+      },
+      {
+        "value": "područje rezervata",
+        "count": 14
+      },
+      {
+        "value": "područje Spomenika prirode Lazarev kanjon",
+        "count": 14
+      },
+      {
+        "value": "Veliko ratno ostrvo",
+        "count": 14
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "OTHER",
+        "count": 39342
+      },
+      {
+        "value": "ORG",
+        "count": 20399
+      },
+      {
+        "value": "PER",
+        "count": 14371
+      },
+      {
+        "value": "DOC",
+        "count": 60
+      },
+      {
+        "value": "LAW",
+        "count": 38
+      },
+      {
+        "value": "TIME",
+        "count": 20
+      },
+      {
+        "value": "EVENT",
+        "count": 13
+      },
+      {
+        "value": "ORG_PER",
+        "count": 13
+      },
+      {
+        "value": "ACTION",
+        "count": 11
+      },
+      {
+        "value": "ACT",
+        "count": 7
+      },
+      {
+        "value": "PROCEDURE",
+        "count": 4
+      },
+      {
+        "value": "MONEY",
+        "count": 4
+      },
+      {
+        "value": "DATE",
+        "count": 3
+      },
+      {
+        "value": "PER_ORG",
+        "count": 3
+      },
+      {
+        "value": "TERRITORY",
+        "count": 2
+      },
+      {
+        "value": "PROC",
+        "count": 2
+      },
+      {
+        "value": "FINANCE",
+        "count": 2
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "PERSON",
+        "count": 1
+      },
+      {
+        "value": "ORG-PER",
+        "count": 1
+      },
+      {
+        "value": "PER_ORD",
+        "count": 1
+      },
+      {
+        "value": "ORG/PER",
+        "count": 1
+      },
+      {
+        "value": "LEGAL_ACT",
+        "count": 1
+      },
+      {
+        "value": "CONTRACT",
+        "count": 1
+      },
+      {
+        "value": "DECISION",
+        "count": 1
+      }
+    ],
+    "subject.legal_role": [
+      {
+        "value": "adresat obaveze",
+        "count": 3135
+      },
+      {
+        "value": "obveznik",
+        "count": 710
+      },
+      {
+        "value": "adresat zabrane",
+        "count": 703
+      },
+      {
+        "value": "adresat prava",
+        "count": 660
+      },
+      {
+        "value": "pravni akt",
+        "count": 654
+      },
+      {
+        "value": "propis",
+        "count": 548
+      },
+      {
+        "value": "adresat obaveza",
+        "count": 475
+      },
+      {
+        "value": "podnosilac zahteva",
+        "count": 411
+      },
+      {
+        "value": "pravno lice",
+        "count": 397
+      },
+      {
+        "value": "organ",
+        "count": 365
+      },
+      {
+        "value": "osnivač",
+        "count": 357
+      },
+      {
+        "value": "akt",
+        "count": 349
+      },
+      {
+        "value": "subjekt",
+        "count": 323
+      },
+      {
+        "value": "direktor",
+        "count": 285
+      },
+      {
+        "value": "adresat",
+        "count": 279
+      },
+      {
+        "value": "nadležni organ",
+        "count": 255
+      },
+      {
+        "value": "upravljač",
+        "count": 245
+      },
+      {
+        "value": "korisnik prava",
+        "count": 240
+      },
+      {
+        "value": "objekat zaštite",
+        "count": 238
+      },
+      {
+        "value": "postupak",
+        "count": 237
+      },
+      {
+        "value": "organizacija",
+        "count": 235
+      },
+      {
+        "value": "pravni subjekt",
+        "count": 226
+      },
+      {
+        "value": "dokument",
+        "count": 212
+      },
+      {
+        "value": "objekat",
+        "count": 208
+      },
+      {
+        "value": "javni beležnik",
+        "count": 204
+      },
+      {
+        "value": "izvršilac",
+        "count": 192
+      },
+      {
+        "value": "adresati obaveze",
+        "count": 192
+      },
+      {
+        "value": "adresat sankcije",
+        "count": 192
+      },
+      {
+        "value": "obaveza",
+        "count": 189
+      },
+      {
+        "value": "dužnik",
+        "count": 188
+      },
+      {
+        "value": "upravnik",
+        "count": 170
+      },
+      {
+        "value": "obaveznik",
+        "count": 161
+      },
+      {
+        "value": "korisnik",
+        "count": 158
+      },
+      {
+        "value": "adresat uslova",
+        "count": 157
+      },
+      {
+        "value": "nadzorni organ",
+        "count": 151
+      },
+      {
+        "value": "normativni akt",
+        "count": 149
+      },
+      {
+        "value": "kandidat",
+        "count": 139
+      },
+      {
+        "value": "objekat klasifikacije",
+        "count": 135
+      },
+      {
+        "value": "izvršilac poslova",
+        "count": 130
+      },
+      {
+        "value": "rukovodilac",
+        "count": 128
+      },
+      {
+        "value": "aktivnost",
+        "count": 126
+      },
+      {
+        "value": "objekat stupanja na snagu",
+        "count": 123
+      },
+      {
+        "value": "zaposleni",
+        "count": 121
+      },
+      {
+        "value": "odgovorno lice",
+        "count": 119
+      },
+      {
+        "value": "predmet odluke",
+        "count": 117
+      },
+      {
+        "value": "planski dokument",
+        "count": 117
+      },
+      {
+        "value": "objekat definicije",
+        "count": 112
+      },
+      {
+        "value": "podnosilac prijave",
+        "count": 111
+      },
+      {
+        "value": "član",
+        "count": 110
+      },
+      {
+        "value": "adresat prava i obaveza",
+        "count": 108
+      },
+      {
+        "value": "organizator",
+        "count": 106
+      },
+      {
+        "value": "donosioc odluke",
+        "count": 106
+      },
+      {
+        "value": "pravo",
+        "count": 98
+      },
+      {
+        "value": "pojam",
+        "count": 93
+      },
+      {
+        "value": "adresati zabrane",
+        "count": 91
+      },
+      {
+        "value": "nosilac izrade",
+        "count": 91
+      },
+      {
+        "value": "objekat regulative",
+        "count": 89
+      },
+      {
+        "value": "rok",
+        "count": 87
+      },
+      {
+        "value": "objekat svrstavanja",
+        "count": 87
+      },
+      {
+        "value": "objekat obaveze",
+        "count": 86
+      },
+      {
+        "value": "izdavalac",
+        "count": 86
+      },
+      {
+        "value": "plan",
+        "count": 85
+      },
+      {
+        "value": "radno telo",
+        "count": 85
+      },
+      {
+        "value": "društvo",
+        "count": 85
+      },
+      {
+        "value": "predmet stupanja na snagu",
+        "count": 84
+      },
+      {
+        "value": "objekat evidencije",
+        "count": 84
+      },
+      {
+        "value": "propisivač",
+        "count": 84
+      },
+      {
+        "value": "predmet",
+        "count": 83
+      },
+      {
+        "value": "subjekt obaveze",
+        "count": 83
+      },
+      {
+        "value": "adresat dozvole",
+        "count": 82
+      },
+      {
+        "value": "objekat proglašenja",
+        "count": 81
+      },
+      {
+        "value": "kontrolor",
+        "count": 81
+      },
+      {
+        "value": "organ upravljanja",
+        "count": 79
+      },
+      {
+        "value": "adresat zadatka",
+        "count": 78
+      },
+      {
+        "value": "organsko telo",
+        "count": 77
+      },
+      {
+        "value": "predmet uredbe",
+        "count": 77
+      },
+      {
+        "value": "objekat otvaranja",
+        "count": 75
+      },
+      {
+        "value": "objekat regulacije",
+        "count": 75
+      },
+      {
+        "value": "poslodavac",
+        "count": 75
+      },
+      {
+        "value": "objekat zabrane",
+        "count": 75
+      },
+      {
+        "value": "finansijer",
+        "count": 74
+      },
+      {
+        "value": "emitent",
+        "count": 74
+      },
+      {
+        "value": "adresat ovlašćenja",
+        "count": 72
+      },
+      {
+        "value": "predmet propisa",
+        "count": 72
+      },
+      {
+        "value": "objekat obrazovanja",
+        "count": 69
+      },
+      {
+        "value": "donosioc rešenja",
+        "count": 69
+      },
+      {
+        "value": "objekat vođenja",
+        "count": 69
+      },
+      {
+        "value": "staralac",
+        "count": 67
+      },
+      {
+        "value": "obveznik naknade",
+        "count": 67
+      },
+      {
+        "value": "objekat objavljivanja",
+        "count": 65
+      },
+      {
+        "value": "definisani pojam",
+        "count": 65
+      },
+      {
+        "value": "objekat propisa",
+        "count": 65
+      },
+      {
+        "value": "dužan",
+        "count": 63
+      },
+      {
+        "value": "adresat norme",
+        "count": 63
+      },
+      {
+        "value": "predmet regulacije",
+        "count": 62
+      },
+      {
+        "value": "osnovano telo",
+        "count": 62
+      },
+      {
+        "value": "ovlašćeno lice",
+        "count": 62
+      },
+      {
+        "value": "izvor finansiranja",
+        "count": 62
+      },
+      {
+        "value": "adresat zabrana",
+        "count": 62
+      },
+      {
+        "value": "članovi komisije",
+        "count": 60
+      }
+    ]
+  }
+}

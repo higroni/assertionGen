@@ -1,0 +1,3614 @@
+{
+  "generated_at": "2026-06-28T09:13:17",
+  "target_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen",
+  "summary": {
+    "files_scanned": 100,
+    "files_valid_json": 100,
+    "files_invalid_json": 0,
+    "files_non_list": 0,
+    "assertions_total": 1313,
+    "assertions_invalid_type": 0,
+    "issue_counts": {
+      "generic_institution": 33,
+      "unknown_discrete_value": 86,
+      "missing_field": 237,
+      "type_error": 15
+    },
+    "dictionary_fields": [
+      "action.action_type",
+      "action.modality",
+      "hierarchy_level",
+      "legal_areas",
+      "norm_polarity",
+      "sanction.type",
+      "scope.institutions",
+      "scope.persons",
+      "scope.procedure",
+      "scope.territory",
+      "subject.entity_type",
+      "subject.legal_role"
+    ]
+  },
+  "missing_fields": [
+    {
+      "value": "object.normalized",
+      "count": 222
+    },
+    {
+      "value": "object",
+      "count": 15
+    }
+  ],
+  "empty_fields": [
+    {
+      "field": "sanction.amount",
+      "count": 1313,
+      "percent": 100.0
+    },
+    {
+      "field": "sanction.type",
+      "count": 1303,
+      "percent": 99.24
+    },
+    {
+      "field": "sanction.text",
+      "count": 1303,
+      "percent": 99.24
+    },
+    {
+      "field": "exceptions",
+      "count": 1298,
+      "percent": 98.86
+    },
+    {
+      "field": "legal_effect.modifies",
+      "count": 1291,
+      "percent": 98.32
+    },
+    {
+      "field": "legal_effect.terminates",
+      "count": 1286,
+      "percent": 97.94
+    },
+    {
+      "field": "temporal.deadline_days",
+      "count": 1277,
+      "percent": 97.26
+    },
+    {
+      "field": "temporal.deadline_text",
+      "count": 1273,
+      "percent": 96.95
+    },
+    {
+      "field": "scope.procedure",
+      "count": 1258,
+      "percent": 95.81
+    },
+    {
+      "field": "scope.persons",
+      "count": 1253,
+      "percent": 95.43
+    },
+    {
+      "field": "scope.territory",
+      "count": 1245,
+      "percent": 94.82
+    },
+    {
+      "field": "references.internal",
+      "count": 1241,
+      "percent": 94.52
+    },
+    {
+      "field": "temporal.effective_date",
+      "count": 1232,
+      "percent": 93.83
+    },
+    {
+      "field": "legal_effect.creates",
+      "count": 1206,
+      "percent": 91.85
+    },
+    {
+      "field": "scope.time",
+      "count": 1194,
+      "percent": 90.94
+    },
+    {
+      "field": "conditional.condition_text",
+      "count": 1130,
+      "percent": 86.06
+    },
+    {
+      "field": "conditions",
+      "count": 1129,
+      "percent": 85.99
+    },
+    {
+      "field": "references.external",
+      "count": 1022,
+      "percent": 77.84
+    },
+    {
+      "field": "scope.institutions",
+      "count": 956,
+      "percent": 72.81
+    },
+    {
+      "field": "legal_effect.defines",
+      "count": 870,
+      "percent": 66.26
+    },
+    {
+      "field": "legal_areas",
+      "count": 428,
+      "percent": 32.6
+    },
+    {
+      "field": "subject.legal_role",
+      "count": 163,
+      "percent": 12.41
+    },
+    {
+      "field": "object.text",
+      "count": 30,
+      "percent": 2.28
+    },
+    {
+      "field": "object.normalized",
+      "count": 22,
+      "percent": 1.68
+    }
+  ],
+  "type_errors": [
+    {
+      "value": "object",
+      "count": 15
+    }
+  ],
+  "discrete_values": {
+    "action.action_type": [
+      {
+        "value": "obaveza",
+        "count": 648
+      },
+      {
+        "value": "definicija",
+        "count": 440
+      },
+      {
+        "value": "dovoljeno",
+        "count": 170
+      },
+      {
+        "value": "zabrana",
+        "count": 54
+      },
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "nije_definisano",
+        "count": 1212
+      },
+      {
+        "value": "dovoljeno",
+        "count": 34
+      },
+      {
+        "value": "zabranjeno",
+        "count": 30
+      },
+      {
+        "value": "obavezno",
+        "count": 17
+      },
+      {
+        "value": "obaveza",
+        "count": 13
+      },
+      {
+        "value": "dopusteno",
+        "count": 4
+      },
+      {
+        "value": "dopušteno",
+        "count": 3
+      }
+    ],
+    "action.negation": [
+      {
+        "value": false,
+        "count": 1275
+      },
+      {
+        "value": true,
+        "count": 38
+      }
+    ],
+    "conditional.is_conditional": [
+      {
+        "value": false,
+        "count": 1130
+      },
+      {
+        "value": true,
+        "count": 183
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "value": "law",
+        "count": 1077
+      },
+      {
+        "value": "decision",
+        "count": 94
+      },
+      {
+        "value": "constitution",
+        "count": 92
+      },
+      {
+        "value": "rulebook",
+        "count": 50
+      }
+    ],
+    "norm_polarity": [
+      {
+        "value": "obligation",
+        "count": 648
+      },
+      {
+        "value": "definition",
+        "count": 428
+      },
+      {
+        "value": "permission",
+        "count": 170
+      },
+      {
+        "value": "prohibition",
+        "count": 57
+      },
+      {
+        "value": "sanction",
+        "count": 10
+      }
+    ],
+    "sanction.exists": [
+      {
+        "value": false,
+        "count": 1303
+      },
+      {
+        "value": true,
+        "count": 10
+      }
+    ],
+    "sanction.type": [
+      {
+        "value": "",
+        "count": 1303
+      },
+      {
+        "value": "zatvor",
+        "count": 6
+      },
+      {
+        "value": "sanction",
+        "count": 4
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "ORG",
+        "count": 637
+      },
+      {
+        "value": "OTHER",
+        "count": 352
+      },
+      {
+        "value": "PER",
+        "count": 293
+      },
+      {
+        "value": "DOC",
+        "count": 23
+      },
+      {
+        "value": "ACT",
+        "count": 6
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "EVENT",
+        "count": 1
+      }
+    ]
+  },
+  "unknown_discrete_values": {
+    "action.action_type": [
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "dovoljeno",
+        "count": 34
+      },
+      {
+        "value": "obaveza",
+        "count": 13
+      },
+      {
+        "value": "dopusteno",
+        "count": 4
+      },
+      {
+        "value": "dopušteno",
+        "count": 3
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "DOC",
+        "count": 23
+      },
+      {
+        "value": "ACT",
+        "count": 6
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "EVENT",
+        "count": 1
+      }
+    ]
+  },
+  "normalization_top_values": {
+    "action.action_type": [
+      {
+        "value": "obaveza",
+        "count": 648
+      },
+      {
+        "value": "definicija",
+        "count": 440
+      },
+      {
+        "value": "dovoljeno",
+        "count": 170
+      },
+      {
+        "value": "zabrana",
+        "count": 54
+      },
+      {
+        "value": "prestanak_važenja",
+        "count": 1
+      }
+    ],
+    "action.modality": [
+      {
+        "value": "nije_definisano",
+        "count": 1212
+      },
+      {
+        "value": "dovoljeno",
+        "count": 34
+      },
+      {
+        "value": "zabranjeno",
+        "count": 30
+      },
+      {
+        "value": "obavezno",
+        "count": 17
+      },
+      {
+        "value": "obaveza",
+        "count": 13
+      },
+      {
+        "value": "dopusteno",
+        "count": 4
+      },
+      {
+        "value": "dopušteno",
+        "count": 3
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "value": "law",
+        "count": 1077
+      },
+      {
+        "value": "decision",
+        "count": 94
+      },
+      {
+        "value": "constitution",
+        "count": 92
+      },
+      {
+        "value": "rulebook",
+        "count": 50
+      }
+    ],
+    "legal_areas": [
+      {
+        "value": "državna uprava",
+        "count": 687
+      },
+      {
+        "value": "ustavno pravo",
+        "count": 39
+      },
+      {
+        "value": "uprava",
+        "count": 39
+      },
+      {
+        "value": "javno preduzeće",
+        "count": 37
+      },
+      {
+        "value": "javna uprava",
+        "count": 34
+      },
+      {
+        "value": "radni odnosi",
+        "count": 26
+      },
+      {
+        "value": "lokalna samouprava",
+        "count": 22
+      },
+      {
+        "value": "finansije",
+        "count": 21
+      },
+      {
+        "value": "međunarodni odnosi",
+        "count": 20
+      },
+      {
+        "value": "organizacija rada",
+        "count": 18
+      },
+      {
+        "value": "državno uređenje",
+        "count": 17
+      },
+      {
+        "value": "zdravstvena politika",
+        "count": 16
+      },
+      {
+        "value": "kancelarijsko poslovanje",
+        "count": 15
+      },
+      {
+        "value": "zdravstvo",
+        "count": 14
+      },
+      {
+        "value": "evropske integracije",
+        "count": 14
+      },
+      {
+        "value": "bezbednost",
+        "count": 14
+      },
+      {
+        "value": "upravno organizovanje",
+        "count": 13
+      },
+      {
+        "value": "upravno pravo",
+        "count": 12
+      },
+      {
+        "value": "antikorupcija",
+        "count": 12
+      },
+      {
+        "value": "pravo civilnog društva",
+        "count": 12
+      }
+    ],
+    "norm_polarity": [
+      {
+        "value": "obligation",
+        "count": 648
+      },
+      {
+        "value": "definition",
+        "count": 428
+      },
+      {
+        "value": "permission",
+        "count": 170
+      },
+      {
+        "value": "prohibition",
+        "count": 57
+      },
+      {
+        "value": "sanction",
+        "count": 10
+      }
+    ],
+    "sanction.type": [
+      {
+        "value": "zatvor",
+        "count": 6
+      },
+      {
+        "value": "sankcija",
+        "count": 4
+      }
+    ],
+    "scope.institutions": [
+      {
+        "value": "Ministarstvo unutrašnjih poslova",
+        "count": 25
+      },
+      {
+        "value": "Ministarstvo građevinarstva",
+        "count": 21
+      },
+      {
+        "value": "Ministarstvo finansija",
+        "count": 19
+      },
+      {
+        "value": "opština",
+        "count": 12
+      },
+      {
+        "value": "Vlada",
+        "count": 7
+      },
+      {
+        "value": "Ministarstvo pravde",
+        "count": 7
+      },
+      {
+        "value": "Ministarstvo poljoprivrede",
+        "count": 6
+      },
+      {
+        "value": "Ministarstvo državne uprave i lokalne samouprave",
+        "count": 6
+      },
+      {
+        "value": "Ministarstvo spoljnih poslova",
+        "count": 6
+      },
+      {
+        "value": "Ministarstvo zdravlja",
+        "count": 6
+      },
+      {
+        "value": "Ministarstvo za rad",
+        "count": 6
+      },
+      {
+        "value": "organ",
+        "count": 5
+      },
+      {
+        "value": "Ministarstvo za evropske integracije",
+        "count": 5
+      },
+      {
+        "value": "agencija",
+        "count": 5
+      },
+      {
+        "value": "Ministarstvo trgovine",
+        "count": 4
+      },
+      {
+        "value": "Ministarstvo",
+        "count": 4
+      },
+      {
+        "value": "komisija koju obrazuje Zaštitnik građana",
+        "count": 3
+      },
+      {
+        "value": "Ministarstvo za ljudska i manjinska prava i društveni dijalog",
+        "count": 3
+      },
+      {
+        "value": "Ministarstvo prosvete",
+        "count": 3
+      },
+      {
+        "value": "zavod za statistiku",
+        "count": 3
+      }
+    ],
+    "scope.persons": [
+      {
+        "value": "lice",
+        "count": 3
+      },
+      {
+        "value": "lice koje predaje dužnost",
+        "count": 3
+      },
+      {
+        "value": "lice lice adresat zabrane ne može vršiti moći vršiti državnu ili javnu funkciju koja je u sukobu sa njegovim drugim funkcijama",
+        "count": 1
+      },
+      {
+        "value": "lice se bira birati se na vreme od osam godina",
+        "count": 1
+      },
+      {
+        "value": "državljanin Republike Srbije koji ispunjava sledeće uslove: 1) da ima stečeno visoko obrazovanje na osnovnim akademskim studijama u obimu od najmanje 240 ESPB bodova ili visoko obrazovanje stečeno na osnovnim studijama u trajanju od najmanje četiri godine",
+        "count": 1
+      },
+      {
+        "value": "državljanin Republike Srbije koji ispunjava određene uslove: stečeno visoko obrazovanje",
+        "count": 1
+      },
+      {
+        "value": "državljanin republike srbije sa stečenim visokim obrazovanjem",
+        "count": 1
+      },
+      {
+        "value": "pravno lice",
+        "count": 1
+      },
+      {
+        "value": "pravno lice svako fizičko ili pravno lice podnosilac pritužbe može podneti moći podneti pritužbu Zaštitniku građana zbog povrede ljudskog ili manjinskog prava i sloboda aktom",
+        "count": 1
+      },
+      {
+        "value": "lice zamenik zaštitnika pomoćnik zaštitnika za materijalno finansijske poslove pomoćnik zaštitnika za opšte poslove ili drugo lice",
+        "count": 1
+      },
+      {
+        "value": "zaposleni na radnim mestima u Kabinetu Zaštitnika građana zasnivaju radni odnos na određeno vreme do kraja mandata zaštitnika",
+        "count": 1
+      },
+      {
+        "value": "zaposleni na radnim mestima u Kabinetu Zaštitnika građana šef kabineta i zaposleni na radnim mestima u kabinetu zaštitnika građana zaposleni zasnivaju radni odnos zasnovati radni odnos na određeno vreme do kraja mandata zaštitnika radni odnos na određeno vreme do kraja mandata zaštitnika",
+        "count": 1
+      },
+      {
+        "value": "zaposleni na položaju postavlja i razrešava postaviti i razrešiti zaštitnik zaštitnik",
+        "count": 1
+      },
+      {
+        "value": "lice postavljeno lice zaštitnik građana državni službenik stručna služba zaštitnik građana drugo angažovano lice neophodno radi identifikacija prilikom obavljanje posao nadležnost zaštitnik građana",
+        "count": 1
+      },
+      {
+        "value": "lice koje on ovlasti",
+        "count": 1
+      },
+      {
+        "value": "lice koje on ovlasti izdati overiti",
+        "count": 1
+      },
+      {
+        "value": "lice sa izjašnjenjem o nestanku",
+        "count": 1
+      },
+      {
+        "value": "lice zaštitnik građana ovlašćeno lice",
+        "count": 1
+      },
+      {
+        "value": "lice Zaštitnik građana izuzev službena legitimacija Zaštitnik građana koju izdaje i overava ovlašćeno lice",
+        "count": 1
+      },
+      {
+        "value": "korisnik legitimacije koriste koristiti službenu legitimaciju za identifikovanje prilikom obavljanja službenih radnji Zaštitnika građana i ne mogu da je koriste u druge svrhe službena legitimacija identifikovanje prilikom obavljanje službeni radnja zaštitnik građana ne može korišćenje druge svrhe",
+        "count": 1
+      }
+    ],
+    "scope.procedure": [
+      {
+        "value": "postupku izrade pregovaračkih pozicija učestvuju:",
+        "count": 2
+      },
+      {
+        "value": "postupku i način njihove provere",
+        "count": 2
+      },
+      {
+        "value": "postupak pred Zaštitnikom građana kao nezavisnim državnim organom koji štiti prava građana i kontroliše rad organa državne uprave, organa nadležnog za pravnu zaštitu imovinskih prava i interesa Republike Srbije, kao i drugih organa i organizacija, preduzeća i ustanova kojima su poverena javna ovlašćenja (u daljem tekstu: organi uprave)",
+        "count": 1
+      },
+      {
+        "value": "postupku koji vodi Zaštitnik građana",
+        "count": 1
+      },
+      {
+        "value": "postupak po pritužbi građana ili po sopstvenoj inicijativi",
+        "count": 1
+      },
+      {
+        "value": "postupak Zaštitnika građana u roku koji odredi, koji ne može biti duži od 15 dana",
+        "count": 1
+      },
+      {
+        "value": "postupak, te da mu omoguće pristup prostorijama, u skladu sa Zakonom o Zaštitniku građana",
+        "count": 1
+      },
+      {
+        "value": "postupak koji vodi, odnosno za ostvarenje cilja njegovog preventivnog delovanja, bez obzira na stepen njihove tajnosti, osim kada je to u suprotnosti sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "Postupak utvrđivanja potreba za stručnim usavršavanjem državnih službenika Zaštitnika građana koje je zasnovano na programima posebnog stručnog usavršavanja počinje 1",
+        "count": 1
+      },
+      {
+        "value": "postupku pripreme propisa na predloge zakona i drugih propisa, ako se njima uređuju pitanja koja su od značaja za zaštitu socijalnih i kulturnih prava, ekonomskih i imovinskih prava i prava lica lišenih slobode kao i kod pripremanja predloga za pokretanje postupka pred Ustavnim sudom za ocenu ustavnosti i zakonitosti zakona, drugih propisa i opštih akata, analiza i ocena stanja u različitim oblastima prava lica lišenih slobode, odnosno obrada slučajeve od posebnog značaja i drugi poslovi iz delokruga rada Sektora",
+        "count": 1
+      },
+      {
+        "value": "upravni postupak u oblastima iz delokruga ministarstva, u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "postupku i preduzimaju upravne radnje, organi državne uprave dužni su da koriste ona sredstva koja su za stranku najpovoljnija ako se i njima postižu svrha i cilj zakona",
+        "count": 1
+      },
+      {
+        "value": "inspekcijski nadzor neposrednim uvidom u poslovanje i postupanje fizičkih i pravnih lica i izriču mere na koje su ovlašćeni inspekcijski nadzor neposrednim uvidom u poslovanje i postupanje fizička i pravna lica i izriču mere na koje su ovlašćeni",
+        "count": 1
+      },
+      {
+        "value": "postupak istupanja odnosno odustajanja od sporazuma, prava i obaveze zaposlenih kao i druga pitanja od značaja za osnivanje, rad i prestanak rada, u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "postupku, nadležni organi jedinica lokalne samouprave zadržavaju svoju nadležnost u drugostepenom postupku, u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "postupku, u skladu sa zakonom",
+        "count": 1
+      },
+      {
+        "value": "upravni postupak rešavajući o pravima, obavezama i pravnim interesima stranaka",
+        "count": 1
+      },
+      {
+        "value": "postupku podnosioci u postupku stranka u postupku podnose podneti podneske i drugi dokumentarni materijal elektronskim putem, neposredno u pisarnici organa i putem pošte podneske i drugi dokumentarni materijal elektronskim putem neposredno u pisarnici organa i putem poste",
+        "count": 1
+      },
+      {
+        "value": "postupku jedinstvena identifikaciona oznaka predmeta i drugi podaci o postupku",
+        "count": 1
+      },
+      {
+        "value": "postupak za obnavljanje",
+        "count": 1
+      }
+    ],
+    "scope.territory": [
+      {
+        "value": "u Republici Srbiji",
+        "count": 14
+      },
+      {
+        "value": "na teritoriji Republike Srbije",
+        "count": 5
+      },
+      {
+        "value": "u Republici Srbiji (u daljem tekstu: Koordinaciono telo)",
+        "count": 5
+      },
+      {
+        "value": "grada Beograda",
+        "count": 4
+      },
+      {
+        "value": "na području upravnog okruga a obrazovane su za područje šire ili uže od područja upravnog okruga",
+        "count": 4
+      },
+      {
+        "value": "autonomne pokrajine",
+        "count": 3
+      },
+      {
+        "value": "u Republici Srbiji („Službeni glasnik RS”",
+        "count": 3
+      },
+      {
+        "value": "autonomne pokrajine ili jedinice lokalne samouprave",
+        "count": 2
+      },
+      {
+        "value": "u Republici Srbiji za period 2022–2027",
+        "count": 2
+      },
+      {
+        "value": "u Republici Srbiji za period 2023–2027",
+        "count": 2
+      },
+      {
+        "value": "na teritoriji Republike Srbije teritorija republika srbija",
+        "count": 1
+      },
+      {
+        "value": "U Republici Srbiji u službenoj upotrebi su srpski jezik i ćiriličko pismo",
+        "count": 1
+      },
+      {
+        "value": "u Republici Srbiji moraju biti saglasni sa Ustavom",
+        "count": 1
+      },
+      {
+        "value": "opštine Preševo",
+        "count": 1
+      },
+      {
+        "value": "autonomne pokrajine i jedinica lokalne samouprave",
+        "count": 1
+      },
+      {
+        "value": "autonomne pokrajine opštine gradovi grad beograd javna preduzeća ustanove javne agencije druge organizacije",
+        "count": 1
+      },
+      {
+        "value": "opštine odnosno grada",
+        "count": 1
+      },
+      {
+        "value": "grada Beograda u poverenom delokrugu",
+        "count": 1
+      },
+      {
+        "value": "grada Beograda nacin obavljanja kancelarijskog poslovanja organa drzavne uprave sluzbi narodne skupstine predsednika republike vlade svih imalaca javnih ovlascenja kao i organa autonomnih pokrajina opstina gradova i grada beograda",
+        "count": 1
+      },
+      {
+        "value": "u Republici Srbiji u skladu sa Strategijom za socijalno uključivanje Roma i Romkinja u Republici Srbiji za period od 2022",
+        "count": 1
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "value": "ORG",
+        "count": 637
+      },
+      {
+        "value": "OTHER",
+        "count": 352
+      },
+      {
+        "value": "PER",
+        "count": 293
+      },
+      {
+        "value": "DOC",
+        "count": 23
+      },
+      {
+        "value": "ACT",
+        "count": 6
+      },
+      {
+        "value": "LEGAL",
+        "count": 1
+      },
+      {
+        "value": "EVENT",
+        "count": 1
+      }
+    ],
+    "subject.legal_role": [
+      {
+        "value": "adresat obaveze",
+        "count": 62
+      },
+      {
+        "value": "subjekt",
+        "count": 45
+      },
+      {
+        "value": "organizacija",
+        "count": 30
+      },
+      {
+        "value": "pravni akt",
+        "count": 26
+      },
+      {
+        "value": "obavljač poslova",
+        "count": 26
+      },
+      {
+        "value": "adresat obaveza",
+        "count": 23
+      },
+      {
+        "value": "član radnog tima",
+        "count": 23
+      },
+      {
+        "value": "adresat",
+        "count": 18
+      },
+      {
+        "value": "organ",
+        "count": 18
+      },
+      {
+        "value": "objekat obrazovanja",
+        "count": 17
+      },
+      {
+        "value": "osnivač",
+        "count": 14
+      },
+      {
+        "value": "akt",
+        "count": 13
+      },
+      {
+        "value": "rukovodilac",
+        "count": 12
+      },
+      {
+        "value": "član",
+        "count": 12
+      },
+      {
+        "value": "imenovani",
+        "count": 12
+      },
+      {
+        "value": "ustanovljeno telo",
+        "count": 12
+      },
+      {
+        "value": "obaveznik",
+        "count": 11
+      },
+      {
+        "value": "nosilac funkcije",
+        "count": 11
+      },
+      {
+        "value": "donosioc rešenja",
+        "count": 11
+      },
+      {
+        "value": "obavljači poslova",
+        "count": 11
+      }
+    ]
+  },
+  "by_top_folder": {
+    "1 DRŽAVNO UREĐENjE": {
+      "files": 100,
+      "assertions": 1313
+    }
+  },
+  "possible_mojibake_files": [],
+  "sample_issues": [
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000001.json",
+      "assertion_id": "1_000001_2_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000004.json",
+      "assertion_id": "1_000004_21_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000004.json",
+      "assertion_id": "1_000004_32_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000004.json",
+      "assertion_id": "1_000004_32_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'sud'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000004.json",
+      "assertion_id": "1_000004_58_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\1. Ustav\\000004.json",
+      "assertion_id": "1_000004_202_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000541.json",
+      "assertion_id": "1_000541_25_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000541.json",
+      "assertion_id": "1_000541_28_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000544.json",
+      "assertion_id": "1_000544_2_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_002",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_005",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_006",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_006",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_007",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_2_007",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_3_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_3_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'grad'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_4_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_4_002",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_5_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_5_002",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_5_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_5_004",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_6_001",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_002",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_005",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_008",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_7_008",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_001",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_002",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_8_003",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000551.json",
+      "assertion_id": "1_000551_9_001",
+      "severity": "error",
+      "code": "type_error",
+      "message": "object should be an object"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_003",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_1_004",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_3_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_3_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_4_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_4_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ)'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_6_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_16_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000552.json",
+      "assertion_id": "1_000552_16_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553.json",
+      "assertion_id": "1_000553_1_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000554.json",
+      "assertion_id": "1_000554_9_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000554.json",
+      "assertion_id": "1_000554_9_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000555.json",
+      "assertion_id": "1_000555_2_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000556.json",
+      "assertion_id": "1_000556_13_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000556.json",
+      "assertion_id": "1_000556_14_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_7_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_7_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_8_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_11_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_12_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_13_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_13_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_14_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557.json",
+      "assertion_id": "1_000557_14_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000558.json",
+      "assertion_id": "1_000558_6_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000558.json",
+      "assertion_id": "1_000558_11_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000558.json",
+      "assertion_id": "1_000558_12_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_2_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_3_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_3_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_3_004",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_4_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_8_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000559.json",
+      "assertion_id": "1_000559_9_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_2_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_2_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_006",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_007",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_3_008",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560.json",
+      "assertion_id": "1_000560_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000562.json",
+      "assertion_id": "1_000562_2_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopusteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000562.json",
+      "assertion_id": "1_000562_3_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopusteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000562.json",
+      "assertion_id": "1_000562_3_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopusteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000562.json",
+      "assertion_id": "1_000562_3_004",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopusteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000564.json",
+      "assertion_id": "1_000564_20_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'LEGAL'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000565.json",
+      "assertion_id": "1_000565_1_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'agencija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000565.json",
+      "assertion_id": "1_000565_2_003",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'agencija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000565.json",
+      "assertion_id": "1_000565_8_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000565.json",
+      "assertion_id": "1_000565_9_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000567.json",
+      "assertion_id": "1_000567_10_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000567.json",
+      "assertion_id": "1_000567_11_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000568.json",
+      "assertion_id": "1_000568_2_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000568.json",
+      "assertion_id": "1_000568_2_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000568.json",
+      "assertion_id": "1_000568_4_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000571.json",
+      "assertion_id": "1_000571_9_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000571.json",
+      "assertion_id": "1_000571_10_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_2_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_2_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_2_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_7_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_9_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'EVENT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_9_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_9_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_11_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_12_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_13_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000572.json",
+      "assertion_id": "1_000572_13_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_3_003",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'sud'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_3_004",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_3_005",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_4_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_6_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000574.json",
+      "assertion_id": "1_000574_7_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000575.json",
+      "assertion_id": "1_000575_5_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000576.json",
+      "assertion_id": "1_000576_11_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_006",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_007",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_007",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'agencija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_008",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_008",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'agencija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_009",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_009",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'agencija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_010",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_011",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_2_012",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000577.json",
+      "assertion_id": "1_000577_11_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000578.json",
+      "assertion_id": "1_000578_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000579.json",
+      "assertion_id": "1_000579_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000579.json",
+      "assertion_id": "1_000579_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000579.json",
+      "assertion_id": "1_000579_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000579.json",
+      "assertion_id": "1_000579_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000579.json",
+      "assertion_id": "1_000579_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_006",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_007",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_008",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_009",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_010",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_011",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_012",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_013",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_014",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_015",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_016",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_017",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_018",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_019",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_020",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_021",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_022",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_023",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_024",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_025",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_3_026",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000580.json",
+      "assertion_id": "1_000580_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000583.json",
+      "assertion_id": "1_000583_6_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000585.json",
+      "assertion_id": "1_000585_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000588.json",
+      "assertion_id": "1_000588_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000589.json",
+      "assertion_id": "1_000589_2_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_4_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_7a_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_9_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_9_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_10_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000590.json",
+      "assertion_id": "1_000590_10_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000595.json",
+      "assertion_id": "1_000595_6_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'zavod'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000595.json",
+      "assertion_id": "1_000595_6_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000596.json",
+      "assertion_id": "1_000596_2_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000597.json",
+      "assertion_id": "1_000597_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000597.json",
+      "assertion_id": "1_000597_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000597.json",
+      "assertion_id": "1_000597_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000597.json",
+      "assertion_id": "1_000597_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000597.json",
+      "assertion_id": "1_000597_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_4_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_4_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_6_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_7_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000601.json",
+      "assertion_id": "1_000601_8_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000602.json",
+      "assertion_id": "1_000602_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000607.json",
+      "assertion_id": "1_000607_3_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000608.json",
+      "assertion_id": "1_000608_10_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000608.json",
+      "assertion_id": "1_000608_11_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'DOC'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000610.json",
+      "assertion_id": "1_000610_5_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'opština'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_3_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_6_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_13_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_15_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_16_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_16_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_17_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_18_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000611.json",
+      "assertion_id": "1_000611_22_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.action_type has non-canonical value: 'prestanak_važenja'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000612.json",
+      "assertion_id": "1_000612_3_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopušteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000612.json",
+      "assertion_id": "1_000612_3_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopušteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000612.json",
+      "assertion_id": "1_000612_3_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dopušteno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000612.json",
+      "assertion_id": "1_000612_4_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'ministarstvo'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000614.json",
+      "assertion_id": "1_000614_3_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000614.json",
+      "assertion_id": "1_000614_12_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000618.json",
+      "assertion_id": "1_000618_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000618.json",
+      "assertion_id": "1_000618_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000618.json",
+      "assertion_id": "1_000618_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000618.json",
+      "assertion_id": "1_000618_4_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000618.json",
+      "assertion_id": "1_000618_5_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_1_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_2_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_3_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_4_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_5_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_003",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_004",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_005",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_6_006",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620.json",
+      "assertion_id": "1_000620_7_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'obaveza'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000623.json",
+      "assertion_id": "1_000623_3_002",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'Ministarstvo'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000623.json",
+      "assertion_id": "1_000623_5_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'Ministarstvo'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_3_002",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_4_004",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_4_005",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_4_006",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_4_007",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000625.json",
+      "assertion_id": "1_000625_5_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "subject.entity_type has non-canonical value: 'ACT'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000626.json",
+      "assertion_id": "1_000626_9_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'Ministarstvo'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000626.json",
+      "assertion_id": "1_000626_11_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'Ministarstvo'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000627.json",
+      "assertion_id": "1_000627_3_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000628.json",
+      "assertion_id": "1_000628_60_001",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'organ'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000629.json",
+      "assertion_id": "1_000629_1_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000629.json",
+      "assertion_id": "1_000629_2_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000629.json",
+      "assertion_id": "1_000629_3_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000629.json",
+      "assertion_id": "1_000629_4_001",
+      "severity": "warning",
+      "code": "unknown_discrete_value",
+      "message": "action.modality has non-canonical value: 'dovoljeno'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_2_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_004",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_005",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_006",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_007",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_008",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_II_3_009",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_2_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_2_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_3_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_3_002",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_3_003",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_III_3_003",
+      "severity": "warning",
+      "code": "generic_institution",
+      "message": "scope.institutions contains generic institution: 'komisija'"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000632.json",
+      "assertion_id": "1_000632_IV_1_001",
+      "severity": "error",
+      "code": "missing_field",
+      "message": "Missing field: object.normalized"
+    }
+  ]
+}

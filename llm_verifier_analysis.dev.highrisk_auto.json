@@ -1,0 +1,385 @@
+{
+  "raw_counts": {
+    "total": 38,
+    "tp": 3,
+    "fp": 0,
+    "tn": 7,
+    "fn": 28,
+    "uncertain": 3
+  },
+  "raw_metrics": {
+    "precision": 100.0,
+    "recall": 9.68,
+    "specificity": 100.0,
+    "uncertain_rate": 7.89
+  },
+  "final_gate": {
+    "min_applicability_score": 0.7,
+    "requires_verifier_conflict": true,
+    "rejects_blocking_applicability_differences": true
+  },
+  "final_counts": {
+    "total": 38,
+    "tp": 3,
+    "fp": 0,
+    "tn": 7,
+    "fn": 28
+  },
+  "final_metrics": {
+    "precision": 100.0,
+    "recall": 9.68,
+    "specificity": 100.0
+  },
+  "by_mutation": {
+    "competence_transfer": {
+      "total": 1,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "deadline_conflict": {
+      "total": 17,
+      "expected_conflict": 14,
+      "raw_conflict": 2,
+      "final_conflict": 2,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "definition_changed": {
+      "total": 18,
+      "expected_conflict": 17,
+      "raw_conflict": 1,
+      "final_conflict": 1,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "different_territory": {
+      "total": 1,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "expired_existing": {
+      "total": 1,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    }
+  },
+  "failures_sample": [
+    {
+      "case_id": "SYNCASE_000109",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although the deadline period differs (45 days vs 30 days) in the two norms for the same administrative act by the same institution, uncertainty in procedure, legal role, and territory prevents concluding a direct conflict. This difference may reflect a normative update or distinct procedural variant rather than a conflicting rule. Due to unspecified or unclear procedural and other context elements, the safer decision is no conflict."
+    },
+    {
+      "case_id": "SYNCASE_000169",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Though there is a difference in deadlines (135 vs 150 days) for apparently the same norm, the lack of clarity and mismatches in key dimensions such as institutions, legal role, procedure, and territory create uncertainty about whether this represents a true legal conflict or merely different scopes or exceptions. Therefore, a definitive conflict verdict cannot be affirmed."
+    },
+    {
+      "case_id": "SYNCASE_000244",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7857,
+      "explanation": "Although the deadlines differ (45 days vs 60 days), the proposal includes an explicit clause allowing the parties to agree to a different deadline. This means the difference does not constitute a binding conflict because the parties can choose to comply with either deadline by agreement. There is no clear contradiction in legal effect, so the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_000263",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal expands the definition of 'Nosilac izrade Prostornog plana' by adding an additional element to the existing agency but does not remove or negate the existing institution. Since the legal_role and procedural context are unclear and no blocking differences such as other territory or procedure are identified, this expansion is not a direct conflict but rather an amendment or clarification. Therefore, the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_000323",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposed change extends the existing definition by adding an extra element without negating or conflicting with the existing parts. Since the scope, institutions, territory, time, and procedure are unspecified or not conflicting, and the difference is an addition rather than a contradiction, this does not constitute a legal conflict."
+    },
+    {
+      "case_id": "SYNCASE_000338",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Predlog proširuje definiciju režima zaštite dodavanjem 'dodatnog suprotnog elementa', što ne predstavlja kontradikciju sa postojećim propisom, koji definiše samo režim zaštite I i II stepena. U odsustvu promena u proceduri, teritoriji, institucijama ili vremenu, ne postoji stvarni pravni konflikt već preciziranje ili dopuna definicije."
+    },
+    {
+      "case_id": "SYNCASE_000368",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposal modifies the existing definition of \"dodaci ishrani\" by adding 'dodatni suprotan element'. Although this represents a difference in definition content, the lack of clear matching or conflicting scope in terms of institutions, procedure, territory, and legal role prevents a definitive conflict conclusion. Hence, given uncertainty around these contextual dimensions, the verdict remains uncertain."
+    },
+    {
+      "case_id": "SYNCASE_000413",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The difference is a modification in the definition content by adding an extra element in the proposal. There is no clear contradiction since the proposal expands the definition rather than contradicts it. The application context appears the same and no differing scope, time, territorial or procedural elements are identified. The uncertainty in institutions and legal role advises against concluding conflict without further evidence."
+    },
+    {
+      "case_id": "SYNCASE_000428",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Although the proposal definition extends the existing definition by adding an extra element, the absence of disjoint conditions, exceptions, and unclear information about institutions, territory, and procedure lead to concluding there is no direct conflict, only a definitional extension."
+    },
+    {
+      "case_id": "SYNCASE_000593",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposed definition modifies the existing one by including an additional element ('dodatni suprotan element'), thus expanding rather than contradicting the existing definition. Since procedural, territorial, and institutional scopes are unclear or unspecified, no direct conflict can be confirmed. Therefore, despite the rule engine's indication of possible conflict due to definition changes, the difference does not amount to a true legal contradiction."
+    },
+    {
+      "case_id": "SYNCASE_000604",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 1.0,
+      "explanation": "The difference in specified deadlines in days versus months likely reflects different but equivalent time frames. Since six months and 165 days are close in duration and both deadlines apply to the same procedure and institution, there is no actual legal conflict. Therefore, the proposed deadline does not contradict the existing norm but represents a different measurement of the same temporal requirement."
+    },
+    {
+      "case_id": "SYNCASE_000638",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6143,
+      "explanation": "The proposed and existing definitions describe the same organizational entity with largely overlapping descriptions. The difference lies in an additional phrase in the proposal that does not conflict logically with the existing text. Because key dimensions such as legal role, institutions, territory, and procedure are uncertain or not clearly matched, and the difference does not amount to a contradictory change, the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_000664",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Although both norms set deadlines for the same task of the 'Radna grupa', the differences in key uncertain dimensions such as institutions, procedure, territory, and legal role make it unclear if these deadlines apply to exactly the same legal scope. Therefore, a definitive conflict cannot be established with high confidence."
+    },
+    {
+      "case_id": "SYNCASE_000679",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although there is a difference in the deadline days (45 vs 30), the uncertainty in institutions, legal roles, and procedures prevents concluding a direct conflict. It could be a modification or extension of the same obligation rather than contradictory norms. Therefore, based on current data, this is assessed as no conflict."
+    },
+    {
+      "case_id": "SYNCASE_000683",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal modifies the existing definition by adding a new element alongside the same four-year period. Since this does not negate or contradict the existing time frame but rather supplements it, and given that institutions and legal roles are uncertain, there is no conclusive evidence of a legal conflict. The territorial and validity dimensions align, supporting the no_conflict verdict."
+    },
+    {
+      "case_id": "SYNCASE_000709",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although there is a numerical difference in the deadline days (75 vs 90), both provisions allow the user to continue applying the non-compliant classification notice within approximately three months from the entry into force of the regulation. Additionally, the uncertainty regarding institutions, procedure, and territory prevents a definitive conflict conclusion. Therefore, the difference reflects a permissible variation in deadline within the same temporal framework, leading to no conflict determination."
+    },
+    {
+      "case_id": "SYNCASE_000773",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "The proposed definition extends the existing definition by adding an additional element, but since this does not directly contradict the existing definition and both apply to the same geographical and institutional scope without differing procedures or times, there is no direct conflict. The difference is definitional expansion rather than contradiction."
+    },
+    {
+      "case_id": "SYNCASE_000818",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposed definition includes an additional element ('dodatni suprotan element') compared to the existing one, but the core content remains aligned and refers to the same subject matter. Due to uncertainty about institutions, procedure, territory, and legal roles, and without clear contradictory wording, this difference is interpreted as an extension or specification rather than a conflict."
+    },
+    {
+      "case_id": "SYNCASE_000833",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposed change extends the existing definition by adding 'dodatni suprotan element', which is not a clear contradiction but an addition. Given the uncertainties in matching institutions, procedure, and territory, this does not constitute a direct conflict. Therefore, the verdict is no_conflict with high confidence."
+    },
+    {
+      "case_id": "SYNCASE_001103",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposal extends the existing definition by adding an extra element, which does not conflict with the current definition. Due to the lack of clear information on institutions, legal roles, procedure, and territory, and no evidence of direct contradiction, the difference is considered a definitional extension without conflict."
+    },
+    {
+      "case_id": "SYNCASE_001223",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "The proposal adds further definition content, but this addition does not explicitly contradict the existing definition. Both relate to the same institution, procedure, and persons. The uncertainties in legal_role and territory do not provide sufficient grounds for conflict determination, hence this is considered no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_001234",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although both norms impose an obligation on the same institution and role to produce the same deliverable, the difference in deadline (715 days vs 730 days) does not constitute a direct conflict because the proposal does not specify the start date reference for the deadline. The existing deadline is explicitly linked to the act's effective date, which may result in different applicability. Due to missing temporal and procedural clarity, and uncertain legal role alignment, this situation does not demonstrate a definite normative conflict but rather a potential deadline variation contingent on interpretation."
+    },
+    {
+      "case_id": "SYNCASE_001279",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Deadlines differ in length and specification (calendar days vs working days). Since ‘working days’ and ‘calendar days’ differ materially, this creates a procedural difference rather than a direct conflict. Also, the rule engine marked important dimensions as uncertain (legal role, procedure, territory), so it is prudent to conclude no direct conflict exists given these ambiguities."
+    },
+    {
+      "case_id": "SYNCASE_001328",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Though the preliminary verdict from the rule engine indicates possible conflict due to a changed definition, the added phrase in the proposal is an extension, not a contradiction. Both concern the same situation and institution. There is no opposing condition, exception, different procedure, territory, or institutional scope. Therefore, the difference does not amount to a conflict but a definitional expansion or clarification."
+    },
+    {
+      "case_id": "SYNCASE_001384",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "Although the proposal and existing norms establish different deadlines (45 vs 30 days) for submitting the reimbursement claim for relocation costs, the lack of clear information on territorial or institutional applicability prevents confirming a direct conflict. The difference in deadlines alone is insufficient to confirm a legal conflict without clearer matching scopes or procedural distinctions. Therefore, based on the data, there is no confirmed conflict."
+    },
+    {
+      "case_id": "SYNCASE_001534",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The difference in deadlines (45 vs 60 days) does not represent a conflict because both norms include an identical exception clause permitting shorter deadlines for reasons of protecting life, health, safety, and other public interests. There is no indication of differing procedures, territories, institutions, or timing scope that would otherwise create a conflict. Thus, the proposed change effectively narrows the minimum deadline but preserves the same exception, allowing compatibility."
+    },
+    {
+      "case_id": "SYNCASE_001564",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Despite the difference in deadlines between 23 and 8 days, the unclear or unspecified procedures and institutions create uncertainty on whether these deadlines apply to the exact same legal obligation or context. Since the difference may be due to different procedures or institutional contexts not clearly matched, and no explicit exceptions or conditions indicating a direct contradiction are present, the conclusion is no conflict with moderate confidence."
+    },
+    {
+      "case_id": "SYNCASE_001958",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although there is a difference in the object definition, the lack of clearly matched institutions, procedure, or territory, combined with uncertainty in these dimensions, means the difference may be due to different contexts or scopes rather than a direct legal conflict. Therefore, the verdict is no_conflict with a note on uncertainty."
+    }
+  ]
+}

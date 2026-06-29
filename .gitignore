@@ -1,0 +1,23 @@
+.env
+__pycache__/
+*.py[cod]
+
+# Local secrets/config
+.env.*
+!.env.example
+
+# Local/generated databases and indexes
+*.db
+*.sqlite
+*.sqlite3
+phase8_retrieval_index/assertions.jsonl
+
+# Runtime logs and caches
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

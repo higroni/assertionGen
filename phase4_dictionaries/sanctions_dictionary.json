@@ -1,0 +1,812 @@
+{
+  "kind": "sanctions",
+  "entries": [
+    {
+      "canonical_id": "SANC_FINE",
+      "canonical_label": "fine",
+      "canonical_key": "fine",
+      "count": 715,
+      "aliases": [
+        "fine"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000634_phase3.json",
+          "assertion_id": "1_000634_16_001",
+          "article_num": "16",
+          "source_text": "Novčanom kaznom od 20.000 do 100.000 dinara kazniće se za prekršaj odgovorno lice obveznika upisa ako ne postupi u skladu sa obavezom iz člana 14. ovog zakona."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000692_phase3.json",
+          "assertion_id": "1_000692_56_001",
+          "article_num": "56",
+          "source_text": "Novčanom kaznom od 100.000 do 800.000 dinara kazniće se za prekršaj nadzirani subjekat – pravno lice koje inspektoru koji mu predoči službenu legitimaciju i uruči nalog za inspekcijski nadzor, kada je on izdat, odnosno koji postupi u skladu sa članom 18. st. 9. i 10. ovog zakona, ne omogući nesmetan inspekcijski nadzor (član 20. stav 7)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000692_phase3.json",
+          "assertion_id": "1_000692_57_001",
+          "article_num": "57",
+          "source_text": "Novčanom kaznom od 50.000 do 500.000 dinara kazniće se za prekršaj fizičko lice koje obavlja delatnost ili vrši aktivnost kao neregistrovani subjekat (član 33. stav 1. u vezi sa članom 3. tačka 4)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000890_phase3.json",
+          "assertion_id": "1_000890_170_001",
+          "article_num": "170",
+          "source_text": "Novčanom kaznom od 100.000 do 600.000 dinara kazniće se za prekršaj pravno lice koje 48 časova pre dana glasanja i na dan glasanja do zatvaranja biračkih mesta u medijima i na javnim skupovima objavi procenu rezultata izbora, javno predstavlja kandidate na izborima i njihove izborne programe i poziva birače da glasaju, odnosno ne glasaju za određene izborne liste."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000890_phase3.json",
+          "assertion_id": "1_000890_170_002",
+          "article_num": "170",
+          "source_text": "Novčanom kaznom od 50.000 do 150.000 dinara kazniće se za prekršaj odgovorno lice u mediju koji 48 časova pre dana glasanja i na dan glasanja do zatvaranja biračkih mesta objavi procenu rezultata izbora, javno predstavlja kandidate na izborima i njihove izborne programe i poziva birače da glasaju, odnosno ne glasaju za određene izborne liste."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000890_phase3.json",
+          "assertion_id": "1_000890_170_003",
+          "article_num": "170",
+          "source_text": "Novčanom kaznom od 20.000 do 50.000 dinara kazniće se za prekršaj odgovorno lice u pravnom licu koje 48 časova pre dana glasanja i na dan glasanja do zatvaranja biračkih mesta u medijima i na javnim skupovima objavi procenu rezultata izbora, javno predstavlja kandidate na izborima i njihove izborne programe i poziva birače da glasaju, odnosno ne glasaju za određene izborne liste."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000890_phase3.json",
+          "assertion_id": "1_000890_170_004",
+          "article_num": "170",
+          "source_text": "Novčanom kaznom od 10.000 do 40.000 dinara kazniće se za prekršaj fizičko lice koje 48 časova pre dana glasanja i na dan glasanja do zatvaranja biračkih mesta u medijima i na javnim skupovima objavi procenu rezultata izbora, javno predstavlja kandidate na izborima i njihove izborne programe i poziva birače da glasaju, odnosno ne glasaju za određene izborne liste."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000969_phase3.json",
+          "assertion_id": "1_000969_25_001",
+          "article_num": "25",
+          "source_text": "Novčanom kaznom od 25.000 do 250.000 dinara kazniće se za prekršaj odgovorno lice u organu nadležnom za ažuriranja biračkog spiska, ako ne obezbedi njegovu tačnost i ažurnost."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\14. Udruženja, političke stranke, crkve, verske zajednice i druge organizacije\\000979_phase3.json",
+          "assertion_id": "1_000979_72_001",
+          "article_num": "72",
+          "source_text": "Novčanom kaznom od 300.000 do 900.000 dinara kazniće se za privredni prestup udruženje ako neposredno obavlja privrednu ili drugu delatnost u cilju sticanja dobiti koja nije u vezi sa njegovim statutarnim ciljevima ili nije predviđena statutom ili je obavlja iako je nadležni organ utvrdio da ne ispunjava uslove za obavljanje delatnosti (član 37. stav 2). Za privredni prestup iz stava 1. ovog člana novčanom kaznom od 30.000 do 90.000 dinara kazniće se i odgovorno lice u udruženju."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\14. Udruženja, političke stranke, crkve, verske zajednice i druge organizacije\\000979_phase3.json",
+          "assertion_id": "1_000979_73_001",
+          "article_num": "73",
+          "source_text": "Novčanom kaznom od 50.000 do 500.000 dinara kazniće se za prekršaj udruženje ako: 1) ostvaruje aktivnosti suprotno zakonu, statutu i drugim opštim aktima, kao i pravilima saveza čiji je član (član 9); 2) obavlja privrednu ili drugu delatnost u većem obimu, odnosno u obimu koji nije potreban za ostvarivanje ciljeva udruženja (član 37. stav 2. tačka 3); 3) imovinu ne koristi jedino za ostvarivanje svojih statutarnih ciljeva (član 41); 4) predstavništvo stranog udruženja otpočne da deluje pre upisa"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_SANCTION",
+      "canonical_label": "sanction",
+      "canonical_key": "sanction",
+      "count": 182,
+      "aliases": [
+        "sanction"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000541_phase3.json",
+          "assertion_id": "1_000541_25_001",
+          "article_num": "25",
+          "source_text": "Zaštitnik građana može bez prethodne najave i ometanja, pregledati mesta u kojima se nalaze lica lišena slobode, lica kojima je ograničena sloboda kretanja i mesta gde su smeštene ili borave grupe čija prava štiti, a posebno mesta pod kontrolom policije i Vojske Srbije, pritvorske jedinice, zavode za izvršenje krivičnih sankcija, psihijatrijske ustanove, prihvatilištva za strance i centre za azil. Pregled iz stava 1. ovog člana Zaštitnik građana može izvršiti i u ustanovama socijalne zaštite koj"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000545_phase3.json",
+          "assertion_id": "1_000545_3_001",
+          "article_num": "3",
+          "source_text": "Obrazac službene legitimacije štampa se ćiriličkim pismom i sadrži:  1. na koricama crne boje, kožnog poveza, na vrhu u sredini, zlatotiskom, nalazi se natpis: „Republika Srbija”, ispod toga „SLUŽBENA LEGITIMACIJA”, ispod toga grb RS, ispod toga masnim slovima: „ZAŠTITNIK GRAĐANA”;  2. na unutrašnjoj strani korica u sredini mesto za fotografiju u boji veličine 25 x 30 milimetara, ispod toga, u sredini, ime i prezime imaoca legitimacije, zatim ispod toga, u sredini, funkcija imaoca legitimacije, "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000561_phase3.json",
+          "assertion_id": "1_000561_2_002",
+          "article_num": "2",
+          "source_text": "Koordinaciono telo koordinira i usmerava rad Radne grupe za praćenje aktivnosti Ministarstva finansija SAD Kancelarije za kontrolu strane imovine (Office of Foreign Assets Control „OFAC”) u vezi sa potencijalnim uvođenjem sankcija NIS AD NOVI SAD i Radne grupe za pregovore o zaključenju ugovora o snabdevanju i isporuci prirodnog gasa u Republiku Srbiju iz Ruske Federacije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000621_phase3.json",
+          "assertion_id": "1_000621_7_001",
+          "article_num": "7",
+          "source_text": "Nalaže se Ministarstvu pravde i Ministarstvu informisanja i telekomunikacija da u saradnji, u roku od mesec dana, razmotre mogućnost pooštravanja sankcija za nepoštovanje propisanih obaveza pružalaca medijskih usluga, uključujući internet i druge elektronske platforme kao i društvene mreže, u pogledu zabrane programskih sadržaja kojim se ističe i podržava nasilje, kriminalno i drugo nedozvoljeno ponašanje, emitovanje scena brutalnog nasilja i drugih sadržaja koji mogu teško da naškode fizičkom, "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000635_phase3.json",
+          "assertion_id": "1_000635_16_001",
+          "article_num": "16",
+          "source_text": "U Registar se upisuju podaci vezani za ostale elemente postupka, a koji se odnose na rokove, obrazac za podnošenje zahteva i izdata akta. Podatak o rokovima administrativnog postupka obuhvata i: 1) propisani rok za rešavanje urednog zahteva; 2) vrsta propisa kojim je utvrđen rok za rešavanje zahteva (opšti propis ili poseban propis za određenu oblast); 3) naziv propisa, broj službenog glasila i član i stav propisa kojim se utvrđuje rok organa za rešavanje urednog zahteva; 4) rok za uređenje neur"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000655_phase3.json",
+          "assertion_id": "1_000655_14_001",
+          "article_num": "14",
+          "source_text": "Ugovor o stažiranju, pored podataka o državnom organu i državnom službeniku, sadrži i sledeće elemente: 1) naziv institucije u koju se državni službenik upućuje na stažiranje; 2) naziv programa obuke, oblast stručnog usavršavanja stažiranjem i kratak opis programa i tematske celine stažiranja; 3) vreme trajanja stažiranja, odnosno plaćenog odsustva; 4) novčani iznos naknade za vreme plaćenog odsustva; 5) eventualni troškovi koji se isplaćuju iz budžeta Republike Srbije ili drugih izvora finansir"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000655_phase3.json",
+          "assertion_id": "1_000655_16_002",
+          "article_num": "16",
+          "source_text": "Državni službenik koji je završio stažiranje dužan da jednokratno vrati u budžet Republike Srbije isplaćen novčani iznos naknade za vreme plaćenog odsustva i druge troškove u slučaju prestanka radnog odnosa u državnom organu pre isteka ugovorenog roka, otkazom koji daje državni službenik ili zbog povrede dužnosti iz radnog odnosa za koju je izrečena kazna prestanka radnog odnosa, u roku utvrđenom ugovorom iz člana 14. ove uredbe."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000952_phase3.json",
+          "assertion_id": "1_000952_9_005",
+          "article_num": "9_5",
+          "source_text": "Ako glasač odbije, odnosno ne dozvoli da mu se sprejom obeleži prst, glasački odbor mu neće dozvoliti da glasa i tu okolnost će navesti u zapisniku o radu glasačkog odbora."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000952_phase3.json",
+          "assertion_id": "1_000952_13_002",
+          "article_num": "13_2",
+          "source_text": "Ako član glasačkog odbora koji se stara o tome da glasač ubaci glasački listić u glasačku kutiju konstatuje ili posumnja da glasač svoj glasački listić nije ubacio u glasačku kutiju pre napuštanja glasačkog mesta, glasački odbor će bez odlaganja o tome obavestiti policiju i izbornu komisiju jedinice lokalne samouprave i to uneti u zapisnik o radu glasačkog odbora."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\14. Udruženja, političke stranke, crkve, verske zajednice i druge organizacije\\000983_phase3.json",
+          "assertion_id": "1_000983_23_001",
+          "article_num": "23",
+          "source_text": "Zabrana rada udruženja upisuje se u Registar, tako što se u odgovarajuću rubriku registarskog lista upisuje broj i datum donošenja odluke Ustavnog suda o zabrani rada udruženja i datum dostavljanja odluke Ustavnog suda Agenciji."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_MISDEMEANOR",
+      "canonical_label": "misdemeanor",
+      "canonical_key": "misdemeanor",
+      "count": 54,
+      "aliases": [
+        "misdemeanor"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000696_phase3.json",
+          "assertion_id": "1_000696_2_009",
+          "article_num": "2",
+          "source_text": "Osnov sumnje da je učinjen prekršaj neposredno povlači visok rizik, bez upuštanja u dalju procenu rizika na osnovu ostalih kriterijuma i elemenata."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000696_phase3.json",
+          "assertion_id": "1_000696_3_001",
+          "article_num": "3",
+          "source_text": "Procena rizika za neodložno postupanje vrši se na osnovu kriterijuma:\n1) procene rizika za redovan inspekcijski nadzor;\n2) procene koliko je opasnost konkretna i koliki je stepen ugrožavanja objekta zaštite u oblasti sporta;\n3) šta nadzirani subjekt čini da spreči nastanak konkretne štete ili da je otkloni ili umanji, da li je sposoban da to uradi, odnosno u kojoj meri to čini i može;\n4) da li postoji osnov sumnje da je izvršen prekršaj, privredni prestup ili krivično delo, koja težina dela je u"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000697_phase3.json",
+          "assertion_id": "1_000697_14_001",
+          "article_num": "14",
+          "source_text": "Ako prilikom vršenja unutrašnje kontrole, kontrolor uoči takve nezakonitosti, odnosno nepravilnosti, koje čine povredu radne dužnosti, prekršaj ili krivično delo, dužan je da o tome, bez odlaganja, radi daljeg postupanja, obavesti nadležni organ i nadležnog rukovodioca."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000698_phase3.json",
+          "assertion_id": "1_000698_15_001",
+          "article_num": "15",
+          "source_text": "Ako prilikom vršenja unutrašnje kontrole, kontrolor uoči takve nezakonitosti odnosno nepravilnosti, koje čine povredu radne dužnosti, prekršaj ili krivično delo, dužan je da o tome, bez odlaganja, radi daljeg postupanja, obavesti rukovodilac unutrašnje kontrole, odnosno rukovodilac Sektora."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000700_phase3.json",
+          "assertion_id": "1_000700_3_001",
+          "article_num": "3",
+          "source_text": "Procena rizika za neodložno postupanje vrši se na osnovu kriterijuma: 1) procene rizika za redovan inspekcijski nadzor; 2) procene koliko je opasnost konkretna i koliki je stepen ugrožavanja kulturnih dobara ili povrede prava korisnika usluga i radno angažovanih lica; 3) šta nadzirani subjekt čini da spreči nastanak konkretne štete ili da je otkloni ili umanji, da li je sposoban da to uradi, odnosno u kojoj meri to čini i može; 4) da li postoji osnov sumnje da je izvršen prekršaj, privredni pres"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000701_phase3.json",
+          "assertion_id": "1_000701_4_001",
+          "article_num": "4",
+          "source_text": "Procena rizika za vanredni inspekcijski nadzor vrši se na osnovu: 1) Kriterijuma za procenu rizika za redovan inspekcijski nadzor; 2) Procene koliko je opasnost konkretna i verovatna; 3) Jačine ugrožavanja života i zdravlja lica koja koriste lekove, odnosno medicinska sredstva; 4) Grupacije stanovništva i broja lica kojima je ugrožen život i zdravlje; 5) Spremnost i sposobnost nadziranog subjekta da obezbedi zakonitost i usklađenost poslovanja i postupanja i spreči, otkloni ili umanji verovatnoć"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000705_phase3.json",
+          "assertion_id": "1_000705_3_001",
+          "article_num": "3",
+          "source_text": "Procena rizika za vanredni inspekcijski nadzor vrši se na osnovu kriterijuma za procenu rizika za redovan inspekcijski nadzor i ocene koliko je opasnost konkretna i kolika je jačina štetnih posledica po učesnike u sportskim aktivnostima, ili delatnostima i šta nadzirani sportski subjekat čini da spreči nastanak konkretne štete, ili da je otkloni ili umanji, da li je sposoban da to uradi, odnosno u kojoj meri to čini i može, da li postoji osnov sumnje da je izvršen prekršaj, privredni prestup ili"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000709_phase3.json",
+          "assertion_id": "1_000709_16_001",
+          "article_num": "16",
+          "source_text": "Ako prilikom vršenja unutrašnje kontrole, kontrolor uoči takve nezakonitosti, odnosno nepravilnosti, koje čine povredu radne dužnosti, prekršaj ili krivično delo, dužan je da, pored preduzimanja radnji na koje je ovlašćen, o tome, bez odlaganja, radi daljeg postupanja, obavesti rukovodioca inspekcije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000712_phase3.json",
+          "assertion_id": "1_000712_2_002",
+          "article_num": "2",
+          "source_text": "Ako je za isto postupanje ili nepostupanje suprotno propisanoj obavezi predviđena odgovornost i kažnjivost za kaznena dela različite vrste (prekršaj, privredni prestup i krivično delo), u proceni prirode štetne posledice, odnosno proceni rizika uzima se najteže od tih propisanih kaznenih dela."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.2 Upravna inspekcija i inspekcijski nadzor\\000715_phase3.json",
+          "assertion_id": "1_000715_3_001",
+          "article_num": "3",
+          "source_text": "Procena rizika za vanredni inspekcijski nadzor vrši se na osnovu kriterijuma za procenu rizika za redovan inspekcijski nadzor i ocene koliko je opasnost konkretna i kolika je jačina štetnih posledica po korisnike usluga i šta nadzirani subjekat čini da spreči nastanak konkretne štete ili da je otkloni ili umanji, da li je sposoban da to uradi, odnosno u kojoj meri to čini i može, da li postoji osnov sumnje da je izvršen prekršaj, privredni prestup ili krivično delo, koja težina dela je u pitanju"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_IMPRISONMENT",
+      "canonical_label": "imprisonment",
+      "canonical_key": "imprisonment",
+      "count": 41,
+      "aliases": [
+        "imprisonment"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\10. Zaštitnik građana\\000541_phase3.json",
+          "assertion_id": "1_000541_13_001",
+          "article_num": "13",
+          "source_text": "Funkcija Zaštitnika građana prestaje u sledećim slučajevima: 1) istekom mandata; 2) smrću; 3) ostavkom; 4) gubitkom državljanstva; 5) ako mu pravnosnažnom sudskom odlukom bude ograničena poslovna sposobnost; 6) ako pravnosnažnom sudskom odlukom bude osuđen na kaznu zatvora u trajanju od najmanje šest meseci; 7) razrešenjem."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620_phase3.json",
+          "assertion_id": "1_000620_6_002",
+          "article_num": "6",
+          "source_text": "onaj ko neovlašćeno izrađuje, prepravlja, prodaje, nabavlja, vrši razmenu ili drži vatreno oružje za koje se može dobiti dozvolu da bude kažnjen kaznom zatvora od 1 do 8 godina;"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620_phase3.json",
+          "assertion_id": "1_000620_6_003",
+          "article_num": "6",
+          "source_text": "onaj ko neovlašćeno izrađuje, prepravlja, prodaje, nabavlja, vrši razmenu ili drži vatreno oružje za koje se ne može dobiti dozvolu da bude kažnjen kaznom zatvora od 2 do 12 godina;"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620_phase3.json",
+          "assertion_id": "1_000620_6_004",
+          "article_num": "6",
+          "source_text": "onaj ko neovlašćeno izrađuje, prepravlja, prodaje, nabavlja, vrši razmenu ili drži veće količine oružja ili oružje velike razorne moći da bude kažnjen kaznom zatvora od 5 do 15 godina;"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620_phase3.json",
+          "assertion_id": "1_000620_6_005",
+          "article_num": "6",
+          "source_text": "onaj ko neovlašćeno nosi oružje za čije nabavljanje i držanje nema dozvolu nadležnog organa da bude kažnjen kaznom zatvora od 5 do 15 godina;"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000620_phase3.json",
+          "assertion_id": "1_000620_6_006",
+          "article_num": "6",
+          "source_text": "onaj ko neovlašćeno nosi oružje za čije nabavljanje i držanje ima dozvolu nadležnog organa da bude kažnjen kaznom zatvora od 1 do 8 godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000674_phase3.json",
+          "assertion_id": "1_000674_2_003",
+          "article_num": "2",
+          "source_text": "2) sva druga krivična za koja može biti izrečena kazna zatvora od pet godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\16. Sprečavanje korupcije, zaštita uzbunjivača i lobiranje\\001121_phase3.json",
+          "assertion_id": "1_001121_101_001",
+          "article_num": "101",
+          "source_text": "Javni funkcioner koji suprotno odredbama ovog zakona ne prijavi Agenciji imovinu i prihode ili daje lažne podatke o imovini i prihodima, u nameri da prikrije podatke o imovini i prihodima, kazniće se zatvorom od šest meseci do pet godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\2. Vode\\000032_phase3.json",
+          "assertion_id": "10_000032_209_001",
+          "article_num": "209",
+          "source_text": "Ko bez vodne dozvole vrši punjenje akumulacije ili koristi vode iz akumulacije i time izazove opasnost po život ili zdravlje ljudi ili imovinu, kazniće se za krivično delo zatvorom od šest meseci do pet godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\1. Odbrana i bezbednost\\000077_phase3.json",
+          "assertion_id": "2_000077_98_001",
+          "article_num": "98",
+          "source_text": "Ko neovlašćeno nepozvanom licu saopšti, preda ili učini dostupnim podatke ili dokumenta koji su mu povereni ili do kojih je na drugi način došao ili pribavlja podatke ili dokumenta, a koji predstavljaju tajne podatke sa oznakom tajnosti „INTERNO” ili „POVERLjIVO”, određene prema ovom zakonu, kazniće se zatvorom od tri meseca do tri godine. Ako je delo iz stava 1. ovog člana učinjeno u odnosu na podatke označene, u skladu sa ovim zakonom, stepenom tajnosti „STROGO POVERLjIVO”, kazniće se zatvorom"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_PROHIBITION",
+      "canonical_label": "prohibition",
+      "canonical_key": "prohibition",
+      "count": 24,
+      "aliases": [
+        "prohibition"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\10. Ribarstvo\\000268_phase3.json",
+          "assertion_id": "10_000268_22_001",
+          "article_num": "22",
+          "source_text": "Na ribarskom području zabranjeno je: 1) loviti, posedovati i uništavati riblju mlađ i primerke ribe u vreme mresta i lovostaja; 2) loviti ribu neposredno rukom; 3) loviti ribu eksplozivom i drugim rasprskavajućim sredstvima, harpunom, ostima, podvodnom puškom i drugim zabranjenim ili nedozvoljenim sredstvima i alatima, vatrenim oružjem, strujom, veštačkim izvorom svetlosti ili hemijskim i drugim sredstvima koja ubijaju, truju ili omamljuju ribu; ..."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\10. Ribarstvo\\000268_phase3.json",
+          "assertion_id": "10_000268_30_001",
+          "article_num": "30",
+          "source_text": "Nije dozvoljeno unositi alohtone vrste riba u ribolovnu vodu. Nije dozvoljeno unošenje ribljih vrsta iz regionalno udaljenih geografskih područja, kao i vrsta koje potiču iz geografski bližih, ali međusobno izolovanih slivova."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000681_phase3.json",
+          "assertion_id": "10_000681_31_001",
+          "article_num": "31",
+          "source_text": "Za istraživanja koja mogu imati uticaj na vrednosti i obeležja Spomenika prirode i za koja je u smislu člana 57. st. 3. i 4. Zakona neophodno pribaviti akt o uslovima i merama zaštite prirode, nosilac istraživanja je dužan da pribavi prethodnu saglasnost Upravljača.\nZabranjeno je istraživanja iz stava 1. ovog člana započeti ili izvoditi bez prethodno pribavljene saglasnosti Upravljača."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000714_phase3.json",
+          "assertion_id": "10_000714_27_001",
+          "article_num": "27",
+          "source_text": "Za istraživanja koja mogu imati uticaj na vrednosti i obeležja Spomenika prirode i za koja je u smislu člana 57. st. 3. i 4. Zakona neophodno pribaviti akt o uslovima zaštite prirode, nosilac istraživanja pribavlja saglasnost Upravljača. Da bi pribavio saglasnost iz stav 1. ovog člana, nosilac istraživanja prijavljuje Upravljaču planirane istraživačke radove i aktivnosti. Prijava istraživanja sadrži merodavne podatke o vrsti, cilju, sadržaju, lokaciji, vremenu trajanja, metodama, sredstvima, opr"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_10_001",
+          "article_num": "10",
+          "source_text": "Kretanje, zaustavljanje i parkiranje motornih vozila odnosno vozila na motorni pogon na putevima i pristup određenim mestima i objektima na području Rezervata mogu se, na osnovu dogovora sa upravljačima tih puteva i organom nadležnim za bezbednost saobraćaja na putevima, regulisati, odnosno zabraniti ili ograničiti za sve ili određene kategorije učesnika u saobraćaju. ... Zabranjena je upotreba vozila na putevima suprotno obaveštenju i oznakama iz stava 2. ovog člana."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_11_001",
+          "article_num": "11",
+          "source_text": "Kampovanje i logorovanje van građevinskih parcela i okućnica stalnih domaćinstava, porodičnih objekata za odmor i turističko-ugostiteljskih objekata dopušteno je jedino na mestima posebno određenim Planom upravljanja ili prostornim planom i uređenim za te namene. Izuzetno od odredbe stava 1. ovog člana, kampovanje ili logorovanje može se organizovati uz pratnju čuvara ili odobrenje Upravljača na drugom mestu, u kratkom trajanju i za manji broj lica, a za potrebe istraživačkog rada i ekoturizma. "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_12_001",
+          "article_num": "12",
+          "source_text": "Vlasnici i korisnici zemljišta i drugih nepokretnosti dužni su da dopuste pristup i prolaz čuvarima i drugim ovlašćenim licima Upravljača u vršenju službenih radnji, kao i licima koja sa odobrenjem Upravljača obavljaju istraživačke i druge aktivnosti u Rezervata. Zabranjeno je sprečavanje ili ometanje čuvara i drugih ovlašćenih lica u vršenju radnji i aktivnosti iz stava 1. ovog člana."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_14_001",
+          "article_num": "14",
+          "source_text": "Biljke i gljive koje žive u slobodnoj prirodi na području Rezervata a kojima je, Pravilnikom o proglašenju i zaštiti strogo zaštićenih i zaštićenih divljih vrsta biljaka, životinja i gljiva („Službeni glasnik RS”, br. 5/10 i 47/11), utvrđen status strogo zaštićenih vrsta, nije dozvoljeno seći, kidati, lomiti, čupati, sakupljati njihovo seme i plodove, ili ih na drugi način oštećivati i uništavati."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_14_002",
+          "article_num": "14",
+          "source_text": "Životinje koje žive, povremeno ili sezonski borave u slobodnoj prirodi na području Rezervata, a kojima je Pravilnikom o proglašenju i zaštiti strogo zaštićenih i zaštićenih divljih vrsta biljaka životinja i gljiva (u daljem tekstu: Pravilnik o divljim vrstama), utvrđen status strogo zaštićenih vrsta, nije dozvoljeno rasterivati, uznemiravati, hvatati, ubijati i ranjavati, nehotično i namerno trovati, sakupljati jaja i druge razvojne oblike, uništavati i oštećivati gnezda i ostala mesta i objekte"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000724_phase3.json",
+          "assertion_id": "10_000724_16_001",
+          "article_num": "16",
+          "source_text": "Na području Rezervata zabranjeno je unošenje, odnosno sadnja, zasejavanje i naseljavanje alohtonih divljih vrsta biljaka i životinja. Izuzetno od odredbe stava 1. ovog člana, alohtone vrste biljaka mogu se unositi na malim površina i u ograničenoj brojnosti prilikom sprovođenja mera antierozione zaštite, zaštite životne sredine i pejzažnog uređenja, a alohtone vrste faune u cilju unapređenja stanja vodenih ekosistema, naselja riba i lovne divljači, pod uslovima i na način utvrđenim članom 82. Za"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_PROTECTIVE_MEASURE",
+      "canonical_label": "protective_measure",
+      "canonical_key": "protective_measure",
+      "count": 18,
+      "aliases": [
+        "protective_measure"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\14. Udruženja, političke stranke, crkve, verske zajednice i druge organizacije\\000987_phase3.json",
+          "assertion_id": "1_000987_8_005",
+          "article_num": "8",
+          "source_text": "Za prekršaj iz stava 1. ovog člana može se izreći i zaštitna mera oduzimanja predmeta kojim je prekršaj izvršen."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\15. Zaštita ljudskih prava i prava pripadnika nacionalnih manjina\\001019_phase3.json",
+          "assertion_id": "1_001019_40_001",
+          "article_num": "40",
+          "source_text": "Ako lice kome je preporuka upućena ne postupi po preporuci, odnosno ne otkloni povredu prava, Poverenik mu izriče meru opomene. Mera opomene iz stava 1. ovog člana izriče se rešenjem, protiv koga nije dopuštena posebna žalba."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\2. Grb, zastava, himna i pečat\\000009_phase3.json",
+          "assertion_id": "1_000009_43_001",
+          "article_num": "43",
+          "source_text": "Učiniocima prekršaja iz čl. 41. i 42. ovog zakona može se uz kaznu izreći zaštitna mera oduzimanja predmeta kojima je izvršen prekršaj."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\8.1 Vlada\\000193_phase3.json",
+          "assertion_id": "1_000193_XI_001",
+          "article_num": "XI",
+          "source_text": "Korisniku sredstava finansijske podrške, koji ne dostavi izveštaj o realizaciji odobrenih aktivnosti, u formi i na način i u roku utvrđenim ugovorom, ministar upućuje pismenu opomenu da to učini u određenom roku. Ako korisnik sredstava finansijske podrške ne podnese izveštaj u roku od 30 radnih dana od dana isteka roka za podnošenje izveštaja ili dostavljeni izveštaj nije u skladu sa ugovorom o finansijskoj podršci za sprovođenje aktivnosti u skladu sa ovim programom, ministar upućuje zahtev za "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\2. Vode\\000071_phase3.json",
+          "assertion_id": "10_000071_94_003",
+          "article_num": "94",
+          "source_text": "Prema licu koje ne izvrši nalog direktora iz stava 2. ovog člana preduzeće se mere utvrđene statutom, odnosno kolektivnim ugovorom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215_phase3.json",
+          "assertion_id": "10_000215_14_003",
+          "article_num": "14",
+          "source_text": "Za privredni prestup iz stava 1. ovog člana može se izreći zaštitna mera zabrane vršenja delatnosti korišćenja prirodnog lekovitog faktora do deset godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215_phase3.json",
+          "assertion_id": "10_000215_15_002",
+          "article_num": "15",
+          "source_text": "Za prekršaj iz stava 1. ovog člana može se izreći zaštitna mera zabrane vršenja delatnosti korišćenja prirodnog lekovitog faktora do deset godina."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\1. Trgovina, javne nabavke i zaštita potrošača\\000037_phase3.json",
+          "assertion_id": "11_000037_5_002",
+          "article_num": "5",
+          "source_text": "Uz kaznu iz stava 1. ovog člana može se izreći i zaštitna mera zabrane pravnom licu da vrši određene delatnosti u trajanju od šest meseci do jedne godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\4. Robne rezerve\\000168_phase3.json",
+          "assertion_id": "11_000168_15_004",
+          "article_num": "15",
+          "source_text": "Uz prekršajnu kaznu iz stava 1. ovog člana, pravnom licu se izriče i zaštitna mera zabrana pravnom licu da vrši određene delatnosti – energetska delatnost u trajanju od šest meseci do godinu dana."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\4. Robne rezerve\\000168_phase3.json",
+          "assertion_id": "11_000168_15_005",
+          "article_num": "15",
+          "source_text": "Uz prekršajnu kaznu iz stava 3. ovog člana, preduzetniku se izriče i zaštitna mera zabrana vršenja određenih delatnosti – energetske delatnosti u trajanju od šest meseci do godinu dana."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_DISCIPLINARY_MEASURE",
+      "canonical_label": "disciplinary_measure",
+      "canonical_key": "disciplinary_measure",
+      "count": 15,
+      "aliases": [
+        "disciplinary_measure"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\16. Sprečavanje korupcije, zaštita uzbunjivača i lobiranje\\001137_phase3.json",
+          "assertion_id": "1_001137_30_001",
+          "article_num": "30",
+          "source_text": "Lobirano lice dužno je da o prijemu dopisa iz člana 26. ovog zakona sačini obaveštenje i da ga u roku od 15 dana od dana prijema dostavi Agenciji. Agencija može od lobiranog lica da zahteva dostavljanje vanrednih obaveštenja o kontaktima koje je imao u toku lobiranja sa lobistom, odnosno neregistrovanim lobistom. Odluka o kršenju obaveze može dovesti do disciplinske mere ili mere u skladu sa zakonom koji uređuje sprečavanje korupcije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\7. Skijališta i žičare\\000207_phase3.json",
+          "assertion_id": "10_000207_5_001",
+          "article_num": "5",
+          "source_text": "Tehničko lice i/ili njegov zamenik preduzimaju mere, u okviru svog delokruga, kojima se osigurava sprovođenje Zakona o žičarama za transport lica i drugih propisa iz oblasti bezbednosti i zdravlja na radu, zaštite od požara i zaštite životne sredine i propisa u oblasti rada, a naročito preduzimaju sve potrebne mere i radnje da: 1) se na poslove ne rasporedi radnik koji nije osposobljen za bezbedan i zdrav rad; 2) se na poslove sa povećanim rizikom ne rasporedi radnik za kojeg na propisan način n"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\11. Postupci u oblasti građanskog prava, upravni i ostali postupci\\000345_phase3.json",
+          "assertion_id": "3_000345_7_001",
+          "article_num": "7",
+          "source_text": "Izvršitelj koji postupa suprotno ovoj odluci i vrši prijem predloga za izvršenje od strane javnih i javno-komunalnih preduzeća protivno ovoj odluci neposredno čini težu disciplinsku povredu i ista predstavlja osnov za razrešenje izvršitelja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\2. Tužilaštvo\\000059_phase3.json",
+          "assertion_id": "3_000059_116_001",
+          "article_num": "116",
+          "source_text": "Disciplinske mere su: opomena, umanjenje plate do 50% do jedne godine i zabrana izbora u drugo javno tužilaštvo u trajanju do tri godine. Disciplinska mera izriče se srazmerno težini učinjenog disciplinskog prekršaja. Opomena može biti izrečena samo ako se prvi put utvrdi odgovornost glavnog javnog tužioca, odnosno javnog tužioca za disciplinski prekršaj. Disciplinska mera umanjenje plate do 50% i disciplinska mera zabrana izbora u javno tužilaštvo višeg stepena u trajanju do tri godine mogu se "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\2. Tužilaštvo\\000063_phase3.json",
+          "assertion_id": "3_000063_15_001",
+          "article_num": "15",
+          "source_text": "Ako nedostaci ili nepravilnosti konstatovani u zapisniku ne budu otklonjeni u ostavljenim rokovima, komisija podnosi disciplinsku prijavu protiv glavnog javnog tužioca nadziranog javnog tužilaštva."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\2. Tužilaštvo\\000074_phase3.json",
+          "assertion_id": "3_000074_10_001",
+          "article_num": "10",
+          "source_text": "Disciplinske sankcije su: − javna opomena, − umanjenje plate do 50% do jedne godine i − zabrana napredovanja u trajanju do tri godine. Javna opomena može biti izrečena samo kada se prvi put utvrdi disciplinska odgovornost tužioca za disciplinski prekršaj iz člana 8. ovog pravilnika."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\2. Tužilaštvo\\000089_phase3.json",
+          "assertion_id": "3_000089_10_001",
+          "article_num": "10",
+          "source_text": "Disciplinske mere su: opomena, umanjenje plate do 50% do jedne godine i zabrana izbora u drugo javno tužilaštvo u trajanju do tri godine. Opomena može biti izrečena samo ako se prvi put utvrdi odgovornost nosioca javnotužilačke funkcije za disciplinski prekršaj. Disciplinska mera umanjenje plate do 50% i disciplinska mera zabrana izbora u javno tužilaštvo višeg stepena u trajanju do tri godine mogu se izreći svaka posebno ili zajedno. Disciplinske mera iz stava 4. ovog člana se mogu izreći zajed"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\4. Advokatura, javno beležništvo i besplatna pravna pomoć\\000112_phase3.json",
+          "assertion_id": "3_000112_11_001",
+          "article_num": "11",
+          "source_text": "Javni beležnik je dužan da primenjuje ovu tarifu u svakom pojedinačnom slučaju. Dogovor o visini nagrade za rad javnog beležnika koji je u suprotnosti sa odredbama ove tarife ništav je, u kom slučaju javni beležnik čini disciplinski prestup."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\7. Krivična dela i krivični postupak\\000228_phase3.json",
+          "assertion_id": "3_000228_65_001",
+          "article_num": "65",
+          "source_text": "Maloletniku se mogu izreći disciplinske mere predviđene u članu 130. Zakona zbog lakših ili težih disciplinskih prestupa predviđenih ovim pravilnikom. Ako disciplinski prestup istovremeno predstavlja i krivično delo za koje se prema maloletniku pokreće krivični postupak, krivičnim delom obuhvaćen je i disciplinski prestup."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\6 SVOJINSKI I OBLIGACIONI, PORODIČNI I BRAČNI ODNOSI\\4. Založno pravo na pokretnim stvarima i nepokretnostima\\000102_phase3.json",
+          "assertion_id": "6_000102_11_001",
+          "article_num": "11",
+          "source_text": "Licencirani procenitelj ne sme da prihvati bilo koju pravnu ili faktičku radnju za koju bi se s osnovom moglo smatrati da predstavlja sukob interesa sa naručiocem procene ili poslodavcem, osim ukoliko o tome ne obavesti naručioca procene ili poslodavca u pismenom obliku i oni se izričito saglase sa preduzimanjem te radnje."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_ADMINISTRATIVE_MEASURE",
+      "canonical_label": "administrative_measure",
+      "canonical_key": "administrative_measure",
+      "count": 7,
+      "aliases": [
+        "administrative_measure"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\13. Nacionalni parkovi i zaštićena područja\\000772_phase3.json",
+          "assertion_id": "10_000772_27_001",
+          "article_num": "27",
+          "source_text": "U roku od 15 dana po završetku terenskih istraživačkih radova i obrazovnih aktivnosti, nosilac istraživanja, odnosno organizator obrazovnih aktivnosti dužan je da Upravljaču dostavi kratak izveštaj o toku i glavnim rezultatima sprovedenih istraživanja i obrazovnih aktivnosti.\nOnome ko blagovremeno ne podnese izveštaj iz stava 1, odnosno ne dostavi obaveštenje i elaborat ili rad iz stava 2. ovog člana, Upravljač može uskratiti saglasnost za naredna istraživanja odnosno obaveštenje i usluge za oba"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\3. Vazduh\\000093_phase3.json",
+          "assertion_id": "10_000093_32_001",
+          "article_num": "32",
+          "source_text": "Pravna lica i preduzetnici koji obavljaju delatnost instalacije, održavanja ili servisiranja i provere ispuštanja stacionarne rashladne i klimatizacione opreme i toplotnih pumpi ili sistema za zaštitu od požara koji sadrže ili se oslanjaju na kontrolisane supstance ... pribavljaju dozvolu Ministarstva. Dozvola se izdaje na osnovu zahteva i potrebne dokumentacije na rok od tri godine i može se produžiti za naredne tri godine. Zahtev za produženje podnosi se najranije četiri meseca, a najkasnije d"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\9. Boravak stranaca\\000411_phase3.json",
+          "assertion_id": "2_000411_30_001",
+          "article_num": "30",
+          "source_text": "Strancu koji za vreme boravka u prihvatilištu povredi kućni red i pravila boravka u prihvatilištu, upravnik će, da bi zaštitio kućni red i pravila boravka u prihvatilištu, odnosno da bi zaštitio prava drugih stranaca u prihvatilištu, izreći meru ukora ili meru pojačanog policijskog nadzora, koji ne može trajati duže od sedam dana neprekidno. Pojačani policijski nadzor prestaje protekom vremena na koji je izrečen, odnosno kada upravnik ukine meru jer proceni da je svrha izricanja mere već postign"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\9. Boravak stranaca\\000431_phase3.json",
+          "assertion_id": "2_000431_19_001",
+          "article_num": "19",
+          "source_text": "Izbeglica koji prima novčanu pomoć, odnosno koristi zdravstvenu zaštitu dužan je da, u roku od 15 dana od dana nastale promene nadležnom opštinskom organu prijavi svaku nastalu promenu koja je od uticaja na korišćenje novčane pomoći, odnosno zdravstvene zaštite.\nIzbeglica kome se isplaćuje dodatak za stručno osposobljavanje, odnosno školovanje dužan je da nadležni opštinski organ dvaput godišnje izveštava o toku i rezultatima stručnog osposobljavanja, odnosno školovanja i da uz izveštaj priloži "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\5 MONETARNI SISTEM, FINANSIJSKE ORGANIZACIJE I FINANSIJSKO POSLOVANjE\\7. Hartije od vrednosti i digitalna imovina\\000408_phase3.json",
+          "assertion_id": "5_000408_7_031",
+          "article_num": "7",
+          "source_text": "U slučaju utvrđenih nezakonitosti i/ili nepravilnosti, Komisija može da izrekne administrativne mere i sankcije propisane Zakonom;"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\5 MONETARNI SISTEM, FINANSIJSKE ORGANIZACIJE I FINANSIJSKO POSLOVANjE\\7. Hartije od vrednosti i digitalna imovina\\000410_phase3.json",
+          "assertion_id": "5_000410_52_001",
+          "article_num": "52",
+          "source_text": "Komisija oduzima dozvolu za obavljanje poslova brokera, investicionog savetnika, odnosno portfolio menadžera licu ukoliko utvrdi: 1) da je rešenje o davanju dozvole dato na osnovu netačnih, odnosno nepotpunih podataka; 2) da to lice podleže primeni pravnih posledica osude; 3) da je to lice izvršilo povredu odredaba relevantnih propisa, a Komisija smatra da je povreda dovoljno ozbiljna da lice čini nepodobnim i nepouzdanim za obavljanje poslova za koje mu je data dozvola; 4) da to lice nije postu"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\5 MONETARNI SISTEM, FINANSIJSKE ORGANIZACIJE I FINANSIJSKO POSLOVANjE\\7. Hartije od vrednosti i digitalna imovina\\000472_phase3.json",
+          "assertion_id": "5_000472_19_002",
+          "article_num": "19",
+          "source_text": "Komisija odbija zahtev iz stava 1. ovog člana kad utvrdi da: 1) jedan ili više uslova za dobijanje dozvole iz Zakona i ovog pravilnika nije ispunjen; 2) predloženi članovi uprave podnosioca zahteva i rukovodilac pružaoca usluga nemaju dobru poslovnu reputaciju; 3) zbog bliske povezanosti podnosioca zahteva s drugim licima vršenje nadzora nad pružaocem usluga bilo bi onemogućeno ili znatno otežano; 4) vlasnička struktura podnosioca zahteva je takva da bi efikasan nadzor bio onemogućen; 5) mere un"
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_LIABILITY",
+      "canonical_label": "liability",
+      "canonical_key": "liability",
+      "count": 7,
+      "aliases": [
+        "liability"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\1. Trgovina, javne nabavke i zaštita potrošača\\000034_phase3.json",
+          "assertion_id": "11_000034_41_001",
+          "article_num": "41",
+          "source_text": "Nepoštena tržišna utakmica (nelojalna konkurencija) je radnja trgovca ili pružaoca usluge usmerena protiv drugog trgovca, pružaoca usluge, odnosno konkurenta, kojom se krše kodeksi poslovnog morala i dobri poslovni običaji i kojom se prouzrokuje ili može prouzrokovati šteta drugom trgovcu, odnosno pružaocu usluge (konkurentu), a naročito:\n1) iznošenjem neistinitih i uvredljivih tvrdnji o drugom trgovcu ili pružaocu usluge;\n2) iznošenjem podataka o drugom trgovcu ili njegovoj robi, pružaocu uslug"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\13. Zaštita od požara\\000583_phase3.json",
+          "assertion_id": "2_000583_50_001",
+          "article_num": "50",
+          "source_text": "Zabranjeno je spaljivanje ostataka strnih useva, spaljivanje smeća na otvorenom prostoru i spaljivanje biljnih ostataka. Lice koje je radnjama iz stava 1. ovog člana izazvalo požar dužno je da vatrogasno-spasilačkoj jedinici nadoknadi troškove intervencije, u skladu s posebnim propisom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\4. Policija, javni red i mir i javno okupljanje\\000226_phase3.json",
+          "assertion_id": "2_000226_3_007",
+          "article_num": "3",
+          "source_text": "Ako Sektor utvrdi neprijavljivanje ili neblagovremeno prijavljivanje imovine i promene imovnog stanja i prijavljivanje netačnih podataka, sačinjava izveštaj kojim nalaže otklanjanje utvrđenih nepravilnosti i realizaciju mera odgovornosti u skladu sa zakonom i drugim propisima donetim na osnovu zakona. Sektor dostavlja izveštaj rukovodiocu organizacione jedinice u kojoj zaposleni radi, koji je odgovoran za realizaciju naloženih i predloženih mera i za povratno informisanje rukovodioca Sektora."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000102_phase3.json",
+          "assertion_id": "9_000102_33_001",
+          "article_num": "33",
+          "source_text": "Dužnost čuvanja poslovne tajne obavezuje organe Društva i sve zaposlene koji na bilo koji način saznaju za podatak koji se štiti poslovnom tajnom. Dužnost čuvanja poslovne tajne traje i dve godine po prestanku svojstva zbog koga je lice bilo dužno da čuva poslovnu tajnu. Društvo može, u skladu sa zakonom, podneti tužbu za naknadu štete protiv lica koje povredi dužnost čuvanja poslovne tajne."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000109_phase3.json",
+          "assertion_id": "9_000109_33_001",
+          "article_num": "33",
+          "source_text": "Dužnost čuvanja poslovne tajne obavezuje organe Društva i sve zaposlene koji na bilo koji način saznaju za podatak koji se štiti poslovnom tajnom. Dužnost čuvanja poslovne tajne traje i dve godine po prestanku svojstva zbog koga je lice bilo dužno da čuva poslovnu tajnu. Društvo može, u skladu sa zakonom, podneti tužbu za naknadu štete protiv lica koje povredi dužnost čuvanja poslovne tajne."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000126_phase3.json",
+          "assertion_id": "9_000126_33_001",
+          "article_num": "33",
+          "source_text": "Dužnost čuvanja poslovne tajne obavezuje organe Društva i sve zaposlene koji na bilo koji način saznaju za podatak koji se štiti poslovnom tajnom.\nDužnost čuvanja poslovne tajne traje i dve godine po prestanku svojstva zbog koga je lice bilo dužno da čuva poslovnu tajnu.\nDruštvo može, u skladu sa zakonom, podneti tužbu za naknadu štete protiv lica koje povredi dužnost čuvanja poslovne tajne."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332_phase3.json",
+          "assertion_id": "9_000332_12_001",
+          "article_num": "20",
+          "source_text": "Isto lice ne može biti istovremeno član više zadruga. Zadrugar i zadruga su odgovorni ukoliko sa davanjem netačnih podataka ili nesavesnim radom omoguće duplo članstvo i na taj način ugroze interes drugih zadrugara, izbegavaju plaćanje poreza ili neosnovano ostvaruju druge povoljnosti."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_NULLITY",
+      "canonical_label": "nullity",
+      "canonical_key": "nullity",
+      "count": 7,
+      "aliases": [
+        "nullity"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\14. Udruženja, političke stranke, crkve, verske zajednice i druge organizacije\\000991_phase3.json",
+          "assertion_id": "1_000991_14_001",
+          "article_num": "14",
+          "source_text": "Odluke, ugovori i drugi akti kojima su nepokretnosti, na kojima su pravo korišćenja, odnosno raspolaganja imale društveno-političke organizacije iz člana 13. stav 1. ovog zakona i koje su služile za obavljanje delatnosti tih organizacija, prenete na druga pravna ili fizička lica posle njihovog prestanka ili kojima je pravo korišćenja, odnosno raspolaganja preneto na političke stranke, udruženja građana ili društvene organizacije nastale preobražajem, spajanjem ili pripajanjem društveno-politički"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\12 GRAĐEVINARSTVO, GRAĐEVINSKO ZEMLjIŠTE I KOMUNALNOSTAMBENE DELATNOSTI\\1. Planiranje i izgradnja\\000082_phase3.json",
+          "assertion_id": "12_000082_9_003",
+          "article_num": "9",
+          "source_text": "Odluka o utvrđivanju zgrada Generalštaba Vojske Srbije i Crne Gore i Ministarstva odbrane u Beogradu za spomenik kulture („Službeni glasnik RS”, broj 115/05) oglašava se ništavom i smatra se da objekti na lokaciji nisu stekli svojstvo niti imaju status kulturnog dobra."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\4 JAVNI PRIHODI\\7. Igre na sreću\\000630_phase3.json",
+          "assertion_id": "4_000630_8_001",
+          "article_num": "8",
+          "source_text": "Republika Srbija može, u skladu sa ovim zakonom, preneti pravo na priređivanje igara na sreću na pravna lica ili preduzetnike sa sedištem na teritoriji Republike Srbije. Pravo priređivanja igara na sreću iz stava 1. ovog člana, u skladu sa ovim zakonom, prenosi se na osnovu: 1) dozvole; 2) odobrenja; 3) saglasnosti. Pravom prenetim na osnovu dozvole, odobrenja, odnosno saglasnosti ne može se raspolagati, bilo delom ili u celini, osim ako drukčije nije izričito predviđeno ovim zakonom. Pravni pos"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\5 MONETARNI SISTEM, FINANSIJSKE ORGANIZACIJE I FINANSIJSKO POSLOVANjE\\7. Hartije od vrednosti i digitalna imovina\\000474_phase3.json",
+          "assertion_id": "5_000474_7_002",
+          "article_num": "7",
+          "source_text": "Raspolaganje iz stava 1. ovog člana smatra se ništavim: 1) ako je izvršeno bez prethodne pismene saglasnost založnog poverioca; 2) ako su podaci u vezi sa založnim pravom u Registru netačni ili nepotpuni; 3) ako je suprotno zakonu ili ovom pravilniku."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\6 SVOJINSKI I OBLIGACIONI, PORODIČNI I BRAČNI ODNOSI\\4. Založno pravo na pokretnim stvarima i nepokretnostima\\000099_phase3.json",
+          "assertion_id": "6_000099_3_001",
+          "article_num": "3",
+          "source_text": "Odredbe ovog zakona primenjuju se na procene vrednosti nepokretnosti koje se vrše za potrebe: 1) zaključenja ugovora o kreditu obezbeđenih hipotekom i zaključenja drugih poslova finansijskih institucija obezbeđenih hipotekom; 2) utvrđivanja vrednosti nepokretnosti u postupku stečaja, u skladu sa zakonom kojim se uređuje stečaj; 3) prodaje nepokretnosti u postupku vansudskog namirenja, u skladu sa zakonom kojim se uređuje hipoteka. Ugovori iz stava 1. tač. 2) i 3) ovog člana u kojima vrednost nep"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\6 SVOJINSKI I OBLIGACIONI, PORODIČNI I BRAČNI ODNOSI\\5. Povraćaj i dodeljivanje zemljišta\\000112_phase3.json",
+          "assertion_id": "6_000112_9_001",
+          "article_num": "9",
+          "source_text": "Zabranjuje se promena namene i drugi oblici raspolaganja na zemljištu koje je preneto selima na korišćenje, izuzev izgradnje ribnjaka. Ugovor, odnosno pravni posao zaključen posle stupanja na snagu ovog zakona suprotno stavu 1. ovog člana ništav je."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\7 RADNI ODNOSI I ZAPOŠLjAVANjE\\6. Kolektivni ugovori\\000210_phase3.json",
+          "assertion_id": "7_000210_6_001",
+          "article_num": "6",
+          "source_text": "Odredbe ugovora o radu kojima su utvrđena manja prava i nepovoljniji uslovi od uslova utvrđenih zakonom, ovim ugovorom, Pravilnikom o radu i Kolektivnim ugovorom, a koji se zasnivaju na netačnom obaveštavanju od strane poslodavca o pojedinim pravima, obavezama i odgovornostima zaposlenih ništavi su. Ništavost odredaba Ugovora o radu utvrđuje se pred nadležnim sudom. Pravo da se zahteva utvrđivanje ništavosti ne zastareva."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_DISCIPLINARY_LIABILITY",
+      "canonical_label": "disciplinary_liability",
+      "canonical_key": "disciplinary_liability",
+      "count": 5,
+      "aliases": [
+        "disciplinary_liability"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\4. Advokatura, javno beležništvo i besplatna pravna pomoć\\000113_phase3.json",
+          "assertion_id": "3_000113_125_001",
+          "article_num": "125",
+          "source_text": "Javni beležnik je dužan da se u svom radu pridržava pravila ovog poslovnika. Nepoštovanje ovog poslovnika ima za posledicu disciplinsku odgovornost javnog beležnika, ako je to predviđeno zakonom ili Statutom Javnobeležničke komore."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\4 JAVNI PRIHODI\\2. Porezi i akcize\\000181_phase3.json",
+          "assertion_id": "4_000181_7_001",
+          "article_num": "7",
+          "source_text": "Svaka zloupotreba uniforme inspektora Poreske policije je zabranjena."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\4 JAVNI PRIHODI\\2. Porezi i akcize\\000181_phase3.json",
+          "assertion_id": "4_000181_7_002",
+          "article_num": "7",
+          "source_text": "Uniforma se ne sme otuđiti."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\4 JAVNI PRIHODI\\2. Porezi i akcize\\000181_phase3.json",
+          "assertion_id": "4_000181_7_003",
+          "article_num": "7",
+          "source_text": "Na uniformi se ne mogu vršiti izmene u boji i oznakama koje su propisane odredbama ovog pravilnika."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\4 JAVNI PRIHODI\\2. Porezi i akcize\\000181_phase3.json",
+          "assertion_id": "4_000181_7_004",
+          "article_num": "7",
+          "source_text": "Inspektor Poreske policije kome prestane radni odnos ili promeni radno mesto prelaskom u druge organizacione jedinice Poreske uprave, dužan je da uniformu vrati.\nOdredba stava 5. ovog člana neće se primenjivati u slučaju kada zaposlenom prestane radni odnos usled smrti ili odlaska u penziju."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_CRIMINAL_OFFENSE",
+      "canonical_label": "criminal_offense",
+      "canonical_key": "criminal_offense",
+      "count": 4,
+      "aliases": [
+        "criminal_offense"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000317_phase3.json",
+          "assertion_id": "2_000317_2_002",
+          "article_num": "II",
+          "source_text": "1.Jačanje stručnih i tehničkih kapaciteta, kao i efikasnosti državnih organa i organizacija u čijoj nadležnosti je sprečavanje, otkrivanje i procesuiranje nedozvoljene proliferacije, odnosno učinilaca krivičnih dela povezanih sa ovom inkriminisanom delatnošću."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000317_phase3.json",
+          "assertion_id": "2_000317_2_003",
+          "article_num": "II",
+          "source_text": "CILj 3. Delotvorne kontrolne mere...Definisanje nuklearne, hemijske i biološke bezbednosti i sigurnosti u okviru nacionalnog zakonodavstva...Razvoj unutrašnje kontrole nuklearnog, hemijskog i biološkog oružja...Donošenje, odnosno primena odgovarajućih propisa o evidentiranju kontrolisanog nuklearnog, hemijskog i biološkog materijala; o bezbednom prevozu, skladištenju i rukovanju sa opasnim materijama...Kontrola prekograničnog prometa – carina...Izdavanje licenci za uvoz i izvoz nuklearnih, hemij"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\7. Krivična dela i krivični postupak\\000239_phase3.json",
+          "assertion_id": "3_000239_5_001",
+          "article_num": "5",
+          "source_text": "Krivični zakonik („Službeni glasnik RS”, br. 85/05, 88/05 – ispravka, 107/05 – ispravka, 72/09, 111/09, 121/12, 104/13, 108/14 i 94/16) propisuje sledeća krivična dela protiv bezbednosti računarskih podataka: oštećenje računarskih podataka i programa (član 298), računarska sabotaža (član 299), pravljenje i unošenje računarskih virusa (član 300), računarska prevara (član 301), neovlašćeni pristup zaštićenom računaru, računarskoj mreži i elektronskoj obradi podataka (član 302), sprečavanje i organ"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\8. Devizno poslovanje i strana ulaganja\\000454_phase3.json",
+          "assertion_id": "9_000454_8_001",
+          "article_num": "8",
+          "source_text": "Rezident ne može izvršiti naplatu, plaćanje ili izdati nalog za plaćanje, odnosno izvršiti prenos nerezidentu, na osnovu ugovora u kojem nije navedena stvarna cena ili na osnovu neistinite isprave."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_LEGAL_CONSEQUENCE",
+      "canonical_label": "legal_consequence",
+      "canonical_key": "legal_consequence",
+      "count": 3,
+      "aliases": [
+        "legal_consequence"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\1 DRŽAVNO UREĐENjE\\16. Sprečavanje korupcije, zaštita uzbunjivača i lobiranje\\001127_phase3.json",
+          "assertion_id": "1_001127_4_004",
+          "article_num": "4",
+          "source_text": "Obaveštenje koje nije dostavljeno Agenciji na propisanom obrascu i na propisan način smatraće se da nije ni podneto."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\13. Zaštita od požara\\000603_phase3.json",
+          "assertion_id": "2_000603_18_001",
+          "article_num": "18",
+          "source_text": "Ako kandidat ne pristupi polaganju stručnog ispita ili pre početka polaganja izjavi da odustaje, smatraće se da nije ni polagao ispit."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\13. Zaštita od požara\\000603_phase3.json",
+          "assertion_id": "2_000603_19_001",
+          "article_num": "19",
+          "source_text": "Ako kandidat neopravdano odustane od započetog polaganja stručnog ispita, smatraće se da ispit nije položio."
+        }
+      ],
+      "review_status": "candidate"
+    },
+    {
+      "canonical_id": "SANC_LIABILITY_FOR_DAMAGE",
+      "canonical_label": "liability_for_damage",
+      "canonical_key": "liability_for_damage",
+      "count": 3,
+      "aliases": [
+        "liability_for_damage"
+      ],
+      "samples": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\1. Trgovina, javne nabavke i zaštita potrošača\\000052_phase3.json",
+          "assertion_id": "11_000052_21_001",
+          "article_num": "21",
+          "source_text": "Manipulacija na robno-berzanskom tržištu uključuje: 1) stvaranje ili davanje neistinitih ili obmanjujućih informacija o ponudi, tražnji, ceni ili količini tržišnog materijala; 2) zajedničko delovanje radi održavanja cene tržišnog materijala na nerealnom ili veštačkom nivou; 3) preduzimanje radnji i aktivnosti isticanja ponude ili tražnje sa namerom da se opozovu pre izvršenja; 4) širenje lažnih ili obmanjujućih informacija putem medija koje su od uticaja na ponudu, tražnju, količinu ili cenu trž"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\11. Postupci u oblasti građanskog prava, upravni i ostali postupci\\000364_phase3.json",
+          "assertion_id": "3_000364_7_001",
+          "article_num": "7",
+          "source_text": "Poverljivost se obezbeđuje tako što posrednik čuva sve podatke, predloge i izjave iz postupka posredovanja ili u vezi sa postupkom posredovanja kao tajnu, ako se strane u postupku posredovanja nisu drugačije sporazumele.\nPoštovanje obaveze poverljivosti iz stava 1. ovog člana ne odnosi se na podatke, izjave i predloge koji se moraju saopštiti na osnovu zakona i na druge slučajeve, u skladu sa zakonom.\nPosrednik obezbeđuje poverljivost i tako što strani u postupku ne otkriva informacije koje mu j"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000282_phase3.json",
+          "assertion_id": "9_000282_4_001",
+          "article_num": "4",
+          "source_text": "Železničko preduzeće je dužno da obezbedi trajno, neprekidno i kvalitetno održavanje i zaštitu javne železničke infrastrukture, nesmetano korišćenje objekata javne železničke infrastrukture i drugih sredstava rada za železnički saobraćaj, bezbedan i nesmetan železnički saobraćaj, kao i kvalitetan i uredan prevoz putnika i robe u železničkom saobraćaju i kvalitetno održavanje železničkih voznih sredstava. Železničko preduzeće je, pri obavljanju delatnosti, dužno da se stara o zaštiti životne sred"
+        }
+      ],
+      "review_status": "candidate"
+    }
+  ],
+  "generated_at": "2026-06-28T10:43:04",
+  "source_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3",
+  "review_note": "Candidate dictionary generated from Phase 3 corpus; review aliases and canonical IDs before production use."
+}

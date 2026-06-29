@@ -1,0 +1,608 @@
+{
+  "summary": {
+    "counts": {
+      "tasks": 3,
+      "auto_accepted": 0,
+      "expected_candidate_conflict": 0,
+      "expected_candidate_no_conflict": 3
+    },
+    "by_mutation": {
+      "prohibition_to_permission": {
+        "tasks": 2,
+        "expected_candidate_conflict": 0
+      },
+      "sanction_changed": {
+        "tasks": 1,
+        "expected_candidate_conflict": 0
+      }
+    },
+    "verifier_metrics": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 100.0,
+      "uncertain_rate": 0.0,
+      "errors": 0
+    },
+    "verifier_counts": {
+      "total": 3,
+      "errors": 0,
+      "uncertain": 0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0
+    }
+  },
+  "execute": true,
+  "model": "gpt-4.1-mini",
+  "tasks": [
+    {
+      "task": {
+        "case_id": "SYNCASE_000017",
+        "split": "dev",
+        "mutation": "prohibition_to_permission",
+        "expected_case_conflict": true,
+        "expected_candidate_conflict": false,
+        "gold_existing_assertion_id": "2_000232_27_001",
+        "rank": 2,
+        "assertion_uid": "phase8:00032916:2_000232_28_001",
+        "assertion_id": "2_000232_28_001",
+        "doc_id": "2_000232",
+        "retrieval_score": 74.617934,
+        "text_score": 65.367934,
+        "metadata_score": 9.25,
+        "is_gold": false,
+        "auto_accepted": false,
+        "decision_reason": "rank_gt_1",
+        "rule_result": {
+          "rule_id": "POLARITY_PERMISSION_PROHIBITION_001",
+          "preliminary_verdict": "possible_conflict",
+          "confidence": 0.94,
+          "conflict_type": "prohibition_to_permission",
+          "slot_diffs": [
+            {
+              "slot": "norm_polarity",
+              "proposal": "permission",
+              "existing": "prohibition",
+              "reason": "Permission and prohibition cannot both govern the same case."
+            }
+          ],
+          "reason": "Permission/prohibition contradiction.",
+          "applicability": {
+            "same_case": true,
+            "score": 0.6917,
+            "matched_dimensions": [
+              "institutions",
+              "legal_area",
+              "validity"
+            ],
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        },
+        "proposal_assertion": {
+          "id": "SYN_prohibition_to_permission_000017",
+          "doc_id": "SYN_PROPOSAL_prohibition_to_permission",
+          "source_text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu može da uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima.",
+          "subject": {
+            "text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+            "normalized": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+            "entity_type": "PERSON",
+            "legal_role": "adresat obaveze",
+            "legal_role_id": "ROLE_OBLIGATION_BEARER"
+          },
+          "action": {
+            "verb": "ne mogu",
+            "lemma": "moći",
+            "modality": "permitted",
+            "negation": true,
+            "action_type": "permission"
+          },
+          "object": {
+            "text": "uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima",
+            "normalized": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po propisanim pravilima"
+          },
+          "conditions": [],
+          "exceptions": [],
+          "scope": {
+            "persons": [
+              "uniformisani policijski službenici",
+              "ostali zaposleni u građanskom odelu"
+            ],
+            "institutions": [
+              "Ministarstvo unutrašnjih poslova"
+            ],
+            "institution_ids": [
+              "RS_MIN_11"
+            ],
+            "territory": "",
+            "territory_id": "",
+            "time": "",
+            "procedure": "",
+            "procedure_id": ""
+          },
+          "norm_polarity": "permission",
+          "hierarchy_level": "bylaw",
+          "temporal": {
+            "deadline_text": "",
+            "deadline_days": null,
+            "effective_date": ""
+          },
+          "sanction": {
+            "exists": false,
+            "text": "",
+            "amount": "",
+            "type": "",
+            "canonical_type": ""
+          },
+          "validity": {
+            "valid_from": "",
+            "valid_to": null,
+            "inherits_from_document": true,
+            "temporal_scope_text": ""
+          }
+        },
+        "existing_assertion": {
+          "id": "2_000232_28_001",
+          "doc_id": "2_000232",
+          "source_text": "Uniformisani policijski službenik ne može da nosi vidljivo istaknute narukvice, ogrlice ili lančiće, osim jednog prstena, odnosno burme na ruci. Uniformisani policijski službenik ne može da nosi minđuše. Uniformisani policijski službenici ženskog pola ne mogu da nose više od jednog para minđuša, neupadljivog oblika, boje i veličine.",
+          "subject": {
+            "text": "uniformisani policijski službenici",
+            "normalized": "uniformisani policijski službenici",
+            "legal_role": "",
+            "legal_role_id": "ROLE_PROHIBITION_BEARER"
+          },
+          "action": {
+            "action_type": "prohibition",
+            "modality": "prohibited"
+          },
+          "object": {
+            "text": "da nose vidljivo istaknute narukvice, ogrlice ili lančiće, osim jednog prstena ili burme na ruci; ne mogu nositi minđuše; uniformisane policijske službenice ne mogu nositi više od jednog para minđuša neupadljivog oblika, boje i veličine",
+            "normalized": "nositi vidljivo istaknute narukvice ogrlice ili lančiće osim jednog prstena ili burme na ruci; ne nositi minđuše; uniformisane policijske službenice ne mogu nositi više od jednog para minđuša neupadljivog oblika boje i veličine"
+          },
+          "conditions": [],
+          "exceptions": [],
+          "scope": {
+            "persons": [],
+            "institutions": [
+              "Ministarstvo unutrašnjih poslova"
+            ],
+            "institution_ids": [
+              "RS_MIN_11"
+            ],
+            "territory": "",
+            "territory_id": "",
+            "time": "",
+            "procedure": "",
+            "procedure_id": ""
+          },
+          "norm_polarity": "prohibition",
+          "hierarchy_level": "bylaw",
+          "temporal": {},
+          "sanction": {},
+          "validity": {
+            "valid_from": "",
+            "valid_to": null
+          }
+        }
+      },
+      "verifier_result": {
+        "verdict": "no_conflict",
+        "conflict_type": "",
+        "confidence": 0.94,
+        "blocking_reason_if_no_conflict": "Differences in legal role and the types of objects regulated indicate different normative scopes and no direct contradiction.",
+        "matched_scope": {
+          "persons": [
+            "uniformisani policijski službenici",
+            "ostali zaposleni u građanskom odelu"
+          ],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "territory": "",
+          "time": "",
+          "procedure": ""
+        },
+        "slot_diffs": [
+          {
+            "slot": "norm_polarity",
+            "proposal": "permission",
+            "existing": "prohibition",
+            "reason": "Permission applies to specific grooming aspects for uniformed and civilian-clothed police employees, while prohibition applies to wearing jewelry; thus, different objects and conditions reduce direct conflict."
+          }
+        ],
+        "evidence": [
+          {
+            "proposal_quote": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju",
+            "existing_quote": "Uniformisani policijski službenik ne može da nosi vidljivo istaknute narukvice, ogrlice ili lančiće, osim jednog prstena, odnosno burme na ruci. Uniformisani policijski službenik ne može da nosi minđuše.",
+            "reason": "Prohibition concerns wearing jewelry and accessories, while permission relates to facial hair grooming; different regulated objects and absence of overlapping prohibitions or permissions mean no direct conflict."
+          }
+        ],
+        "explanation": "Although there is a polarity difference between permission and prohibition, the objects regulated differ: the proposal regards facial hair grooming and maintenance, while the existing norm prohibits wearing jewelry. This indicates different normative scopes and subjects, supported by the differing legal roles and lack of overlapping conditions or territory, leading to no direct normative conflict."
+      },
+      "error": ""
+    },
+    {
+      "task": {
+        "case_id": "SYNCASE_000017",
+        "split": "dev",
+        "mutation": "prohibition_to_permission",
+        "expected_case_conflict": true,
+        "expected_candidate_conflict": false,
+        "gold_existing_assertion_id": "2_000232_27_001",
+        "rank": 4,
+        "assertion_uid": "phase8:00032918:2_000232_29_002",
+        "assertion_id": "2_000232_29_002",
+        "doc_id": "2_000232",
+        "retrieval_score": 53.169241,
+        "text_score": 43.919241,
+        "metadata_score": 9.25,
+        "is_gold": false,
+        "auto_accepted": false,
+        "decision_reason": "rank_gt_1",
+        "rule_result": {
+          "rule_id": "CONDITION_REMOVED_001",
+          "preliminary_verdict": "possible_conflict",
+          "confidence": 0.87,
+          "conflict_type": "condition_removed",
+          "slot_diffs": [
+            {
+              "slot": "conditions",
+              "proposal": [],
+              "existing": [
+                "kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova"
+              ],
+              "reason": "Proposal removes an existing condition."
+            }
+          ],
+          "reason": "Existing condition appears removed.",
+          "applicability": {
+            "same_case": true,
+            "score": 0.6571,
+            "matched_dimensions": [
+              "institutions",
+              "legal_area",
+              "validity"
+            ],
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        },
+        "proposal_assertion": {
+          "id": "SYN_prohibition_to_permission_000017",
+          "doc_id": "SYN_PROPOSAL_prohibition_to_permission",
+          "source_text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu može da uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima.",
+          "subject": {
+            "text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+            "normalized": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+            "entity_type": "PERSON",
+            "legal_role": "adresat obaveze",
+            "legal_role_id": "ROLE_OBLIGATION_BEARER"
+          },
+          "action": {
+            "verb": "ne mogu",
+            "lemma": "moći",
+            "modality": "permitted",
+            "negation": true,
+            "action_type": "permission"
+          },
+          "object": {
+            "text": "uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima",
+            "normalized": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po propisanim pravilima"
+          },
+          "conditions": [],
+          "exceptions": [],
+          "scope": {
+            "persons": [
+              "uniformisani policijski službenici",
+              "ostali zaposleni u građanskom odelu"
+            ],
+            "institutions": [
+              "Ministarstvo unutrašnjih poslova"
+            ],
+            "institution_ids": [
+              "RS_MIN_11"
+            ],
+            "territory": "",
+            "territory_id": "",
+            "time": "",
+            "procedure": "",
+            "procedure_id": ""
+          },
+          "norm_polarity": "permission",
+          "hierarchy_level": "bylaw",
+          "temporal": {
+            "deadline_text": "",
+            "deadline_days": null,
+            "effective_date": ""
+          },
+          "sanction": {
+            "exists": false,
+            "text": "",
+            "amount": "",
+            "type": "",
+            "canonical_type": ""
+          },
+          "validity": {
+            "valid_from": "",
+            "valid_to": null,
+            "inherits_from_document": true,
+            "temporal_scope_text": ""
+          }
+        },
+        "existing_assertion": {
+          "id": "2_000232_29_002",
+          "doc_id": "2_000232",
+          "source_text": "Na javnom mestu, uniformisani policijski službenik ne može da nosi naočare za sunce upadljivih boja i oblika, uređaje sa slušalicama za reprodukciju zvuka i slike, osim uređaja za razgovor mobilnim telefonom slobodnih ruku, kao i razne kese, džakove, veće pakete i druge predmete, osim kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova.",
+          "subject": {
+            "text": "uniformisani policijski službenik na javnom mestu u uniformi",
+            "normalized": "uniformisani policijski službenik na javnom mestu u uniformi",
+            "legal_role": "",
+            "legal_role_id": "ROLE_PROHIBITION_BEARER"
+          },
+          "action": {
+            "action_type": "prohibition",
+            "modality": "prohibited"
+          },
+          "object": {
+            "text": "naočare za sunce upadljivih boja i oblika, uređaje sa slušalicama za reprodukciju zvuka i slike osim uređaja za razgovor mobilnim telefonom slobodnih ruku, razne kese, džakove, veće pakete i druge predmete osim ako nije potrebno za vršenje poslova",
+            "normalized": "naočare za sunce upadljivih boja i oblika uređaje sa slušalicama za reprodukciju zvuka i slike osim uređaja za razgovor mobilnim telefonom slobodnih ruku kese džakove veće pakete i druge predmete osim kada je to potrebno za vršenje poslova"
+          },
+          "conditions": [
+            "kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova"
+          ],
+          "exceptions": [],
+          "scope": {
+            "persons": [],
+            "institutions": [
+              "Ministarstvo unutrašnjih poslova"
+            ],
+            "institution_ids": [
+              "RS_MIN_11"
+            ],
+            "territory": "",
+            "territory_id": "",
+            "time": "",
+            "procedure": "",
+            "procedure_id": ""
+          },
+          "norm_polarity": "prohibition",
+          "hierarchy_level": "bylaw",
+          "temporal": {},
+          "sanction": {},
+          "validity": {
+            "valid_from": "",
+            "valid_to": null
+          }
+        }
+      },
+      "verifier_result": {
+        "verdict": "no_conflict",
+        "conflict_type": "",
+        "confidence": 0.87,
+        "blocking_reason_if_no_conflict": "The existing condition relates to permission to carry certain items for police/internal duties, which does not overlap with the proposal regulating appearance rules such as beard and mustache grooming.",
+        "matched_scope": {
+          "persons": [
+            "uniformisani policijski službenici",
+            "ostali zaposleni u građanskom odelu"
+          ],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "territory": "",
+          "time": "",
+          "procedure": ""
+        },
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova"
+            ],
+            "reason": "The proposal removes an existing condition about exceptions needed for official duties, but this condition pertains to carrying items exceptions unrelated to grooming rules."
+          }
+        ],
+        "evidence": [
+          {
+            "proposal_quote": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po propisanim pravilima",
+            "existing_quote": "Na javnom mestu, uniformisani policijski službenik ne može da nosi naočare za sunce upadljivih boja i oblika, uređaje sa slušalicama za reprodukciju zvuka i slike, osim uređaja za razgovor mobilnim telefonom slobodnih ruku, kao i razne kese, džakove, veće pakete i druge predmete, osim kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova.",
+            "reason": "The existing condition concerns exceptions for carrying certain items necessary for police duties, whereas the proposal pertains to appearance and grooming standards, thus they regulate different domains and do not conflict."
+          }
+        ],
+        "explanation": "The proposal removes a condition related to exceptions for carrying certain objects needed for official police duties present in the existing norm. However, since the proposal addresses grooming and uniform appearance standards rather than permissions about items carried during duty, the two norms regulate different subjects. There is no direct contradiction in the regulated matters, only a removal of a condition unrelated to the new proposal's scope. Therefore, we conclude no conflict."
+      },
+      "error": ""
+    },
+    {
+      "task": {
+        "case_id": "SYNCASE_000039",
+        "split": "dev",
+        "mutation": "sanction_changed",
+        "expected_case_conflict": true,
+        "expected_candidate_conflict": false,
+        "gold_existing_assertion_id": "2_000366_3_003",
+        "rank": 2,
+        "assertion_uid": "phase8:00067857:9_000495_204_001",
+        "assertion_id": "9_000495_204_001",
+        "doc_id": "9_000495",
+        "retrieval_score": 53.678198,
+        "text_score": 49.928198,
+        "metadata_score": 3.75,
+        "is_gold": false,
+        "auto_accepted": false,
+        "decision_reason": "rank_gt_1",
+        "rule_result": {
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "preliminary_verdict": "possible_conflict",
+          "confidence": 0.92,
+          "conflict_type": "deadline_conflict",
+          "slot_diffs": [
+            {
+              "slot": "deadline_days",
+              "proposal": 30,
+              "existing": 1095,
+              "reason": "Different deadlines for the same obligation/procedure."
+            }
+          ],
+          "reason": "Deadline differs for the same case.",
+          "applicability": {
+            "same_case": true,
+            "score": 0.5714,
+            "matched_dimensions": [
+              "territory",
+              "validity"
+            ],
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_area",
+              "legal_role",
+              "procedure"
+            ]
+          }
+        },
+        "proposal_assertion": {
+          "id": "SYN_sanction_changed_000039",
+          "doc_id": "SYN_PROPOSAL_sanction_changed",
+          "source_text": "Za povredu norme izriče se Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu.",
+          "subject": {
+            "text": "putna isprava",
+            "normalized": "putna isprava",
+            "entity_type": "OTHER",
+            "legal_role": "isprava"
+          },
+          "action": {
+            "verb": "sme da koristi",
+            "lemma": "smeti koristiti",
+            "modality": "mandatory",
+            "negation": false,
+            "action_type": "sanction"
+          },
+          "object": {
+            "text": "samo lice na čije ime je izdata",
+            "normalized": "samo lice na čije ime je izdata"
+          },
+          "conditions": [],
+          "exceptions": [],
+          "scope": {
+            "persons": [
+              "imaoci putnih isprava"
+            ],
+            "institutions": [],
+            "institution_ids": [],
+            "territory": "Republika Srbija",
+            "territory_id": "TERR_RS",
+            "time": "",
+            "procedure": "",
+            "procedure_id": ""
+          },
+          "norm_polarity": "sanction",
+          "hierarchy_level": "law",
+          "temporal": {
+            "deadline_text": "",
+            "deadline_days": null,
+            "effective_date": ""
+          },
+          "sanction": {
+            "exists": true,
+            "text": "Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu",
+            "amount": "dvostruko veći iznos od postojećeg",
+            "type": "fine",
+            "canonical_type": "fine",
+            "canonical_type_id": "SANC_FINE"
+          },
+          "validity": {
+            "valid_from": "",
+            "valid_to": null,
+            "inherits_from_document": true,
+            "temporal_scope_text": ""
+          }
+        },
+        "existing_assertion": {
+          "id": "9_000495_204_001",
+          "doc_id": "9_000495",
+          "source_text": "Ko sudu u stečajnom postupku koji se vodi po odredbama ovog zakona prijavi lažno potraživanje podnošenjem lažnih dokumenata ili na drugi način, kazniće se zatvorom od jedne do tri godine i novčanom kaznom od 500.000 dinara do 10.000.000 dinara.",
+          "subject": {
+            "text": "lice koje prijavi lažno potraživanje sudu",
+            "normalized": "lice koje prijavi lažno potraživanje sudu",
+            "legal_role": "",
+            "legal_role_id": ""
+          },
+          "action": {
+            "action_type": "sanction",
+            "modality": "mandatory"
+          },
+          "object": {
+            "text": "zatvorom od jedne do tri godine i novčanom kaznom od 500000 dinara do 10000000 dinara",
+            "normalized": "zatvor od 1 do 3 godine i novčana kazna od 500000 do 10000000 dinara"
+          },
+          "conditions": [
+            "lažno potraživanje podneto podnošenjem lažnih dokumenata ili na drugi način"
+          ],
+          "exceptions": [],
+          "scope": {
+            "persons": [],
+            "institutions": [
+              "stečajni sudovi"
+            ],
+            "institution_ids": [],
+            "territory": "Republika Srbija",
+            "territory_id": "TERR_RS",
+            "time": "",
+            "procedure": "stečajni postupak",
+            "procedure_id": "PROC_STECAJNI_POSTUPAK"
+          },
+          "norm_polarity": "sanction",
+          "hierarchy_level": "law",
+          "temporal": {},
+          "sanction": {},
+          "validity": {
+            "valid_from": "",
+            "valid_to": null
+          }
+        }
+      },
+      "verifier_result": {
+        "verdict": "no_conflict",
+        "conflict_type": "",
+        "confidence": 0.92,
+        "blocking_reason_if_no_conflict": "Different procedures and scopes apply: proposal relates to unauthorized use of travel documents; existing norm relates to false claims in bankruptcy court procedure.",
+        "matched_scope": {
+          "persons": [],
+          "institutions": [],
+          "territory": "Republika Srbija",
+          "time": "",
+          "procedure": ""
+        },
+        "slot_diffs": [
+          {
+            "slot": "deadline_days",
+            "proposal": 30,
+            "existing": 1095,
+            "reason": "Different deadlines for the same obligation/procedure."
+          }
+        ],
+        "evidence": [
+          {
+            "proposal_quote": "Za povredu norme izriče se Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu.",
+            "existing_quote": "Ko sudu u stečajnom postupku koji se vodi po odredbama ovog zakona prijavi lažno potraživanje podnošenjem lažnih dokumenata ili na drugi način, kazniće se zatvorom od jedne do tri godine i novčanom kaznom od 500.000 dinara do 10.000.000 dinara.",
+            "reason": "Norms apply to different legal situations and procedures, thus no direct conflict exists despite differing deadlines."
+          }
+        ],
+        "explanation": "Although there is a difference in the deadline days, the proposal and existing norms regulate different procedures and legal situations. The proposal sanctions the misuse of travel documents, whereas the existing norm addresses false claims in bankruptcy court proceedings. Because of these substantial differences in procedure and scope, the difference in deadlines does not constitute a conflict."
+      },
+      "error": ""
+    }
+  ]
+}

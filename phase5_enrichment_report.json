@@ -1,0 +1,26 @@
+{
+  "input_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3",
+  "output_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5",
+  "stats": {
+    "files_seen": 7053,
+    "unmapped_role": 39840,
+    "flag:unmapped_role": 39848,
+    "assertions_enriched": 74314,
+    "unmapped_legal_area": 19326,
+    "unmapped_institution": 27424,
+    "flag:generic_institution_unresolved": 641,
+    "flag:unmapped_institution": 13651,
+    "unmapped_territory": 8064,
+    "flag:unmapped_territory": 8064,
+    "unmapped_person": 42569,
+    "flag:unmapped_person": 25282,
+    "files_written": 7053,
+    "unmapped_procedure": 12739,
+    "flag:unmapped_procedure": 12739,
+    "flag:unmapped_legal_area": 1776,
+    "flag:generic_ministry_resolved_by_context": 459,
+    "flag:generic_institution_resolved_by_local_alias": 1142,
+    "flag:conditions_filled_from_conditional": 34,
+    "flag:confidence_non_numeric": 4
+  }
+}

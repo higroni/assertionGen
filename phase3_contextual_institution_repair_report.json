@@ -1,0 +1,13 @@
+{
+  "root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3",
+  "dry_run": false,
+  "stats": {
+    "files_seen": 7053,
+    "files_without_aliases": 3363,
+    "files_with_aliases": 3690,
+    "aliases_found": 7495,
+    "aliases_resolved": 1148,
+    "assertions_changed": 1142,
+    "files_changed": 296
+  }
+}

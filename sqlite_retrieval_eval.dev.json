@@ -1,0 +1,134 @@
+{
+  "total": 360,
+  "metrics": {
+    "recall@1": 89.72,
+    "recall@5": 95.83,
+    "recall@10": 97.78,
+    "recall@25": 99.17,
+    "recall@50": 99.17,
+    "mrr": 0.9222
+  },
+  "by_mutation": {
+    "competence_transfer": {
+      "total": 20,
+      "recall@1": 85.0,
+      "recall@5": 95.0,
+      "recall@10": 95.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "condition_narrowed": {
+      "total": 30,
+      "recall@1": 86.67,
+      "recall@5": 96.67,
+      "recall@10": 96.67,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "condition_removed": {
+      "total": 20,
+      "recall@1": 95.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "deadline_conflict": {
+      "total": 20,
+      "recall@1": 75.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "definition_changed": {
+      "total": 20,
+      "recall@1": 90.0,
+      "recall@5": 95.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "different_institution": {
+      "total": 30,
+      "recall@1": 80.0,
+      "recall@5": 83.33,
+      "recall@10": 90.0,
+      "recall@25": 96.67,
+      "recall@50": 96.67
+    },
+    "different_procedure": {
+      "total": 30,
+      "recall@1": 93.33,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "different_territory": {
+      "total": 30,
+      "recall@1": 93.33,
+      "recall@5": 93.33,
+      "recall@10": 96.67,
+      "recall@25": 96.67,
+      "recall@50": 96.67
+    },
+    "exception_added": {
+      "total": 30,
+      "recall@1": 93.33,
+      "recall@5": 93.33,
+      "recall@10": 96.67,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "exception_removed": {
+      "total": 20,
+      "recall@1": 90.0,
+      "recall@5": 95.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "expired_existing": {
+      "total": 30,
+      "recall@1": 90.0,
+      "recall@5": 96.67,
+      "recall@10": 96.67,
+      "recall@25": 96.67,
+      "recall@50": 96.67
+    },
+    "obligation_to_prohibition": {
+      "total": 20,
+      "recall@1": 90.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "permission_to_prohibition": {
+      "total": 20,
+      "recall@1": 85.0,
+      "recall@5": 95.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "prohibition_to_permission": {
+      "total": 20,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "sanction_changed": {
+      "total": 20,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    }
+  },
+  "failures_sample": []
+}

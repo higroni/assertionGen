@@ -1,0 +1,1040 @@
+{
+  "generated_at": "2026-06-28T09:13:17",
+  "canonical_language": "english_codes",
+  "ui_language": "sr-Latn",
+  "note": "Review these candidates manually before using them as a normalization dictionary.",
+  "fields": {
+    "action.action_type": [
+      {
+        "canonical_suggestion": "obligation",
+        "total_count": 648,
+        "variants": [
+          {
+            "value": "obaveza",
+            "count": 648
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "definition",
+        "total_count": 440,
+        "variants": [
+          {
+            "value": "definicija",
+            "count": 440
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "permission",
+        "total_count": 170,
+        "variants": [
+          {
+            "value": "dovoljeno",
+            "count": 170
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "prohibition",
+        "total_count": 54,
+        "variants": [
+          {
+            "value": "zabrana",
+            "count": 54
+          }
+        ]
+      }
+    ],
+    "action.modality": [
+      {
+        "canonical_suggestion": "nije_definisano",
+        "total_count": 1212,
+        "variants": [
+          {
+            "value": "nije_definisano",
+            "count": 1212
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "permission",
+        "total_count": 34,
+        "variants": [
+          {
+            "value": "dovoljeno",
+            "count": 34
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "zabranjeno",
+        "total_count": 30,
+        "variants": [
+          {
+            "value": "zabranjeno",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "obavezno",
+        "total_count": 17,
+        "variants": [
+          {
+            "value": "obavezno",
+            "count": 17
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "obligation",
+        "total_count": 13,
+        "variants": [
+          {
+            "value": "obaveza",
+            "count": 13
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "dopusteno",
+        "total_count": 7,
+        "variants": [
+          {
+            "value": "dopusteno",
+            "count": 4
+          },
+          {
+            "value": "dopušteno",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "hierarchy_level": [
+      {
+        "canonical_suggestion": "law",
+        "total_count": 1077,
+        "variants": [
+          {
+            "value": "law",
+            "count": 1077
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "decision",
+        "total_count": 94,
+        "variants": [
+          {
+            "value": "decision",
+            "count": 94
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "constitution",
+        "total_count": 92,
+        "variants": [
+          {
+            "value": "constitution",
+            "count": 92
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "rulebook",
+        "total_count": 50,
+        "variants": [
+          {
+            "value": "rulebook",
+            "count": 50
+          }
+        ]
+      }
+    ],
+    "legal_areas": [
+      {
+        "canonical_suggestion": "drzavna_uprava",
+        "total_count": 687,
+        "variants": [
+          {
+            "value": "državna uprava",
+            "count": 687
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "uprava",
+        "total_count": 39,
+        "variants": [
+          {
+            "value": "uprava",
+            "count": 39
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ustavno_pravo",
+        "total_count": 39,
+        "variants": [
+          {
+            "value": "ustavno pravo",
+            "count": 39
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "javno_preduzece",
+        "total_count": 37,
+        "variants": [
+          {
+            "value": "javno preduzeće",
+            "count": 37
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "javna_uprava",
+        "total_count": 34,
+        "variants": [
+          {
+            "value": "javna uprava",
+            "count": 34
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "radni_odnosi",
+        "total_count": 26,
+        "variants": [
+          {
+            "value": "radni odnosi",
+            "count": 26
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "lokalna_samouprava",
+        "total_count": 22,
+        "variants": [
+          {
+            "value": "lokalna samouprava",
+            "count": 22
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "finansije",
+        "total_count": 21,
+        "variants": [
+          {
+            "value": "finansije",
+            "count": 21
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "medjunarodni_odnosi",
+        "total_count": 20,
+        "variants": [
+          {
+            "value": "međunarodni odnosi",
+            "count": 20
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "organizacija_rada",
+        "total_count": 18,
+        "variants": [
+          {
+            "value": "organizacija rada",
+            "count": 18
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "drzavno_uredjenje",
+        "total_count": 17,
+        "variants": [
+          {
+            "value": "državno uređenje",
+            "count": 17
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "zdravstvena_politika",
+        "total_count": 16,
+        "variants": [
+          {
+            "value": "zdravstvena politika",
+            "count": 16
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "kancelarijsko_poslovanje",
+        "total_count": 15,
+        "variants": [
+          {
+            "value": "kancelarijsko poslovanje",
+            "count": 15
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "bezbednost",
+        "total_count": 14,
+        "variants": [
+          {
+            "value": "bezbednost",
+            "count": 14
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "evropske_integracije",
+        "total_count": 14,
+        "variants": [
+          {
+            "value": "evropske integracije",
+            "count": 14
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "zdravstvo",
+        "total_count": 14,
+        "variants": [
+          {
+            "value": "zdravstvo",
+            "count": 14
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "upravno_organizovanje",
+        "total_count": 13,
+        "variants": [
+          {
+            "value": "upravno organizovanje",
+            "count": 13
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "antikorupcija",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "antikorupcija",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "pravo_civilnog_drustva",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "pravo civilnog društva",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "pristupanje_eu",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "pristupanje EU",
+            "count": 12
+          }
+        ]
+      }
+    ],
+    "norm_polarity": [
+      {
+        "canonical_suggestion": "obligation",
+        "total_count": 648,
+        "variants": [
+          {
+            "value": "obligation",
+            "count": 648
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "definition",
+        "total_count": 428,
+        "variants": [
+          {
+            "value": "definition",
+            "count": 428
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "permission",
+        "total_count": 170,
+        "variants": [
+          {
+            "value": "permission",
+            "count": 170
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "prohibition",
+        "total_count": 57,
+        "variants": [
+          {
+            "value": "prohibition",
+            "count": 57
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "sanction",
+        "total_count": 10,
+        "variants": [
+          {
+            "value": "sanction",
+            "count": 10
+          }
+        ]
+      }
+    ],
+    "sanction.type": [
+      {
+        "canonical_suggestion": "zatvor",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "zatvor",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "sanction",
+        "total_count": 4,
+        "variants": [
+          {
+            "value": "sankcija",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "scope.institutions": [
+      {
+        "canonical_suggestion": "ministarstvo_unutrasnjih_poslova",
+        "total_count": 25,
+        "variants": [
+          {
+            "value": "Ministarstvo unutrašnjih poslova",
+            "count": 25
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_gradjevinarstva",
+        "total_count": 21,
+        "variants": [
+          {
+            "value": "Ministarstvo građevinarstva",
+            "count": 21
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_finansija",
+        "total_count": 19,
+        "variants": [
+          {
+            "value": "Ministarstvo finansija",
+            "count": 19
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "opstina",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "opština",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "vlada",
+        "total_count": 9,
+        "variants": [
+          {
+            "value": "Vlada",
+            "count": 7
+          },
+          {
+            "value": "vlada",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_pravde",
+        "total_count": 7,
+        "variants": [
+          {
+            "value": "Ministarstvo pravde",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_drzavne_uprave_i_lokalne_samouprave",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "Ministarstvo državne uprave i lokalne samouprave",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_poljoprivrede",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "Ministarstvo poljoprivrede",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_spoljnih_poslova",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "Ministarstvo spoljnih poslova",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_za_rad",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "Ministarstvo za rad",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_zdravlja",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "Ministarstvo zdravlja",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "agencija",
+        "total_count": 5,
+        "variants": [
+          {
+            "value": "agencija",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_za_evropske_integracije",
+        "total_count": 5,
+        "variants": [
+          {
+            "value": "Ministarstvo za evropske integracije",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "organ",
+        "total_count": 5,
+        "variants": [
+          {
+            "value": "organ",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo",
+        "total_count": 4,
+        "variants": [
+          {
+            "value": "Ministarstvo",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_trgovine",
+        "total_count": 4,
+        "variants": [
+          {
+            "value": "Ministarstvo trgovine",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "komisija_koju_obrazuje_zastitnik_gradjana",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "komisija koju obrazuje Zaštitnik građana",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_kulture_i_informisanja",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "Ministarstvo kulture i informisanja",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_prosvete",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "Ministarstvo prosvete",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ministarstvo_za_ljudska_i_manjinska_prava_i_drustveni_dijalog",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "Ministarstvo za ljudska i manjinska prava i društveni dijalog",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "scope.persons": [
+      {
+        "canonical_suggestion": "lice",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "lice",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "lice_koje_predaje_duznost",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "lice koje predaje dužnost",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "scope.procedure": [
+      {
+        "canonical_suggestion": "postupku_i_nacin_njihove_provere",
+        "total_count": 2,
+        "variants": [
+          {
+            "value": "postupku i način njihove provere",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "postupku_izrade_pregovarackih_pozicija_ucestvuju",
+        "total_count": 2,
+        "variants": [
+          {
+            "value": "postupku izrade pregovaračkih pozicija učestvuju:",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "scope.territory": [
+      {
+        "canonical_suggestion": "u_republici_srbiji",
+        "total_count": 14,
+        "variants": [
+          {
+            "value": "u Republici Srbiji",
+            "count": 14
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "na_teritoriji_republike_srbije",
+        "total_count": 5,
+        "variants": [
+          {
+            "value": "na teritoriji Republike Srbije",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "u_republici_srbiji_u_daljem_tekstu_koordinaciono_telo",
+        "total_count": 5,
+        "variants": [
+          {
+            "value": "u Republici Srbiji (u daljem tekstu: Koordinaciono telo)",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "grada_beograda",
+        "total_count": 4,
+        "variants": [
+          {
+            "value": "grada Beograda",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "na_podrucju_upravnog_okruga_a_obrazovane_su_za_podrucje_sire_ili_uze_od_podrucja_upravnog_okruga",
+        "total_count": 4,
+        "variants": [
+          {
+            "value": "na području upravnog okruga a obrazovane su za područje šire ili uže od područja upravnog okruga",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "autonomne_pokrajine",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "autonomne pokrajine",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "u_republici_srbiji_sluzbeni_glasnik_rs",
+        "total_count": 3,
+        "variants": [
+          {
+            "value": "u Republici Srbiji („Službeni glasnik RS”",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "autonomne_pokrajine_ili_jedinice_lokalne_samouprave",
+        "total_count": 2,
+        "variants": [
+          {
+            "value": "autonomne pokrajine ili jedinice lokalne samouprave",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "u_republici_srbiji_za_period_20222027",
+        "total_count": 2,
+        "variants": [
+          {
+            "value": "u Republici Srbiji za period 2022–2027",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "u_republici_srbiji_za_period_20232027",
+        "total_count": 2,
+        "variants": [
+          {
+            "value": "u Republici Srbiji za period 2023–2027",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "subject.entity_type": [
+      {
+        "canonical_suggestion": "org",
+        "total_count": 637,
+        "variants": [
+          {
+            "value": "ORG",
+            "count": 637
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "other",
+        "total_count": 352,
+        "variants": [
+          {
+            "value": "OTHER",
+            "count": 352
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "per",
+        "total_count": 293,
+        "variants": [
+          {
+            "value": "PER",
+            "count": 293
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "doc",
+        "total_count": 23,
+        "variants": [
+          {
+            "value": "DOC",
+            "count": 23
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "act",
+        "total_count": 6,
+        "variants": [
+          {
+            "value": "ACT",
+            "count": 6
+          }
+        ]
+      }
+    ],
+    "subject.legal_role": [
+      {
+        "canonical_suggestion": "adresat_obaveze",
+        "total_count": 62,
+        "variants": [
+          {
+            "value": "adresat obaveze",
+            "count": 62
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "subjekt",
+        "total_count": 45,
+        "variants": [
+          {
+            "value": "subjekt",
+            "count": 45
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "organizacija",
+        "total_count": 30,
+        "variants": [
+          {
+            "value": "organizacija",
+            "count": 30
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "obavljac_poslova",
+        "total_count": 26,
+        "variants": [
+          {
+            "value": "obavljač poslova",
+            "count": 26
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "pravni_akt",
+        "total_count": 26,
+        "variants": [
+          {
+            "value": "pravni akt",
+            "count": 26
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "adresat_obaveza",
+        "total_count": 23,
+        "variants": [
+          {
+            "value": "adresat obaveza",
+            "count": 23
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "clan_radnog_tima",
+        "total_count": 23,
+        "variants": [
+          {
+            "value": "član radnog tima",
+            "count": 23
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "adresat",
+        "total_count": 18,
+        "variants": [
+          {
+            "value": "adresat",
+            "count": 18
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "organ",
+        "total_count": 18,
+        "variants": [
+          {
+            "value": "organ",
+            "count": 18
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "objekat_obrazovanja",
+        "total_count": 17,
+        "variants": [
+          {
+            "value": "objekat obrazovanja",
+            "count": 17
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "osnivac",
+        "total_count": 14,
+        "variants": [
+          {
+            "value": "osnivač",
+            "count": 14
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "akt",
+        "total_count": 13,
+        "variants": [
+          {
+            "value": "akt",
+            "count": 13
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "clan",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "član",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "imenovani",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "imenovani",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "rukovodilac",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "rukovodilac",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "ustanovljeno_telo",
+        "total_count": 12,
+        "variants": [
+          {
+            "value": "ustanovljeno telo",
+            "count": 12
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "donosioc_resenja",
+        "total_count": 11,
+        "variants": [
+          {
+            "value": "donosioc rešenja",
+            "count": 11
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "nosilac_funkcije",
+        "total_count": 11,
+        "variants": [
+          {
+            "value": "nosilac funkcije",
+            "count": 11
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "obaveznik",
+        "total_count": 11,
+        "variants": [
+          {
+            "value": "obaveznik",
+            "count": 11
+          }
+        ]
+      },
+      {
+        "canonical_suggestion": "obavljaci_poslova",
+        "total_count": 11,
+        "variants": [
+          {
+            "value": "obavljači poslova",
+            "count": 11
+          }
+        ]
+      }
+    ]
+  }
+}

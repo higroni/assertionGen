@@ -1,0 +1,10 @@
+{
+  "input_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen",
+  "output_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3",
+  "stats": {
+    "files_seen": 5,
+    "flag:generic_institution_unresolved": 2,
+    "files_written": 5,
+    "assertions_written": 42
+  }
+}

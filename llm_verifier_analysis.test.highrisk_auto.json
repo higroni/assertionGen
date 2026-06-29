@@ -1,0 +1,410 @@
+{
+  "raw_counts": {
+    "total": 39,
+    "tp": 4,
+    "fp": 0,
+    "tn": 4,
+    "fn": 31,
+    "uncertain": 4
+  },
+  "raw_metrics": {
+    "precision": 100.0,
+    "recall": 11.43,
+    "specificity": 100.0,
+    "uncertain_rate": 10.26
+  },
+  "final_gate": {
+    "min_applicability_score": 0.7,
+    "requires_verifier_conflict": true,
+    "rejects_blocking_applicability_differences": true
+  },
+  "final_counts": {
+    "total": 39,
+    "tp": 4,
+    "fp": 0,
+    "tn": 4,
+    "fn": 31
+  },
+  "final_metrics": {
+    "precision": 100.0,
+    "recall": 11.43,
+    "specificity": 100.0
+  },
+  "by_mutation": {
+    "deadline_conflict": {
+      "total": 20,
+      "expected_conflict": 18,
+      "raw_conflict": 3,
+      "final_conflict": 3,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "definition_changed": {
+      "total": 17,
+      "expected_conflict": 17,
+      "raw_conflict": 1,
+      "final_conflict": 1,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "different_institution": {
+      "total": 1,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    },
+    "expired_existing": {
+      "total": 1,
+      "expected_conflict": 0,
+      "raw_conflict": 0,
+      "final_conflict": 0,
+      "raw_fp": 0,
+      "final_fp": 0
+    }
+  },
+  "failures_sample": [
+    {
+      "case_id": "SYNCASE_000128",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Both assertions define the components of 'prvo, periodično i vanredno overavanje detektora'. The existing definition lists two components, while the proposal adds an additional element. Since the proposal supplements rather than contradicts the existing norm, and given that there is uncertainty regarding institutions, procedure, and territory, this does not constitute a direct conflict but an extension of the existing definition."
+    },
+    {
+      "case_id": "SYNCASE_000203",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal's definition extends the existing definition by adding a new element ('dodatni suprotan element'). Since the matched scope in terms of persons and institutions aligns and no clear procedural, territorial, or temporal differences are identified, this addition suggests an extension rather than a direct conflict. Therefore, despite the rule engine's indication of possible conflict due to definition content change, the difference does not constitute a blocking conflict under the given legal criteria."
+    },
+    {
+      "case_id": "SYNCASE_000308",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal differs from the existing norm by including an additional element in the definition of 'Centar za obuku'. Since the difference is in definition wording and there is no explicit contradictory obligation or prohibition, and considering uncertainties regarding legal role, procedure, and territory, this does not constitute a direct conflict but a definitional change or extension. Therefore, the verdict is no_conflict with moderate confidence."
+    },
+    {
+      "case_id": "SYNCASE_000454",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Despite a clear difference in deadlines (23 days vs 8 days) for submitting 'žalba na rešenje', the lack of specification or matching for relevant scope dimensions such as institutions, procedure, and territory prevents a conclusive determination of conflict. The difference might reflect different contexts or procedures, hence the verdict is uncertain."
+    },
+    {
+      "case_id": "SYNCASE_000458",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.625,
+      "explanation": "The minor differences in wording and the added phrase in the proposal do not constitute a direct contradiction but a variation in defining the same concept under the same conditions and exceptions. Uncertain dimensions such as procedure, institutions, and territory do not clarify any conflict but do not indicate one either. Therefore, this is not a conflict but a definitional change without incompatible substance."
+    },
+    {
+      "case_id": "SYNCASE_000499",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Both norms address the same procedural action by the same subject within roughly the same temporal frame, but the exact deadline days differ (75 vs 90). Given the uncertainty in institutions, legal roles, and territory, and considering that three months can vary between 75 and 90 days in interpretive practice, this does not constitute a strict conflict. Therefore, no conflict is identified with moderate confidence."
+    },
+    {
+      "case_id": "SYNCASE_000529",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.7857,
+      "explanation": "Although the deadlines differ (45 vs 30 days) for the same obligation and institution involved, the lack of clear and matching procedure and territory scope makes it uncertain whether this difference constitutes a real legal conflict or merely procedural/territorial variation."
+    },
+    {
+      "case_id": "SYNCASE_000619",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "Although the proposal sets a deadline of 350 days and the existing norm 365 days, both refer to the annual control procedure. The difference in deadlines likely reflects variations in wording or interpretation of control timing rather than conflicting legal requirements. Other matched dimensions align well, and the territory and legal role dimensions are uncertain but do not indicate a blocking conflict. Thus, this difference does not amount to a legal conflict."
+    },
+    {
+      "case_id": "SYNCASE_000668",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposal expands the definition by adding 'dodatni suprotan element,' which represents a difference from the existing definition. However, no direct contradiction is established as key context dimensions such as institutions, legal roles, procedure, and territory are uncertain or unspecified in both texts. Without clarity on these factors, this difference can be interpreted as a refinement or clarification rather than a conflict. Therefore, the verdict is no_conflict with medium-high confidence."
+    },
+    {
+      "case_id": "SYNCASE_000754",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "The difference in deadlines (715 vs 730 days) for the 'Upravljač' to deliver the software solution does not constitute a direct conflict because the existing assertion ties the deadline to an event (effective date) not defined in the proposal. The territorial scope is the same and no contradictory provisions about procedure or institutions are identified. Uncertainties in institution and procedure metadata support a cautious determination of 'no_conflict'."
+    },
+    {
+      "case_id": "SYNCASE_000799",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although the proposal and existing assertions specify different deadlines (35 vs. 20 days) for seemingly the same obligation related to the same territory, the uncertainty regarding the institutions involved, legal roles, and procedural context means it cannot be conclusively stated that these represent a true normative conflict. Differences in deadlines alone do not establish conflict without clear matching parameters."
+    },
+    {
+      "case_id": "SYNCASE_000829",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The deadline periods are described identically as '18 months from the entry into force' which is the same time frame. The numeric difference in days (525 vs 540) likely results from different day count conventions rather than substantive legal contradiction. Uncertainty about institutions, procedures, and other scope dimensions means the norms likely apply in overlapping but not necessarily identical contexts, preventing a definitive conflict conclusion."
+    },
+    {
+      "case_id": "SYNCASE_000893",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposal's definition extends the existing definition by including an additional element without contradicting the previous definition. Since there are no conflicting conditions, exceptions, or differences in applicable institutions, territories, procedures, or times, this change does not constitute a legal conflict but an expansion in definition scope."
+    },
+    {
+      "case_id": "SYNCASE_000964",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8714,
+      "explanation": "The proposal suggests a permitted deadline shorter than the existing maximum deadline. Both relate to the same institution, procedure, conditions, and territory. Since the proposal imposes a stricter time limit (185 days) within the existing allowed time frame (200 days), there is no conflict. The legal role dimension is uncertain but does not block the no_conflict verdict."
+    },
+    {
+      "case_id": "SYNCASE_001009",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "Though the deadlines differ, the uncertainty about the legal role and territory dimensions suggests these norms might apply under different conditions or scopes. Therefore, no definitive conflict can be established with the current information."
+    },
+    {
+      "case_id": "SYNCASE_001013",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal extends the definition by adding an extra element to the existing definition. While this could potentially cause a conflict, the lack of clear information about institutions, procedure, and territory, and no explicit exclusion or overlapping conditions, leads to uncertainty. Given this and the fact that differing definition content alone does not guarantee a conflict without domain scope alignment, the safer conclusion is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_001043",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Although the proposal introduces an additional element ('dodatni suprotan element') not present in the existing assertion, the core definitions largely overlap and there is no explicit contradiction. Key contextual elements such as institutions, procedures, territory, and legal roles are unspecified or unclear, preventing a definitive conflict finding. Therefore, the difference is considered a definitional modification rather than a conflict."
+    },
+    {
+      "case_id": "SYNCASE_001084",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.8,
+      "explanation": "Although initial analysis suggests a deadline conflict, the existing deadline is relative to the regulation's effective date, whereas the proposed deadline is an absolute timeframe. Since the exact temporal conditions and procedures are uncertain and the legal roles are not fully clarified, this difference does not constitute a direct legal conflict but a contextual variation. Therefore, the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_001148",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Iako postoji razlika u definiciji numizmatičkog novca, gde predlog dodaje 'dodatni suprotan element', to nije direktna kontradikcija već proširenje definicije. Nisu dostupni podaci o razlikama u institucijama, procedurama ili teritoriji koji bi ukazivali na konflikt. Zbog nejasnoće ovih dimenzija i karaktera razlike, ne može se proizvesti pravi pravni konflikt."
+    },
+    {
+      "case_id": "SYNCASE_001189",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Although the candidate rule engine flagged a possible deadline conflict due to different numeric deadlines (165 days vs 180 days), both the proposal and the existing norm explicitly reference 'rok od šest meseci od dana stupanja na snagu ovog zakona' (six months from the law's effective date) as the deadline period. The smaller day count in the proposal is essentially an approximation within the accepted six-month framework. There are no differing conditions, institutions, procedures, or territorial scopes that would establish a true legal conflict. Therefore, this difference is a variation in expression rather than a contradictory legal requirement."
+    },
+    {
+      "case_id": "SYNCASE_001358",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.9,
+      "explanation": "The definitions refer to the same legal concept in the same territory and procedure. However, the proposal expands the existing definition by adding an extra element, which does not directly contradict the current norm. Lack of clear institutional data and explicit contradiction leads to a conservative no conflict conclusion."
+    },
+    {
+      "case_id": "SYNCASE_001414",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although deadlines differ, they apply to different actions within the procedure: the proposed 23-day deadline refers to execution of the payment, while the existing 8-day deadline refers to the submission of the request for reimbursement. Since these are different procedural acts rather than contradicting deadlines for the same act, no conflict arises."
+    },
+    {
+      "case_id": "SYNCASE_001448",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although there is a difference in the definition of 'statistička obrada podataka' regarding one additional element in the proposal, this does not constitute a direct contradiction but rather an extension of the existing definition. The institutions and scope match, and there is no evidence of differing conditions, exceptions, or territorial and procedural conflict. Additionally, some dimensions such as procedure, territory, and legal role are uncertain, making it prudent to avoid declaring a conflict. Therefore, the verdict is no_conflict."
+    },
+    {
+      "case_id": "SYNCASE_001508",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "Although there is a difference in the proposed definition and existing norm—specifically the addition of 'dodatni suprotan element'—this addition does not clearly contradict or negate the existing definition. Moreover, key qualifying factors such as institutions, procedure, territory, and legal role are uncertain or missing, which weakens the basis for determining a direct conflict. Hence, the difference is better interpreted as a definitional expansion or modification without clear contradiction, leading to a no_conflict verdict with high confidence."
+    },
+    {
+      "case_id": "SYNCASE_001583",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.6,
+      "explanation": "The proposal modifies the existing definition by adding a 'dodatni suprotan element' to the amounts specified, which does not constitute a direct contradiction to the existing definition but an additional term. Since key dimensions like institutions, procedures, legal roles, and territory are uncertain and no clear blocking difference is identified, this should not be classified as a conflict but rather as a definitional clarification or extension."
+    },
+    {
+      "case_id": "SYNCASE_001628",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although the proposal adds 'dodatni suprotan element' to the definition of the founder, the existing norm defines only 'Republika Srbija' as the founder without excluding additional elements. Due to uncertainty about institutions, procedure, and territory, and lack of explicit exclusion or contradiction, this difference does not constitute a direct conflict but rather a potential modification or specification. Therefore, no conflict is identified with the information available."
+    },
+    {
+      "case_id": "SYNCASE_001654",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Though there is a difference in the number of days for the deadline, the uncertainty regarding legal_role, procedure, and territory as well as the lack of explicit deadline days in the existing norm leads to inconclusive evidence of direct conflict. The temporal references and procedural contexts might differ, so this is not a clear legal contradiction but a definitional or interpretive difference. According to the rules, differences stemming from uncertain or different procedural or temporal contexts are treated as no conflict."
+    },
+    {
+      "case_id": "SYNCASE_001718",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposed change adds extra wording ('dodatni suprotan element') to the definition of measures but does not negate or contradict any existing elements. Both texts refer to the same scopes, territory (Republika Srbija), and legal area with no differing conditions or exceptions. Due to lack of procedural, institutional, temporal, or territorial differences, and since the added element extends rather than contradicts, there is no true conflict."
+    },
+    {
+      "case_id": "SYNCASE_001744",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The apparent difference in deadlines (75 vs 90 days) reflects different phrasing or approximate calculation of the same three month period rather than two conflicting deadlines. There is no indication of different procedures, exceptions, territories, or institutions involved. Therefore, this is not a true conflict but a no_conflict outcome with high confidence."
+    },
+    {
+      "case_id": "SYNCASE_001778",
+      "mutation": "definition_changed",
+      "rank": 1,
+      "rule_id": "DEFINITION_CHANGED_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "no_conflict",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "The proposal modifies the definition by adding the phrase 'i dodatni suprotan element' but retains all core elements of the existing definition including territory, area, ownership distribution, and protection degrees. There is no direct contradiction, only an addition. Since the matched scope and key attributes coincide and no blocking differences like differing institutions, procedures, or time frames are found, this difference does not amount to a conflict."
+    },
+    {
+      "case_id": "SYNCASE_001924",
+      "mutation": "deadline_conflict",
+      "rank": 1,
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "expected_candidate_conflict": true,
+      "raw_verdict": "uncertain",
+      "final_conflict": false,
+      "applicability_score": 0.7,
+      "explanation": "Although both assertions concern the same entity (bank) and institution (agency), and a deadline obligation for delivery of a decision, key contextual aspects like legal role, procedure, and territory are either missing or unclear, leading to uncertainty. The difference in deadline (23 vs 8 days) alone does not prove a conflict without clarity on these dimensions. Therefore, a definitive conflict cannot be established."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "canonical_language": "english_codes",
+  "ui_language": "sr-Latn",
+  "fields": {
+    "action.action_type": {
+      "obaveza": "obligation",
+      "definicija": "definition",
+      "dovoljeno": "permission",
+      "zabrana": "prohibition"
+    },
+    "action.modality": {
+      "nije_definisano": "nije_definisano",
+      "obavezno": "obavezno",
+      "zabranjeno": "zabranjeno",
+      "dovoljeno": "permission"
+    },
+    "hierarchy_level": {
+      "law": "law",
+      "constitution": "constitution",
+      "rulebook": "rulebook",
+      "decision": "decision"
+    },
+    "legal_areas": {
+      "državna uprava": "drzavna_uprava",
+      "ustavno pravo": "ustavno_pravo",
+      "lokalna samouprava": "lokalna_samouprava",
+      "kancelarijsko poslovanje": "kancelarijsko_poslovanje",
+      "državno uređenje": "drzavno_uredjenje",
+      "uprava": "uprava",
+      "arhivska delatnost": "arhivska_delatnost",
+      "manjinska prava": "manjinska_prava",
+      "ljudska prava": "ljudska_prava",
+      "elektronska uprava": "elektronska_uprava",
+      "administrativno pravo": "administrativno_pravo",
+      "državni simboli": "drzavni_simboli",
+      "postupak": "postupak",
+      "upravno pravo": "upravno_pravo",
+      "zaštita prava građana": "zastita_prava_gradjana",
+      "državna vlast": "drzavna_vlast",
+      "državno uređene": "drzavno_uredjene",
+      "evidencija": "evidencija",
+      "finansijsko pravo": "finansijsko_pravo",
+      "izborno pravo": "izborno_pravo"
+    },
+    "norm_polarity": {
+      "obligation": "obligation",
+      "definition": "definition",
+      "permission": "permission",
+      "prohibition": "prohibition",
+      "sanction": "sanction"
+    },
+    "sanction.type": {
+      "sankcija": "sanction"
+    },
+    "scope.institutions": {
+      "opština": "opstina",
+      "komisija koju obrazuje Zaštitnik građana": "komisija_koju_obrazuje_zastitnik_gradjana",
+      "Vlada": "vlada",
+      "Ministarstvo odbrane": "ministarstvo_odbrane",
+      "Ministarstvo pravde": "ministarstvo_pravde",
+      "Ministarstvo za ljudska i manjinska prava i društveni dijalog": "ministarstvo_za_ljudska_i_manjinska_prava_i_drustveni_dijalog",
+      "Narodna skupština nastavlja da bira sudije i zamenike javnih tužilaca prvi put na te funkcije do konstituisanja novog saziva Visokog saveta sudstva i Visokog saveta tužilaštva": "narodna_skupstina_nastavlja_da_bira_sudije_i_zamenike_javnih_tuzilaca_prvi_put_na_te_funkcije_do_konstituisanja_novog_saziva_visokog_saveta_sudstva_i_visokog_saveta_tuzilastva",
+      "Narodna skupština Republike Srbije na Osmoj posebnoj sednici u Dvanaestom sazivu": "narodna_skupstina_republike_srbije_na_osmoj_posebnoj_sednici_u_dvanaestom_sazivu",
+      "opština i gradova": "opstina_i_gradova",
+      "organ": "organ"
+    },
+    "scope.persons": {
+      "lice": "lice"
+    },
+    "scope.procedure": {},
+    "scope.territory": {
+      "autonomne pokrajine": "autonomne_pokrajine",
+      "u Republici Srbiji": "u_republici_srbiji"
+    },
+    "subject.entity_type": {
+      "OTHER": "other",
+      "ORG": "org",
+      "PER": "per",
+      "DOC": "doc"
+    },
+    "subject.legal_role": {
+      "subjekt": "subjekt",
+      "adresat obaveze": "adresat_obaveze",
+      "adresat": "adresat",
+      "obaveznik": "obaveznik",
+      "pravni akt": "pravni_akt",
+      "pojam": "pojam",
+      "definisani pojam": "definisani_pojam",
+      "dokument": "dokument",
+      "funkcioner": "funkcioner",
+      "adresat zabrane": "adresat_zabrane",
+      "objekat": "objekat",
+      "organizacija": "organizacija",
+      "rukovodilac": "rukovodilac",
+      "funkcioneri": "funkcioneri",
+      "pisar": "pisar",
+      "predmet definicije": "predmet_definicije",
+      "radna mesta": "radna_mesta",
+      "država": "drzava",
+      "državni simbol": "drzavni_simbol",
+      "nadležni organ": "nadlezni_organ"
+    }
+  }
+}

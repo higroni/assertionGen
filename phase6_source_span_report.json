@@ -1,0 +1,43 @@
+{
+  "source_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_txt",
+  "input_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5",
+  "output_root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase6",
+  "stats": {
+    "files_seen": 7053,
+    "assertions": 74314,
+    "matched:whitespace_tolerant": 58865,
+    "source_span_found": 71218,
+    "matched:exact": 7267,
+    "files_written": 7053,
+    "matched:article_fallback": 5086,
+    "source_span_not_found": 3096
+  },
+  "percentages": {
+    "source_span_found": 95.8339,
+    "source_span_not_found": 4.1661
+  },
+  "examples": {
+    "source_span_not_found": [
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Kancelarija za informacione tehnologije i elektronsku upravu uspostavlja i tehnički održava softversko rešenje za obavljanje poslova kancelarijskog poslovanja –",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Administrator organa upisuje i vodi šifarnik kategorija dokumentarnog materijala sa rokovima čuvanja (u daljem tekstu: Šifarnik kategorija), u skladu sa listom ",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Prilikom prijema Pisar u Pisarnici unosi sledeće podatke: vrsta postupka (upravno, vanupravno), naziv i klasifikacionu oznaku postupka, naziv organa, sedište or",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Organ je dužan da obezbedi uređaj za skeniranje, odnosno digitalizaciju, kao i uređaj za štampanje potvrde o prijemu prilikom neposrednog prijema podneska i dru",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Pisar, prilikom prijema, u Pisarnici evidentira digitalizovani podnesak i drugi dokumentarni materijal predat u papirnom obliku i izdaje stranci odštampanu potv",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Ako se prilikom otvaranja pošte utvrdi da je uz podnesak priložen novac ili neka druga vrednost, u Pisarnici se unosi beleška o primljenom novčanom iznosu... Pi",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000553_phase5.json :: Ako se pojedini predmeti ili delovi spisa pojedinog predmeta izgube, ... pokreće se postupak za obnavljanje... Obnavljanje predmeta vrši se na osnovu prepisa il",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000556_phase5.json :: Zadatak Koordinacionog tela je da koordinira rad organa državne uprave i usmerava aktivnosti koje se odnose na pripremu, implementaciju i reviziju Programa za s",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000556_phase5.json :: U Stručnu grupu imenuju se: 1) za koordinatora, Jelena Mićić, vodeći savetnik za konkurentnost, Nacionalna alijansa za lokalni ekonomski razvoj (u daljem tekstu",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000557_phase5.json :: Stručna grupa se sastaje i vanredno u slučaju hitne potrebe za pronalaženjem rešenja u situacijama koje dodatno doprinose pogoršanju položaja Roma i Romkinja il",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560_phase5.json :: 4) usmeravanje poslova na razvoju aplikativnog rešenja po prihvaćenoj funkcionalno-tehničkoj specifikaciji;",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560_phase5.json :: U Koordinaciono telo imenuju se: – za predsednika: Adrijana Mesarović, potpredsednik Vlade i ministar privrede; – za zamenika predsednika: Aleksandra Sofronijev",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000560_phase5.json :: Ova odluka stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ.",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000561_phase5.json :: U Koordinaciono telo imenuju se: – za predsednika: prof. dr Đuro Macut, predsednik Vlade, – za članove: 1) Siniša Mali, prvi potpredsednik Vlade i ministar fina",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000562_phase5.json :: U Koordinaciono telo imenuju se: za predsednika: Nenad Đorđević, šef Kabineta predsednika Vlade, za zamenika predsednika: Maja Bojović, savetnik u Kabinetu pred",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000563_phase5.json :: U Koordinaciono telo imenuju se: za predsednika, Luka Čaušić, v.d pomoćnika ministra – načelnika Sektora za vanredne situacije, Ministarstvo unutrašnjih poslova",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000564_phase5.json :: Tim za podršku pregovorima čine: 1)  šef Misije Republike Srbije pri Evropskoj uniji – ambasador i glavni pregovarač; 1a) ministar za evropske integracije i nac",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000566_phase5.json :: 3. U Koordinaciono telo imenuju se: za rukovodioca: – dr Danilo Stevandić, državni sekretar, Ministarstvo unutrašnjih poslova; za zamenika rukovodioca: – Mirosl",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000569_phase5.json :: Poslove stručne podrške aktivnostima Koordinacionog tela, uključujući i koordinaciju rada radnih grupa i izveštavanje, obavlja Stručni tim Koordinacionog tela, ",
+      "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000570_phase5.json :: U Koordinaciono telo imenuju se: 1) za predsednika: -- Milica Đurđević Stamenkovski, ministar za rad, zapošljavanje, boračka i socijalna pitanja; 2) za zamenika"
+    ]
+  }
+}

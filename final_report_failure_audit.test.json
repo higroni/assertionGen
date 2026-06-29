@@ -1,0 +1,806 @@
+{
+  "counts": {
+    "total": 363,
+    "expected_conflict": 183,
+    "predicted_conflict": 165,
+    "tp": 165,
+    "tn": 180,
+    "fn": 18
+  },
+  "fn_reasons": {
+    "gold_candidate_rejected_by_verifier_or_gate": 10,
+    "gold_candidate_needs_verifier": 2,
+    "no_rule_findings_in_top_rank_window": 6
+  },
+  "fp_reasons": {},
+  "fn_by_mutation": {
+    "definition_changed": 10,
+    "deadline_conflict": 3,
+    "condition_removed": 2,
+    "exception_removed": 2,
+    "competence_transfer": 1
+  },
+  "fp_by_mutation": {},
+  "fn_by_rule": {
+    "DEFINITION_CHANGED_001": 8,
+    "DEADLINE_CONFLICT_001": 3,
+    "EXCEPTION_REMOVED_001": 1
+  },
+  "fp_by_rule": {},
+  "samples": {
+    "false_negatives": [
+      {
+        "case_id": "SYNCASE_000128",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "8_000492_8_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "8_000492_8_001",
+            "doc_id": "8_000492",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "8_000478_11_001",
+            "doc_id": "8_000478",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000454",
+        "mutation": "deadline_conflict",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "6_000094_13_002",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "6_000094_13_002",
+            "doc_id": "6_000094",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "12_000112_9_002",
+            "doc_id": "12_000112",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5917,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 4,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "3_000242_7_001",
+            "doc_id": "3_000242",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000458",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "10_000271_10_003",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "10_000271_10_003",
+            "doc_id": "10_000271",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.625,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000488",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_needs_verifier",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "4_000272_2_001",
+        "findings": [
+          {
+            "rank": 5,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "4_000272_2_001",
+            "doc_id": "4_000272",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.7,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000668",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "4_000089_3_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "4_000089_3_001",
+            "doc_id": "4_000089",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "CONDITION_REMOVED_001",
+            "conflict_type": "condition_removed",
+            "assertion_id": "4_000083_5a_001",
+            "doc_id": "4_000083",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 4,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "CONDITION_REMOVED_001",
+            "conflict_type": "condition_removed",
+            "assertion_id": "4_000078_3_001",
+            "doc_id": "4_000078",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5714,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000829",
+        "mutation": "deadline_conflict",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "12_000042_7_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "12_000042_7_001",
+            "doc_id": "12_000042",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "12_000042_7_002",
+            "doc_id": "12_000042",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "CONDITION_REMOVED_001",
+            "conflict_type": "condition_removed",
+            "assertion_id": "12_000042_4_001",
+            "doc_id": "12_000042",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 4,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "12_000297_7_001",
+            "doc_id": "12_000297",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 5,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "10_000403_9_001",
+            "doc_id": "10_000403",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000893",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "10_000290_2_002",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "10_000290_2_002",
+            "doc_id": "10_000290",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "10_000290_2_001",
+            "doc_id": "10_000290",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "10_000290_2_003",
+            "doc_id": "10_000290",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 5,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "EXCEPTION_REMOVED_001",
+            "conflict_type": "exception_removed",
+            "assertion_id": "10_000271_7_001",
+            "doc_id": "10_000271",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "exceptions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_000952",
+        "mutation": "condition_removed",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "4_001316_annex_001",
+        "findings": []
+      },
+      {
+        "case_id": "SYNCASE_000981",
+        "mutation": "exception_removed",
+        "reason": "gold_candidate_needs_verifier",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "10_000700_38_001",
+        "findings": [
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "EXCEPTION_REMOVED_001",
+            "conflict_type": "exception_removed",
+            "assertion_id": "10_000700_38_001",
+            "doc_id": "10_000700",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.8357,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "exceptions",
+              "procedure"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_001043",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "6_000142_2_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "6_000142_2_001",
+            "doc_id": "6_000142",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "6_000142_6_001",
+            "doc_id": "6_000142",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "CONDITION_REMOVED_001",
+            "conflict_type": "condition_removed",
+            "assertion_id": "6_000145_2_002",
+            "doc_id": "6_000145",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 4,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "candidate_requires_verifier",
+            "rule_id": "CONDITION_REMOVED_001",
+            "conflict_type": "condition_removed",
+            "assertion_id": "6_000145_2_001",
+            "doc_id": "6_000145",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "conditions",
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_001148",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "5_000261_3_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "5_000261_3_001",
+            "doc_id": "5_000261",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory",
+              "time"
+            ]
+          },
+          {
+            "rank": 2,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "5_000254_2_001",
+            "doc_id": "5_000254",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory",
+              "time"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "5_000258_2_001",
+            "doc_id": "5_000258",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory",
+              "time"
+            ]
+          },
+          {
+            "rank": 5,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "5_000256_2_001",
+            "doc_id": "5_000256",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.5786,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory",
+              "time"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_001189",
+        "mutation": "deadline_conflict",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "needs_verifier",
+        "gold_existing_assertion_id": "8_000273_21_002",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "8_000273_21_002",
+            "doc_id": "8_000273",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 3,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "8_000275_5",
+            "doc_id": "8_000275",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          },
+          {
+            "rank": 4,
+            "final_status": "needs_verifier",
+            "final_source": "policy",
+            "final_reason": "applicability_score_below_0.65",
+            "rule_id": "DEADLINE_CONFLICT_001",
+            "conflict_type": "deadline_conflict",
+            "assertion_id": "8_000273_24_001",
+            "doc_id": "8_000273",
+            "expected_candidate_conflict": false,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_001418",
+        "mutation": "definition_changed",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "12_000031_3_001",
+        "findings": []
+      },
+      {
+        "case_id": "SYNCASE_001477",
+        "mutation": "condition_removed",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "1_000706_3_001",
+        "findings": []
+      },
+      {
+        "case_id": "SYNCASE_001508",
+        "mutation": "definition_changed",
+        "reason": "gold_candidate_rejected_by_verifier_or_gate",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "9_000252_1_001",
+        "findings": [
+          {
+            "rank": 1,
+            "final_status": "no_final_conflict",
+            "final_source": "verifier",
+            "final_reason": "verifier_did_not_return_conflict",
+            "rule_id": "DEFINITION_CHANGED_001",
+            "conflict_type": "definition_changed",
+            "assertion_id": "9_000252_1_001",
+            "doc_id": "9_000252",
+            "expected_candidate_conflict": true,
+            "applicability_score": 0.6,
+            "blocking_differences": [],
+            "uncertain_dimensions": [
+              "institutions",
+              "legal_role",
+              "procedure",
+              "territory"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "SYNCASE_001685",
+        "mutation": "competence_transfer",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "1_000142_2_005",
+        "findings": []
+      },
+      {
+        "case_id": "SYNCASE_001763",
+        "mutation": "definition_changed",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "1_000091_3_001",
+        "findings": []
+      },
+      {
+        "case_id": "SYNCASE_001866",
+        "mutation": "exception_removed",
+        "reason": "no_rule_findings_in_top_rank_window",
+        "final_status": "no_conflict",
+        "gold_existing_assertion_id": "2_000454_19a_001",
+        "findings": []
+      }
+    ],
+    "false_positives": []
+  }
+}

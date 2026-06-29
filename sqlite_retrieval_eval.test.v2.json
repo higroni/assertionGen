@@ -1,0 +1,263 @@
+{
+  "total": 363,
+  "metrics": {
+    "recall@1": 93.11,
+    "recall@5": 96.69,
+    "recall@10": 97.8,
+    "recall@25": 98.62,
+    "recall@50": 99.17,
+    "mrr": 0.9494
+  },
+  "by_mutation": {
+    "competence_transfer": {
+      "total": 20,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "condition_narrowed": {
+      "total": 30,
+      "recall@1": 90.0,
+      "recall@5": 96.67,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "condition_removed": {
+      "total": 20,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "deadline_conflict": {
+      "total": 20,
+      "recall@1": 90.0,
+      "recall@5": 90.0,
+      "recall@10": 95.0,
+      "recall@25": 95.0,
+      "recall@50": 100.0
+    },
+    "definition_changed": {
+      "total": 20,
+      "recall@1": 95.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "different_institution": {
+      "total": 30,
+      "recall@1": 90.0,
+      "recall@5": 96.67,
+      "recall@10": 96.67,
+      "recall@25": 96.67,
+      "recall@50": 96.67
+    },
+    "different_procedure": {
+      "total": 30,
+      "recall@1": 96.67,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "different_territory": {
+      "total": 30,
+      "recall@1": 80.0,
+      "recall@5": 83.33,
+      "recall@10": 83.33,
+      "recall@25": 90.0,
+      "recall@50": 93.33
+    },
+    "exception_added": {
+      "total": 30,
+      "recall@1": 86.67,
+      "recall@5": 93.33,
+      "recall@10": 96.67,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "exception_removed": {
+      "total": 20,
+      "recall@1": 95.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "expired_existing": {
+      "total": 30,
+      "recall@1": 93.33,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "obligation_to_prohibition": {
+      "total": 21,
+      "recall@1": 95.24,
+      "recall@5": 95.24,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "permission_to_prohibition": {
+      "total": 21,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "prohibition_to_permission": {
+      "total": 21,
+      "recall@1": 100.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    },
+    "sanction_changed": {
+      "total": 20,
+      "recall@1": 95.0,
+      "recall@5": 100.0,
+      "recall@10": 100.0,
+      "recall@25": 100.0,
+      "recall@50": 100.0
+    }
+  },
+  "failures_sample": [
+    {
+      "case_id": "SYNCASE_001315",
+      "label": "no_conflict",
+      "mutation": "different_territory",
+      "gold_existing_assertion_id": "1_000874_3_001",
+      "top_candidates": [
+        {
+          "assertion_uid": "phase8:00072754:9_000329_7_001",
+          "assertion_id": "9_000329_7_001",
+          "doc_id": "9_000329",
+          "score": 64.969648,
+          "text_score": 63.219648,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00002456:1_000685_8_001",
+          "assertion_id": "1_000685_8_001",
+          "doc_id": "1_000685",
+          "score": 57.831496,
+          "text_score": 51.331496,
+          "metadata_score": 6.5,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "law"
+        },
+        {
+          "assertion_uid": "phase8:00052155:5_000076_68_001",
+          "assertion_id": "5_000076_68_001",
+          "doc_id": "5_000076",
+          "score": 56.043274,
+          "text_score": 54.293274,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00043106:4_000011_5_001",
+          "assertion_id": "4_000011_5_001",
+          "doc_id": "4_000011",
+          "score": 56.028952,
+          "text_score": 54.278952,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00055676:5_000463_1_010",
+          "assertion_id": "5_000463_1_010",
+          "doc_id": "5_000463",
+          "score": 55.899872,
+          "text_score": 54.149872,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        }
+      ],
+      "proposal_text": "Ova odluka stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”. Ovo pravilo se primenjuje samo na teritoriji Autonomne pokrajine Vojvodine."
+    },
+    {
+      "case_id": "SYNCASE_002209",
+      "label": "no_conflict",
+      "mutation": "different_territory",
+      "gold_existing_assertion_id": "2_000412_2_001",
+      "top_candidates": [
+        {
+          "assertion_uid": "phase8:00072754:9_000329_7_001",
+          "assertion_id": "9_000329_7_001",
+          "doc_id": "9_000329",
+          "score": 64.969648,
+          "text_score": 63.219648,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00052155:5_000076_68_001",
+          "assertion_id": "5_000076_68_001",
+          "doc_id": "5_000076",
+          "score": 56.043274,
+          "text_score": 54.293274,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00043106:4_000011_5_001",
+          "assertion_id": "4_000011_5_001",
+          "doc_id": "4_000011",
+          "score": 56.028952,
+          "text_score": 54.278952,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00055676:5_000463_1_010",
+          "assertion_id": "5_000463_1_010",
+          "doc_id": "5_000463",
+          "score": 55.899872,
+          "text_score": 54.149872,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        },
+        {
+          "assertion_uid": "phase8:00055580:5_000455_48_001",
+          "assertion_id": "5_000455_48_001",
+          "doc_id": "5_000455",
+          "score": 55.87085,
+          "text_score": 54.12085,
+          "metadata_score": 1.75,
+          "norm_polarity": "obligation",
+          "action_type": "obligation",
+          "hierarchy_level": "decision"
+        }
+      ],
+      "proposal_text": "Ova odluka stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”. Ovo pravilo se primenjuje samo na teritoriji Autonomne pokrajine Vojvodine."
+    }
+  ]
+}

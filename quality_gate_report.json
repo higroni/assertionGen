@@ -1,0 +1,1183 @@
+{
+  "generated_at": "2026-06-28T11:45:13",
+  "phase3": {
+    "root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3",
+    "counters": {
+      "files": 7053,
+      "assertions": 74314,
+      "flag:generic_institution_unresolved": 641,
+      "flag:generic_ministry_resolved_by_context": 459,
+      "flag:generic_institution_resolved_by_local_alias": 1142,
+      "object_normalized_empty": 506,
+      "flag:conditions_filled_from_conditional": 34,
+      "flag:confidence_non_numeric": 4
+    },
+    "percentages": {
+      "object_normalized_empty": 0.6809,
+      "generic_institution_unresolved": 0.8626
+    },
+    "values": {
+      "action_type": [
+        [
+          "obligation",
+          38505
+        ],
+        [
+          "definition",
+          21259
+        ],
+        [
+          "permission",
+          6186
+        ],
+        [
+          "prohibition",
+          3404
+        ],
+        [
+          "competence",
+          3301
+        ],
+        [
+          "termination",
+          952
+        ],
+        [
+          "sanction",
+          442
+        ],
+        [
+          "modification",
+          112
+        ],
+        [
+          "",
+          63
+        ],
+        [
+          "other",
+          37
+        ],
+        [
+          "temporal",
+          23
+        ],
+        [
+          "legal_effect",
+          13
+        ],
+        [
+          "exception",
+          9
+        ],
+        [
+          "procedure",
+          8
+        ]
+      ],
+      "modality": [
+        [
+          "unspecified",
+          53250
+        ],
+        [
+          "mandatory",
+          13872
+        ],
+        [
+          "permitted",
+          3675
+        ],
+        [
+          "prohibited",
+          3328
+        ],
+        [
+          "competence",
+          67
+        ],
+        [
+          "definition",
+          44
+        ],
+        [
+          "specified",
+          42
+        ],
+        [
+          "sanction",
+          30
+        ],
+        [
+          "termination",
+          4
+        ],
+        [
+          "conditional",
+          2
+        ]
+      ],
+      "norm_polarity": [
+        [
+          "obligation",
+          39605
+        ],
+        [
+          "definition",
+          19416
+        ],
+        [
+          "permission",
+          6463
+        ],
+        [
+          "competence",
+          3981
+        ],
+        [
+          "prohibition",
+          3422
+        ],
+        [
+          "termination",
+          728
+        ],
+        [
+          "sanction",
+          589
+        ],
+        [
+          "modification",
+          60
+        ],
+        [
+          "",
+          18
+        ],
+        [
+          "other",
+          12
+        ],
+        [
+          "temporal",
+          10
+        ],
+        [
+          "legal_effect",
+          8
+        ],
+        [
+          "procedure",
+          2
+        ]
+      ],
+      "entity_type": [
+        [
+          "OTHER",
+          39354
+        ],
+        [
+          "ORGANIZATION",
+          20399
+        ],
+        [
+          "PERSON",
+          14373
+        ],
+        [
+          "DOCUMENT",
+          60
+        ],
+        [
+          "LEGAL_ACT",
+          59
+        ],
+        [
+          "TIME",
+          36
+        ],
+        [
+          "MIXED",
+          18
+        ],
+        [
+          "PROCEDURE",
+          6
+        ],
+        [
+          "MONEY",
+          6
+        ],
+        [
+          "LOCATION",
+          2
+        ],
+        [
+          "LEGAL_CONCEPT",
+          1
+        ]
+      ]
+    },
+    "gates": {
+      "complete_files": "PASS",
+      "canonical_discrete_values": "PASS",
+      "object_normalized_empty_under_1pct": "PASS",
+      "generic_institution_under_2pct": "PASS"
+    },
+    "samples": {
+      "object_normalized_empty": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000032_phase3.json",
+          "assertion_id": "9_000032_22_001",
+          "article_num": "22",
+          "source_text": "Danom početka primene ovog zakona prestaje da važi Zakon o sporazumnom finansijskom restrukturiranju privrednih društava („Službeni glasnik RS”, broj 36/11)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000073_phase3.json",
+          "assertion_id": "9_000073_5_001",
+          "article_num": "5",
+          "source_text": "Danom stupanja na snagu ove uredbe prestaje da važi Uredba o načinu i kontroli obračuna i isplate zarada u javnim preduzećima („Službeni glasnik RS”, broj 5/06)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000084_phase3.json",
+          "assertion_id": "9_000084_400_001",
+          "article_num": "400",
+          "source_text": "Brisan je (vidi član 14. Zakona - 36/2002-11)"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000084_phase3.json",
+          "assertion_id": "9_000084_400a_002",
+          "article_num": "400a",
+          "source_text": "Odluka kojom se sprečava ili otežava postupak privatizacije ništava je."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000085_phase3.json",
+          "assertion_id": "9_000085_21_001",
+          "article_num": "21",
+          "source_text": "Danom stupanja na snagu ovog zakona prestaju da važe Zakon o Saveznoj direkciji za promet proizvoda sa posebnom namenom („Službeni list SFRJ”, broj 11/91) i Zakon o prestanku važenja Zakona o Saveznoj direkciji za promet proizvoda sa posebnom namenom („Službeni list SRJ”, br. 26/95, 61/95 i 28/96)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000523_phase3.json",
+          "assertion_id": "9_000523_23_003",
+          "article_num": "23",
+          "source_text": "Do donošenja odluke organa Agencije, odnosno nadležnog organa za ocenu zakonitosti, opšti akt se ne primenjuje."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\12. Otklanjanje posledica sankcija\\000530_phase3.json",
+          "assertion_id": "9_000530_7_001",
+          "article_num": "7",
+          "source_text": "Obaveze prema Javnom preduzeću „Elektroprivreda Srbije\" i Javnom preduzeću „Srbijašume\" nastale po osnovu plaćanja električne energije, odnosno kupovine uglja ili ogrevnog drveta, na način propisan ovom uredbom, izvršava Republika Srbija."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000130_phase3.json",
+          "assertion_id": "9_000130_1_001",
+          "article_num": "1",
+          "source_text": "Osniva se privredno društvo „AGROINDUSTRIJSKA KORPORACIJA – NEKRETNINE DOO BEOGRAD” (u daljem tekstu: Društvo)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000133_phase3.json",
+          "assertion_id": "9_000133_25_001",
+          "article_num": "25",
+          "source_text": "Izmene i dopune ove odluke ne overavaju se."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000142_phase3.json",
+          "assertion_id": "9_000142_9_003",
+          "article_num": "9",
+          "source_text": "Izvršni direktori Javnog preduzeća „Elektroprivreda Srbije”, Beograd imenovani Odlukom vršioca dužnosti direktora Javnog preduzeća „Elektroprivreda Srbije”, Beograd broj 12.01.823211/1–22 od 1. decembra 2022. godine nastavljaju da obavljaju funkciju izvršnih direktora u okviru Izvršnog odbora Akcionarskog društva „Elektroprivreda Srbije”, Beograd."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000142_phase3.json",
+          "assertion_id": "9_000142_11_002",
+          "article_num": "11",
+          "source_text": "Društvo će usaglasiti druga opšta akta sa ovom odlukom u roku od devet meseci od dana donošenja ove odluke."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000159_phase3.json",
+          "assertion_id": "9_000159_53_001",
+          "article_num": "53",
+          "source_text": "Danom stupanja na snagu ovog statuta prestaje da važi Statut Javnog preduzeća za transport nafte naftovodima i transport derivata nafte produktovodima broj 69-1/1 od 29. avgusta 2017. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000163_phase3.json",
+          "assertion_id": "9_000163_1_001",
+          "article_num": "1",
+          "source_text": "Osniva se Privredno društvo „5. EVROPSKE UNIVERZITETSKE IGRE BEOGRAD 2020 ˮ  d.o.o. Beograd (u daljem tekstu: Društvo)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000189_phase3.json",
+          "assertion_id": "9_000189_1_001",
+          "article_num": "1",
+          "source_text": "Osniva se Društvo s ograničenom odgovornošću za proizvodnju terenskih vozila „Zastava TERVO” Kragujevac (u daljem tekstu: Društvo)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000203_phase3.json",
+          "assertion_id": "9_000203_24_001",
+          "article_num": "24",
+          "source_text": "Stupanjem na snagu ove odluke prestaje da važi Odluka o izmeni Osnivačkog akta Privrednog društva za geološka istraživanja i projektovanje „Georad” d.o.o. Drmno, broj 857 od 19. februara 2016. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000230_phase3.json",
+          "assertion_id": "9_000230_16_001",
+          "article_num": "16",
+          "source_text": "Prenos udela je slobodan. Prilikom prenosa udela ne postoji pravo preče kupovine bilo kog lica niti neka druga ograničenja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000236_phase3.json",
+          "assertion_id": "9_000236_15_003",
+          "article_num": "15",
+          "source_text": "Direktor Preduzeća je u radnom odnosu u Preduzeću sa punim radnim vremenom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000244_phase3.json",
+          "assertion_id": "9_000244_16_001",
+          "article_num": "16",
+          "source_text": "Prenos udela je slobodan.\nPrilikom prenosa udela ne postoji pravo preče kupovine bilo kog lica niti neka druga ograničenja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000269_phase3.json",
+          "assertion_id": "9_000269_14_001",
+          "article_num": "14",
+          "source_text": "Direktora Društva imenuje i razrešava Skupština."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000272_phase3.json",
+          "assertion_id": "9_000272_16_001",
+          "article_num": "16",
+          "source_text": "Direktora Društva bira i razrešava Skupština Društva. Direktor Društva se bira na period od četiri godine. Direktor Društva zasniva radni odnos u Društvu na neodređeno vreme."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000275_phase3.json",
+          "assertion_id": "9_000275_25_003",
+          "article_num": "25",
+          "source_text": "Danom početka rada Društva prestaje sa radom Javno novinsko-izdavačko preduzeće „Prosvetni pregled” sa o.o. Beograd, osnovano Odlukom Upravnog odbora Javnog preduzeća „Zavod za udžbenike i nastavna sredstva”, Beograd od 4. avgusta 1994. godine (01 broj 5834 od 27. septembra 1994. godine)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000276_phase3.json",
+          "assertion_id": "9_000276_20_001",
+          "article_num": "20",
+          "source_text": "Danom upisa osnivanja Direkcije u sudski registar, prestaje sa radom Republička direkcija za obnovu zemlje."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000282_phase3.json",
+          "assertion_id": "9_000282_27_001",
+          "article_num": "27",
+          "source_text": "Danom stupanja na snagu ove odluke prestaje da važi Odluka o osnivanju javnog preduzeća za upravljanje javnom železničkom infrastrukturom i obavljanje javnog prevoza u železničkom saobraćaju („Službeni glasnik RS”, broj 13/02)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000288_phase3.json",
+          "assertion_id": "9_000288_18_001",
+          "article_num": "18",
+          "source_text": "Pravo zaposlenih na sticanje besplatnih akcija nije prenosivo."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000288_phase3.json",
+          "assertion_id": "9_000288_20_001",
+          "article_num": "20",
+          "source_text": "Ako je vrednost kapitala za sticanje akcija bez naknade, manja od ukupne nominalne vrednosti akcija koje zaposleni stiču bez naknade, zaposleni stiču manji broj akcija srazmerno odnosu tih vrednosti."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000293_phase3.json",
+          "assertion_id": "9_000293_19_001",
+          "article_num": "19",
+          "source_text": "Ova odluka objavljuje se u „Službenom glasniku Republike Srbije” i stupa na snagu 27. juna 2015. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000311_phase3.json",
+          "assertion_id": "9_000311_20_001",
+          "article_num": "20",
+          "source_text": "Danom stupanja na snagu ovog pravilnika prestaje da važi Pravilnik za postupanje u upravljanju i raspolaganju potraživanjima u ime i za račun Republike Srbije i Autonomne pokrajine Vojvodine O.br.NP-553/20 od 26. oktobra 2020. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000317_phase3.json",
+          "assertion_id": "9_000317_10_001",
+          "article_num": "10",
+          "source_text": "Objavljivanjem ove odluke prestaje da važi Odluka o načinu obračuna i plaćanja zatezne kamate na neblagovremeno plaćene obaveze banaka po osnovu premije osiguranja depozita fizičkih lica, preduzetnika i malih i srednjih pravnih lica, objavljena u „Službenom glasniku RS”, broj 6/09 i Odluka o izmenama i dopunama Odluke o načinu obračuna i plaćanja zatezne kamate na neblagovremeno plaćene obaveze banaka po osnovu premije osiguranja depozita fizičkih lica, preduzetnika i malih i srednjih pravnih li"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000318_phase3.json",
+          "assertion_id": "9_000318_10_001",
+          "article_num": "10",
+          "source_text": "Objavljivanjem ove odluke prestaje da važi Odluka o utvrđivanju načina i rokova obračuna i naplate početne premije osiguranja depozita, objavljena u „Službenom glasniku RS”, broj 6/09."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000335_phase3.json",
+          "assertion_id": "9_000335_6_001",
+          "article_num": "6",
+          "source_text": "Usvajanjem ove odluke prestaje da važi Odluka o utvrđivanju osnovice za uplatu doprinosa Zadružnom savezu za područje Raškog, Moravičkog i Rasinskog okruga Kraljevo objavljena u „Službenom glasniku RS”, broj 9 od 25. januara 2009. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\6. Slobodne zone\\000410_phase3.json",
+          "assertion_id": "9_000410_5_001",
+          "article_num": "5",
+          "source_text": "Ograda i ulaz u slobodnu, odnosno carinsku zonu, odnosno izlaz iz njih moraju biti noću osvetljeni."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\6. Slobodne zone\\000410_phase3.json",
+          "assertion_id": "9_000410_6_001",
+          "article_num": "6",
+          "source_text": "Zemljište na kome se nalazi slobodna, odnosno carinska zona mora biti očišćeno i poravnato."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\6. Slobodne zone\\000411_phase3.json",
+          "assertion_id": "9_000411_4_002",
+          "article_num": "4",
+          "source_text": "Promena namene mora se izvršiti u roku od 48 časova od dobijanja naloga."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\6. Slobodne zone\\000411_phase3.json",
+          "assertion_id": "9_000411_6_001",
+          "article_num": "6",
+          "source_text": "Ovo upustvo stupa na snagu osmog dana od dana objavljivanja u „Službenom listu SRJ”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\7. Spoljnotrgovinsko poslovanje\\000425_phase3.json",
+          "assertion_id": "9_000425_10_001",
+          "article_num": "10",
+          "source_text": "Danom početka primene ove odluke prestaje da važi Odluka o uvozu vina iz Evropske unije po preferencijalnoj stopi („Službeni glasnik RS”, broj 144/20)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\7. Spoljnotrgovinsko poslovanje\\000431_phase3.json",
+          "assertion_id": "9_000431_4_001",
+          "article_num": "4",
+          "source_text": "Danom stupanja na snagu ove odluke prestaje da važi Odluka o bližim uslovima za izvoz, odnosno uvoz robe i usluga bez naplate, odnosno plaćanja („Službeni glasnik RS”, broj 109/05)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\7. Spoljnotrgovinsko poslovanje\\000437_phase3.json",
+          "assertion_id": "9_000437_15_001",
+          "article_num": "15",
+          "source_text": "Ovo uputstvo stupa na snagu 1. juna 1990. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\8. Devizno poslovanje i strana ulaganja\\000456_phase3.json",
+          "assertion_id": "9_000456_1_001",
+          "article_num": "1",
+          "source_text": "Danom stupanja na snagu ove uredbe prestaje da važi Uredba o uslovima i načinu prebijanja dugovanja i potraživanja po osnovu kreditnih poslova sa inostranstvom u devizama („Službeni glasnik RS”, broj 99/11)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\8. Devizno poslovanje i strana ulaganja\\000456_phase3.json",
+          "assertion_id": "9_000456_2_001",
+          "article_num": "2",
+          "source_text": "Postupci koji su započeti po osnovu člana 6. Uredbe o uslovima i načinu prebijanja dugovanja i potraživanja po osnovu kreditnih poslova sa inostranstvom u devizama („Službeni glasnik RS”, broj 99/11), a nisu okončani do 14. juna 2013. godine, obustavljaju se."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\8. Devizno poslovanje i strana ulaganja\\000463_phase3.json",
+          "assertion_id": "9_000463_13_001",
+          "article_num": "13",
+          "source_text": "Danom stupanja na snagu ove odluke prestaje da važi Odluka o obavljanju poslova s finansijskim derivatima („Službeni glasnik RS”, br. 85/11 i 62/13)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\9. Klasifikacija delatnosti\\000492_phase3.json",
+          "assertion_id": "9_000492_5_001",
+          "article_num": "5",
+          "source_text": "Podatke za razvrstavanje po delatnostima podnosi: 1) jedinica razvrstavanja koja nastane osnivanjem ili organizovanjem; 2) jedinica razvrstavanja koja je nastala: spajanjem preuzimanjem (pripajanjem) privrednog subjekta; osnivanjem novog privrednog subjekta nastalog spajanjem postojećih privrednih subjekata; osnivanjem novog privrednog subjekta nastalog podelom postojećeg privrednog subjekta i udruženje nastalo spajanjem ili podelom udruženja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\9. Klasifikacija delatnosti\\000492_phase3.json",
+          "assertion_id": "9_000492_14_001",
+          "article_num": "14",
+          "source_text": "Ova uredba stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\9. Klasifikacija delatnosti\\000494_phase3.json",
+          "assertion_id": "9_000494_15_001",
+          "article_num": "15",
+          "source_text": "Danom stupanja na snagu ovog pravilnika prestaje da važi Pravilnik o razvrstavanju organizacija i zajednica po delatnostima („Službeni list SFRJ”, br. 42/76, 61/77, 5/78, 72/80 i 69/83)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Planiranje razvoja, regionalni razvoj i nerazvijena područja\\000001_phase3.json",
+          "assertion_id": "8_000001_1_001",
+          "article_num": "1",
+          "source_text": "Ovim zakonom uređuju se: ciljevi i načela kohezione politike; fondovi za finansiranje sprovođenja kohezione politike; strateški okvir i postupak pripreme programa koji se finansiraju iz fondova kohezione politike (u daljem tekstu: programiranje); sistem i podela odgovornosti upravljanja i kontrole sprovođenja programa koji se finansiraju iz fondova kohezione politike (u daljem tekstu: sistem upravljanja i kontrole); sprovođenje, praćenje, izveštavanje, vrednovanje, vidljivost i obaveštavanje jav"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Planiranje razvoja, regionalni razvoj i nerazvijena područja\\000053_phase3.json",
+          "assertion_id": "8_000053_podatci_001",
+          "article_num": "9.4.3",
+          "source_text": "Uspostavljanje jedinstvene centralne evidencije o svim oblicima rodno zasnovanog nasilja prema ženama i nasilja u porodici."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Planiranje razvoja, regionalni razvoj i nerazvijena područja\\000098_phase3.json",
+          "assertion_id": "8_000098_1_001",
+          "article_num": "1",
+          "source_text": "Ovom uredbom bliže se uređuje struktura, metodologija izrade, način usklađivanja razvojnih dokumenata, način sprovođenja javne rasprave, kao i način i rokovi izlaganja na javni uvid razvojnih dokumenata regionalnog razvoja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Standardizacija\\000273_phase3.json",
+          "assertion_id": "8_000273_21_001",
+          "article_num": "21",
+          "source_text": "Danom stupanja na snagu ovog zakona Institut za standardizaciju Srbije, osnovan Odlukom o osnivanju Instituta za standardizaciju Srbije („Službeni glasnik RS”, broj 16/07), nastavlja sa radom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Standardizacija\\000273_phase3.json",
+          "assertion_id": "8_000273_25_001",
+          "article_num": "25",
+          "source_text": "Danom stupanja na snagu ovog zakona prestaje da važi Zakon o standardizaciji („Službeni list SCG”, broj 44/05)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Standardizacija\\000277_phase3.json",
+          "assertion_id": "8_000277_12_001",
+          "article_num": "12",
+          "source_text": "Predlog za preispitivanje jugoslovenskog standarda mogu podneti zainteresovani organi i organizacije, preduzeća i druga pravna i fizička lica."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\8 RAZVOJ\\1. Standardizacija\\000286_phase3.json",
+          "assertion_id": "8_000286_211_001",
+          "article_num": "211",
+          "source_text": "Danom stupanja na snagu ovog pravilnika prestaje da važi Pravilnik o kvalitetu mleka („Službeni list SFRJ”, br. 51/82 i 58/94)."
+        }
+      ],
+      "generic_institution_unresolved": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000010_phase3.json",
+          "assertion_id": "9_000010_6_001",
+          "article_num": "6",
+          "source_text": "Odgovorno upravljanje obezbeđuje se utvrđivanjem ovlašćenja i obaveza lica koja su u organima društva kapitala, ustanovljavanjem obaveze kontinuiranog izveštavanja Ministarstva o ostvarenim ciljevima i rizicima upravljanja, kao i primenom hitnih mera i kaznenih odredaba u slučajevima nepostupanja tih lica, u skladu sa zakonom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000010_phase3.json",
+          "assertion_id": "9_000010_45_001",
+          "article_num": "45",
+          "source_text": "Društva kapitala su dužna da dostave Ministarstvu spisak nepokretne imovine nad kojom imaju pravo svojine, odnosno pravo korišćenja, najkasnije u roku od tri godine od dana početka primene ovog zakona."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000016_phase3.json",
+          "assertion_id": "9_000016_8_001",
+          "article_num": "8",
+          "source_text": "Društvo kapitala je u obavezi da obavesti Ministarstvo o isteku mandata predstavnika Republike Srbije u skupštini društva kapitala, najmanje šest meseci pre isteka mandata."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000016_phase3.json",
+          "assertion_id": "9_000016_9_003",
+          "article_num": "9",
+          "source_text": "Ministarstvo je dužno da objavi ime i prezime lica imenovanog za predstavnika Republike Srbije u skupštini društva kapitala na svojoj internet stranici i u Jedinstvenoj evidenciji korporativnog upravljanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000023_phase3.json",
+          "assertion_id": "9_000023_prilog1_015",
+          "article_num": "IV.3",
+          "source_text": "Izveštaj o sprovedenom ispitu, spisak kandidata koji su položili ispit i rezultatu ispita Komisija dostavlja Stručnom savetu i Ministarstvu, najkasnije tri radna dana od dana održavanja ispita."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000024_phase3.json",
+          "assertion_id": "9_000024_5_001",
+          "article_num": "5",
+          "source_text": "Elektronska otpremnica u papirnom obliku je otpremnica odštampana na papiru i obeležena sigurnosnom hologramskom nalepnicom. U slučaju privremenog prekida veze sa sistemom usled kvara ili nedostataka na sistemu, ili prekida internet veze, korisnicima se preko posebnih funkcionalnosti omogućava korišćenje sistema u cilju evidentiranja informacija o elektronskoj otpremnici u papirnom obliku. U slučaju iz stava 2. ovog člana, pošiljalac elektronske otpremnice dužan je da odštampa tri primerka elekt"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000036_phase3.json",
+          "assertion_id": "9_000036_10_001",
+          "article_num": "10",
+          "source_text": "Sudski postupak izvršenja neizmirenih novčanih obaveza, definisanih ovim zakonom, vrši se uz primenu načela hitnosti postupanja. Izvršni poverilac u predlogu za izvršenje ima pravo da zahteva naknadu za kašnjenje u ispunjavanju novčane obaveze u iznosu propisanom članom 5. ovog zakona."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000058_phase3.json",
+          "assertion_id": "9_000058_9_001",
+          "article_num": "9",
+          "source_text": "Početnu visinu zakupnine za poslovni prostor i lokale utvrđuje Nadzorni odbor Javnog preduzeća, na predlog direktora i  komisije. Početna visina zakupnine iz stava 1. ovog člana ne može biti niža od procenjene tržišne visine zakupnine utvrđene na osnovu opštih akata jedinica lokalne samouprave (opština, gradova i grada Beograda) kojima se uređuje zakupnina za poslovni prostor, a prema lokaciji poslovnog prostora, kako u pogledu utvrđivanja početne visine zakupnine, tako i u pogledu razvrstavanja"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000078_phase3.json",
+          "assertion_id": "9_000078_6_001",
+          "article_num": "6",
+          "source_text": "Lice je obavezno da objavi ponudu za preuzimanje kada neposredno ili posredno, samostalno ili zajednički delujući, stekne akcije s pravom glasa ciljnog društva, tako da zajedno sa akcijama koje je već steklo, pređe prag od 25% akcija s pravom glasa ciljnog društva (kontrolni prag). Nakon prelaska kontrolnog praga i objavljivanja ponude za preuzimanje u skladu sa stavom 1. ovog člana, odnosno nakon objavljivanja ponude za preuzimanje u skladu sa članom 8. stav 7. ovog zakona, sticalac je obavezan"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000078_phase3.json",
+          "assertion_id": "9_000078_16_001",
+          "article_num": "16",
+          "source_text": "Pre podnošenja zahteva za odobrenje objavljivanja ponude za preuzimanje, ponuđač je obavezan da obezbedi neophodna sredstva za kupovinu akcija na jedan od sledećih načina: – da na poseban račun kod banke izdvoji novčana sredstva i položi hartije od vrednosti iz člana 22. stav 13. ovog zakona na poseban račun kod Centralnog registra, koja su potrebna za plaćanje akcija na koje se odnosi ponuda za preuzimanje; – da sa bankom zaključi ugovor o odobrenom kreditu za tu namenu; – da obezbedi neopozivu"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000079_phase3.json",
+          "assertion_id": "9_000079_3_001",
+          "article_num": "3",
+          "source_text": "Kada nastane obaveza objavljivanja ponude za preuzimanje, u skladu sa članom 6. Zakona, ponuđač je obavezan da, u roku od dva radna dana, objavi obaveštenje o nameri preuzimanja i dostavi ga regulisanom tržištu, odnosno MTP, na kome se trguje akcijama ciljnog društva, Centralnom registru, Komisiji i ciljnom društvu."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000079_phase3.json",
+          "assertion_id": "9_000079_18_001",
+          "article_num": "18",
+          "source_text": "Nakon isteka roka za plaćanje deponovanih akcija, ponuđač je obavezan da, u roku od jednog radnog dana, objavi izveštaj o preuzimanju u istim dnevnim novinama u kojima je objavljena i ponuda za preuzimanje i da ga odmah, odnosno najkasnije narednog radnog dana, dostavi regulisanom tržištu, odnosno MTP na kome se trguje akcijama ciljnog društva, Komisiji i ciljnom društvu."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000079_phase3.json",
+          "assertion_id": "9_000079_19_001",
+          "article_num": "19",
+          "source_text": "Ponuđač i lica koja sa njim zajednički deluju koja imaju obavezu objavljivanja ponude za preuzimanje a koja ne nameravaju da sprovedu postupak preuzimanja, već imaju nameru da otuđe akcije u skladu sa članom 36. stav 2, a u vezi sa članom 37. stav 3. Zakona, dužni su da 30 dana pre nameravanog otuđenja objave obaveštenje u jednim dnevnim novinama koje se redovno distribuiraju na celoj teritoriji Republike Srbije i da ga dostave Komisiji, regulisanom tržištu, odnosno MTP na kojem se trguje akcija"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000079_phase3.json",
+          "assertion_id": "9_000079_20_001",
+          "article_num": "20",
+          "source_text": "Kada Komisija rešenjem utvrdi da ponuđač, odnosno sticalac i lica koja deluju zajednički sa ponuđačem imaju pravo glasa po osnovu preostalih akcija ciljnog društva u skladu sa članom 37. stav 3. Zakona, ponuđač, odnosno sticalac je dužan da u jednim dnevnim novinama koje se redovno distribuiraju na celoj teritoriji Republike Srbije objavi obaveštenje o donetom rešenju, da ga dostavi Komisiji i regulisanom tržištu, odnosno MTP na kojem se trguje akcijama ciljnog društva."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000501_phase3.json",
+          "assertion_id": "9_000501_4_004",
+          "article_num": "4",
+          "source_text": "Agencija objavljuje jednom godišnje, najkasnije do 31. januara za tekuću godinu spisak stručnih seminara ili kurseva iz stava 3. tačka 2) ovog člana koje organizuje ili priznaje na internet strani Agencije, u skladu sa zakonom kojim se uređuje stečaj."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000501_phase3.json",
+          "assertion_id": "9_000501_4_005",
+          "article_num": "4",
+          "source_text": "Ispunjenost uslova iz stava 3. tačka 3) ovog člana, Agencija utvrđuje na osnovu rezultata stručnog nadzora sprovedenog u skladu sa propisima kojima se uređuje stečaj."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_4_001",
+          "article_num": "4",
+          "source_text": "Stečajni upravnik obavlja poslove iz svog delokruga objektivno, nepristrasno i nezavisno. Pre prihvatanja imenovanja ili najkasnije odmah po imenovanju u stečajnom postupku, stečajni upravnik je dužan da obavesti sud o postojanju poslovnih, finansijskih, društvenih ili drugih oblika povezanosti..."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_4_002",
+          "article_num": "4",
+          "source_text": "Stečajni upravnik je dužan da obavesti sud o postojanju poslovnih, finansijskih, društvenih ili drugih oblika povezanosti koji bi mogli bitno da utiču na njegovu objektivnost, nepristrasnost ili nezavisnost..."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_4_003",
+          "article_num": "4",
+          "source_text": "Stečajni upravnik je dužan da obavesti sud ako on ili njegov bračni drug, kao i srodnici po krvi u pravoj liniji bez obzira na stepen srodstva, ili u pobočnoj liniji do četvrtog stepena srodstva i srodnici po tazbini do drugog stepena srodstva, imaju učešće u kapitalu stečajnog dužnika."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_6_002",
+          "article_num": "6",
+          "source_text": "Stečajni upravnik ne može da prihvati imenovanje od strane suda ukoliko nije u mogućnosti da profesionalno i blagovremeno izvršava svoje dužnosti zbog drugih, već preuzetih obaveza."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_7_002",
+          "article_num": "7",
+          "source_text": "U slučaju postojanja okolnosti koje ukazuju na potencijalni sukob interesa, stečajni upravnik je dužan da obavesti sud o postojanju takvih okolnosti."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000503_phase3.json",
+          "assertion_id": "9_000503_7_003",
+          "article_num": "7",
+          "source_text": "Stečajni upravnik ne može zahtevati ili primati bilo kakvu vrstu naknade, niti ostvarivati pravo na drugu dobit ili korist za obavljanje poslova iz delokruga stečajnog upravnika, izuzev nagrade za rad i naknade troškova koje odobri sud."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000519_phase3.json",
+          "assertion_id": "9_000519_10_001",
+          "article_num": "10",
+          "source_text": "Za brisanje zabeležbe spora prilaže se pravnosnažna odluka suda ili poravnanje kojim je predmetni spor okončan."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000519_phase3.json",
+          "assertion_id": "9_000519_11_001",
+          "article_num": "11",
+          "source_text": "Za registraciju prestanka ugovora, u zavisnosti od načina prestanka, prilaže se sledeća dokumentacija: 1) potvrda davaoca lizinga da je primalac lizinga izmirio sve obaveze iz ugovora; 2) obaveštenje jedne od ugovornih strana da je protekao rok na koji je ugovor zaključen; 2a) dokument iz kojeg se može utvrditi da je primaocu lizinga ostavljen primeren naknadni rok za ispunjenje obaveze sa dokazom o uručenju u skladu sa zakonom i obaveštenje o jednostranom raskidu ugovora zbog neplaćanja lizing "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000519_phase3.json",
+          "assertion_id": "9_000519_12_001",
+          "article_num": "12",
+          "source_text": "Za brisanje podataka o registrovanom ugovoru prilaže se pravnosnažna sudska odluka kojom je utvrđena ništavost ugovora, odnosno kojom je ugovor poništen."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000519_phase3.json",
+          "assertion_id": "9_000519_13_001",
+          "article_num": "13",
+          "source_text": "Postupak za registraciju ili brisanje podataka po službenoj dužnosti se pokreće kada sud ili drugi državni organ dostavi odluku, rešenje ili drugi odgovarajući akt koji predstavlja pravni osnov za registraciju ili brisanje podataka iz Registra i ako je posebnim zakonom predviđeno da se registracija ili brisanje podataka vrši po službenoj dužnosti."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000524_phase3.json",
+          "assertion_id": "9_000524_5_001",
+          "article_num": "5",
+          "source_text": "Naknadu iz st. 1. i 2. ovog člana uplaćuje lice kome je aktom suda naložena uplata predujma troškova za registraciju podataka o stečaju na račun Agencije – evidencioni račun prihoda, a dokaz o uplati naknade sud podnosi Agenciji uz dokumentaciju za registraciju podataka o stečaju i registraciju i objavljivanje rešenja o otvaranju stečajnog postupka."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000141_phase3.json",
+          "assertion_id": "9_000141_22_001",
+          "article_num": "14a",
+          "source_text": "U ispunjavanju svojih obaveza i odgovornosti, predstavnik osnivača je dužan da odgovorno postupa u korišćenju imovine i resursa, unapređuje etičko ponašanje, postupa u skladu sa zakonima, podzakonskim aktima i aktima društva, kao i da redovno vrši konsultacije sa ministarstvom i drugim nadležnim organima za poslove od značaja za društvo."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000141_phase3.json",
+          "assertion_id": "9_000141_23_001",
+          "article_num": "14b",
+          "source_text": "Predstavnik Osnivača se razrešava pre isteka mandata ukoliko prestane da ispunjava propisane uslove za obavljanje te funkcije, kao i u ostalim slučajevima za razrešenje koji su propisani zakonom."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\2. Osnivački akti privrednih društava i preduzeća\\000141_phase3.json",
+          "assertion_id": "9_000141_24_001",
+          "article_num": "14b",
+          "source_text": "Predstavnik osnivača može, u svako doba, dati obrazloženu pisanu ostavku ministarstvu."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000302_phase3.json",
+          "assertion_id": "9_000302_4_001",
+          "article_num": "4",
+          "source_text": "Program za polaganje stručnog ispita za sticanje zvanja ovlašćenog aktuara (u daljem tekstu: stručni ispit) obuhvata: 1) propise iz delatnosti osiguranja; 2) standarde aktuarske struke; 3) etiku aktuarske struke."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000302_phase3.json",
+          "assertion_id": "9_000302_6_001",
+          "article_num": "6",
+          "source_text": "Komisiju obrazuje guverner na period od dve godine. Komisija ima četiri člana, od kojih je jedan predsednik. Članovi Komisije su ovlašćeni aktuari, a jednog člana predlaže ministar nadležan za poslove finansija. Komisija ima sekretara. Komisija utvrđuje spisak literature i listu pitanja za polaganje stručnog ispita, datum, vreme i mesto održavanja tog ispita, kao i rok za prijavu kandidata za njegovo polaganje, a sastavlja i zapisnik o sprovedenom stručnom ispitu. Komisija donosi poslovnik o svo"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000302_phase3.json",
+          "assertion_id": "9_000302_8_001",
+          "article_num": "8",
+          "source_text": "Stručni ispit polaže se pismeno, a uspeh kandidata ocenjuje se sa „položio” ili „nije položio”. Smatra se da je kandidat položio stručni ispit ako je ostvario najmanje 75 od 100 bodova na stručnom ispitu. Pitanja mogu nositi različit broj bodova, a za netačan odgovor na pitanje dodeljuju se negativni bodovi u visini jedne polovine broja bodova predviđenog za to pitanje."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000302_phase3.json",
+          "assertion_id": "9_000302_9_001",
+          "article_num": "9",
+          "source_text": "Ako kandidat smatra da mu je povređeno neko pravo, odnosno da pitanja nisu tačno vrednovana, ima pravo žalbe u roku od osam dana od dana objavljivanja preliminarnih rezultata stručnog ispita na internet strani Narodne banke Srbije. Žalba se podnosi Komisiji, koja po njoj odlučuje u roku od osam dana od dana prijema. Ako usvoji žalbu iz stava 2. ove tačke, Komisija može preinačiti odluku o uspehu kandidata u skladu s tačkom 8. stav 2. ove odluke."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000302_phase3.json",
+          "assertion_id": "9_000302_20_001",
+          "article_num": "20",
+          "source_text": "Prvo polaganje stručnog ispita u skladu sa ovom odlukom biće organizovano u junu 2016. godine."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000304_phase3.json",
+          "assertion_id": "9_000304_1_001",
+          "article_num": "243",
+          "source_text": "Predmet privatizacije je društveni, odnosno državni kapital u društvima za osiguranje iskazan u akcijama (u daljem tekstu: kapital)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000304_phase3.json",
+          "assertion_id": "9_000304_243_003",
+          "article_num": "243",
+          "source_text": "Postupak privatizacije kapitala iz stava 1. ovog člana rešenjem pokreće Ministarstvo."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000304_phase3.json",
+          "assertion_id": "9_000304_243_005",
+          "article_num": "243",
+          "source_text": "Ministarstvo vrši nadzor nad sprovođenjem postupka iz stava 5. ovog člana."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000311_phase3.json",
+          "assertion_id": "9_000311_14_001",
+          "article_num": "14",
+          "source_text": "Otvaranje i razmatranje ponuda vrši komisija koja je obrazovana rešenjem direktora Agencije. U roku od tri radna dana od dana otvaranja ponuda, komisija dostavlja direktoru Agencije zapisnik o otvaranju ponuda, zapisnik o razmatranju ponuda, kao i predlogom odluke kojom se utvrđuje najpovoljniji ponuđač."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_5_001",
+          "article_num": "5",
+          "source_text": "Agencija i Narodna banka Srbije zaključuju sporazum o saradnji kojim se uređuju saradnja i razmena informacija i podataka u vezi s bankama i osiguranjem depozita. Saradnja iz stava 1. ovog člana obuhvata naročito razmenu podataka i mišljenja u vezi s mogućnošću da se nad određenom bankom pokrene postupak restrukturiranja u skladu sa zakonom kojim se uređuju banke. Narodna banka Srbije dužna je da blagovremeno obavesti Agenciju o merama u postupku kontrole boniteta i zakonitosti poslovanja banaka"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_6_001",
+          "article_num": "6",
+          "source_text": "Radi obezbeđenja sredstava za osiguranje depozita Agencija upravlja fondom za osiguranje depozita. Fond za osiguranje depozita sastoji se od: 1) premija koje plaćaju banke; 2) prihoda od ulaganja sredstava fonda za osiguranje depozita; 3) sredstava ostvarenih naplatom potraživanja Agencije iz stečajne, odnosno likvidacione mase banke po osnovu isplate osiguranih iznosa depozita sa pripadajućim troškovima u vezi sa obezbeđenjem, upravljanjem i isplatom sredstava fonda (troškovi usluga, kamata, na"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_7_001",
+          "article_num": "7",
+          "source_text": "Agencija je dužna da sredstva fonda za osiguranje depozita drži na posebnim depozitnim računima otvorenim kod Narodne banke Srbije. Dinarska i devizna sredstva iz stava 1. ovog člana Agencija ulaže u dužničke hartije od vrednosti koje izdaju Republika Srbija, Narodna banka Srbije, autonomna pokrajina ili jedinice lokalne samouprave u Republici Srbiji. Na osnovu odluke Upravnog odbora Agencije i ugovora zaključenog sa Agencijom, i po nalogu Agencije, Narodna banka Srbije, u svoje ime, a za račun "
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_8_001",
+          "article_num": "8",
+          "source_text": "Banka je dužna da Agenciji plaća premiju za osiguranje depozita (u daljem tekstu: premija), na način i u rokovima koje propiše Agencija. Agencija može utvrditi iznos premije na osnovu nivoa rizika u poslovanju banaka primenom metodologije. Narodna banka Srbije, u skladu sa sporazumom iz člana 5. stav 1. ovog zakona, dostavlja Agenciji podatke neophodne za utvrđivanje nivoa rizika u poslovanju svake pojedinačne banke neophodne za utvrđivanje faktora rizika pri obračunu premije iz stava 2. ovog čl"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_12_001",
+          "article_num": "12",
+          "source_text": "Agencija utvrđuje stopu redovne premije za narednu godinu najkasnije do 30. septembra tekuće godine, uzimajući u obzir stanje u bankarskom i ukupnom finansijskom sistemu Republike Srbije, stepen rizika kome je izložen, kao i odnos ukupne visine raspoloživih sredstava fonda za osiguranje depozita i procenjenog iznosa potrebnog za isplatu osiguranih iznosa u slučaju istovremenog stečaja ili likvidacije tri banke srednje veličine. Stopa redovne premije iznosi najviše 0,2% kvartalno u odnosu na ukup"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_13_001",
+          "article_num": "13",
+          "source_text": "Ako sredstva fonda za osiguranje depozita nisu dovoljna za isplatu osiguranih iznosa ili za druge namene utvrđene u članu 6. ovog zakona, dopunska sredstva obezbeđuju se naplatom vanredne premije, na osnovu odluke Agencije. Zbir stopa vanrednih premija u toku jedne kalendarske godine iznosi najviše 0,5%. Izuzetno od stava 2. ovog člana, Agencija može doneti odluku o višoj stopi vanredne premije, uz prethodnu saglasnost Narodne banke Srbije, tako da zbir stopa vanrednih premija u toku jedne kalen"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_14_001",
+          "article_num": "14",
+          "source_text": "Ako Agencija proceni da sredstva fonda neće biti dovoljna za isplatu osiguranih iznosa ili za druge namene utvrđene u članu 6. ovog zakona, dopunska sredstva Agencija obezbeđuje: 1) iz budžeta Republike Srbije; 2) zaduživanjem Agencije u zemlji i inostranstvu uz garanciju Republike Srbije; 3) izdavanjem dužničkih hartija od vrednosti uz garanciju Republike Srbije; 4) iz drugih izvora sredstava koje je za ovu namenu obezbedila Republika Srbija. Odluku o obezbeđenju sredstava iz stava 1. ovog član"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_15_001",
+          "article_num": "15",
+          "source_text": "Agencija je dužna da izvrši isplatu osiguranog iznosa u slučaju pokretanja postupka stečaja ili likvidacije banke, koji je regulisan zakonom kojim se uređuje stečaj i likvidacija banaka."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_16_001",
+          "article_num": "16",
+          "source_text": "Na osnovu podataka iz člana 8. stav 5. ovog zakona, Agencija utvrđuje visinu osiguranog iznosa po deponentu, i to na osnovu salda (stanja) svih osiguranih depozita tog deponenta u banci na dan pokretanja postupka stečaja, odnosno likvidacije nad bankom, uključujući i pripadajuću ugovorenu kamatu obračunatu do tog dana. Kod obračuna osiguranog iznosa za depozit koji predstavlja ugovoreno sredstvo obezbeđenja, isplata se vrši ukoliko je potraživanje deponenta veće od iznosa njegove obaveze prema b"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\3. Osiguranje\\000315_phase3.json",
+          "assertion_id": "9_000315_23_001",
+          "article_num": "23",
+          "source_text": "Agencija je dužna da obezbedi da se zaključno sa 1. januarom 2030. godine dostigne ciljni iznos fonda od 7,5% osiguranih iznosa depozita u bankarskom sistemu i da, shodno tome, određuje stopu redovne premije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase3\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\8. Devizno poslovanje i strana ulaganja\\000439_phase3.json",
+          "assertion_id": "9_000439_42_001",
+          "article_num": "42",
+          "source_text": "Nadzor nad primenom ovog zakona vrši ministarstvo."
+        }
+      ],
+      "noncanonical": []
+    },
+    "bad_files": []
+  },
+  "phase5": {
+    "root": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5",
+    "counters": {
+      "files": 7053,
+      "assertions": 74314,
+      "with_legal_area_ids": 68510,
+      "with_person_ids": 3867,
+      "with_territory_id": 13988,
+      "with_role_id": 7910,
+      "flag:unmapped_institution": 13651,
+      "flag:unmapped_procedure": 12739,
+      "flag:unmapped_role": 39848,
+      "flag:unmapped_person": 25282,
+      "with_institution_ids": 15587,
+      "flag:unmapped_territory": 8064,
+      "flag:unmapped_legal_area": 1776,
+      "with_procedure_id": 2810,
+      "with_sanction_type_id": 1085,
+      "flag:generic_institution_unresolved": 641,
+      "flag:generic_ministry_resolved_by_context": 459,
+      "flag:generic_institution_resolved_by_local_alias": 1142,
+      "flag:conditions_filled_from_conditional": 34,
+      "flag:confidence_non_numeric": 4
+    },
+    "percentages": {
+      "legal_area_id_coverage": 92.1899,
+      "role_id_coverage": 10.644,
+      "institution_id_coverage": 20.9745,
+      "procedure_id_coverage": 3.7813,
+      "person_id_coverage": 5.2036,
+      "territory_id_coverage": 18.8228,
+      "sanction_type_id_coverage": 1.46
+    },
+    "gates": {
+      "complete_files": "PASS",
+      "required_phase5_fields_present": "PASS",
+      "validity_defaults_ok": "PASS",
+      "legal_area_id_coverage_over_90pct": "PASS",
+      "institution_id_coverage_over_20pct": "PASS"
+    },
+    "samples": {
+      "missing_required_phase5": [],
+      "unmapped": [
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_3_001",
+          "article_num": "3",
+          "source_text": "Društvo stiče svojstvo pravnog lica registracijom u Registar privrednih subjekata u skladu sa zakonom kojim se uređuje registracija (u daljem tekstu: zakon o registraciji)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_3_001",
+          "article_num": "3",
+          "source_text": "Društvo stiče svojstvo pravnog lica registracijom u Registar privrednih subjekata u skladu sa zakonom kojim se uređuje registracija (u daljem tekstu: zakon o registraciji)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_3_001",
+          "article_num": "3",
+          "source_text": "Društvo stiče svojstvo pravnog lica registracijom u Registar privrednih subjekata u skladu sa zakonom kojim se uređuje registracija (u daljem tekstu: zakon o registraciji)."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_4_001",
+          "article_num": "4",
+          "source_text": "Društvo ima pretežnu delatnost, koja se registruje u skladu sa zakonom o registraciji, a može obavljati i sve druge delatnosti koje nisu zakonom zabranjene nezavisno od toga da li su određene osnivačkim aktom, odnosno statutom.\nPosebnim zakonom može se usloviti registracija ili obavljanje određene delatnosti izdavanjem prethodnog odobrenja, saglasnosti ili drugog akta nadležnog organa."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_4_001",
+          "article_num": "4",
+          "source_text": "Društvo ima pretežnu delatnost, koja se registruje u skladu sa zakonom o registraciji, a može obavljati i sve druge delatnosti koje nisu zakonom zabranjene nezavisno od toga da li su određene osnivačkim aktom, odnosno statutom.\nPosebnim zakonom može se usloviti registracija ili obavljanje određene delatnosti izdavanjem prethodnog odobrenja, saglasnosti ili drugog akta nadležnog organa."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_4_001",
+          "article_num": "4",
+          "source_text": "Društvo ima pretežnu delatnost, koja se registruje u skladu sa zakonom o registraciji, a može obavljati i sve druge delatnosti koje nisu zakonom zabranjene nezavisno od toga da li su određene osnivačkim aktom, odnosno statutom.\nPosebnim zakonom može se usloviti registracija ili obavljanje određene delatnosti izdavanjem prethodnog odobrenja, saglasnosti ili drugog akta nadležnog organa."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_6_001",
+          "article_num": "6",
+          "source_text": "Treća lica koja se u pravnom prometu pouzdaju u registrovane podatke ne mogu snositi štetne pravne posledice proistekle iz netačno registrovanih podataka.\nSmatra se da su treća lica upoznata sa registrovanim podacima počev od narednog dana od dana objavljivanja registracije tih podataka u skladu sa zakonom o registraciji.\nTreća lica mogu dokazivati da je za njih bilo nemoguće da se tokom perioda od 15 dana od dana objavljivanja registrovanih podataka upoznaju sa tim podacima."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_9_001",
+          "article_num": "9",
+          "source_text": "Ortaci, komplementari, komanditori i članovi društva s ograničenom odgovornošću i podaci o njima, registruju se u skladu sa zakonom o registraciji, a akcionari u skladu sa zakonom kojim se uređuje tržište kapitala."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_9_001",
+          "article_num": "9",
+          "source_text": "Ortaci, komplementari, komanditori i članovi društva s ograničenom odgovornošću i podaci o njima, registruju se u skladu sa zakonom o registraciji, a akcionari u skladu sa zakonom kojim se uređuje tržište kapitala."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_9_001",
+          "article_num": "9",
+          "source_text": "Ortaci, komplementari, komanditori i članovi društva s ograničenom odgovornošću i podaci o njima, registruju se u skladu sa zakonom o registraciji, a akcionari u skladu sa zakonom kojim se uređuje tržište kapitala."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_9_001",
+          "article_num": "9",
+          "source_text": "Ortaci, komplementari, komanditori i članovi društva s ograničenom odgovornošću i podaci o njima, registruju se u skladu sa zakonom o registraciji, a akcionari u skladu sa zakonom kojim se uređuje tržište kapitala."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_17_001",
+          "article_num": "17",
+          "source_text": "Članovi društva odgovaraju za obaveze društva u skladu sa odredbama ovog zakona koje uređuju pojedine pravne forme društva, kao i u slučajevima iz člana 18. i člana 548. ovog zakona."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_17_001",
+          "article_num": "17",
+          "source_text": "Članovi društva odgovaraju za obaveze društva u skladu sa odredbama ovog zakona koje uređuju pojedine pravne forme društva, kao i u slučajevima iz člana 18. i člana 548. ovog zakona."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_18_001",
+          "article_num": "18",
+          "source_text": "Komanditor, član društva s ograničenom odgovornošću i akcionar, kao i zakonski zastupnik tog lica ako je ono poslovno nesposobno fizičko lice, koji zloupotrebi pravilo o ograničenoj odgovornosti odgovara za obaveze društva.\nPoverilac društva može podneti tužbu protiv lica iz stava 1. ovog člana nadležnom sudu prema sedištu društva u roku od šest meseci od dana saznanja za zloupotrebu, a najkasnije u roku od pet godina od dana zloupotrebe.\nU slučaju da potraživanje poverioca iz stava 3. ovog član"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_18_001",
+          "article_num": "18",
+          "source_text": "Komanditor, član društva s ograničenom odgovornošću i akcionar, kao i zakonski zastupnik tog lica ako je ono poslovno nesposobno fizičko lice, koji zloupotrebi pravilo o ograničenoj odgovornosti odgovara za obaveze društva.\nPoverilac društva može podneti tužbu protiv lica iz stava 1. ovog člana nadležnom sudu prema sedištu društva u roku od šest meseci od dana saznanja za zloupotrebu, a najkasnije u roku od pet godina od dana zloupotrebe.\nU slučaju da potraživanje poverioca iz stava 3. ovog član"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_18_001",
+          "article_num": "18",
+          "source_text": "Komanditor, član društva s ograničenom odgovornošću i akcionar, kao i zakonski zastupnik tog lica ako je ono poslovno nesposobno fizičko lice, koji zloupotrebi pravilo o ograničenoj odgovornosti odgovara za obaveze društva.\nPoverilac društva može podneti tužbu protiv lica iz stava 1. ovog člana nadležnom sudu prema sedištu društva u roku od šest meseci od dana saznanja za zloupotrebu, a najkasnije u roku od pet godina od dana zloupotrebe.\nU slučaju da potraživanje poverioca iz stava 3. ovog član"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_19_001",
+          "article_num": "19",
+          "source_text": "Sedište društva je mesto i adresa na teritoriji Republike Srbije iz koga se upravlja poslovanjem društva i koje je kao takvo određeno osnivačkim aktom, statutom ili odlukom skupštine, odnosno odlukom ortaka ili komplementara.\nOdluku o promeni sedišta donosi skupština, ako osnivačkim aktom, odnosno statutom nije drugačije određeno.\nAdresa sedišta društva podrazumeva grad, opštinu, naseljeno mesto, ulicu ili trg, kućni broj, sprat i broj stana, u skladu sa propisima kojima se uređuje teritorijalna"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_19_001",
+          "article_num": "19",
+          "source_text": "Sedište društva je mesto i adresa na teritoriji Republike Srbije iz koga se upravlja poslovanjem društva i koje je kao takvo određeno osnivačkim aktom, statutom ili odlukom skupštine, odnosno odlukom ortaka ili komplementara.\nOdluku o promeni sedišta donosi skupština, ako osnivačkim aktom, odnosno statutom nije drugačije određeno.\nAdresa sedišta društva podrazumeva grad, opštinu, naseljeno mesto, ulicu ili trg, kućni broj, sprat i broj stana, u skladu sa propisima kojima se uređuje teritorijalna"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000001_phase5.json",
+          "assertion_id": "9_000001_19_001",
+          "article_num": "19",
+          "source_text": "Sedište društva je mesto i adresa na teritoriji Republike Srbije iz koga se upravlja poslovanjem društva i koje je kao takvo određeno osnivačkim aktom, statutom ili odlukom skupštine, odnosno odlukom ortaka ili komplementara.\nOdluku o promeni sedišta donosi skupština, ako osnivačkim aktom, odnosno statutom nije drugačije određeno.\nAdresa sedišta društva podrazumeva grad, opštinu, naseljeno mesto, ulicu ili trg, kućni broj, sprat i broj stana, u skladu sa propisima kojima se uređuje teritorijalna"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_1_001",
+          "article_num": "1",
+          "source_text": "Predaju se, u skladu sa tačkom 2. Odluke o pravnim posledicama prestanka Savezne javne ustanove Radio-Jugoslavija („Službeni glasnik RS”, broj 67/15), na upravljanje i raspolaganje Republičkoj direkciji za imovinu Republike Srbije sledeće nepokretnosti, i to: 1) u Beogradu: – nepokretnost u ulici Bulevar despota Stefana 68A, koju čini stan broj 15, po strukturi dvosoban, na drugom spratu objekta broj 1, postojećeg na kat. parc. broj 6207/2 KO Palilula, upisane u LN broj 2151 KO Palilula, svojina"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_1_001",
+          "article_num": "1",
+          "source_text": "Predaju se, u skladu sa tačkom 2. Odluke o pravnim posledicama prestanka Savezne javne ustanove Radio-Jugoslavija („Službeni glasnik RS”, broj 67/15), na upravljanje i raspolaganje Republičkoj direkciji za imovinu Republike Srbije sledeće nepokretnosti, i to: 1) u Beogradu: – nepokretnost u ulici Bulevar despota Stefana 68A, koju čini stan broj 15, po strukturi dvosoban, na drugom spratu objekta broj 1, postojećeg na kat. parc. broj 6207/2 KO Palilula, upisane u LN broj 2151 KO Palilula, svojina"
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_2_001",
+          "article_num": "2",
+          "source_text": "Predaju se, u skladu sa tačkom 2. Odluke o pravnim posledicama prestanka Savezne javne ustanove Radio-Jugoslavija („Službeni glasnik RS”, broj 67/15), na upravljanje i raspolaganje Republičkoj direkciji za imovinu Republike Srbije dve umetničke slike nepoznatog autora i štampač HP laser jet M201N."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_3_001",
+          "article_num": "3",
+          "source_text": "Potraživanje koje Savezna javna ustanova Radio Jugoslavija – u likvidaciji ima protiv dužnika MEDIORAMA, iz Beograda preuzima Republika Srbija, kao osnivač ustanove, i ovlašćuje Državno pravobranilaštvo da preduzme sve potrebne radnje u postupku koji se vodi u Privrednom sudu u Beogradu pod brojem Iv 582/2014."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_3_001",
+          "article_num": "3",
+          "source_text": "Potraživanje koje Savezna javna ustanova Radio Jugoslavija – u likvidaciji ima protiv dužnika MEDIORAMA, iz Beograda preuzima Republika Srbija, kao osnivač ustanove, i ovlašćuje Državno pravobranilaštvo da preduzme sve potrebne radnje u postupku koji se vodi u Privrednom sudu u Beogradu pod brojem Iv 582/2014."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_3_001",
+          "article_num": "3",
+          "source_text": "Potraživanje koje Savezna javna ustanova Radio Jugoslavija – u likvidaciji ima protiv dužnika MEDIORAMA, iz Beograda preuzima Republika Srbija, kao osnivač ustanove, i ovlašćuje Državno pravobranilaštvo da preduzme sve potrebne radnje u postupku koji se vodi u Privrednom sudu u Beogradu pod brojem Iv 582/2014."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_3_001",
+          "article_num": "3",
+          "source_text": "Potraživanje koje Savezna javna ustanova Radio Jugoslavija – u likvidaciji ima protiv dužnika MEDIORAMA, iz Beograda preuzima Republika Srbija, kao osnivač ustanove, i ovlašćuje Državno pravobranilaštvo da preduzme sve potrebne radnje u postupku koji se vodi u Privrednom sudu u Beogradu pod brojem Iv 582/2014."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_4_001",
+          "article_num": "4",
+          "source_text": "Prenose se sredstva u iznosu od 24.517,16 dinara koja se nalaze na računu Savezne javne ustanove Radio-Jugoslavija – u likvidaciji u korist računa broj 840-921922843-68 budžet Republike Srbije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_4_001",
+          "article_num": "4",
+          "source_text": "Prenose se sredstva u iznosu od 24.517,16 dinara koja se nalaze na računu Savezne javne ustanove Radio-Jugoslavija – u likvidaciji u korist računa broj 840-921922843-68 budžet Republike Srbije."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_6_001",
+          "article_num": "6",
+          "source_text": "Potvrdu o izvršenim poslovima iz tač. 1–4. ove odluke likvidacioni upravnik će dostaviti Ministarstvu kulture i informisanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_6_001",
+          "article_num": "6",
+          "source_text": "Potvrdu o izvršenim poslovima iz tač. 1–4. ove odluke likvidacioni upravnik će dostaviti Ministarstvu kulture i informisanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_6_001",
+          "article_num": "6",
+          "source_text": "Potvrdu o izvršenim poslovima iz tač. 1–4. ove odluke likvidacioni upravnik će dostaviti Ministarstvu kulture i informisanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_7_001",
+          "article_num": "7",
+          "source_text": "Ova odluka stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000002_phase5.json",
+          "assertion_id": "9_000002_7_001",
+          "article_num": "7",
+          "source_text": "Ova odluka stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_1_001",
+          "article_num": "1",
+          "source_text": "Okončava se postupak likvidacije nad Saveznom javnom ustanovom Radio-Jugoslavija – u likvidaciji."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_1_001",
+          "article_num": "1",
+          "source_text": "Okončava se postupak likvidacije nad Saveznom javnom ustanovom Radio-Jugoslavija – u likvidaciji."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_2_001",
+          "article_num": "2",
+          "source_text": "Usvaja se izjava likvidacionog upravnika da su sve obaveze društva po osnovu prijavljenih potraživanja izmirene u potpunosti i da se protiv društva ne vode drugi postupci."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_2_001",
+          "article_num": "2",
+          "source_text": "Usvaja se izjava likvidacionog upravnika da su sve obaveze društva po osnovu prijavljenih potraživanja izmirene u potpunosti i da se protiv društva ne vode drugi postupci."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_2_001",
+          "article_num": "2",
+          "source_text": "Usvaja se izjava likvidacionog upravnika da su sve obaveze društva po osnovu prijavljenih potraživanja izmirene u potpunosti i da se protiv društva ne vode drugi postupci."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_3_001",
+          "article_num": "3",
+          "source_text": "Poslovne knjige i dokumentacija nastala u toku postupka likvidacije prelaze u Arhiv Jugoslavije, Vase Pelagića 33, Beograd i postaju deo građe tog arhiva."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_3_001",
+          "article_num": "3",
+          "source_text": "Poslovne knjige i dokumentacija nastala u toku postupka likvidacije prelaze u Arhiv Jugoslavije, Vase Pelagića 33, Beograd i postaju deo građe tog arhiva."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_3_001",
+          "article_num": "3",
+          "source_text": "Poslovne knjige i dokumentacija nastala u toku postupka likvidacije prelaze u Arhiv Jugoslavije, Vase Pelagića 33, Beograd i postaju deo građe tog arhiva."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_4_001",
+          "article_num": "4",
+          "source_text": "Ovlašćuje se likvidacioni upravnik Milorad Vujović da ovu odluku dostavi nadležnom registru radi brisanja privrednog subjekta."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_4_001",
+          "article_num": "4",
+          "source_text": "Ovlašćuje se likvidacioni upravnik Milorad Vujović da ovu odluku dostavi nadležnom registru radi brisanja privrednog subjekta."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_4_001",
+          "article_num": "4",
+          "source_text": "Ovlašćuje se likvidacioni upravnik Milorad Vujović da ovu odluku dostavi nadležnom registru radi brisanja privrednog subjekta."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_5_001",
+          "article_num": "5",
+          "source_text": "Potvrdu o izvršenim poslovima iz tač. 3 i 4. ove odluke likvidacioni upravnik će dostaviti Ministarstvu kulture i informisanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_5_001",
+          "article_num": "5",
+          "source_text": "Potvrdu o izvršenim poslovima iz tač. 3 i 4. ove odluke likvidacioni upravnik će dostaviti Ministarstvu kulture i informisanja."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_6_001",
+          "article_num": "6",
+          "source_text": "Ova odluka stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000003_phase5.json",
+          "assertion_id": "9_000003_6_001",
+          "article_num": "6",
+          "source_text": "Ova odluka stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000004_phase5.json",
+          "assertion_id": "9_000004_1_001",
+          "article_num": "1",
+          "source_text": "Ovim pravilnikom bliže se određuju delatnosti za čije obavljanje nije potreban poseban prostor."
+        },
+        {
+          "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_phase5\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\1. Privredna društva, preduzeća i preduzetnici\\000004_phase5.json",
+          "assertion_id": "9_000004_2_002",
+          "article_num": "2",
+          "source_text": "Delatnosti iz stava 1. ovog člana jesu: 1) limarska i građevinsko-bravarska; 2) instalaterska za centralno grejanje i uređaje za aklimatizaciju; 3) instalaterska za vodovod, gasna postrojenja i kanalizaciju; 4) opravka i održavanje proizvoda precizne mehanike; 5) oštračka, za sve vrste sečiva; 6) potkivačka; 7) zavarivačka; 8) usluge metaloprerađivačkog zanatstva domaćinstvima; 9) opravka i održavanje električnih aparata za domaćinstvo; 10) opravka i održavanje radio, televizijskih i telefonskih"
+        }
+      ]
+    },
+    "bad_files": []
+  }
+}

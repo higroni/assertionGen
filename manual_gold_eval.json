@@ -1,0 +1,248 @@
+{
+  "gold": "manual_gold_conflicts.json",
+  "summary": {
+    "tp": 29,
+    "fp": 4,
+    "fn": 9,
+    "precision": 0.8787878787878788,
+    "recall": 0.7631578947368421
+  },
+  "documents": [
+    {
+      "doc_id": "000084k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000084k.conflict_report.json",
+      "expected": 7,
+      "predicted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000215k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000215k.conflict_report.json",
+      "expected": 5,
+      "predicted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000218k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000218k.conflict_report.json",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000262k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000262k.conflict_report.json",
+      "expected": 4,
+      "predicted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000332k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000332k.conflict_report.json",
+      "expected": 8,
+      "predicted": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.75,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Predlog propisuje da se ?lanu zadruge ne izdaje ?lanska karta, dok va?e?i tekst predvi?a izdavanje ?lanske karte.",
+          "review_status": "manual_expected",
+          "atomic_conflict_id": "membership_card_negation"
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Predlog propisuje da sadr?aj ?lanske karte utvr?uje Ustav, dok va?e?i tekst propisuje da sadr?aj utvr?uje Savez.",
+          "review_status": "manual_expected",
+          "atomic_conflict_id": "membership_card_authority_changed"
+        }
+      ]
+    },
+    {
+      "doc_id": "000505k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000505k.conflict_report.json",
+      "expected": 8,
+      "predicted": 6,
+      "tp": 2,
+      "fp": 4,
+      "fn": 6,
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "false_positives": [
+        {
+          "proposal_article": "10",
+          "existing_doc_id": "9_000504",
+          "existing_article": "2a",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_10",
+          "existing_assertion_id": "9_000504_2a_001",
+          "summary": "",
+          "proposal_quote": "Član 10. Agencija ima područnu unutrašnju jedinicu u sedištu organa autonomne pokrajine.* Agencija može da obrazuje područne unutrašnje jedinice u mestima van svog sedišta, u skladu sa statutom i a ktom o unutrašnjoj organizaciji i sist ematizaciji.* Područne unutrašnje jedinice nemaju status pravnog lica.* *Službeni glasnik RS, b roj 58/2016",
+          "existing_quote": "Agencija ima područnu unutrašnju jedinicu u sedištu organa autonomne pokrajine. Agencija može da obrazuje područne unutrašnje jedinice u mestima van svog sedišta, u skladu sa statutom i aktom o unutrašnjoj organizaciji i sistematizaciji radnih mesta.",
+          "dedup_status": "unique",
+          "duplicate_count": 0
+        },
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "9_000523",
+          "existing_article": "15",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "proposal_assertion_id": "PROPOSAL_000505k_14_001",
+          "existing_assertion_id": "9_000523_15_001",
+          "summary": "",
+          "proposal_quote": "Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet godina.",
+          "existing_quote": "Upravni odbor ima predsednika i četiri člana koji se imenuju na period od četiri godine.",
+          "dedup_status": "unique",
+          "duplicate_count": 0
+        },
+        {
+          "proposal_article": "15",
+          "existing_doc_id": "9_000523",
+          "existing_article": "16",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_15",
+          "existing_assertion_id": "9_000523_16_001",
+          "summary": "",
+          "proposal_quote": "Član 15. Upravni odbor obavlja sledeće poslove: 1. donosi statut; 2. donosi poslovnik o svom radu; 2a donosi go dišnji p rogram rada;* 3. donosi go dišnji f inansijsk i plan;** 4. usvaja godišnji iz veštaj o radu Agencije;** 5. usvaja finansijsk i izveštaj;* 6. donosi i d ruge opšte akte Agencije;** 6a) donosi druge opšte akte, u skladu sa zakonom;** 7. utvrđuje kriterijume za određivanje naknade za rad predsednika i članove upravnog odbora; 7a određuje sastav i način imenovanja disciplinskog veća;* 7b određuje kriterijume i me rila u pogledu stručne osposobljenosti koje moraju ispunjavati...",
+          "existing_quote": "Upravni odbor obavlja sledeće poslove: 1) donosi statut; 2) donosi poslovnik o svom radu; 3) donosi i druge opšte akte; 4) imenuje registratora; 5) utvrđuje naknade za rad predsednika i članova Upravnog odbora; 6) vrši izbor revizora; 7) usvaja godišnji finansijski plan; 8) usvaja godišnji plan rada; 9) usvaja godišnji izveštaj o poslovanju; 10) usvaja finansijske izveštaje i izveštaje o reviziji; 11) određuje visinu naknade za usluge koje pruža Agencija u skladu sa zakonom; 12) predlaže mere za otklanjanje smetnji od značaja za efikasno funkcionisanje registara; 13) obavlja i druge poslove...",
+          "dedup_status": "unique",
+          "duplicate_count": 0
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000523",
+          "existing_article": "22",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_17",
+          "existing_assertion_id": "9_000523_22_003",
+          "summary": "",
+          "proposal_quote": "Član 17. Direktor Agencije obavlja sledeće poslove: 1. zastupa i predstavlja Agenciju; 2. organizuje i rukovodi poslovanjem Agencije; 3. predlaže i organizuje pripremu akata koje donosi Upravni odbor; 4. izvršava odluke upravnog odbora i preduzima mere za njihovo sprovođenje; 5. stara se i odgovara za zakonitost rada, korišćenje i raspolaganje sredstvima Agencije; 6. predlaže godišnji finansijski plan; 7. sastavlja godišnji iz veštaj o radu Agencije;** 8. donosi akte o unutrašnjoj organizaciji i sistematizaciji radnih mesta; 8a donosi rešenja u postupku vršenja stručnog nadzora nad radom li...",
+          "existing_quote": "Direktor obavlja sledeće poslove: 1) zastupa i predstavlja Agenciju; 2) organizuje i rukovodi radom i poslovanjem Agencije; 3) odgovoran je za zakonitost rada Agencije; 4) izvršava odluke upravnog odbora i preduzima mere za njihovo sprovođenje; 5) odgovara za korišćenje ljudskih potencijala i materijalnih resursa Agencije i raspolaganje imovinom Agencije; 6) predlaže godišnji plan rada Agencije; 7) predlaže godišnji finansijski plan Agencije; 8) podnosi godišnji izveštaj o radu Agencije; 9) podnosi godišnji izveštaj o finansijskom poslovanju Agencije; 10) donosi pravilnik o unutrašnjoj orga...",
+          "dedup_status": "unique",
+          "duplicate_count": 0
+        }
+      ],
+      "false_negatives": [
+        {
+          "proposal_article": "13",
+          "existing_doc_id": "9_000505",
+          "existing_article": "13",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "U organe Agencije uba?ena je sekretarica, dok va?e?i tekst predvi?a Upravni odbor i direktora.",
+          "review_status": "manual_expected"
+        },
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "9_000505",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Broj ?lanova Upravnog odbora promenjen je sa ?etiri na dvadeset ?etiri ?lana.",
+          "review_status": "manual_expected"
+        },
+        {
+          "proposal_article": "7",
+          "existing_doc_id": "9_000505",
+          "existing_article": "7",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Za upotrebu pe?ata je u predlogu odgovoran portir Agencije, umesto direktora Agencije odnosno lica koje on odredi.",
+          "review_status": "manual_expected"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "U listu poslova Agencije uba?en je posao organizovanja sportskog kla?enja, koji ne pripada propisanim poslovima Agencije.",
+          "review_status": "manual_expected",
+          "atomic_conflict_id": "sportsko_kladjenje_added"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Normativna lista poslova Agencije u ?lanu 8 izmenjena je u odnosu na va?e?i tekst ?lana 8.",
+          "review_status": "manual_expected",
+          "atomic_conflict_id": "task_list_changed"
+        },
+        {
+          "proposal_article": "9",
+          "existing_doc_id": "9_000505",
+          "existing_article": "9",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Sredstva za osnivanje Agencije obezbe?uju se iz bud?eta Republike Moldavije umesto iz bud?eta Republike Srbije.",
+          "review_status": "manual_expected"
+        }
+      ]
+    },
+    {
+      "doc_id": "000517k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000517k.conflict_report.json",
+      "expected": 3,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "proposal_article": "4",
+          "existing_doc_id": "9_000517",
+          "existing_article": "4",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "U podatke za izdavanje licence uba?eni su vremenske prilike i meteorolo?ko stanje u Srbiji, ?to ne pripada propisanim podacima iz ?lana 4.",
+          "review_status": "manual_expected"
+        }
+      ]
+    }
+  ]
+}

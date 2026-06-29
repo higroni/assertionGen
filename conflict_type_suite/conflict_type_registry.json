@@ -1,0 +1,1050 @@
+{
+  "contradictory_obligation": {
+    "type_id": "contradictory_obligation",
+    "enum_name": "CONTRADICTORY_OBLIGATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "contradictory_prohibition": {
+    "type_id": "contradictory_prohibition",
+    "enum_name": "CONTRADICTORY_PROHIBITION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "contradictory_permission": {
+    "type_id": "contradictory_permission",
+    "enum_name": "CONTRADICTORY_PERMISSION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_definition": {
+    "type_id": "conflicting_definition",
+    "enum_name": "CONFLICTING_DEFINITION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "overlapping_scope": {
+    "type_id": "overlapping_scope",
+    "enum_name": "OVERLAPPING_SCOPE",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_jurisdiction": {
+    "type_id": "conflicting_jurisdiction",
+    "enum_name": "CONFLICTING_JURISDICTION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "incompatible_procedure": {
+    "type_id": "incompatible_procedure",
+    "enum_name": "INCOMPATIBLE_PROCEDURE",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_standard": {
+    "type_id": "conflicting_standard",
+    "enum_name": "CONFLICTING_STANDARD",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "contradictory_requirement": {
+    "type_id": "contradictory_requirement",
+    "enum_name": "CONTRADICTORY_REQUIREMENT",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_exception": {
+    "type_id": "conflicting_exception",
+    "enum_name": "CONFLICTING_EXCEPTION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "incompatible_limitation": {
+    "type_id": "incompatible_limitation",
+    "enum_name": "INCOMPATIBLE_LIMITATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_eligibility": {
+    "type_id": "conflicting_eligibility",
+    "enum_name": "CONFLICTING_ELIGIBILITY",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "contradictory_qualification": {
+    "type_id": "contradictory_qualification",
+    "enum_name": "CONTRADICTORY_QUALIFICATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "incompatible_certification": {
+    "type_id": "incompatible_certification",
+    "enum_name": "INCOMPATIBLE_CERTIFICATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_authorization": {
+    "type_id": "conflicting_authorization",
+    "enum_name": "CONFLICTING_AUTHORIZATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "contradictory_delegation": {
+    "type_id": "contradictory_delegation",
+    "enum_name": "CONTRADICTORY_DELEGATION",
+    "category": "normative",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "retroactive_application_conflict": {
+    "type_id": "retroactive_application_conflict",
+    "enum_name": "RETROACTIVE_APPLICATION_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "conflicting_effective_date": {
+    "type_id": "conflicting_effective_date",
+    "enum_name": "CONFLICTING_EFFECTIVE_DATE",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "deadline_conflict": {
+    "type_id": "deadline_conflict",
+    "enum_name": "DEADLINE_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "transitional_period_conflict": {
+    "type_id": "transitional_period_conflict",
+    "enum_name": "TRANSITIONAL_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "grace_period_conflict": {
+    "type_id": "grace_period_conflict",
+    "enum_name": "GRACE_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "expiration_conflict": {
+    "type_id": "expiration_conflict",
+    "enum_name": "EXPIRATION_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "renewal_conflict": {
+    "type_id": "renewal_conflict",
+    "enum_name": "RENEWAL_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "suspension_period_conflict": {
+    "type_id": "suspension_period_conflict",
+    "enum_name": "SUSPENSION_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "waiting_period_conflict": {
+    "type_id": "waiting_period_conflict",
+    "enum_name": "WAITING_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "notice_period_conflict": {
+    "type_id": "notice_period_conflict",
+    "enum_name": "NOTICE_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "reporting_frequency_conflict": {
+    "type_id": "reporting_frequency_conflict",
+    "enum_name": "REPORTING_FREQUENCY_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "review_cycle_conflict": {
+    "type_id": "review_cycle_conflict",
+    "enum_name": "REVIEW_CYCLE_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "validity_period_conflict": {
+    "type_id": "validity_period_conflict",
+    "enum_name": "VALIDITY_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "statute_of_limitations_conflict": {
+    "type_id": "statute_of_limitations_conflict",
+    "enum_name": "STATUTE_OF_LIMITATIONS_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "prescription_period_conflict": {
+    "type_id": "prescription_period_conflict",
+    "enum_name": "PRESCRIPTION_PERIOD_CONFLICT",
+    "category": "temporal",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "constitutional_violation": {
+    "type_id": "constitutional_violation",
+    "enum_name": "CONSTITUTIONAL_VIOLATION",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "international_law_conflict": {
+    "type_id": "international_law_conflict",
+    "enum_name": "INTERNATIONAL_LAW_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "eu_directive_conflict": {
+    "type_id": "eu_directive_conflict",
+    "enum_name": "EU_DIRECTIVE_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "primary_law_conflict": {
+    "type_id": "primary_law_conflict",
+    "enum_name": "PRIMARY_LAW_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "framework_law_conflict": {
+    "type_id": "framework_law_conflict",
+    "enum_name": "FRAMEWORK_LAW_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "organic_law_conflict": {
+    "type_id": "organic_law_conflict",
+    "enum_name": "ORGANIC_LAW_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "enabling_act_conflict": {
+    "type_id": "enabling_act_conflict",
+    "enum_name": "ENABLING_ACT_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "superior_regulation_conflict": {
+    "type_id": "superior_regulation_conflict",
+    "enum_name": "SUPERIOR_REGULATION_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "ministerial_order_conflict": {
+    "type_id": "ministerial_order_conflict",
+    "enum_name": "MINISTERIAL_ORDER_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "local_ordinance_conflict": {
+    "type_id": "local_ordinance_conflict",
+    "enum_name": "LOCAL_ORDINANCE_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "delegated_legislation_conflict": {
+    "type_id": "delegated_legislation_conflict",
+    "enum_name": "DELEGATED_LEGISLATION_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "subsidiary_legislation_conflict": {
+    "type_id": "subsidiary_legislation_conflict",
+    "enum_name": "SUBSIDIARY_LEGISLATION_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "administrative_rule_conflict": {
+    "type_id": "administrative_rule_conflict",
+    "enum_name": "ADMINISTRATIVE_RULE_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "executive_order_conflict": {
+    "type_id": "executive_order_conflict",
+    "enum_name": "EXECUTIVE_ORDER_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "decree_conflict": {
+    "type_id": "decree_conflict",
+    "enum_name": "DECREE_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "resolution_conflict": {
+    "type_id": "resolution_conflict",
+    "enum_name": "RESOLUTION_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "guideline_conflict": {
+    "type_id": "guideline_conflict",
+    "enum_name": "GUIDELINE_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "circular_conflict": {
+    "type_id": "circular_conflict",
+    "enum_name": "CIRCULAR_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "application_procedure_conflict": {
+    "type_id": "application_procedure_conflict",
+    "enum_name": "APPLICATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "appeal_procedure_conflict": {
+    "type_id": "appeal_procedure_conflict",
+    "enum_name": "APPEAL_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "review_procedure_conflict": {
+    "type_id": "review_procedure_conflict",
+    "enum_name": "REVIEW_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "approval_procedure_conflict": {
+    "type_id": "approval_procedure_conflict",
+    "enum_name": "APPROVAL_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "registration_procedure_conflict": {
+    "type_id": "registration_procedure_conflict",
+    "enum_name": "REGISTRATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "notification_procedure_conflict": {
+    "type_id": "notification_procedure_conflict",
+    "enum_name": "NOTIFICATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "consultation_procedure_conflict": {
+    "type_id": "consultation_procedure_conflict",
+    "enum_name": "CONSULTATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "hearing_procedure_conflict": {
+    "type_id": "hearing_procedure_conflict",
+    "enum_name": "HEARING_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "investigation_procedure_conflict": {
+    "type_id": "investigation_procedure_conflict",
+    "enum_name": "INVESTIGATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "inspection_procedure_conflict": {
+    "type_id": "inspection_procedure_conflict",
+    "enum_name": "INSPECTION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "audit_procedure_conflict": {
+    "type_id": "audit_procedure_conflict",
+    "enum_name": "AUDIT_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "complaint_procedure_conflict": {
+    "type_id": "complaint_procedure_conflict",
+    "enum_name": "COMPLAINT_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "dispute_resolution_conflict": {
+    "type_id": "dispute_resolution_conflict",
+    "enum_name": "DISPUTE_RESOLUTION_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "enforcement_procedure_conflict": {
+    "type_id": "enforcement_procedure_conflict",
+    "enum_name": "ENFORCEMENT_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "remediation_procedure_conflict": {
+    "type_id": "remediation_procedure_conflict",
+    "enum_name": "REMEDIATION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "decision_procedure_conflict": {
+    "type_id": "decision_procedure_conflict",
+    "enum_name": "DECISION_PROCEDURE_CONFLICT",
+    "category": "procedural",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "term_definition_conflict": {
+    "type_id": "term_definition_conflict",
+    "enum_name": "TERM_DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "scope_definition_conflict": {
+    "type_id": "scope_definition_conflict",
+    "enum_name": "SCOPE_DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "classification_conflict": {
+    "type_id": "classification_conflict",
+    "enum_name": "CLASSIFICATION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "categorization_conflict": {
+    "type_id": "categorization_conflict",
+    "enum_name": "CATEGORIZATION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "interpretation_conflict": {
+    "type_id": "interpretation_conflict",
+    "enum_name": "INTERPRETATION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "meaning_conflict": {
+    "type_id": "meaning_conflict",
+    "enum_name": "MEANING_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "reference_conflict": {
+    "type_id": "reference_conflict",
+    "enum_name": "REFERENCE_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "citation_conflict": {
+    "type_id": "citation_conflict",
+    "enum_name": "CITATION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "cross_reference_conflict": {
+    "type_id": "cross_reference_conflict",
+    "enum_name": "CROSS_REFERENCE_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "terminology_conflict": {
+    "type_id": "terminology_conflict",
+    "enum_name": "TERMINOLOGY_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "concept_conflict": {
+    "type_id": "concept_conflict",
+    "enum_name": "CONCEPT_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "principle_conflict": {
+    "type_id": "principle_conflict",
+    "enum_name": "PRINCIPLE_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "standard_definition_conflict": {
+    "type_id": "standard_definition_conflict",
+    "enum_name": "STANDARD_DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "criteria_definition_conflict": {
+    "type_id": "criteria_definition_conflict",
+    "enum_name": "CRITERIA_DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "threshold_definition_conflict": {
+    "type_id": "threshold_definition_conflict",
+    "enum_name": "THRESHOLD_DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "territorial_scope_conflict": {
+    "type_id": "territorial_scope_conflict",
+    "enum_name": "TERRITORIAL_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "personal_scope_conflict": {
+    "type_id": "personal_scope_conflict",
+    "enum_name": "PERSONAL_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "material_scope_conflict": {
+    "type_id": "material_scope_conflict",
+    "enum_name": "MATERIAL_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "temporal_scope_conflict": {
+    "type_id": "temporal_scope_conflict",
+    "enum_name": "TEMPORAL_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "subject_matter_conflict": {
+    "type_id": "subject_matter_conflict",
+    "enum_name": "SUBJECT_MATTER_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "application_scope_conflict": {
+    "type_id": "application_scope_conflict",
+    "enum_name": "APPLICATION_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "jurisdiction_scope_conflict": {
+    "type_id": "jurisdiction_scope_conflict",
+    "enum_name": "JURISDICTION_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "authority_scope_conflict": {
+    "type_id": "authority_scope_conflict",
+    "enum_name": "AUTHORITY_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "competence_scope_conflict": {
+    "type_id": "competence_scope_conflict",
+    "enum_name": "COMPETENCE_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "coverage_conflict": {
+    "type_id": "coverage_conflict",
+    "enum_name": "COVERAGE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "inclusion_exclusion_conflict": {
+    "type_id": "inclusion_exclusion_conflict",
+    "enum_name": "INCLUSION_EXCLUSION_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "exemption_scope_conflict": {
+    "type_id": "exemption_scope_conflict",
+    "enum_name": "EXEMPTION_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "exception_scope_conflict": {
+    "type_id": "exception_scope_conflict",
+    "enum_name": "EXCEPTION_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "limitation_scope_conflict": {
+    "type_id": "limitation_scope_conflict",
+    "enum_name": "LIMITATION_SCOPE_CONFLICT",
+    "category": "scope",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "literal_purposive_conflict": {
+    "type_id": "literal_purposive_conflict",
+    "enum_name": "LITERAL_PURPOSIVE_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "strict_liberal_conflict": {
+    "type_id": "strict_liberal_conflict",
+    "enum_name": "STRICT_LIBERAL_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "narrow_broad_conflict": {
+    "type_id": "narrow_broad_conflict",
+    "enum_name": "NARROW_BROAD_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "textual_contextual_conflict": {
+    "type_id": "textual_contextual_conflict",
+    "enum_name": "TEXTUAL_CONTEXTUAL_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "grammatical_logical_conflict": {
+    "type_id": "grammatical_logical_conflict",
+    "enum_name": "GRAMMATICAL_LOGICAL_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "historical_contemporary_conflict": {
+    "type_id": "historical_contemporary_conflict",
+    "enum_name": "HISTORICAL_CONTEMPORARY_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "systematic_teleological_conflict": {
+    "type_id": "systematic_teleological_conflict",
+    "enum_name": "SYSTEMATIC_TELEOLOGICAL_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "formal_substantive_conflict": {
+    "type_id": "formal_substantive_conflict",
+    "enum_name": "FORMAL_SUBSTANTIVE_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "explicit_implicit_conflict": {
+    "type_id": "explicit_implicit_conflict",
+    "enum_name": "EXPLICIT_IMPLICIT_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "express_implied_conflict": {
+    "type_id": "express_implied_conflict",
+    "enum_name": "EXPRESS_IMPLIED_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "direct_indirect_conflict": {
+    "type_id": "direct_indirect_conflict",
+    "enum_name": "DIRECT_INDIRECT_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "primary_secondary_meaning_conflict": {
+    "type_id": "primary_secondary_meaning_conflict",
+    "enum_name": "PRIMARY_SECONDARY_MEANING_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "ordinary_technical_conflict": {
+    "type_id": "ordinary_technical_conflict",
+    "enum_name": "ORDINARY_TECHNICAL_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "general_specific_meaning_conflict": {
+    "type_id": "general_specific_meaning_conflict",
+    "enum_name": "GENERAL_SPECIFIC_MEANING_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "abstract_concrete_conflict": {
+    "type_id": "abstract_concrete_conflict",
+    "enum_name": "ABSTRACT_CONCRETE_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "principle_rule_conflict": {
+    "type_id": "principle_rule_conflict",
+    "enum_name": "PRINCIPLE_RULE_CONFLICT",
+    "category": "interpretive",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "enforcement_mechanism_conflict": {
+    "type_id": "enforcement_mechanism_conflict",
+    "enum_name": "ENFORCEMENT_MECHANISM_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "compliance_requirement_conflict": {
+    "type_id": "compliance_requirement_conflict",
+    "enum_name": "COMPLIANCE_REQUIREMENT_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "monitoring_conflict": {
+    "type_id": "monitoring_conflict",
+    "enum_name": "MONITORING_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "reporting_requirement_conflict": {
+    "type_id": "reporting_requirement_conflict",
+    "enum_name": "REPORTING_REQUIREMENT_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "documentation_conflict": {
+    "type_id": "documentation_conflict",
+    "enum_name": "DOCUMENTATION_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "record_keeping_conflict": {
+    "type_id": "record_keeping_conflict",
+    "enum_name": "RECORD_KEEPING_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "verification_conflict": {
+    "type_id": "verification_conflict",
+    "enum_name": "VERIFICATION_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "audit_requirement_conflict": {
+    "type_id": "audit_requirement_conflict",
+    "enum_name": "AUDIT_REQUIREMENT_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "inspection_requirement_conflict": {
+    "type_id": "inspection_requirement_conflict",
+    "enum_name": "INSPECTION_REQUIREMENT_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "penalty_conflict": {
+    "type_id": "penalty_conflict",
+    "enum_name": "PENALTY_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "sanction_conflict": {
+    "type_id": "sanction_conflict",
+    "enum_name": "SANCTION_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "remedy_conflict": {
+    "type_id": "remedy_conflict",
+    "enum_name": "REMEDY_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "compensation_conflict": {
+    "type_id": "compensation_conflict",
+    "enum_name": "COMPENSATION_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "restitution_conflict": {
+    "type_id": "restitution_conflict",
+    "enum_name": "RESTITUTION_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "implementation_timeline_conflict": {
+    "type_id": "implementation_timeline_conflict",
+    "enum_name": "IMPLEMENTATION_TIMELINE_CONFLICT",
+    "category": "implementation",
+    "is_legacy": false,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "direct_contradiction": {
+    "type_id": "direct_contradiction",
+    "enum_name": "DIRECT_CONTRADICTION",
+    "category": "normative",
+    "is_legacy": true,
+    "supported_by_suite": false,
+    "examples_count": 0
+  },
+  "normative_conflict": {
+    "type_id": "normative_conflict",
+    "enum_name": "NORMATIVE_CONFLICT",
+    "category": "normative",
+    "is_legacy": true,
+    "supported_by_suite": false,
+    "examples_count": 0
+  },
+  "hierarchical_conflict": {
+    "type_id": "hierarchical_conflict",
+    "enum_name": "HIERARCHICAL_CONFLICT",
+    "category": "hierarchical",
+    "is_legacy": true,
+    "supported_by_suite": false,
+    "examples_count": 0
+  },
+  "temporal_conflict": {
+    "type_id": "temporal_conflict",
+    "enum_name": "TEMPORAL_CONFLICT",
+    "category": "temporal",
+    "is_legacy": true,
+    "supported_by_suite": false,
+    "examples_count": 0
+  },
+  "semantic_similarity": {
+    "type_id": "semantic_similarity",
+    "enum_name": "SEMANTIC_SIMILARITY",
+    "category": "other",
+    "is_legacy": true,
+    "supported_by_suite": true,
+    "examples_count": 1
+  },
+  "definition_conflict": {
+    "type_id": "definition_conflict",
+    "enum_name": "DEFINITION_CONFLICT",
+    "category": "definitional",
+    "is_legacy": true,
+    "supported_by_suite": false,
+    "examples_count": 0
+  }
+}

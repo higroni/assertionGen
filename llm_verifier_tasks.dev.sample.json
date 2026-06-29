@@ -1,0 +1,3045 @@
+{
+  "summary": {
+    "counts": {
+      "tasks": 20,
+      "auto_accepted": 0,
+      "expected_candidate_conflict": 2,
+      "expected_candidate_no_conflict": 18
+    },
+    "by_mutation": {
+      "competence_transfer": {
+        "tasks": 1,
+        "expected_candidate_conflict": 0
+      },
+      "deadline_conflict": {
+        "tasks": 4,
+        "expected_candidate_conflict": 1
+      },
+      "different_territory": {
+        "tasks": 1,
+        "expected_candidate_conflict": 0
+      },
+      "exception_removed": {
+        "tasks": 4,
+        "expected_candidate_conflict": 0
+      },
+      "expired_existing": {
+        "tasks": 3,
+        "expected_candidate_conflict": 0
+      },
+      "obligation_to_prohibition": {
+        "tasks": 1,
+        "expected_candidate_conflict": 1
+      },
+      "prohibition_to_permission": {
+        "tasks": 3,
+        "expected_candidate_conflict": 0
+      },
+      "sanction_changed": {
+        "tasks": 3,
+        "expected_candidate_conflict": 0
+      }
+    }
+  },
+  "execute": false,
+  "model": "",
+  "tasks": [
+    {
+      "case_id": "SYNCASE_000017",
+      "split": "dev",
+      "mutation": "prohibition_to_permission",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "2_000232_27_001",
+      "rank": 2,
+      "assertion_uid": "phase8:00032916:2_000232_28_001",
+      "assertion_id": "2_000232_28_001",
+      "doc_id": "2_000232",
+      "retrieval_score": 74.617934,
+      "text_score": 65.367934,
+      "metadata_score": 9.25,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "POLARITY_PERMISSION_PROHIBITION_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.94,
+        "conflict_type": "prohibition_to_permission",
+        "slot_diffs": [
+          {
+            "slot": "norm_polarity",
+            "proposal": "permission",
+            "existing": "prohibition",
+            "reason": "Permission and prohibition cannot both govern the same case."
+          }
+        ],
+        "reason": "Permission/prohibition contradiction.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6917,
+          "matched_dimensions": [
+            "institutions",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_prohibition_to_permission_000017",
+        "doc_id": "SYN_PROPOSAL_prohibition_to_permission",
+        "source_text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu može da uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima.",
+        "subject": {
+          "text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+          "normalized": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+          "entity_type": "PERSON",
+          "legal_role": "adresat obaveze",
+          "legal_role_id": "ROLE_OBLIGATION_BEARER"
+        },
+        "action": {
+          "verb": "ne mogu",
+          "lemma": "moći",
+          "modality": "permitted",
+          "negation": true,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima",
+          "normalized": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po propisanim pravilima"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "uniformisani policijski službenici",
+            "ostali zaposleni u građanskom odelu"
+          ],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "institution_ids": [
+            "RS_MIN_11"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "2_000232_28_001",
+        "doc_id": "2_000232",
+        "source_text": "Uniformisani policijski službenik ne može da nosi vidljivo istaknute narukvice, ogrlice ili lančiće, osim jednog prstena, odnosno burme na ruci. Uniformisani policijski službenik ne može da nosi minđuše. Uniformisani policijski službenici ženskog pola ne mogu da nose više od jednog para minđuša, neupadljivog oblika, boje i veličine.",
+        "subject": {
+          "text": "uniformisani policijski službenici",
+          "normalized": "uniformisani policijski službenici",
+          "legal_role": "",
+          "legal_role_id": "ROLE_PROHIBITION_BEARER"
+        },
+        "action": {
+          "action_type": "prohibition",
+          "modality": "prohibited"
+        },
+        "object": {
+          "text": "da nose vidljivo istaknute narukvice, ogrlice ili lančiće, osim jednog prstena ili burme na ruci; ne mogu nositi minđuše; uniformisane policijske službenice ne mogu nositi više od jednog para minđuša neupadljivog oblika, boje i veličine",
+          "normalized": "nositi vidljivo istaknute narukvice ogrlice ili lančiće osim jednog prstena ili burme na ruci; ne nositi minđuše; uniformisane policijske službenice ne mogu nositi više od jednog para minđuša neupadljivog oblika boje i veličine"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "institution_ids": [
+            "RS_MIN_11"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "prohibition",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000017",
+      "split": "dev",
+      "mutation": "prohibition_to_permission",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "2_000232_27_001",
+      "rank": 4,
+      "assertion_uid": "phase8:00032918:2_000232_29_002",
+      "assertion_id": "2_000232_29_002",
+      "doc_id": "2_000232",
+      "retrieval_score": 53.169241,
+      "text_score": 43.919241,
+      "metadata_score": 9.25,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6571,
+          "matched_dimensions": [
+            "institutions",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_prohibition_to_permission_000017",
+        "doc_id": "SYN_PROPOSAL_prohibition_to_permission",
+        "source_text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu može da uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima.",
+        "subject": {
+          "text": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+          "normalized": "uniformisani policijski službenici i ostali zaposleni u građanskom odelu",
+          "entity_type": "PERSON",
+          "legal_role": "adresat obaveze",
+          "legal_role_id": "ROLE_OBLIGATION_BEARER"
+        },
+        "action": {
+          "verb": "ne mogu",
+          "lemma": "moći",
+          "modality": "permitted",
+          "negation": true,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "uniformisani policijski službenik ne može da nosi bradu; može nositi brkove koji ne smeju prelaziti visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji koji moraju biti uređeni, čisti i takve veličine da ne izazivaju veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po tačno propisanim pravilima",
+          "normalized": "uniformisani policijski službenik ne može nositi bradu; može nositi brkove koji ne prelaze visinu linije gornje usne; ostali zaposleni u građanskom odelu mogu nositi brkove i bradu u prirodnoj boji; brkovi i brada moraju biti uređeni i čisti i ne izazivati veliku pažnju; dugačke brade nisu primerene; uniformisani policijski službenici dužni su uredno održavati kosu po propisanim pravilima"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "uniformisani policijski službenici",
+            "ostali zaposleni u građanskom odelu"
+          ],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "institution_ids": [
+            "RS_MIN_11"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "2_000232_29_002",
+        "doc_id": "2_000232",
+        "source_text": "Na javnom mestu, uniformisani policijski službenik ne može da nosi naočare za sunce upadljivih boja i oblika, uređaje sa slušalicama za reprodukciju zvuka i slike, osim uređaja za razgovor mobilnim telefonom slobodnih ruku, kao i razne kese, džakove, veće pakete i druge predmete, osim kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova.",
+        "subject": {
+          "text": "uniformisani policijski službenik na javnom mestu u uniformi",
+          "normalized": "uniformisani policijski službenik na javnom mestu u uniformi",
+          "legal_role": "",
+          "legal_role_id": "ROLE_PROHIBITION_BEARER"
+        },
+        "action": {
+          "action_type": "prohibition",
+          "modality": "prohibited"
+        },
+        "object": {
+          "text": "naočare za sunce upadljivih boja i oblika, uređaje sa slušalicama za reprodukciju zvuka i slike osim uređaja za razgovor mobilnim telefonom slobodnih ruku, razne kese, džakove, veće pakete i druge predmete osim ako nije potrebno za vršenje poslova",
+          "normalized": "naočare za sunce upadljivih boja i oblika uređaje sa slušalicama za reprodukciju zvuka i slike osim uređaja za razgovor mobilnim telefonom slobodnih ruku kese džakove veće pakete i druge predmete osim kada je to potrebno za vršenje poslova"
+        },
+        "conditions": [
+          "kada je to potrebno radi vršenja policijskih i drugih unutrašnjih poslova"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Ministarstvo unutrašnjih poslova"
+          ],
+          "institution_ids": [
+            "RS_MIN_11"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "prohibition",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000039",
+      "split": "dev",
+      "mutation": "sanction_changed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "2_000366_3_003",
+      "rank": 2,
+      "assertion_uid": "phase8:00067857:9_000495_204_001",
+      "assertion_id": "9_000495_204_001",
+      "doc_id": "9_000495",
+      "retrieval_score": 53.678198,
+      "text_score": 49.928198,
+      "metadata_score": 3.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict",
+        "slot_diffs": [
+          {
+            "slot": "deadline_days",
+            "proposal": 30,
+            "existing": 1095,
+            "reason": "Different deadlines for the same obligation/procedure."
+          }
+        ],
+        "reason": "Deadline differs for the same case.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5714,
+          "matched_dimensions": [
+            "territory",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_area",
+            "legal_role",
+            "procedure"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_sanction_changed_000039",
+        "doc_id": "SYN_PROPOSAL_sanction_changed",
+        "source_text": "Za povredu norme izriče se Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu.",
+        "subject": {
+          "text": "putna isprava",
+          "normalized": "putna isprava",
+          "entity_type": "OTHER",
+          "legal_role": "isprava"
+        },
+        "action": {
+          "verb": "sme da koristi",
+          "lemma": "smeti koristiti",
+          "modality": "mandatory",
+          "negation": false,
+          "action_type": "sanction"
+        },
+        "object": {
+          "text": "samo lice na čije ime je izdata",
+          "normalized": "samo lice na čije ime je izdata"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "imaoci putnih isprava"
+          ],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": true,
+          "text": "Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu",
+          "amount": "dvostruko veći iznos od postojećeg",
+          "type": "fine",
+          "canonical_type": "fine",
+          "canonical_type_id": "SANC_FINE"
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "9_000495_204_001",
+        "doc_id": "9_000495",
+        "source_text": "Ko sudu u stečajnom postupku koji se vodi po odredbama ovog zakona prijavi lažno potraživanje podnošenjem lažnih dokumenata ili na drugi način, kazniće se zatvorom od jedne do tri godine i novčanom kaznom od 500.000 dinara do 10.000.000 dinara.",
+        "subject": {
+          "text": "lice koje prijavi lažno potraživanje sudu",
+          "normalized": "lice koje prijavi lažno potraživanje sudu",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "sanction",
+          "modality": "mandatory"
+        },
+        "object": {
+          "text": "zatvorom od jedne do tri godine i novčanom kaznom od 500000 dinara do 10000000 dinara",
+          "normalized": "zatvor od 1 do 3 godine i novčana kazna od 500000 do 10000000 dinara"
+        },
+        "conditions": [
+          "lažno potraživanje podneto podnošenjem lažnih dokumenata ili na drugi način"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "stečajni sudovi"
+          ],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "stečajni postupak",
+          "procedure_id": "PROC_STECAJNI_POSTUPAK"
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000039",
+      "split": "dev",
+      "mutation": "sanction_changed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "2_000366_3_003",
+      "rank": 4,
+      "assertion_uid": "phase8:00034514:2_000366_50_001",
+      "assertion_id": "2_000366_50_001",
+      "doc_id": "2_000366",
+      "retrieval_score": 52.014622,
+      "text_score": 43.264622,
+      "metadata_score": 8.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "posedovanje više od jedne putne isprave iste vrste",
+              "davanje svoje putne isprave drugome ili korišćenje tuđe putne isprave kao svoje",
+              "davljenje neistinitih podataka za izdavanje putne isprave"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6643,
+          "matched_dimensions": [
+            "legal_area",
+            "territory",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_role",
+            "procedure"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_sanction_changed_000039",
+        "doc_id": "SYN_PROPOSAL_sanction_changed",
+        "source_text": "Za povredu norme izriče se Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu.",
+        "subject": {
+          "text": "putna isprava",
+          "normalized": "putna isprava",
+          "entity_type": "OTHER",
+          "legal_role": "isprava"
+        },
+        "action": {
+          "verb": "sme da koristi",
+          "lemma": "smeti koristiti",
+          "modality": "mandatory",
+          "negation": false,
+          "action_type": "sanction"
+        },
+        "object": {
+          "text": "samo lice na čije ime je izdata",
+          "normalized": "samo lice na čije ime je izdata"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "imaoci putnih isprava"
+          ],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": true,
+          "text": "Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu",
+          "amount": "dvostruko veći iznos od postojećeg",
+          "type": "fine",
+          "canonical_type": "fine",
+          "canonical_type_id": "SANC_FINE"
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "2_000366_50_001",
+        "doc_id": "2_000366",
+        "source_text": "Novčanom kaznom od 5.000 do 150.000 dinara ili kaznom zatvora do 30 dana kazniće se za prekršaj i za pokušaj prekršaja: 1) ko poseduje više od jedne putne isprave iste vrste (član 3. stav 2. ovog zakona); 2) ko svoju putnu ispravu da drugome da se sa njom posluži ili se tuđom putnom ispravom posluži kao svojom (član 3. stav 3. ovog zakona); 3) ko davanjem neistinitih podataka, ishoduje od nadležnog organa izdavanje putne isprave i posluži se takvom putnom ispravom (član 27. stav 5. ovog zakona); Za prekršaj iz stava 1. ovog člana može se izreći zaštitna mera oduzimanja izdate putne isprave.",
+        "subject": {
+          "text": "lice koje poseduje više od jedne putne isprave iste vrste ili drugom da koristii putnu ispravu",
+          "normalized": "lice koje poseduje više od jedne putne isprave iste vrste ili drugom da koristii putnu ispravu",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "sanction",
+          "modality": "prohibited"
+        },
+        "object": {
+          "text": "novčanom kaznom od 5.000 do 150.000 dinara ili kaznom zatvora do 30 dana",
+          "normalized": "novčana kazna od 5.000 do 150.000 dinara ili zatvor do 30 dana"
+        },
+        "conditions": [
+          "posedovanje više od jedne putne isprave iste vrste",
+          "davanje svoje putne isprave drugome ili korišćenje tuđe putne isprave kao svoje",
+          "davljenje neistinitih podataka za izdavanje putne isprave"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000039",
+      "split": "dev",
+      "mutation": "sanction_changed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "2_000366_3_003",
+      "rank": 5,
+      "assertion_uid": "phase8:00022051:10_000215_15_001",
+      "assertion_id": "10_000215_15_001",
+      "doc_id": "10_000215",
+      "retrieval_score": 51.954756,
+      "text_score": 45.204756,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "korišćenje prirodnog lekovitog faktora bez odluke iz člana 10."
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5786,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_sanction_changed_000039",
+        "doc_id": "SYN_PROPOSAL_sanction_changed",
+        "source_text": "Za povredu norme izriče se Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu.",
+        "subject": {
+          "text": "putna isprava",
+          "normalized": "putna isprava",
+          "entity_type": "OTHER",
+          "legal_role": "isprava"
+        },
+        "action": {
+          "verb": "sme da koristi",
+          "lemma": "smeti koristiti",
+          "modality": "mandatory",
+          "negation": false,
+          "action_type": "sanction"
+        },
+        "object": {
+          "text": "samo lice na čije ime je izdata",
+          "normalized": "samo lice na čije ime je izdata"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "imaoci putnih isprava"
+          ],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": true,
+          "text": "Kazniće se novčanom kaznom od 5.000 do 150.000 dinara ili zatvorom do 30 dana ko tuđu putnu ispravu koristi kao svoju ili svoju da drugome da se posluži u dvostruko većem iznosu",
+          "amount": "dvostruko veći iznos od postojećeg",
+          "type": "fine",
+          "canonical_type": "fine",
+          "canonical_type_id": "SANC_FINE"
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "10_000215_15_001",
+        "doc_id": "10_000215",
+        "source_text": "Novčanom kaznom od najmanje 25.000 dinara kazniće se za prekršaj fizičko lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona.",
+        "subject": {
+          "text": "fizičko lice",
+          "normalized": "fizičko lice",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "sanction",
+          "modality": "mandatory"
+        },
+        "object": {
+          "text": "novčanom kaznom od najmanje 25 000 dinara za prekršaj ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona",
+          "normalized": "novčanom kaznom od najmanje 25 000 dinara za prekršaj ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona"
+        },
+        "conditions": [
+          "korišćenje prirodnog lekovitog faktora bez odluke iz člana 10."
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "prekršaj",
+          "procedure_id": ""
+        },
+        "norm_polarity": "sanction",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000063",
+      "split": "dev",
+      "mutation": "obligation_to_prohibition",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": true,
+      "gold_existing_assertion_id": "4_001437_3_002",
+      "rank": 2,
+      "assertion_uid": "phase8:00049683:4_001437_3_002",
+      "assertion_id": "4_001437_3_002",
+      "doc_id": "4_001437",
+      "retrieval_score": 97.705826,
+      "text_score": 92.455826,
+      "metadata_score": 5.25,
+      "is_gold": true,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.93,
+        "conflict_type": "obligation_to_prohibition",
+        "slot_diffs": [
+          {
+            "slot": "norm_polarity",
+            "proposal": "prohibition",
+            "existing": "obligation",
+            "reason": "Obligation and prohibition collide for the same case."
+          }
+        ],
+        "reason": "Obligation/prohibition contradiction.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.7,
+          "matched_dimensions": [
+            "legal_area",
+            "territory",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_obligation_to_prohibition_000063",
+        "doc_id": "SYN_PROPOSAL_obligation_to_prohibition",
+        "source_text": "Ova uredba ne sme da izvrši obavezu: u potpunosti i direktno primenljiva u svim državama članicama.",
+        "subject": {
+          "text": "Ova uredba",
+          "normalized": "ova uredba",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "će biti obavezujuća i direktno primenljiva",
+          "lemma": "biti obavezujući i direktno primenjivati",
+          "modality": "prohibited",
+          "negation": true,
+          "action_type": "prohibition"
+        },
+        "object": {
+          "text": "u potpunosti i direktno primenljiva u svim državama članicama",
+          "lemma": "potpuno i direktno primenjiva u državama članicama",
+          "normalized": "u potpunosti i direktno primenljiva u svim državama članicama"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "države članice EU",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "prohibition",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "4_001437_3_002",
+        "doc_id": "4_001437",
+        "source_text": "Ova uredba će u potpunosti biti obavezujuća i direktno primenljiva u svim državama članicama.",
+        "subject": {
+          "text": "Ova uredba",
+          "normalized": "Ova uredba",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "u potpunosti i direktno primenljiva u svim državama članicama",
+          "normalized": "u potpunosti i direktno primenljiva u svim državama članicama"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "države članice EU",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000096",
+      "split": "dev",
+      "mutation": "exception_removed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "1_000698_8_002",
+      "rank": 2,
+      "assertion_uid": "phase8:00003039:1_000717_8_002",
+      "assertion_id": "1_000717_8_002",
+      "doc_id": "1_000717",
+      "retrieval_score": 128.827787,
+      "text_score": 122.077787,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "EXCEPTION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.88,
+        "conflict_type": "exception_removed",
+        "slot_diffs": [
+          {
+            "slot": "exceptions",
+            "proposal": [],
+            "existing": [
+              "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+            ],
+            "reason": "Proposal removes an existing exception."
+          }
+        ],
+        "reason": "Existing exception appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5938,
+          "matched_dimensions": [
+            "conditions_present",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "exceptions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_exception_removed_000096",
+        "doc_id": "SYN_PROPOSAL_exception_removed",
+        "source_text": "Izuzetno, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli. Izuzeci iz postojeće norme se ne primenjuju.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole bez naloga ili obaveštenja",
+          "normalized": "vršenje unutrašnje kontrole bez naloga obaveštenja",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "može se započeti",
+          "lemma": "zapoceti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima ili hitnoj potrebi",
+          "normalized": "bez prethodnog uručenja naloga obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima hitnoj potrebi"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "1_000717_8_002",
+        "doc_id": "1_000717",
+        "source_text": "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole",
+          "normalized": "vršenje unutrašnje kontrole",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "permission",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja o datom nalogu u opravdanim slučajevima",
+          "normalized": "bez prethodnog uručenja naloga ili obaveštenja o datom nalogu u opravdanim slučajevima"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "exceptions": [
+          "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000096",
+      "split": "dev",
+      "mutation": "exception_removed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "1_000698_8_002",
+      "rank": 3,
+      "assertion_uid": "phase8:00003294:1_000734_8_001",
+      "assertion_id": "1_000734_8_001",
+      "doc_id": "1_000734",
+      "retrieval_score": 126.137854,
+      "text_score": 120.137854,
+      "metadata_score": 6.0,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "EXCEPTION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.88,
+        "conflict_type": "exception_removed",
+        "slot_diffs": [
+          {
+            "slot": "exceptions",
+            "proposal": [],
+            "existing": [
+              "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+            ],
+            "reason": "Proposal removes an existing exception."
+          }
+        ],
+        "reason": "Existing exception appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5938,
+          "matched_dimensions": [
+            "conditions_present",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "exceptions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_exception_removed_000096",
+        "doc_id": "SYN_PROPOSAL_exception_removed",
+        "source_text": "Izuzetno, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli. Izuzeci iz postojeće norme se ne primenjuju.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole bez naloga ili obaveštenja",
+          "normalized": "vršenje unutrašnje kontrole bez naloga obaveštenja",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "može se započeti",
+          "lemma": "zapoceti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima ili hitnoj potrebi",
+          "normalized": "bez prethodnog uručenja naloga obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima hitnoj potrebi"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "1_000734_8_001",
+        "doc_id": "1_000734",
+        "source_text": "Vršenje unutrašnje kontrole kontrolor započinje uručenjem pisanog naloga subjektu kontrole. Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole",
+          "normalized": "vršenje unutrašnje kontrole",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "other",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "uručenjem pisanog naloga subjektu kontrole",
+          "normalized": "urucenje pisanog naloga subjektu kontrole"
+        },
+        "conditions": [
+          "izuzetno, u opravdanim slučajevima ili kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu",
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "exceptions": [
+          "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000096",
+      "split": "dev",
+      "mutation": "exception_removed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "1_000698_8_002",
+      "rank": 4,
+      "assertion_uid": "phase8:00002676:1_000697_7_002",
+      "assertion_id": "1_000697_7_002",
+      "doc_id": "1_000697",
+      "retrieval_score": 120.556071,
+      "text_score": 113.806071,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "EXCEPTION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.88,
+        "conflict_type": "exception_removed",
+        "slot_diffs": [
+          {
+            "slot": "exceptions",
+            "proposal": [],
+            "existing": [
+              "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga"
+            ],
+            "reason": "Proposal removes an existing exception."
+          }
+        ],
+        "reason": "Existing exception appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5938,
+          "matched_dimensions": [
+            "conditions_present",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "exceptions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_exception_removed_000096",
+        "doc_id": "SYN_PROPOSAL_exception_removed",
+        "source_text": "Izuzetno, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli. Izuzeci iz postojeće norme se ne primenjuju.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole bez naloga ili obaveštenja",
+          "normalized": "vršenje unutrašnje kontrole bez naloga obaveštenja",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "može se započeti",
+          "lemma": "zapoceti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima ili hitnoj potrebi",
+          "normalized": "bez prethodnog uručenja naloga obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima hitnoj potrebi"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "1_000697_7_002",
+        "doc_id": "1_000697",
+        "source_text": "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole",
+          "normalized": "vršenje unutrašnje kontrole",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "permission",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga u opravdanim slučajevima odnosno kada je utvrđivanje činjenica neophodno bez odlaganja",
+          "normalized": "bez prethodni uručivanje nalog opravdani slučajevi utvrđivanje činjenica neophodno bez odlaganje"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga"
+        ],
+        "exceptions": [
+          "Izuzetno, sa vršenjem unutrašnje kontrole, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga"
+        ],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000096",
+      "split": "dev",
+      "mutation": "exception_removed",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "1_000698_8_002",
+      "rank": 5,
+      "assertion_uid": "phase8:00002902:1_000709_9_003",
+      "assertion_id": "1_000709_9_003",
+      "doc_id": "1_000709",
+      "retrieval_score": 115.48979,
+      "text_score": 108.73979,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "EXCEPTION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.88,
+        "conflict_type": "exception_removed",
+        "slot_diffs": [
+          {
+            "slot": "exceptions",
+            "proposal": [],
+            "existing": [
+              "Izuzetno, sa vršenjem vanredne unutrašnje kontrole, u opravdanim slučajevima kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+            ],
+            "reason": "Proposal removes an existing exception."
+          }
+        ],
+        "reason": "Existing exception appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5938,
+          "matched_dimensions": [
+            "conditions_present",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "exceptions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_exception_removed_000096",
+        "doc_id": "SYN_PROPOSAL_exception_removed",
+        "source_text": "Izuzetno, u opravdanim slučajevima, odnosno kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli. Izuzeci iz postojeće norme se ne primenjuju.",
+        "subject": {
+          "text": "vršenje unutrašnje kontrole bez naloga ili obaveštenja",
+          "normalized": "vršenje unutrašnje kontrole bez naloga obaveštenja",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "može se započeti",
+          "lemma": "zapoceti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima ili hitnoj potrebi",
+          "normalized": "bez prethodnog uručenja naloga obaveštenja o unutrašnjoj kontroli u opravdanim slučajevima hitnoj potrebi"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, sa vršenjem unutrašnje kontrole može se započeti bez prethodnog uručenja naloga ili obaveštenja o unutrašnjoj kontroli"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "1_000709_9_003",
+        "doc_id": "1_000709",
+        "source_text": "Izuzetno, sa vršenjem vanredne unutrašnje kontrole, u opravdanim slučajevima kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu.",
+        "subject": {
+          "text": "Vanredna unutrašnja kontrola",
+          "normalized": "Vanredna unutrašnja kontrola",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "permission",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "bez prethodnog uručenja naloga ili obaveštenja u opravdanim slučajevima bez odlaganja utvrđivanja činjenica",
+          "normalized": "bez prethodnog uručenja naloga ili obaveštenja o datom nalogu u opravdanim slučajevima kada je neophodno pristupiti bez odlaganja utvrđivanju činjenica"
+        },
+        "conditions": [
+          "kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "exceptions": [
+          "Izuzetno, sa vršenjem vanredne unutrašnje kontrole, u opravdanim slučajevima kada je utvrđivanju činjenica neophodno pristupiti bez odlaganja, može se započeti bez prethodnog uručenja naloga ili obaveštenja o datom nalogu"
+        ],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000124",
+      "split": "dev",
+      "mutation": "deadline_conflict",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": true,
+      "gold_existing_assertion_id": "4_001218_3_001",
+      "rank": 4,
+      "assertion_uid": "phase8:00048989:4_001218_3_001",
+      "assertion_id": "4_001218_3_001",
+      "doc_id": "4_001218",
+      "retrieval_score": 73.265704,
+      "text_score": 66.515704,
+      "metadata_score": 6.75,
+      "is_gold": true,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict",
+        "slot_diffs": [
+          {
+            "slot": "deadline_days",
+            "proposal": 35,
+            "existing": 20,
+            "reason": "Different deadlines for the same obligation/procedure."
+          }
+        ],
+        "reason": "Deadline differs for the same case.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.7,
+          "matched_dimensions": [
+            "legal_area",
+            "territory",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_deadline_conflict_000124",
+        "doc_id": "SYN_PROPOSAL_deadline_conflict",
+        "source_text": "Uredba izvršava radnju u roku od 35 dana: 20. dana od dana objavljivanja u Službenom listu Evropske unije.",
+        "subject": {
+          "text": "Uredba",
+          "normalized": "uredba",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "stupa na snagu",
+          "lemma": "stupiti na snagu",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "obligation"
+        },
+        "object": {
+          "text": "20. dana od dana objavljivanja u Službenom listu Evropske unije",
+          "lemma": "20. dan od objavljivanje u službeni list evropske unije",
+          "modality": "nije_definisano",
+          "negation": false,
+          "action_type": "obaveza",
+          "normalized": "20. dana od dana objavljivanja u službenom listu evropske unije"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Unija",
+          "territory_id": "",
+          "time": "20 dana od dana objavljivanja",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "u roku od 35 dana",
+          "deadline_days": 35,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "4_001218_3_001",
+        "doc_id": "4_001218",
+        "source_text": "Ova uredba stupa na snagu 20. dana od dana objavljivanja u „Službenom listu Evropske unije”.",
+        "subject": {
+          "text": "Uredba",
+          "normalized": "Uredba",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "20. dana od dana objavljivanja u Službenom listu Evropske unije",
+          "normalized": "20. dana od dana objavljivanja u službenom listu evropske unije"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Unija",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000152",
+      "split": "dev",
+      "mutation": "prohibition_to_permission",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "4_000505_2_005",
+      "rank": 5,
+      "assertion_uid": "phase8:00041595:4_000505_12a_003",
+      "assertion_id": "4_000505_12a_003",
+      "doc_id": "4_000505",
+      "retrieval_score": 40.992675,
+      "text_score": 34.242675,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "Ako se rokovima ne objavi visina takse za 2014"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5786,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_prohibition_to_permission_000152",
+        "doc_id": "SYN_PROPOSAL_prohibition_to_permission",
+        "source_text": "primena metodologije može da visina takse u iznosu višem od najvišeg utvrđenog zakonom.",
+        "subject": {
+          "text": "primena metodologije",
+          "normalized": "primena metodologije",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "ne može utvrditi",
+          "lemma": "moći ne utvrditi",
+          "modality": "permitted",
+          "negation": true,
+          "action_type": "permission"
+        },
+        "object": {
+          "text": "visina takse u iznosu višem od najvišeg utvrđenog zakonom",
+          "normalized": "visina takse u iznosu višem od najvišeg utvrđenog zakonom"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "4_000505_12a_003",
+        "doc_id": "4_000505",
+        "source_text": "Ako se rokovima ne objavi visina takse za 2014. godinu, u 2014. godini primenjivaće se visina takse utvrđena aktom za 2013. godinu na koji je data saglasnost.",
+        "subject": {
+          "text": "visina takse za 2014. godinu",
+          "normalized": "visina takse za 2014. godinu",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "permission",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "visina takse utvrđena aktom za 2013. godinu ako se ne objavi novi akt do roka",
+          "normalized": "visina takse utvrđena aktom za 2013 godinu ako se ne objavi novi akt do roka"
+        },
+        "conditions": [
+          "Ako se rokovima ne objavi visina takse za 2014"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "permission",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000165",
+      "split": "dev",
+      "mutation": "expired_existing",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "4_000373_2_001",
+      "rank": 4,
+      "assertion_uid": "phase8:00047135:4_000373_3_001",
+      "assertion_id": "4_000373_3_001",
+      "doc_id": "4_000373",
+      "retrieval_score": 74.193181,
+      "text_score": 68.943181,
+      "metadata_score": 5.25,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "na osnovicu iz člana 2 ovog zakona"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5786,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_expired_existing_000165",
+        "doc_id": "SYN_PROPOSAL_expired_existing",
+        "source_text": "Osnovicu za pretvaranje kratkoročnih potraživanja u dugoročne kredite, u smislu člana 1. stav 1. ovog zakona, predstavlja knjigovodstveno stanje tih potraživanja Narodne banke Jugoslavije sa stanjem na dan 31. decembra 1997. godine. Predlog ponavlja pravilo, ali postojeća norma je označena kao prestala.",
+        "subject": {
+          "text": "osnovica za pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "normalized": "osnovica za pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "predstavlja",
+          "lemma": "predstaviti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "definition"
+        },
+        "object": {
+          "text": "knjigovodstveno stanje kratkoročnih potraživanja Narodne banke Jugoslavije sa stanjem na dan 31. decembra 1997. godine",
+          "normalized": "knjigovodstveno stanje kratkoročnih potraživanja narodne banke jugoslavije sa stanjem na dan 31 decembra 1997 godine"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Narodna banka Jugoslavije"
+          ],
+          "institution_ids": [
+            "INST_NARODNA_BANKA_JUGOSLAVIJE"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "31. decembar 1997. godine",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "na dan 31. decembra 1997. godine",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "4_000373_3_001",
+        "doc_id": "4_000373",
+        "source_text": "Pretvaranje kratkoročnih potraživanja u dugoročne kredite bankama izvršiće se na osnovicu iz člana 2. ovog zakona, i to: 1) za ratarsku proizvodnju; 2) za stočarsku proizvodnju; 3) za zalihe osnovnih poljoprivrednih i prehrambenih proizvoda; 4) za pripremu turističkih usluga; 5) za tekuće održavanje u elektroprivredi, proizvodnji uglja i železničkom saobraćaju.",
+        "subject": {
+          "text": "pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "normalized": "pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "pretvaranje potraživanja po osnovu ratarske proizvodnje, stočarske proizvodnje, zaliha osnovnih poljoprivrednih i prehrambenih proizvoda, pripreme turističkih usluga, tekućeg održavanja u elektroprivredi, proizvodnji uglja i železničkom saobraćaju",
+          "normalized": "pretvaranje potraživanja po osnovu ratarske proizvodnje stočarske proizvodnje zaliha osnovnih poljoprivrednih i prehrambenih proizvoda pripreme turističkih usluga tekućeg održavanja u elektroprivredi proizvodnji uglja i železničkom saobraćaju"
+        },
+        "conditions": [
+          "na osnovicu iz člana 2 ovog zakona"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000165",
+      "split": "dev",
+      "mutation": "expired_existing",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "4_000373_2_001",
+      "rank": 5,
+      "assertion_uid": "phase8:00047139:4_000373_6_001",
+      "assertion_id": "4_000373_6_001",
+      "doc_id": "4_000373",
+      "retrieval_score": 67.919997,
+      "text_score": 58.669997,
+      "metadata_score": 9.25,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "na osnovu podnetih zahteva banaka"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6643,
+          "matched_dimensions": [
+            "institutions",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_expired_existing_000165",
+        "doc_id": "SYN_PROPOSAL_expired_existing",
+        "source_text": "Osnovicu za pretvaranje kratkoročnih potraživanja u dugoročne kredite, u smislu člana 1. stav 1. ovog zakona, predstavlja knjigovodstveno stanje tih potraživanja Narodne banke Jugoslavije sa stanjem na dan 31. decembra 1997. godine. Predlog ponavlja pravilo, ali postojeća norma je označena kao prestala.",
+        "subject": {
+          "text": "osnovica za pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "normalized": "osnovica za pretvaranje kratkoročnih potraživanja u dugoročne kredite",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "predstavlja",
+          "lemma": "predstaviti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "definition"
+        },
+        "object": {
+          "text": "knjigovodstveno stanje kratkoročnih potraživanja Narodne banke Jugoslavije sa stanjem na dan 31. decembra 1997. godine",
+          "normalized": "knjigovodstveno stanje kratkoročnih potraživanja narodne banke jugoslavije sa stanjem na dan 31 decembra 1997 godine"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Narodna banka Jugoslavije"
+          ],
+          "institution_ids": [
+            "INST_NARODNA_BANKA_JUGOSLAVIJE"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "31. decembar 1997. godine",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "na dan 31. decembra 1997. godine",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "4_000373_6_001",
+        "doc_id": "4_000373",
+        "source_text": "Narodna banka Jugoslavije će na osnovu podnetih zahteva banaka zaključiti sa svakom bankom ugovor o pretvaranju kratkoročnih potraživanja u dugoročni kredit, pod uslovima utvrđenim ovim zakonom.",
+        "subject": {
+          "text": "Narodna banka Jugoslavije",
+          "normalized": "Narodna banka Jugoslavije",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "ugovor o pretvaranju kratkoročnih potraživanja u dugoročne kredite sa bankama na osnovu podnetih zahteva banaka i uslova iz zakona",
+          "normalized": "ugovor o pretvaranju kratkoročnih potraživanja u dugoročne kredite sa bankama na osnovu podnetih zahteva banaka i uslova iz zakona"
+        },
+        "conditions": [
+          "na osnovu podnetih zahteva banaka"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Narodna banka Jugoslavije",
+            "banke"
+          ],
+          "institution_ids": [
+            "INST_NARODNA_BANKA_JUGOSLAVIJE"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "zaključenje ugovora",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "law",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000169",
+      "split": "dev",
+      "mutation": "deadline_conflict",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "11_000035_10_001",
+      "rank": 2,
+      "assertion_uid": "phase8:00022971:11_000037_7_001",
+      "assertion_id": "11_000037_7_001",
+      "doc_id": "11_000037",
+      "retrieval_score": 73.392741,
+      "text_score": 66.642741,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict",
+        "slot_diffs": [
+          {
+            "slot": "deadline_days",
+            "proposal": 135,
+            "existing": 180,
+            "reason": "Different deadlines for the same obligation/procedure."
+          }
+        ],
+        "reason": "Deadline differs for the same case.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_deadline_conflict_000169",
+        "doc_id": "SYN_PROPOSAL_deadline_conflict",
+        "source_text": "Ova uredba stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ i važi 135 dana od dana stupanja na snagu.",
+        "subject": {
+          "text": "ova uredba",
+          "normalized": "ova uredba",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "stupa na snagu",
+          "lemma": "stupiti na snagu",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "obligation"
+        },
+        "object": {
+          "text": "narednog dana od dana objavljivanja u Službenom glasniku Republike Srbije i važi 150 dana od dana stupanja na snagu",
+          "normalized": "naredni dan od dana objavljivanja u službenom glasniku republike srbije i važi 150 dana od dana stupanja na snagu"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "150 dana od dana stupanja na snagu",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "u roku od 135 dana",
+          "deadline_days": 135,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "11_000037_7_001",
+        "doc_id": "11_000037",
+        "source_text": "Ova uredba stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ i važi šest meseci od dana stupanja na snagu.",
+        "subject": {
+          "text": "uredba",
+          "normalized": "uredba",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "mandatory"
+        },
+        "object": {
+          "text": "narednog dana od dana objavljivanja u Službenom glasniku Republike Srbije",
+          "normalized": "narednog dana od dana objavljivanja u službenom glasniku republike srbije"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000169",
+      "split": "dev",
+      "mutation": "deadline_conflict",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "11_000035_10_001",
+      "rank": 3,
+      "assertion_uid": "phase8:00022972:11_000037_7_002",
+      "assertion_id": "11_000037_7_002",
+      "doc_id": "11_000037",
+      "retrieval_score": 71.225348,
+      "text_score": 64.475348,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict",
+        "slot_diffs": [
+          {
+            "slot": "deadline_days",
+            "proposal": 135,
+            "existing": 180,
+            "reason": "Different deadlines for the same obligation/procedure."
+          }
+        ],
+        "reason": "Deadline differs for the same case.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_deadline_conflict_000169",
+        "doc_id": "SYN_PROPOSAL_deadline_conflict",
+        "source_text": "Ova uredba stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ i važi 135 dana od dana stupanja na snagu.",
+        "subject": {
+          "text": "ova uredba",
+          "normalized": "ova uredba",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "stupa na snagu",
+          "lemma": "stupiti na snagu",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "obligation"
+        },
+        "object": {
+          "text": "narednog dana od dana objavljivanja u Službenom glasniku Republike Srbije i važi 150 dana od dana stupanja na snagu",
+          "normalized": "naredni dan od dana objavljivanja u službenom glasniku republike srbije i važi 150 dana od dana stupanja na snagu"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "150 dana od dana stupanja na snagu",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "u roku od 135 dana",
+          "deadline_days": 135,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "11_000037_7_002",
+        "doc_id": "11_000037",
+        "source_text": "Ova uredba stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ i važi šest meseci od dana stupanja na snagu.",
+        "subject": {
+          "text": "uredba",
+          "normalized": "uredba",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "obligation",
+          "modality": "mandatory"
+        },
+        "object": {
+          "text": "šest meseci od dana stupanja na snagu",
+          "normalized": "6 meseci od dana stupanja na snagu"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000184",
+      "split": "dev",
+      "mutation": "deadline_conflict",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "12_000272_11_001",
+      "rank": 2,
+      "assertion_uid": "phase8:00027368:12_000272_1_001",
+      "assertion_id": "12_000272_1_001",
+      "doc_id": "12_000272",
+      "retrieval_score": 90.848283,
+      "text_score": 81.598283,
+      "metadata_score": 9.25,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "Na osnovu člana 24. stav 2. Zakona o planiranju i izgradnji",
+              "člana 9. stav 5. Zakona o strateškoj proceni uticaja na životnu sredinu"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6643,
+          "matched_dimensions": [
+            "institutions",
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_deadline_conflict_000184",
+        "doc_id": "SYN_PROPOSAL_deadline_conflict",
+        "source_text": "Odluka o izradi Prostornog plana područja posebne namene sliva akumulacije Ključ izvršava radnju u roku od 23 dana: osmog dana od dana objavljivanja u Službenom glasniku Republike Srbije.",
+        "subject": {
+          "text": "Odluka o izradi Prostornog plana područja posebne namene sliva akumulacije Ključ",
+          "normalized": "odluka o izradi prostornog plana područja posebne namene sliva akumulacije ključ",
+          "entity_type": "OTHER",
+          "legal_role": "predmet stupanja na snagu"
+        },
+        "action": {
+          "verb": "stupa na snagu",
+          "lemma": "stupiti na snagu",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "obligation"
+        },
+        "object": {
+          "text": "osmog dana od dana objavljivanja u Službenom glasniku Republike Srbije",
+          "lemma": "osmi dan od dan objavljivanje službeni glasnik republike srbije",
+          "normalized": "osmog dana od dana objavljivanja u službenom glasniku republike srbije"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Vlada Republike Srbije"
+          ],
+          "institution_ids": [
+            "INST_VLADA_REPUBLIKE_SRBIJE"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "decision",
+        "temporal": {
+          "deadline_text": "u roku od 23 dana",
+          "deadline_days": 23,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "12_000272_1_001",
+        "doc_id": "12_000272",
+        "source_text": "Na osnovu člana 24. stav 2. Zakona o planiranju i izgradnji („Službeni glasnik RS”, broj 47/03) i člana 9. stav 5. Zakona o strateškoj proceni uticaja na životnu sredinu („Službeni glasnik RS”, broj 135/04), Vlada, na predlog Republičke agencije za prostorno planiranje, donosi ODLUKU o izradi Prostornog plana područja posebne namene sliva akumulacije „Ključ” „Službeni glasnik RS“, broj 6 od 23. januara 2006.",
+        "subject": {
+          "text": "Vlada Republike Srbije",
+          "normalized": "Vlada Republike Srbije",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "competence",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "odluku o izradi Prostornog plana područja posebne namene sliva akumulacije Ključ",
+          "normalized": "odluku o izradi prostornog plana područja posebne namene sliva akumulacije ključ"
+        },
+        "conditions": [
+          "Na osnovu člana 24. stav 2. Zakona o planiranju i izgradnji",
+          "člana 9. stav 5. Zakona o strateškoj proceni uticaja na životnu sredinu"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Vlada Republike Srbije",
+            "Republička agencija za prostorno planiranje"
+          ],
+          "institution_ids": [
+            "INST_VLADA_REPUBLIKE_SRBIJE",
+            "INST_REPUBLICKA_AGENCIJA_ZA_PROSTORNO_PLANIRANJE"
+          ],
+          "territory": "područje Republike Srbije, delovi teritorija opština Leskovac, Lebane i Medveđa",
+          "territory_id": "",
+          "time": "",
+          "procedure": "izrada Prostornog plana i strateške procene uticaja na životnu sredinu",
+          "procedure_id": ""
+        },
+        "norm_polarity": "competence",
+        "hierarchy_level": "decision",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000205",
+      "split": "dev",
+      "mutation": "different_territory",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "4_000265_19_001",
+      "rank": 4,
+      "assertion_uid": "phase8:00045974:4_000261_19_001",
+      "assertion_id": "4_000261_19_001",
+      "doc_id": "4_000261",
+      "retrieval_score": 113.151103,
+      "text_score": 106.401103,
+      "metadata_score": 6.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "CONDITION_REMOVED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.87,
+        "conflict_type": "condition_removed",
+        "slot_diffs": [
+          {
+            "slot": "conditions",
+            "proposal": [],
+            "existing": [
+              "danom početka primene ove odluke"
+            ],
+            "reason": "Proposal removes an existing condition."
+          }
+        ],
+        "reason": "Existing condition appears removed.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5786,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "conditions",
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_different_territory_000205",
+        "doc_id": "SYN_PROPOSAL_different_territory",
+        "source_text": "Danom početka primene ove odluke prestaje da važi Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika „Avala” Nadzornog odbora Javnog preduzeća za gazdovanje šumama „Srbijašume” broj 115/2021-5 od 7. aprila 2021. godine. Ovo pravilo se primenjuje samo na teritoriji Autonomne pokrajine Vojvodine.",
+        "subject": {
+          "text": "Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika Avala broj 115/2021-5",
+          "normalized": "odluka o naknadama za koriscenje zasticenog podrucja predeo izuzetnih odlika avala broj 115 2021 5",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "prestaje da važi",
+          "lemma": "prestati da vazi",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "termination"
+        },
+        "object": {
+          "text": "Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika Avala broj 115/2021-5 od 7. aprila 2021. godine",
+          "normalized": "odluka o naknadama za koriscenje zasticenog podrucja predeo izuzetnih odlika avala broj 115 2021 5 od 7 aprila 2021 godine"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Autonomna pokrajina Vojvodina",
+          "territory_id": "TERR_APV_SYNTHETIC",
+          "time": "od dana početka primene ove odluke",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "termination",
+        "hierarchy_level": "decision",
+        "temporal": {
+          "deadline_text": "danom početka primene ove odluke",
+          "deadline_days": null,
+          "effective_date": "datum početka primene ove odluke"
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": "datum početka primene ove odluke"
+        }
+      },
+      "existing_assertion": {
+        "id": "4_000261_19_001",
+        "doc_id": "4_000261",
+        "source_text": "Danom početka primene ove odluke prestaje da važi Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika „Željin” Nadzornog odbora Javnog preduzeća za gazdovanje šumama „Srbijašume” broj 147/2023-6 od 13. oktobra 2023. godine, objavljena 25. oktobra 2023. godine u „Službenom glasniku RS”, broj 91/23. Postupci utvrđivanja naknade za korišćenje zaštićenog područja koji su započeti do dana početka primene ove odluke, okončaće se po odluci po kojoj su započeti.",
+        "subject": {
+          "text": "Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika Željin broj 147/2023-6",
+          "normalized": "Odluka o naknadama za korišćenje zaštićenog područja Predeo izuzetnih odlika Željin broj 147/2023-6",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "termination",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "Odluka broj 147/2023-6 od 13. oktobra 2023. godine",
+          "normalized": "odluka broj 147 2023 6 13 oktobar 2023"
+        },
+        "conditions": [
+          "danom početka primene ove odluke"
+        ],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "postupci utvrđivanja naknade započeti pre primene ove odluke okončaće se po prethodnoj odluci",
+          "procedure_id": ""
+        },
+        "norm_polarity": "termination",
+        "hierarchy_level": "decision",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000210",
+      "split": "dev",
+      "mutation": "expired_existing",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "9_000225_23_001",
+      "rank": 2,
+      "assertion_uid": "phase8:00070906:9_000227_23_001",
+      "assertion_id": "9_000227_23_001",
+      "doc_id": "9_000227",
+      "retrieval_score": 78.189483,
+      "text_score": 76.439483,
+      "metadata_score": 1.75,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "DEFINITION_CHANGED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.86,
+        "conflict_type": "definition_changed",
+        "slot_diffs": [
+          {
+            "slot": "object.normalized",
+            "proposal": "tri izvrsna direktora",
+            "existing": "tri izvršna direktora koji čine odbor direktora",
+            "reason": "Different definition content for the same/similar term."
+          }
+        ],
+        "reason": "Definition content differs.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5917,
+          "matched_dimensions": [
+            "institutions",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "legal_area",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_expired_existing_000210",
+        "doc_id": "SYN_PROPOSAL_expired_existing",
+        "source_text": "Društvo ima tri direktora. Svi direktori su izvršni direktori. Predlog ponavlja pravilo, ali postojeća norma je označena kao prestala.",
+        "subject": {
+          "text": "Direktori Društva",
+          "normalized": "direktori drustva",
+          "entity_type": "PERSON",
+          "legal_role": "izvršni direktori"
+        },
+        "action": {
+          "verb": "imaju broj",
+          "lemma": "imati",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "definition"
+        },
+        "object": {
+          "text": "tri izvršna direktora",
+          "normalized": "tri izvrsna direktora"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "direktori"
+          ],
+          "institutions": [
+            "drustvo"
+          ],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "bylaw",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "9_000227_23_001",
+        "doc_id": "9_000227",
+        "source_text": "Društvo ima tri direktora. Svi direktori su izvršni direktori. Direktori čine Odbor direktora.",
+        "subject": {
+          "text": "Direktori",
+          "normalized": "Direktori",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "definition",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "tri izvršna direktora koji čine Odbor direktora",
+          "normalized": "tri izvršna direktora koji čine odbor direktora"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Odbor direktora",
+            "Društvo"
+          ],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "bylaw",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_000215",
+      "split": "dev",
+      "mutation": "competence_transfer",
+      "expected_case_conflict": true,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "9_000327_20_002",
+      "rank": 2,
+      "assertion_uid": "phase8:00072007:9_000278_15_003",
+      "assertion_id": "9_000278_15_003",
+      "doc_id": "9_000278",
+      "retrieval_score": 108.58462,
+      "text_score": 103.58462,
+      "metadata_score": 5.0,
+      "is_gold": false,
+      "auto_accepted": false,
+      "decision_reason": "rank_gt_1",
+      "rule_result": {
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer",
+        "slot_diffs": [
+          {
+            "slot": "institution_ids",
+            "proposal": [
+              "INST_VLADA_REPUBLIKE_SRBIJE"
+            ],
+            "existing": [
+              "INST_SKUPSTINA_DRUSTVA"
+            ],
+            "reason": "Competence assigned to different institutions."
+          }
+        ],
+        "reason": "Competence appears to be transferred to a different institution.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.5917,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_competence_transfer_000215",
+        "doc_id": "SYN_PROPOSAL_competence_transfer",
+        "source_text": "Vlada Republike Srbije je nadležna za: sprovođenje odluka Upravnog odbora i sva pitanja vođenja poslova i tekućih poslova osim onih koji su u nadležnosti Upravnog odbora i Skupštine.",
+        "subject": {
+          "text": "delokrug Izvršnog odbora",
+          "normalized": "delokrug izvršnog odbora",
+          "entity_type": "OTHER",
+          "legal_role": "ovlašćenja organa"
+        },
+        "action": {
+          "verb": "uključuje",
+          "lemma": "uključivati",
+          "modality": "authorized",
+          "negation": false,
+          "action_type": "competence"
+        },
+        "object": {
+          "text": "sprovođenje odluka Upravnog odbora i sva pitanja vođenja poslova i tekućih poslova osim onih koji su u nadležnosti Upravnog odbora i Skupštine",
+          "normalized": "sprovođenje odluka upravnog odbora i sva pitanja vođenja poslova i tekućih poslova osim onih koji su u nadležnosti upravnog odbora i skupštine"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [
+            "izvršni odbor"
+          ],
+          "institutions": [
+            "Vlada Republike Srbije"
+          ],
+          "institution_ids": [
+            "INST_VLADA_REPUBLIKE_SRBIJE"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "competence",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "9_000278_15_003",
+        "doc_id": "9_000278",
+        "source_text": "Delokrug izvršnog odbora uključuje sprovođenje odluka upravnog odbora Društva i sva pitanja povezana sa vođenjem poslova i tekućim poslovima Društva, osim pitanja koja su u nadležnosti upravnog odbora i skupštine Društva. Delokrug izvršnog odbora bliže se određuje statutom Društva.",
+        "subject": {
+          "text": "Delokrug izvršnog odbora",
+          "normalized": "Delokrug izvršnog odbora",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "definition",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "sprovođenje odluka upravnog odbora i pitanja vođenja poslova i tekućih poslova Društva, osim pitanja u nadležnosti upravnog odbora i skupštine Društva",
+          "normalized": "sprovođenje odluka upravnog odbora i pitanja vođenja poslova i tekućih poslova društva osim pitanja u nadležnosti upravnog odbora i skupštine društva"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Izvršni odbor",
+            "Upravni odbor",
+            "Skupština Društva"
+          ],
+          "institution_ids": [
+            "INST_SKUPSTINA_DRUSTVA"
+          ],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "decision",
+        "temporal": {},
+        "sanction": {},
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    }
+  ]
+}

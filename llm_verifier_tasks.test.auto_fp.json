@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "counts": {
+      "tasks": 2,
+      "auto_accepted": 2,
+      "expected_candidate_conflict": 0,
+      "expected_candidate_no_conflict": 2
+    },
+    "by_mutation": {
+      "different_institution": {
+        "tasks": 1,
+        "expected_candidate_conflict": 0
+      },
+      "expired_existing": {
+        "tasks": 1,
+        "expected_candidate_conflict": 0
+      }
+    },
+    "collected_task_count": 2
+  },
+  "execute": false,
+  "model": "",
+  "tasks": [
+    {
+      "case_id": "SYNCASE_000600",
+      "split": "test",
+      "mutation": "expired_existing",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "9_000283_11_001",
+      "rank": 1,
+      "assertion_uid": "phase8:00070447:9_000205_8_001",
+      "assertion_id": "9_000205_8_001",
+      "doc_id": "9_000205",
+      "retrieval_score": 107.12827,
+      "text_score": 102.12827,
+      "metadata_score": 5.0,
+      "is_gold": false,
+      "auto_accepted": true,
+      "decision_reason": "rank_lte_1",
+      "rule_result": {
+        "rule_id": "DEFINITION_CHANGED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.86,
+        "conflict_type": "definition_changed",
+        "slot_diffs": [
+          {
+            "slot": "object.normalized",
+            "proposal": "spoljnotrgovinski poslovi iz okvira delatnosti",
+            "existing": "spoljnotrgovinski poslovi iz okvira svoje delatnosti u skladu sa zakonom i ovom odlukom",
+            "reason": "Different definition content for the same/similar term."
+          }
+        ],
+        "reason": "Definition content differs.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.6,
+          "matched_dimensions": [
+            "legal_area",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure",
+            "territory"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_expired_existing_000600",
+        "doc_id": "SYN_PROPOSAL_expired_existing",
+        "source_text": "Društvo obavlja spoljnotrgovinske poslove iz okvira svoje delatnosti u skladu sa zakonom i ovom odlukom. Predlog ponavlja pravilo, ali postojeća norma je označena kao prestala.",
+        "subject": {
+          "text": "Društvo",
+          "normalized": "društvo",
+          "entity_type": "ORGANIZATION",
+          "legal_role": "društvo"
+        },
+        "action": {
+          "verb": "obavlja spoljnotrgovinske poslove u skladu sa zakonom i ovom odlukom",
+          "lemma": "obavljati",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "obligation"
+        },
+        "object": {
+          "text": "spoljnotrgovinske poslove iz okvira delatnosti",
+          "normalized": "spoljnotrgovinski poslovi iz okvira delatnosti"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "obligation",
+        "hierarchy_level": "decision",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": ""
+        }
+      },
+      "existing_assertion": {
+        "id": "9_000205_8_001",
+        "doc_id": "9_000205",
+        "source_text": "Društvo obavlja spoljnotrgovinske poslove iz okvira svoje delatnosti u skladu sa zakonom i ovom odlukom.",
+        "subject": {
+          "text": "društvo",
+          "normalized": "društvo",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "definition",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "spoljnotrgovinske poslove iz okvira svoje delatnosti u skladu sa zakonom i ovom odlukom",
+          "normalized": "spoljnotrgovinski poslovi iz okvira svoje delatnosti u skladu sa zakonom i ovom odlukom"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "",
+          "territory_id": "",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    },
+    {
+      "case_id": "SYNCASE_001902",
+      "split": "test",
+      "mutation": "different_institution",
+      "expected_case_conflict": false,
+      "expected_candidate_conflict": false,
+      "gold_existing_assertion_id": "4_000592_1_001",
+      "rank": 1,
+      "assertion_uid": "phase8:00042897:4_000598_1_001",
+      "assertion_id": "4_000598_1_001",
+      "doc_id": "4_000598",
+      "retrieval_score": 154.088615,
+      "text_score": 145.338615,
+      "metadata_score": 8.75,
+      "is_gold": false,
+      "auto_accepted": true,
+      "decision_reason": "rank_lte_1",
+      "rule_result": {
+        "rule_id": "DEFINITION_CHANGED_001",
+        "preliminary_verdict": "possible_conflict",
+        "confidence": 0.86,
+        "conflict_type": "definition_changed",
+        "slot_diffs": [
+          {
+            "slot": "object.normalized",
+            "proposal": "prihodi i primanja rashodi i izdaci budžeta republike srbije za 2017 godinu njegovo izvršavanje obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija upravljanje javnim dugom korišćenje donacija projektnih zajmova korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava",
+            "existing": "prihodi i primanja rashodi i izdaci budžeta republike srbije za 2015 godinu njegovo izvršavanje obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija upravljanje javnim dugom korišćenje donacija projektnih zajmova korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava",
+            "reason": "Different definition content for the same/similar term."
+          }
+        ],
+        "reason": "Definition content differs.",
+        "applicability": {
+          "same_case": true,
+          "score": 0.7,
+          "matched_dimensions": [
+            "legal_area",
+            "territory",
+            "validity"
+          ],
+          "blocking_differences": [],
+          "uncertain_dimensions": [
+            "institutions",
+            "legal_role",
+            "procedure"
+          ]
+        }
+      },
+      "proposal_assertion": {
+        "id": "SYN_different_institution_001902",
+        "doc_id": "SYN_PROPOSAL_different_institution",
+        "source_text": "Sintetički nezavisni organ primenjuje posebno pravilo: prihodi i primanja, rashodi i izdaci budžeta Republike Srbije za 2017 godinu, njegovo izvršavanje, obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija, upravljanje javnim dugom, korišćenje donacija, projektnih zajmova, korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava.",
+        "subject": {
+          "text": "zakon",
+          "normalized": "zakon",
+          "entity_type": "OTHER",
+          "legal_role": ""
+        },
+        "action": {
+          "verb": "uređuju se",
+          "lemma": "urediti",
+          "modality": "unspecified",
+          "negation": false,
+          "action_type": "definition"
+        },
+        "object": {
+          "text": "prihodi i primanja, rashodi i izdaci budžeta Republike Srbije za 2017 godinu, njegovo izvršavanje, obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija, upravljanje javnim dugom, korišćenje donacija, projektnih zajmova, korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava",
+          "normalized": "prihodi i primanja rashodi i izdaci budžeta republike srbije za 2017 godinu njegovo izvršavanje obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija upravljanje javnim dugom korišćenje donacija projektnih zajmova korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [
+            "Sintetički nezavisni organ"
+          ],
+          "institution_ids": [
+            "INST_SYNTHETIC_OTHER"
+          ],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "2017 godina",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": "2017-01-01"
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null,
+          "inherits_from_document": true,
+          "temporal_scope_text": "2017-01-01"
+        }
+      },
+      "existing_assertion": {
+        "id": "4_000598_1_001",
+        "doc_id": "4_000598",
+        "source_text": "Ovim zakonom uređuju se prihodi i primanja, rashodi i izdaci budžeta Republike Srbije za 2015. godinu, njegovo izvršavanje, obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija, upravljanje javnim dugom, korišćenje donacija, projektnih zajmova, korišćenje prihodaod prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava.",
+        "subject": {
+          "text": "zakon",
+          "normalized": "zakon",
+          "legal_role": "",
+          "legal_role_id": ""
+        },
+        "action": {
+          "action_type": "definition",
+          "modality": "unspecified"
+        },
+        "object": {
+          "text": "prihodi i primanja, rashodi i izdaci budžeta Republike Srbije za 2015. godinu, njegovo izvršavanje, obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija, upravljanje javnim dugom, korišćenje donacija, projektnih zajmova, korišćenje prihodaod prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava",
+          "normalized": "prihodi i primanja rashodi i izdaci budžeta republike srbije za 2015 godinu njegovo izvršavanje obim zaduživanja za potrebe finansiranja deficita i konkretnih projekata i davanje garancija upravljanje javnim dugom korišćenje donacija projektnih zajmova korišćenje prihoda od prodaje dobara i usluga budžetskih korisnika i prava i obaveze korisnika budžetskih sredstava"
+        },
+        "conditions": [],
+        "exceptions": [],
+        "scope": {
+          "persons": [],
+          "institutions": [],
+          "institution_ids": [],
+          "territory": "Republika Srbija",
+          "territory_id": "TERR_RS",
+          "time": "",
+          "procedure": "",
+          "procedure_id": ""
+        },
+        "norm_polarity": "definition",
+        "hierarchy_level": "law",
+        "temporal": {
+          "deadline_text": "",
+          "deadline_days": null,
+          "effective_date": ""
+        },
+        "sanction": {
+          "exists": false,
+          "text": "",
+          "amount": "",
+          "type": "",
+          "canonical_type": ""
+        },
+        "validity": {
+          "valid_from": "",
+          "valid_to": null
+        }
+      }
+    }
+  ]
+}

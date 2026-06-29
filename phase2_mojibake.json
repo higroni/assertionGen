@@ -1,0 +1,220 @@
+{
+  "samples": [
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000637.json",
+      "assertion_id": "1_000637_8_010",
+      "doc_id": "1_000637",
+      "article_num": "8",
+      "message": "Possible mojibake",
+      "source_text": "Nadležni organ dužan je da vodi ažurnu evidenciju o izradi rezervnih kopija koja obuhvata: 1) datum izrade rezervnih kopija; 2) strukturu rezervnih kopija; 3) podatke o medijumima na kojima se nalaze rezervne kopije; 4) podatke o hardveru i softveru pomoću kojih se realizovala izrada rezervnih kopija."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_1_001",
+      "doc_id": "1_000651",
+      "article_num": "1",
+      "message": "Possible mojibake",
+      "source_text": "Ovom uredbom bliže se određuju ponašajne i opšte funkcionalne kompetencije i pokazatelji njihovog ispoljavanja, kao i posebne funkcionalne kompetencije u određenoj oblasti rada, način njihovog određivanja i oblasti znanja i veština na koje se odnose."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_2_001",
+      "doc_id": "1_000651",
+      "article_num": "2",
+      "message": "Possible mojibake",
+      "source_text": "Pokazatelji ispoljavanja ponašajnih kompetencija su primeri poželjnog radnog ponašanja koji ukazuju na prisustvo date kompetencije."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_3_001",
+      "doc_id": "1_000651",
+      "article_num": "3",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Upravljanje informacijama” odnosi se na prikupljanje, razumevanje, organizovanje, obradu, čuvanje, razmenu i upotrebu informacija i podataka u vezi sa obavljanjem poslova radnog mesta."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_4_001",
+      "doc_id": "1_000651",
+      "article_num": "4",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Upravljanje zadacima i ostvarivanje rezultata” odnosi se na organizovanje radnih zadataka na propisan, efikasan i transparentan način kako bi se realizovali planirani ciljevi i ostvarili rezultati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_5_001",
+      "doc_id": "1_000651",
+      "article_num": "5",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Orijentacija ka učenju i promenama” odnosi se na aktivan i pozitivan odnos prema učenju radi blagovremenog i konstruktivnog reagovanja na promene iz internog (razvoj) i eksternog okruženja (adaptacija)."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_6_001",
+      "doc_id": "1_000651",
+      "article_num": "6",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Izgradnja i održavanje profesionalnih odnosa” odnosi se na uspešnu komunikaciju i saradnju sa kolegama i zainteresovanim stranama u cilju razvoja dugoročnih profesionalnih odnosa."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_7_001",
+      "doc_id": "1_000651",
+      "article_num": "7",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Savesnost, posvećenost i integritet” odnosi se na posvećenost ostvarenju ciljeva organa i identifikovanje sa vrednostima organa uz zadržavanje integriteta."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_8_001",
+      "doc_id": "1_000651",
+      "article_num": "8",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Upravljanje ljudskim resursima” odnosi se na primenu koncepta vođenja i razvoja zaposlenih baziranog na kompetencijama radi ostvarenja strateških ciljeva i postizanja visokog nivoa učinka u radu organa."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_9_001",
+      "doc_id": "1_000651",
+      "article_num": "9",
+      "message": "Possible mojibake",
+      "source_text": "Kompetencija „Strateško upravljanje” odnosi se na definisanje i sprovođenje strateških ciljeva organa."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_38_001",
+      "doc_id": "1_000651",
+      "article_num": "38",
+      "message": "Possible mojibake",
+      "source_text": "Danom stupanja na snagu ove uredbe prestaje da važi Uredba o određivanju kompetencija za rad državnih službenika („Službeni glasnik RS ˮ , broj 4/19)."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\11.1 Državna uprava\\000651.json",
+      "assertion_id": "1_000651_39_001",
+      "doc_id": "1_000651",
+      "article_num": "39",
+      "message": "Possible mojibake",
+      "source_text": "Ova uredba stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ ."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\13. Izbori, referendum i narodna inicijativa\\000911.json",
+      "assertion_id": "1_000911_13_001",
+      "doc_id": "1_000911",
+      "article_num": "13",
+      "message": "Possible mojibake",
+      "source_text": "Potvrda o izbornom pravu za glasanje van biračkog mesta sadrži: 1) naziv izbora; 2) ime i prezime birača; 3) jedinstveni matični broj građana birača; 4) mesto i adresu prebivališta birača; 5) redni broj pod kojim je birač upisan u izvod iz biračkog spiska; 6) datum glasanja; 7) broj biračkog mesta i naziv opštine/grada; 8) mesto i datum popunjavanja potvrde o izbornom pravu za glasanje van biračkog mesta; 9) ime, prezime i potpis birača; 10) ime, prezime i potpis predsednika biračkog odbora; 11) napomenu da potvrdu popunjava birački odbor i potpisuje predsednik biračkog odbora pre odlaska pove"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\15. Zaštita ljudskih prava i prava pripadnika nacionalnih manjina\\001070.json",
+      "assertion_id": "1_001070_2_011",
+      "doc_id": "1_001070",
+      "article_num": "",
+      "message": "Possible mojibake",
+      "source_text": "1.RUMUNI ZAJEDNO – ZA SIGURNU BUDUĆNOST!\nROMÂNII ÎMPREUNĂ – PENTRU UN VIITOR SIGUR!8.483 19"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\15. Zaštita ljudskih prava i prava pripadnika nacionalnih manjina\\001070.json",
+      "assertion_id": "1_001070_2_012",
+      "doc_id": "1_001070",
+      "article_num": "",
+      "message": "Possible mojibake",
+      "source_text": "2.RUMUNSKA PARTIJA – RUMUNI ZA RUMUNE –\nPARTIDUL ROMÂN – ROMÂNII PENTRU ROMÂNI1.725 4"
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\8.2 Odluke Vlade o obrazovanju radnih tela i osnivanju drugih organizacija u skladu sa Zakonom o Vladi\\000384.json",
+      "assertion_id": "1_000384_1_001",
+      "doc_id": "1_000384",
+      "article_num": "1",
+      "message": "Possible mojibake",
+      "source_text": "Obrazuje se Radna grupa za praćenje realizacije projekta „Izgradnja Nacionalnog fudbalskog stadiona, sa pratećim sadržajem” (u daljem tekstu: projekat), koji je Zaključkom Vlade 05 broj 351-7235/2018 od 30. jula 2018. godine proglašen projektom od značaja za Republiku Srbiju (u daljem tekstu: Radna grupa)."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\1 DRŽAVNO UREĐENjE\\8.2 Odluke Vlade o obrazovanju radnih tela i osnivanju drugih organizacija u skladu sa Zakonom o Vladi\\000396.json",
+      "assertion_id": "1_000396_7_001",
+      "doc_id": "1_000396",
+      "article_num": "7",
+      "message": "Possible mojibake",
+      "source_text": "Ova odluka stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije ˮ ."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_2_001",
+      "doc_id": "3_000007",
+      "article_num": "2",
+      "message": "Possible mojibake",
+      "source_text": "Na pitanja koja nisu regulisana Zakonom o sudijama i ovim pravilnikom shodno se primenjuju odredbe Zakonika o krivičnom postupku."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_3_001",
+      "doc_id": "3_000007",
+      "article_num": "3",
+      "message": "Possible mojibake",
+      "source_text": "Disciplinska mera izriče se srazmerno težini učinjenog disciplinskog prekršaja."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_3_002",
+      "doc_id": "3_000007",
+      "article_num": "3",
+      "message": "Possible mojibake",
+      "source_text": "Prilikom odmeravanja disciplinske mere uzima se u obzir da li je sudija, odnosno predsednik suda ranije disciplinski kažnjavan, ponašanje u disciplinskom postupku i druge okolnosti koje mogu uticati na odmeravanje disciplinske mere."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_4_001",
+      "doc_id": "3_000007",
+      "article_num": "4",
+      "message": "Possible mojibake",
+      "source_text": "Postupanje Disciplinskog tužioca po prijavi i disciplinski postupak su hitni."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_4_002",
+      "doc_id": "3_000007",
+      "article_num": "4",
+      "message": "Possible mojibake",
+      "source_text": "Disciplinski postupak se vodi uz sva jemstva pravičnog suđenja, bez prisustva javnosti, osim ako sudija, odnosno predsednik suda u odnosu na koga se vodi disciplinski postupak zahteva da postupak bude javan."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_4_003",
+      "doc_id": "3_000007",
+      "article_num": "4",
+      "message": "Possible mojibake",
+      "source_text": "Visoki savet sudstva (u daljem tekstu: Savet) može obaveštavati javnost o disciplinskim postupcima i izrečenim disciplinskim merama, vodeći računa o interesima postupka, kao i o zaštiti privatnosti učesnika u postupku."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_6_001",
+      "doc_id": "3_000007",
+      "article_num": "6",
+      "message": "Possible mojibake",
+      "source_text": "U disciplinskom postupku koji je propisan ovim pravilnikom punomoćnik sudije, odnosno predsednika suda, može biti samo advokat."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_7_001",
+      "doc_id": "3_000007",
+      "article_num": "7",
+      "message": "Possible mojibake",
+      "source_text": "Disciplinski tužilac postupa po disciplinskoj prijavi ili po službenoj dužnosti, podnosi Disciplinskoj komisiji predlog za vođenje disciplinskog postupka, zastupa predlog za vođenje disciplinskog postupka pred Disciplinskom komisijom, izjavljuje žalbu protiv odluke Disciplinske komisije i preduzima druge radnje u skladu sa Zakonom o sudijama i ovim pravilnikom."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_7_002",
+      "doc_id": "3_000007",
+      "article_num": "7",
+      "message": "Possible mojibake",
+      "source_text": "Savet imenuje Disciplinskog tužioca na period od pet godina, bez mogućnosti ponovnog imenovanja."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\zakoni_assertgen\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\1. Sud\\000007.json",
+      "assertion_id": "3_000007_7_003",
+      "doc_id": "3_000007",
+      "article_num": "7",
+      "message": "Possible mojibake",
+      "source_text": "Disciplinski tužilac podnosi godišnji izveštaj o svom radu Savetu najkasnije do 1. marta tekuće godine za prethodnu godinu i uvek kada Savet to zatraži."
+    }
+  ]
+}

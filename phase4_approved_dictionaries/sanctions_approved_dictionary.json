@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-06-28T11:23:06",
+  "source": "phase4_dictionaries\\sanctions_dictionary.json",
+  "approved": [
+    {
+      "canonical_id": "SANC_FINE",
+      "canonical_label": "fine",
+      "canonical_key": "fine",
+      "count": 715,
+      "aliases": [
+        "fine"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_SANCTION",
+      "canonical_label": "sanction",
+      "canonical_key": "sanction",
+      "count": 182,
+      "aliases": [
+        "sanction"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_MISDEMEANOR",
+      "canonical_label": "misdemeanor",
+      "canonical_key": "misdemeanor",
+      "count": 54,
+      "aliases": [
+        "misdemeanor"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_IMPRISONMENT",
+      "canonical_label": "imprisonment",
+      "canonical_key": "imprisonment",
+      "count": 41,
+      "aliases": [
+        "imprisonment"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_PROHIBITION",
+      "canonical_label": "prohibition",
+      "canonical_key": "prohibition",
+      "count": 24,
+      "aliases": [
+        "prohibition"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_PROTECTIVE_MEASURE",
+      "canonical_label": "protective_measure",
+      "canonical_key": "protective_measure",
+      "count": 18,
+      "aliases": [
+        "protective_measure"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_DISCIPLINARY_MEASURE",
+      "canonical_label": "disciplinary_measure",
+      "canonical_key": "disciplinary_measure",
+      "count": 15,
+      "aliases": [
+        "disciplinary_measure"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_ADMINISTRATIVE_MEASURE",
+      "canonical_label": "administrative_measure",
+      "canonical_key": "administrative_measure",
+      "count": 7,
+      "aliases": [
+        "administrative_measure"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_LIABILITY",
+      "canonical_label": "liability",
+      "canonical_key": "liability",
+      "count": 7,
+      "aliases": [
+        "liability"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_NULLITY",
+      "canonical_label": "nullity",
+      "canonical_key": "nullity",
+      "count": 7,
+      "aliases": [
+        "nullity"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_DISCIPLINARY_LIABILITY",
+      "canonical_label": "disciplinary_liability",
+      "canonical_key": "disciplinary_liability",
+      "count": 5,
+      "aliases": [
+        "disciplinary_liability"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_CRIMINAL_OFFENSE",
+      "canonical_label": "criminal_offense",
+      "canonical_key": "criminal_offense",
+      "count": 4,
+      "aliases": [
+        "criminal_offense"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_LEGAL_CONSEQUENCE",
+      "canonical_label": "legal_consequence",
+      "canonical_key": "legal_consequence",
+      "count": 3,
+      "aliases": [
+        "legal_consequence"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    },
+    {
+      "canonical_id": "SANC_LIABILITY_FOR_DAMAGE",
+      "canonical_label": "liability_for_damage",
+      "canonical_key": "liability_for_damage",
+      "count": 3,
+      "aliases": [
+        "liability_for_damage"
+      ],
+      "review_status": "approved",
+      "review_reason": "canonical sanction type from phase3"
+    }
+  ],
+  "review": [],
+  "rejected": []
+}
