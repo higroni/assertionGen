@@ -45,13 +45,13 @@
           "review_status": "candidate_from_current_report"
         },
         {
-          "proposal_article": "12",
+          "proposal_article": "10",
           "existing_doc_id": "11_000084",
-          "existing_article": "1",
+          "existing_article": "10",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 12. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2020. godine. Broj 110-00-00094/2019-08 U Beogradu, 5. novembra 2019. godine Ministar, Rasim Ljaj",
-          "review_status": "candidate_from_current_report"
+          "description": "Predlog menja adresata prelazne obaveze sa organizatora putovanja na vlasnika privrednog lica.",
+          "review_status": "manual_expected"
         },
         {
           "proposal_article": "5",
@@ -186,10 +186,10 @@
           "proposal_article": "11",
           "existing_doc_id": "2_000262",
           "existing_article": "11",
-          "conflict_type": "changed_norm_subject",
-          "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od dvanaest meseci, nastaviti pohađanje obuke i pristupiti proveri znanja.",
-          "review_status": "candidate_from_current_report"
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "description": "Predlog menja rok za nastavak obuke/proveru znanja sa tri meseca na dvanaest meseci.",
+          "review_status": "manual_expected"
         },
         {
           "proposal_article": "16",

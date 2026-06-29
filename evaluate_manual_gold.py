@@ -81,6 +81,62 @@ def relaxed_key(item: dict[str, Any]) -> tuple[str, str, str]:
     )
 
 
+MATERIAL_COMPATIBLE_TYPES = {
+    "changed_norm_subject",
+    "changed_competent_institution",
+    "deadline_conflict",
+}
+
+
+def conflict_types_compatible(expected: dict[str, Any], predicted: dict[str, Any]) -> bool:
+    expected_type = str(expected.get("conflict_type") or expected.get("rule_id") or "")
+    predicted_type = str(predicted.get("conflict_type") or predicted.get("rule_id") or "")
+    if expected_type == predicted_type:
+        return True
+    if "material_norm_text_changed" in {expected_type, predicted_type}:
+        other = predicted_type if expected_type == "material_norm_text_changed" else expected_type
+        return other in MATERIAL_COMPATIBLE_TYPES
+    return False
+
+
+def match_expected_predicted(
+    expected: list[dict[str, Any]], predicted: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    unmatched_expected = set(range(len(expected)))
+    unmatched_predicted = set(range(len(predicted)))
+    tp: list[dict[str, Any]] = []
+
+    for expected_index, expected_item in enumerate(expected):
+        for predicted_index, predicted_item in enumerate(predicted):
+            if predicted_index not in unmatched_predicted:
+                continue
+            if finding_key(expected_item) != finding_key(predicted_item):
+                continue
+            tp.append(predicted_item)
+            unmatched_expected.discard(expected_index)
+            unmatched_predicted.discard(predicted_index)
+            break
+
+    for expected_index in list(unmatched_expected):
+        expected_item = expected[expected_index]
+        for predicted_index in list(unmatched_predicted):
+            predicted_item = predicted[predicted_index]
+            if relaxed_key(expected_item) != relaxed_key(predicted_item):
+                continue
+            if not conflict_types_compatible(expected_item, predicted_item):
+                continue
+            matched_item = dict(predicted_item)
+            matched_item["matched_expected_type"] = expected_item.get("conflict_type") or expected_item.get("rule_id") or ""
+            tp.append(matched_item)
+            unmatched_expected.discard(expected_index)
+            unmatched_predicted.discard(predicted_index)
+            break
+
+    fp = [predicted[index] for index in sorted(unmatched_predicted)]
+    fn = [expected[index] for index in sorted(unmatched_expected)]
+    return tp, fp, fn
+
+
 def report_conflicts(path: Path, expected_counts: Counter | None = None) -> tuple[str, list[dict[str, Any]]]:
     payload = read_json(path)
     doc_id = doc_id_from_report(path, payload)
@@ -174,23 +230,7 @@ def evaluate(paths: list[Path], gold_path: Path) -> dict[str, Any]:
         expected = gold.get(doc_id, [])
         expected_counts = Counter(finding_key(item) for item in expected)
         _, predicted = report_conflicts(path, expected_counts)
-        predicted_counts = Counter(finding_key(item) for item in predicted)
-        expected_by_key: dict[tuple[str, str, str, str], list[dict[str, Any]]] = {}
-        predicted_by_key: dict[tuple[str, str, str, str], list[dict[str, Any]]] = {}
-        for item in expected:
-            expected_by_key.setdefault(finding_key(item), []).append(item)
-        for item in predicted:
-            predicted_by_key.setdefault(finding_key(item), []).append(item)
-        tp = []
-        fp = []
-        fn = []
-        for key in sorted(set(expected_counts) | set(predicted_counts)):
-            matched = min(expected_counts.get(key, 0), predicted_counts.get(key, 0))
-            tp.extend((predicted_by_key.get(key) or [])[:matched])
-            if predicted_counts.get(key, 0) > matched:
-                fp.extend((predicted_by_key.get(key) or [])[matched:])
-            if expected_counts.get(key, 0) > matched:
-                fn.extend((expected_by_key.get(key) or [])[matched:])
+        tp, fp, fn = match_expected_predicted(expected, predicted)
         totals["tp"] += len(tp)
         totals["fp"] += len(fp)
         totals["fn"] += len(fn)

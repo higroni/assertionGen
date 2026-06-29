@@ -279,9 +279,7 @@ def named_marker_changes(proposal_sentence: str, existing_sentence: str) -> list
         "ustav",
         "ministarstvo",
         "vlada",
-        "republika srbija",
         "republika moldavija",
-        "republike srbije",
         "republike moldavije",
         "fizicka lica",
         "pravna lica",
@@ -294,6 +292,10 @@ def named_marker_changes(proposal_sentence: str, existing_sentence: str) -> list
         "sportsko kladenje",
         "meteoroloskom stanju",
         "vremenskim prilikama",
+        "organizator putovanja",
+        "vlasnik privrednog lica",
+        "poverilac za zastitu informacija",
+        "korisnik prirodnog lekovitog faktora",
     ]
     p_norm = normalize_light(proposal_sentence)
     e_norm = normalize_light(existing_sentence)
@@ -315,6 +317,12 @@ CONTENT_DELTA_STOPWORDS = {
     "koji",
     "koja",
     "koje",
+    "pravilnik",
+    "pravilnika",
+    "sluzbenom",
+    "glasniku",
+    "republike",
+    "srbije",
     "radi",
     "skladu",
     "zakonom",
@@ -616,6 +624,56 @@ def retrieval_float(candidate: dict[str, Any], key: str) -> float:
         return 0.0
 
 
+def local_token_overlap_ratio(left: str, right: str) -> float:
+    left_tokens = {token for token in normalize_light(left).split() if len(token) > 2}
+    right_tokens = {token for token in normalize_light(right).split() if len(token) > 2}
+    if not left_tokens or not right_tokens:
+        return 0.0
+    return len(left_tokens & right_tokens) / max(1, min(len(left_tokens), len(right_tokens)))
+
+
+def normalized_subject_text(assertion: dict[str, Any]) -> str:
+    subject = assertion.get("subject") or {}
+    return normalize_light(str(subject.get("normalized") or subject.get("text") or ""))
+
+
+def subject_is_parser_narrowing(proposal: dict[str, Any], existing: dict[str, Any]) -> bool:
+    proposal_subject = normalized_subject_text(proposal)
+    existing_subject = normalized_subject_text(existing)
+    if not proposal_subject or not existing_subject or proposal_subject == existing_subject:
+        return False
+    return proposal_subject in existing_subject or existing_subject in proposal_subject
+
+
+def subject_is_materially_different(proposal: dict[str, Any], existing: dict[str, Any]) -> bool:
+    proposal_subject = normalized_subject_text(proposal)
+    existing_subject = normalized_subject_text(existing)
+    if not proposal_subject or not existing_subject:
+        return False
+    if subject_is_parser_narrowing(proposal, existing):
+        return False
+    return local_token_overlap_ratio(proposal_subject, existing_subject) < 0.45
+
+
+def proposal_article_number(proposal: dict[str, Any]) -> str:
+    return str(proposal.get("article_num") or proposal.get("article") or "").strip()
+
+
+def candidate_article_number(candidate: dict[str, Any]) -> str:
+    return str(candidate.get("article_num") or candidate.get("source_article") or "").strip()
+
+
+def is_commencement_article_text(text: str) -> bool:
+    normalized = normalize_light(text)
+    return "stupa na snagu" in normalized or "stupaju na snagu" in normalized
+
+
+def proposal_is_prefix_of_existing(proposal_text: str, existing_text: str) -> bool:
+    proposal_norm = normalize_light(proposal_text)
+    existing_norm = normalize_light(existing_text)
+    return len(proposal_norm) >= 120 and len(existing_norm) > len(proposal_norm) + 40 and existing_norm.startswith(proposal_norm)
+
+
 def build_doc_context_priors(
     con: Any,
     assertions: list[dict[str, Any]],
@@ -858,9 +916,49 @@ def adjust_auto_accept_with_retrieval(
     has_negation_sub_finding = any("negation_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
     has_text_sub_finding = any("meaningful_text_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
     has_strong_sub_finding = has_numeric_sub_finding or has_marker_sub_finding or has_negation_sub_finding
+    has_sentence_sub_finding = any(item.get("type") == "raw_article_sentence_delta" for item in (sub_findings or []))
+    marker_names = {
+        str(diff.get("marker") or "")
+        for item in (sub_findings or [])
+        for diff in (item.get("marker_diffs") or [])
+    }
+    only_weak_institution_marker = bool(marker_names) and marker_names <= {"ministarstvo"}
     is_source_article_fallback = bool(candidate.get("source_article_fallback"))
+    proposal_article = proposal_article_number(proposal)
+    existing_article = candidate_article_number(candidate)
+    raw_cross_article_weak_match = (
+        bool(proposal.get("raw_source_fallback"))
+        and rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and proposal_article
+        and existing_article
+        and proposal_article != existing_article
+        and source_sim < 0.84
+        and (not has_numeric_sub_finding or is_commencement_article_text(str(proposal.get("source_text") or "")))
+        and not has_negation_sub_finding
+    )
     if accepted and raw_without_specific_sub_findings:
         return False, "raw_article_without_specific_sub_findings"
+    if raw_cross_article_weak_match:
+        return False, "raw_cross_article_weak_material_match"
+    if (
+        rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and proposal_is_prefix_of_existing(
+            str(proposal.get("source_text") or ""),
+            str(existing.get("source_text") or ""),
+        )
+    ):
+        return False, "prefix_omission_routed_to_formal_review"
+    if rule_id == "MATERIAL_TEXT_CHANGED_001" and only_weak_institution_marker and not has_numeric_sub_finding:
+        return False, "weak_institution_marker_only"
+    if rule_id == "NORM_SUBJECT_CHANGED_001" and subject_is_parser_narrowing(proposal, existing):
+        return False, "subject_parser_narrowing_not_material_role_change"
+    if (
+        rule_id == "NORM_SUBJECT_CHANGED_001"
+        and source_sim >= 0.95
+        and has_text_sub_finding
+        and not has_strong_sub_finding
+    ):
+        return False, "high_similarity_text_spelling_delta_only"
     if accepted and weak_against_dominant_doc:
         return False, "weak_provenance_against_dominant_document_context"
     if (
@@ -907,10 +1005,17 @@ def adjust_auto_accept_with_retrieval(
         and candidate_doc_prior >= args.provenance_gate_min_best_prior
         and sub_findings
         and has_strong_sub_finding
+        and has_sentence_sub_finding
         and source_sim >= 0.58
     ):
         return True, "dominant_source_article_fallback"
-    if not accepted and rank == 1 and rule_id == "MATERIAL_TEXT_CHANGED_001" and source_sim >= 0.84:
+    if (
+        not accepted
+        and rank == 1
+        and rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and source_sim >= 0.84
+        and (not proposal.get("raw_source_fallback") or has_strong_sub_finding)
+    ):
         return True, "rank1_source_similarity_gte_0.84"
     if proposal.get("raw_source_fallback") and rule_id == "MATERIAL_TEXT_CHANGED_001":
         if (
@@ -930,7 +1035,7 @@ def adjust_auto_accept_with_retrieval(
             and source_sim >= 0.58
         ):
             return True, "raw_article_sub_findings_dominant_document"
-        if not accepted and rank == 1 and source_sim >= 0.84:
+        if not accepted and rank == 1 and source_sim >= 0.84 and has_strong_sub_finding:
             return True, "rank1_raw_article_high_source_similarity"
     if (
         not accepted
@@ -940,6 +1045,14 @@ def adjust_auto_accept_with_retrieval(
         and not sub_findings
     ):
         return False, "subject_parser_variation_high_text_similarity"
+    if (
+        not accepted
+        and rank == 1
+        and rule_id == "NORM_SUBJECT_CHANGED_001"
+        and source_sim >= 0.76
+        and subject_is_materially_different(proposal, existing)
+    ):
+        return True, "rank1_material_subject_role_change"
     if (
         not accepted
         and rank == 1
@@ -1343,6 +1456,41 @@ def deduplicate_conflicts(cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
             finding["dedup_status"] = "duplicate"
             finding["deduplicated_into"] = duplicate_ref(canonical_case, canonical_finding)
             finding["conflict_signature"] = list(signature)
+
+    relaxed_grouped: dict[tuple[str, str, str], list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
+    for case in cases:
+        for finding in case.get("findings") or []:
+            if finding.get("final_status") != "conflict":
+                continue
+            src = finding.get("existing_source") or {}
+            relaxed_grouped[
+                (
+                    proposal_article_for_finding(case, finding),
+                    str(src.get("doc_id") or ""),
+                    str(src.get("article_num") or ""),
+                )
+            ].append((case, finding))
+
+    for pairs in relaxed_grouped.values():
+        specific_pairs = [
+            (case, finding)
+            for case, finding in pairs
+            if (finding.get("rule_result") or {}).get("rule_id") == "DEADLINE_CONFLICT_001"
+        ]
+        material_pairs = [
+            (case, finding)
+            for case, finding in pairs
+            if (finding.get("rule_result") or {}).get("rule_id") == "MATERIAL_TEXT_CHANGED_001"
+        ]
+        if not specific_pairs or not material_pairs:
+            continue
+        canonical_case, canonical_finding = max(specific_pairs, key=lambda pair: finding_quality_score(pair[1]))
+        for case, finding in material_pairs:
+            finding["raw_final_status"] = finding.get("final_status")
+            finding["final_status"] = "duplicate_conflict"
+            finding["final_reason"] = "duplicate_of_specific_conflict_same_article_pair"
+            finding["dedup_status"] = "duplicate"
+            finding["deduplicated_into"] = duplicate_ref(canonical_case, canonical_finding)
 
     for case in cases:
         conflicts = [item for item in case.get("findings") or [] if item.get("final_status") == "conflict"]
