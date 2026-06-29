@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import difflib
 import json
 import os
@@ -48,6 +49,83 @@ from rule_engine import analyze_pair
 DEFAULT_DB = Path("legal_assertions.db")
 DEFAULT_OUT_DIR = Path("proposal_test_output")
 DEFAULT_LEGALFILES_ROOT = Path(r"D:\POSAO\OllamaProjects\LEGALFILES")
+
+
+class TimingLog:
+    def __init__(self, *, enabled: bool = True, detail: str = "assertion") -> None:
+        self.enabled = enabled
+        self.detail = detail
+        self.started = time.perf_counter()
+        self.totals: Counter[str] = Counter()
+        self.counts: Counter[str] = Counter()
+        self.events: list[dict[str, Any]] = []
+
+    def _should_print(self, name: str) -> bool:
+        if not self.enabled:
+            return False
+        if self.detail == "none":
+            return False
+        if self.detail == "phase":
+            return name.startswith("main.") or name in {
+                "load_or_generate_assertions",
+                "build_doc_context_priors",
+                "deduplicate_conflicts",
+                "build_formal_review",
+                "write_outputs",
+            }
+        return True
+
+    @contextlib.contextmanager
+    def span(self, name: str, **fields: Any) -> Any:
+        start = time.perf_counter()
+        if self._should_print(name):
+            suffix = " ".join(f"{key}={value}" for key, value in fields.items() if value not in {None, ""})
+            print(f"[timing] START {name}{(' ' + suffix) if suffix else ''}", flush=True)
+        try:
+            yield
+        finally:
+            elapsed = time.perf_counter() - start
+            self.totals[name] += elapsed
+            self.counts[name] += 1
+            event = {
+                "name": name,
+                "elapsed_seconds": round(elapsed, 6),
+                "at_seconds": round(time.perf_counter() - self.started, 6),
+            }
+            event.update({key: value for key, value in fields.items() if value not in {None, ""}})
+            self.events.append(event)
+            if self._should_print(name):
+                print(f"[timing] END {name} elapsed={elapsed:.3f}s", flush=True)
+
+    def add_event(self, name: str, elapsed: float, **fields: Any) -> None:
+        self.totals[name] += elapsed
+        self.counts[name] += 1
+        event = {
+            "name": name,
+            "elapsed_seconds": round(elapsed, 6),
+            "at_seconds": round(time.perf_counter() - self.started, 6),
+        }
+        event.update({key: value for key, value in fields.items() if value not in {None, ""}})
+        self.events.append(event)
+
+    def payload(self) -> dict[str, Any]:
+        total_elapsed = time.perf_counter() - self.started
+        by_name = {
+            name: {
+                "seconds": round(seconds, 6),
+                "count": self.counts[name],
+                "avg_seconds": round(seconds / max(1, self.counts[name]), 6),
+            }
+            for name, seconds in sorted(self.totals.items(), key=lambda item: (-item[1], item[0]))
+        }
+        return {
+            "total_elapsed_seconds": round(total_elapsed, 6),
+            "by_name": by_name,
+            "events": self.events,
+        }
+
+
+NULL_TIMING = TimingLog(enabled=False, detail="none")
 
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -97,6 +175,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out-json", type=Path, default=None)
     parser.add_argument("--out-md", type=Path, default=None)
     parser.add_argument("--max-md-findings", type=int, default=80)
+    parser.add_argument("--timing-log", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--timing-detail", choices=["none", "phase", "assertion"], default="assertion")
     return parser.parse_args()
 
 
@@ -1336,23 +1416,37 @@ def evaluate_proposal_assertion(
     doc_priors: dict[str, float],
 ) -> dict[str, Any]:
     case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{proposal_index:04d}"
+    timing: TimingLog = getattr(args, "timing", NULL_TIMING)
     findings: list[dict[str, Any]] = []
-    candidates = apply_doc_context_priors(
-        retrieve(
-            con,
-            proposal,
-            args.top_k,
-            internal_pool=args.retrieve_internal_pool,
-            char_similarity_limit=args.char_similarity_limit,
-        ),
-        doc_priors,
+    case_started = time.perf_counter()
+    phase_started = time.perf_counter()
+    raw_candidates = retrieve(
+        con,
+        proposal,
+        args.top_k,
+        internal_pool=args.retrieve_internal_pool,
+        char_similarity_limit=args.char_similarity_limit,
     )
+    retrieve_elapsed = time.perf_counter() - phase_started
+    timing.add_event("method.retrieve", retrieve_elapsed, case_id=case_id, candidates=len(raw_candidates))
+
+    phase_started = time.perf_counter()
+    candidates = apply_doc_context_priors(raw_candidates, doc_priors)
+    timing.add_event("method.apply_doc_context_priors", time.perf_counter() - phase_started, case_id=case_id)
     use_source_article_fallback = (
         args.source_article_fallback
         and (proposal.get("raw_source_fallback") or args.source_article_fallback_direct)
     )
+    phase_started = time.perf_counter()
     fallback_items = source_article_fallback_candidates(con, proposal, candidates, doc_priors) if use_source_article_fallback else []
+    timing.add_event(
+        "method.source_article_fallback_candidates",
+        time.perf_counter() - phase_started,
+        case_id=case_id,
+        fallback_items=len(fallback_items),
+    )
     fallback_by_uid = {candidate["assertion_uid"]: (existing, row) for candidate, existing, row in fallback_items}
+    phase_started = time.perf_counter()
     combined_candidates = candidates + [candidate for candidate, _, _ in fallback_items]
     combined_candidates.sort(
         key=lambda item: (
@@ -1362,26 +1456,44 @@ def evaluate_proposal_assertion(
         ),
         reverse=True,
     )
+    timing.add_event("method.sort_combined_candidates", time.perf_counter() - phase_started, case_id=case_id, candidates=len(combined_candidates))
     seen_candidate_uids: set[str] = set()
+    analyzed_candidates = 0
     for rank, candidate in enumerate(combined_candidates, 1):
         if rank > args.max_rule_rank and not candidate.get("source_article_fallback"):
             continue
         if candidate["assertion_uid"] in seen_candidate_uids:
             continue
         seen_candidate_uids.add(candidate["assertion_uid"])
+        analyzed_candidates += 1
         if candidate["assertion_uid"] in fallback_by_uid:
             existing, candidate_row = fallback_by_uid[candidate["assertion_uid"]]
         else:
+            phase_started = time.perf_counter()
             candidate_row = get_assertion_row(con, candidate["assertion_uid"])
             existing = row_to_assertion(candidate_row)
+            timing.add_event("method.get_assertion_row", time.perf_counter() - phase_started, case_id=case_id, rank=rank)
+        phase_started = time.perf_counter()
         rule_result = analyze_pair(proposal, existing, args.as_of_date)
+        timing.add_event(
+            "method.analyze_pair",
+            time.perf_counter() - phase_started,
+            case_id=case_id,
+            rank=rank,
+            rule_id=rule_result.get("rule_id") or "",
+        )
         if rule_result.get("preliminary_verdict") != "possible_conflict":
             continue
+        phase_started = time.perf_counter()
         sub_findings = raw_article_sub_findings(proposal, candidate_row, existing)
+        timing.add_event("method.raw_article_sub_findings", time.perf_counter() - phase_started, case_id=case_id, rank=rank, count=len(sub_findings))
+        phase_started = time.perf_counter()
         auto_accepted, auto_reason = auto_accept_finding(rule_result, rank)
         auto_accepted, auto_reason = adjust_auto_accept_with_retrieval(
             proposal, candidate, existing, rule_result, rank, auto_accepted, auto_reason, args, doc_priors, sub_findings
         )
+        timing.add_event("method.auto_accept_adjust", time.perf_counter() - phase_started, case_id=case_id, rank=rank, auto_reason=auto_reason)
+        phase_started = time.perf_counter()
         finding = finding_from_candidate(
             case_id=case_id,
             proposal_index=proposal_index,
@@ -1396,6 +1508,7 @@ def evaluate_proposal_assertion(
             verifier_cache=verifier_cache,
             sub_findings=sub_findings,
         )
+        timing.add_event("method.finding_from_candidate", time.perf_counter() - phase_started, case_id=case_id, rank=rank)
         if finding:
             findings.append(finding)
 
@@ -1411,6 +1524,13 @@ def evaluate_proposal_assertion(
         "final_status": final_status,
         "proposal": assertion_view(proposal),
         "findings": findings,
+        "timing": {
+            "elapsed_seconds": round(time.perf_counter() - case_started, 6),
+            "retrieved_candidates": len(candidates),
+            "fallback_candidates": len(fallback_items),
+            "combined_candidates": len(combined_candidates),
+            "analyzed_candidates": analyzed_candidates,
+        },
         "counts": {
             "findings": len(findings),
             "conflicts": len(conflicts),
@@ -1997,6 +2117,16 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
         for key, value in sorted(summary["needs_verifier_by_rule"].items(), key=lambda item: (-item[1], item[0])):
             lines.append(f"| {key} | {value} |")
 
+    timing_payload = payload.get("timing") or {}
+    timing_by_name = timing_payload.get("by_name") or {}
+    if timing_by_name:
+        lines.extend(["", "## Timing", "", f"- total_elapsed_seconds: `{timing_payload.get('total_elapsed_seconds')}`", ""])
+        lines.extend(["| Method | Seconds | Count | Avg seconds |", "| --- | ---: | ---: | ---: |"])
+        for name, values in list(timing_by_name.items())[:30]:
+            lines.append(
+                f"| `{name}` | {values.get('seconds')} | {values.get('count')} | {values.get('avg_seconds')} |"
+            )
+
     formal_review = payload.get("formal_review") or {}
     formal_summary = formal_review.get("summary") or {}
     formal_findings = formal_review.get("findings") or []
@@ -2100,13 +2230,18 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
 
 def main() -> int:
     args = parse_args()
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    env_values = load_env_file(args.env_file)
-    args.api_key = args.api_key or env_values.get("OPENAI_API_KEY")
-    args.model = os.getenv("OPENAI_MODEL") or env_values.get("OPENAI_MODEL") or args.model
-    args.api_url = os.getenv("OPENAI_API_URL") or env_values.get("OPENAI_API_URL") or args.api_url
+    timing = TimingLog(enabled=args.timing_log, detail=args.timing_detail)
+    args.timing = timing
+    with timing.span("main.start", proposal_txt=str(args.proposal_txt or ""), proposal_json=str(args.proposal_json or "")):
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+    with timing.span("main.load_env"):
+        env_values = load_env_file(args.env_file)
+        args.api_key = args.api_key or env_values.get("OPENAI_API_KEY")
+        args.model = os.getenv("OPENAI_MODEL") or env_values.get("OPENAI_MODEL") or args.model
+        args.api_url = os.getenv("OPENAI_API_URL") or env_values.get("OPENAI_API_URL") or args.api_url
 
-    proposal_json, assertions, generated = load_or_generate_assertions(args)
+    with timing.span("load_or_generate_assertions"):
+        proposal_json, assertions, generated = load_or_generate_assertions(args)
     if args.limit_assertions is not None:
         assertions = assertions[: args.limit_assertions]
 
@@ -2115,19 +2250,30 @@ def main() -> int:
     out_md = args.out_md or (args.out_dir / f"{out_stem}.CONFLICT_REPORT.md")
     queue_json = args.out_dir / f"{out_stem}.needs_verifier_queue.json"
 
-    con = connect(args.db)
-    doc_priors = build_doc_context_priors(con, assertions, args)
-    verifier_cache = load_verifier_cache(args.verifier_json)
+    with timing.span("main.connect_db", db=str(args.db)):
+        con = connect(args.db)
+    with timing.span("build_doc_context_priors"):
+        doc_priors = build_doc_context_priors(con, assertions, args)
+    with timing.span("main.load_verifier_cache"):
+        verifier_cache = load_verifier_cache(args.verifier_json)
     cases = []
-    for idx, proposal in enumerate(assertions, 1):
-        cases.append(evaluate_proposal_assertion(con, proposal, idx, args, verifier_cache, doc_priors))
-        if idx % 25 == 0:
-            print(f"Processed proposal assertions {idx}/{len(assertions)}", flush=True)
+    with timing.span("main.evaluate_assertions", count=len(assertions)):
+        for idx, proposal in enumerate(assertions, 1):
+            case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{idx:04d}"
+            with timing.span("evaluate_proposal_assertion", case_id=case_id, proposal_index=idx):
+                cases.append(evaluate_proposal_assertion(con, proposal, idx, args, verifier_cache, doc_priors))
+            if idx % 25 == 0:
+                print(f"Processed proposal assertions {idx}/{len(assertions)}", flush=True)
 
-    cases = deduplicate_conflicts(cases)
-    summary = summarize(cases)
-    proposal_text = strip_qa_markers(read_text(args.proposal_txt)) if args.proposal_txt and args.proposal_txt.exists() else ""
-    formal_review = build_formal_review(assertions, cases, args, proposal_text)
+    with timing.span("deduplicate_conflicts"):
+        cases = deduplicate_conflicts(cases)
+    with timing.span("summarize"):
+        summary = summarize(cases)
+    with timing.span("main.read_proposal_text"):
+        proposal_text = strip_qa_markers(read_text(args.proposal_txt)) if args.proposal_txt and args.proposal_txt.exists() else ""
+    with timing.span("build_formal_review"):
+        formal_review = build_formal_review(assertions, cases, args, proposal_text)
+    timing_payload = timing.payload()
     payload = {
         "proposal_txt": str(args.proposal_txt or ""),
         "proposal_json": str(proposal_json),
@@ -2135,11 +2281,14 @@ def main() -> int:
         "doc_context_priors": doc_priors,
         "summary": summary,
         "formal_review": formal_review,
+        "timing": timing_payload,
         "cases": cases,
     }
-    write_json(out_json, payload)
-    write_report(out_md, payload, args)
-    write_json(queue_json, verifier_queue_payload(cases))
+    with timing.span("write_outputs"):
+        payload["timing"] = timing.payload()
+        write_json(out_json, payload)
+        write_report(out_md, payload, args)
+        write_json(queue_json, verifier_queue_payload(cases))
     print(
         f"Done. proposal_assertions={summary['counts'].get('proposal_assertions', 0)}, "
         f"conflict_findings={summary['counts'].get('conflict_findings', 0)}, "
@@ -2147,6 +2296,7 @@ def main() -> int:
         flush=True,
     )
     print(f"Verifier queue: {queue_json}", flush=True)
+    print(f"[timing] END main.total elapsed={timing.payload()['total_elapsed_seconds']:.3f}s", flush=True)
     return 0
 
 

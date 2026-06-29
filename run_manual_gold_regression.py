@@ -33,6 +33,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-rule-rank", type=int, default=8)
     parser.add_argument("--retrieve-internal-pool", type=int, default=160)
     parser.add_argument("--char-similarity-limit", type=int, default=80)
+    parser.add_argument("--timing-detail", choices=["none", "phase", "assertion"], default="phase")
+    parser.add_argument("--show-worker-output", action="store_true")
     return parser.parse_args()
 
 
@@ -61,6 +63,8 @@ def run_doc(stem: str, args: argparse.Namespace) -> dict[str, Any]:
         str(args.retrieve_internal_pool),
         "--char-similarity-limit",
         str(args.char_similarity_limit),
+        "--timing-detail",
+        args.timing_detail,
     ]
     proc = subprocess.run(cmd, text=True, capture_output=True)
     elapsed = round(time.perf_counter() - started, 2)
@@ -86,6 +90,8 @@ def main() -> int:
             result = future.result()
             status = "OK" if result["returncode"] == 0 else "FAIL"
             print(f"{status} {result['doc']} {result['elapsed_seconds']}s", flush=True)
+            if args.show_worker_output and result["stdout"]:
+                print(result["stdout"], flush=True)
             if result["returncode"] != 0:
                 failures.append(result)
                 if result["stdout"]:
