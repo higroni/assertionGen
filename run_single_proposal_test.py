@@ -886,18 +886,22 @@ def build_doc_context_priors(
     con: Any,
     assertions: list[dict[str, Any]],
     args: argparse.Namespace,
-) -> dict[str, float]:
+) -> tuple[dict[str, float], dict[str, list[dict[str, Any]]]]:
+    retrieval_cache: dict[str, list[dict[str, Any]]] = {}
     if not args.doc_context_prior:
-        return {}
+        return {}, retrieval_cache
     evidence: Counter[str] = Counter()
     for proposal in assertions:
+        proposal_id = str(proposal.get("id") or proposal.get("assertion_id") or "")
         candidates = retrieve(
             con,
             proposal,
-            min(max(args.top_k, 5), 10),
+            args.top_k,
             internal_pool=args.retrieve_internal_pool,
             char_similarity_limit=args.char_similarity_limit,
         )
+        if proposal_id:
+            retrieval_cache[proposal_id] = candidates
         if not candidates:
             continue
         best = candidates[0]
@@ -906,11 +910,12 @@ def build_doc_context_priors(
         doc_id = str(best.get("doc_id") or "")
         if doc_id and source_sim >= args.doc_prior_min_source_sim and score >= args.doc_prior_min_score:
             evidence[doc_id] += source_sim
-    return {
+    doc_priors = {
         doc_id: round(min(args.doc_prior_max_boost, value * args.doc_prior_weight), 3)
         for doc_id, value in evidence.items()
         if value >= args.doc_prior_min_evidence
     }
+    return doc_priors, retrieval_cache
 
 
 def apply_doc_context_priors(candidates: list[dict[str, Any]], doc_priors: dict[str, float]) -> list[dict[str, Any]]:
@@ -1414,21 +1419,33 @@ def evaluate_proposal_assertion(
     args: argparse.Namespace,
     verifier_cache: dict[str, dict[str, Any]],
     doc_priors: dict[str, float],
+    retrieval_cache: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{proposal_index:04d}"
     timing: TimingLog = getattr(args, "timing", NULL_TIMING)
     findings: list[dict[str, Any]] = []
     case_started = time.perf_counter()
     phase_started = time.perf_counter()
-    raw_candidates = retrieve(
-        con,
-        proposal,
-        args.top_k,
-        internal_pool=args.retrieve_internal_pool,
-        char_similarity_limit=args.char_similarity_limit,
-    )
+    proposal_id = str(proposal.get("id") or proposal.get("assertion_id") or "")
+    cached_candidates = (retrieval_cache or {}).get(proposal_id)
+    if cached_candidates is not None:
+        raw_candidates = [dict(candidate) for candidate in cached_candidates]
+    else:
+        raw_candidates = retrieve(
+            con,
+            proposal,
+            args.top_k,
+            internal_pool=args.retrieve_internal_pool,
+            char_similarity_limit=args.char_similarity_limit,
+        )
     retrieve_elapsed = time.perf_counter() - phase_started
-    timing.add_event("method.retrieve", retrieve_elapsed, case_id=case_id, candidates=len(raw_candidates))
+    timing.add_event(
+        "method.retrieve",
+        retrieve_elapsed,
+        case_id=case_id,
+        candidates=len(raw_candidates),
+        cache_hit=bool(cached_candidates is not None),
+    )
 
     phase_started = time.perf_counter()
     candidates = apply_doc_context_priors(raw_candidates, doc_priors)
@@ -2253,7 +2270,7 @@ def main() -> int:
     with timing.span("main.connect_db", db=str(args.db)):
         con = connect(args.db)
     with timing.span("build_doc_context_priors"):
-        doc_priors = build_doc_context_priors(con, assertions, args)
+        doc_priors, retrieval_cache = build_doc_context_priors(con, assertions, args)
     with timing.span("main.load_verifier_cache"):
         verifier_cache = load_verifier_cache(args.verifier_json)
     cases = []
@@ -2261,7 +2278,17 @@ def main() -> int:
         for idx, proposal in enumerate(assertions, 1):
             case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{idx:04d}"
             with timing.span("evaluate_proposal_assertion", case_id=case_id, proposal_index=idx):
-                cases.append(evaluate_proposal_assertion(con, proposal, idx, args, verifier_cache, doc_priors))
+                cases.append(
+                    evaluate_proposal_assertion(
+                        con,
+                        proposal,
+                        idx,
+                        args,
+                        verifier_cache,
+                        doc_priors,
+                        retrieval_cache,
+                    )
+                )
             if idx % 25 == 0:
                 print(f"Processed proposal assertions {idx}/{len(assertions)}", flush=True)
 
@@ -2279,6 +2306,10 @@ def main() -> int:
         "proposal_json": str(proposal_json),
         "generated_assertions": generated,
         "doc_context_priors": doc_priors,
+        "retrieval_cache": {
+            "entries": len(retrieval_cache),
+            "candidate_count": sum(len(value) for value in retrieval_cache.values()),
+        },
         "summary": summary,
         "formal_review": formal_review,
         "timing": timing_payload,
