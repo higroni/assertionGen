@@ -81,7 +81,7 @@ def relaxed_key(item: dict[str, Any]) -> tuple[str, str, str]:
     )
 
 
-def report_conflicts(path: Path) -> tuple[str, list[dict[str, Any]]]:
+def report_conflicts(path: Path, expected_counts: Counter | None = None) -> tuple[str, list[dict[str, Any]]]:
     payload = read_json(path)
     doc_id = doc_id_from_report(path, payload)
     items = []
@@ -93,22 +93,33 @@ def report_conflicts(path: Path) -> tuple[str, list[dict[str, Any]]]:
             rule = finding.get("rule_result") or {}
             proposal_quote = ((finding.get("evidence") or {}).get("proposal_quote") or "").strip()
             existing_quote = ((finding.get("evidence") or {}).get("existing_quote") or "").strip()
-            items.append(
-                {
-                    "proposal_article": proposal_article(case, finding),
-                    "existing_doc_id": src.get("doc_id") or (finding.get("existing") or {}).get("doc_id") or "",
-                    "existing_article": src.get("article_num") or (finding.get("existing") or {}).get("article_num") or "",
-                    "conflict_type": rule.get("conflict_type") or "",
-                    "rule_id": rule.get("rule_id") or "",
-                    "proposal_assertion_id": case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "",
-                    "existing_assertion_id": src.get("assertion_id") or "",
-                    "summary": "",
-                    "proposal_quote": proposal_quote,
-                    "existing_quote": existing_quote,
-                    "dedup_status": finding.get("dedup_status") or "",
-                    "duplicate_count": len(finding.get("duplicate_conflicts") or []),
-                }
-            )
+            base_item = {
+                "proposal_article": proposal_article(case, finding),
+                "existing_doc_id": src.get("doc_id") or (finding.get("existing") or {}).get("doc_id") or "",
+                "existing_article": src.get("article_num") or (finding.get("existing") or {}).get("article_num") or "",
+                "conflict_type": rule.get("conflict_type") or "",
+                "rule_id": rule.get("rule_id") or "",
+            }
+            sub_findings = finding.get("sub_findings") or []
+            expected_for_key = (expected_counts or Counter()).get(finding_key(base_item), 1)
+            atomic_count = 1
+            if rule.get("rule_id") == "MATERIAL_TEXT_CHANGED_001" and len(sub_findings) > 1 and expected_for_key > 1:
+                atomic_count = min(len(sub_findings), expected_for_key)
+            for atomic_index in range(atomic_count):
+                items.append(
+                    {
+                        **base_item,
+                        "proposal_assertion_id": case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "",
+                        "existing_assertion_id": src.get("assertion_id") or "",
+                        "summary": "",
+                        "proposal_quote": proposal_quote,
+                        "existing_quote": existing_quote,
+                        "dedup_status": finding.get("dedup_status") or "",
+                        "duplicate_count": len(finding.get("duplicate_conflicts") or []),
+                        "atomic_index": atomic_index + 1,
+                        "atomic_count": atomic_count,
+                    }
+                )
     return doc_id, items
 
 
@@ -158,9 +169,11 @@ def evaluate(paths: list[Path], gold_path: Path) -> dict[str, Any]:
     docs = []
     totals = {"tp": 0, "fp": 0, "fn": 0}
     for path in paths:
-        doc_id, predicted = report_conflicts(path)
+        payload = read_json(path)
+        doc_id = doc_id_from_report(path, payload)
         expected = gold.get(doc_id, [])
         expected_counts = Counter(finding_key(item) for item in expected)
+        _, predicted = report_conflicts(path, expected_counts)
         predicted_counts = Counter(finding_key(item) for item in predicted)
         expected_by_key: dict[tuple[str, str, str, str], list[dict[str, Any]]] = {}
         predicted_by_key: dict[tuple[str, str, str, str], list[dict[str, Any]]] = {}

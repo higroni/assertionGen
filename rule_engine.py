@@ -507,6 +507,8 @@ def rule_competence_transfer(proposal: dict[str, Any], existing: dict[str, Any],
 
 
 def rule_changed_norm_subject(proposal: dict[str, Any], existing: dict[str, Any], app: dict[str, Any]) -> dict[str, Any] | None:
+    if raw_source_fallback(proposal):
+        return None
     if polarity(proposal) != polarity(existing):
         return None
     if polarity(proposal) not in {"obligation", "competence", "permission", "prohibition"}:

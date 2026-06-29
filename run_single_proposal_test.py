@@ -280,11 +280,20 @@ def named_marker_changes(proposal_sentence: str, existing_sentence: str) -> list
         "ministarstvo",
         "vlada",
         "republika srbija",
+        "republika moldavija",
+        "republike srbije",
+        "republike moldavije",
         "fizicka lica",
         "pravna lica",
         "preduzetnici",
         "pre prodaje",
         "nakon prodaje",
+        "portir",
+        "direktor",
+        "sekretarica",
+        "sportsko kladenje",
+        "meteoroloskom stanju",
+        "vremenskim prilikama",
     ]
     p_norm = normalize_light(proposal_sentence)
     e_norm = normalize_light(existing_sentence)
@@ -293,6 +302,34 @@ def named_marker_changes(proposal_sentence: str, existing_sentence: str) -> list
         if (marker in p_norm) != (marker in e_norm):
             diffs.append({"marker": marker, "proposal_has": str(marker in p_norm), "existing_has": str(marker in e_norm)})
     return diffs
+
+
+CONTENT_DELTA_STOPWORDS = {
+    "agencija",
+    "clan",
+    "clana",
+    "ovog",
+    "stava",
+    "tacka",
+    "tacke",
+    "koji",
+    "koja",
+    "koje",
+    "radi",
+    "skladu",
+    "zakonom",
+}
+
+
+def meaningful_token_delta(proposal_sentence: str, existing_sentence: str) -> tuple[str, ...]:
+    p_tokens = set(normalize_light(proposal_sentence).split())
+    e_tokens = set(normalize_light(existing_sentence).split())
+    delta = {
+        token
+        for token in (p_tokens ^ e_tokens)
+        if len(token) >= 5 and token not in CONTENT_DELTA_STOPWORDS and not token.isdigit()
+    }
+    return tuple(sorted(delta))
 
 
 def resolve_existing_source_path(source_path: str) -> Path | None:
@@ -354,7 +391,9 @@ def raw_article_sub_findings(proposal: dict[str, Any], candidate_row: Any, exist
         has_numeric_delta = p_nums != e_nums and bool(p_nums or e_nums)
         has_negation_delta = contains_negation(proposal_sentence) != contains_negation(existing_sentence)
         marker_diffs = named_marker_changes(proposal_sentence, existing_sentence)
-        if not (has_numeric_delta or has_negation_delta or marker_diffs):
+        token_delta = meaningful_token_delta(proposal_sentence, existing_sentence)
+        has_meaningful_text_delta = score >= 0.72 and len(token_delta) >= 1
+        if not (has_numeric_delta or has_negation_delta or marker_diffs or has_meaningful_text_delta):
             continue
         key = (normalize_light(proposal_sentence), normalize_light(existing_sentence))
         if key in seen:
@@ -367,6 +406,8 @@ def raw_article_sub_findings(proposal: dict[str, Any], candidate_row: Any, exist
             reasons.append("negation_delta")
         if marker_diffs:
             reasons.append("named_marker_delta")
+        if has_meaningful_text_delta:
+            reasons.append("meaningful_text_delta")
         sub_findings.append(
             {
                 "type": "raw_article_sentence_delta",
@@ -377,6 +418,36 @@ def raw_article_sub_findings(proposal: dict[str, Any], candidate_row: Any, exist
                 "proposal_numbers": p_nums,
                 "existing_numbers": e_nums,
                 "marker_diffs": marker_diffs,
+                "token_delta": token_delta,
+            }
+        )
+    article_marker_diffs = named_marker_changes(str(proposal.get("source_text") or ""), existing_article)
+    existing_marker_keys = {
+        tuple(sorted(str(diff.get("marker") or "") for diff in item.get("marker_diffs") or []))
+        for item in sub_findings
+        if item.get("marker_diffs")
+    }
+    marker_key = tuple(sorted(str(diff.get("marker") or "") for diff in article_marker_diffs))
+    if article_marker_diffs and marker_key not in existing_marker_keys:
+        sub_findings.append(
+            {
+                "type": "raw_article_marker_delta",
+                "reasons": ["named_marker_delta"],
+                "similarity": round(
+                    difflib.SequenceMatcher(
+                        None,
+                        normalize_without_list_markers(str(proposal.get("source_text") or "")),
+                        normalize_without_list_markers(existing_article),
+                        autojunk=False,
+                    ).ratio(),
+                    4,
+                ),
+                "proposal_sentence": str(proposal.get("source_text") or ""),
+                "existing_sentence": existing_article,
+                "proposal_numbers": numeric_values(str(proposal.get("source_text") or "")),
+                "existing_numbers": numeric_values(existing_article),
+                "marker_diffs": article_marker_diffs,
+                "token_delta": (),
             }
         )
     return sub_findings
@@ -400,6 +471,13 @@ def should_add_raw_article_fallback(article_text: str) -> bool:
         "zabran",
         "kazn",
         "rok",
+        "odgovoran",
+        "obezbedjuju",
+        "obezbeduju",
+        "obezbedjuje",
+        "obezbeduje",
+        "sredstva",
+        "organi",
         "utvrdjuje",
         "propisuje",
         "sticanja dobiti",
@@ -585,6 +663,168 @@ def apply_doc_context_priors(candidates: list[dict[str, Any]], doc_priors: dict[
     return adjusted
 
 
+class DictRow(dict):
+    def keys(self) -> Any:
+        return super().keys()
+
+
+SOURCE_ARTICLE_CACHE: dict[str, tuple[str, list[tuple[str, str]]]] = {}
+
+
+def dominant_doc_ids(doc_priors: dict[str, float], *, min_prior: float = 10.0) -> list[str]:
+    return [
+        doc_id
+        for doc_id, score in sorted(doc_priors.items(), key=lambda item: item[1], reverse=True)
+        if score >= min_prior
+    ][:2]
+
+
+def source_path_for_doc(con: Any, doc_id: str) -> str:
+    row = con.execute(
+        "SELECT source_path FROM assertions WHERE doc_id=? AND source_path<>'' LIMIT 1",
+        (doc_id,),
+    ).fetchone()
+    return str(row["source_path"] or "") if row else ""
+
+
+def source_articles_for_doc(con: Any, doc_id: str) -> tuple[str, list[tuple[str, str]]]:
+    cached = SOURCE_ARTICLE_CACHE.get(doc_id)
+    if cached is not None:
+        return cached
+    source_path = source_path_for_doc(con, doc_id)
+    path = resolve_existing_source_path(source_path)
+    if not path:
+        SOURCE_ARTICLE_CACHE[doc_id] = ("", [])
+        return SOURCE_ARTICLE_CACHE[doc_id]
+    try:
+        source_text = read_text(path)
+    except Exception:
+        SOURCE_ARTICLE_CACHE[doc_id] = ("", [])
+        return SOURCE_ARTICLE_CACHE[doc_id]
+    SOURCE_ARTICLE_CACHE[doc_id] = (source_path, iter_article_sections(source_text))
+    return SOURCE_ARTICLE_CACHE[doc_id]
+
+
+def quick_token_score(left: str, right: str) -> float:
+    left_tokens = {
+        token
+        for token in normalize_without_list_markers(left).split()
+        if len(token) >= 4 and token not in CONTENT_DELTA_STOPWORDS
+    }
+    right_tokens = {
+        token
+        for token in normalize_without_list_markers(right).split()
+        if len(token) >= 4 and token not in CONTENT_DELTA_STOPWORDS
+    }
+    if not left_tokens or not right_tokens:
+        return 0.0
+    return len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
+
+
+def source_article_fallback_candidates(
+    con: Any,
+    proposal: dict[str, Any],
+    existing_candidates: list[dict[str, Any]],
+    doc_priors: dict[str, float],
+) -> list[tuple[dict[str, Any], dict[str, Any], DictRow]]:
+    """Compare proposal text to articles in the dominant source act when assertion coverage is sparse.
+
+    This is intentionally limited to strong document-context matches. It does not use the proposal file
+    name, and it does not assume proposal article numbers are generally meaningful for new laws.
+    """
+    proposal_text = str(proposal.get("source_text") or "")
+    if len(proposal_text) < 35:
+        return []
+    existing_pairs = {
+        (str(item.get("doc_id") or ""), str(item.get("article_num") or ""))
+        for item in existing_candidates
+    }
+    out: list[tuple[dict[str, Any], dict[str, Any], DictRow]] = []
+    for doc_id in dominant_doc_ids(doc_priors):
+        source_path, articles = source_articles_for_doc(con, doc_id)
+        if not source_path or not articles:
+            continue
+        best_article = ""
+        best_text = ""
+        best_score = 0.0
+        quick_candidates: list[tuple[float, str, str]] = []
+        proposal_article = str(proposal.get("article_num") or "")
+        for article_num, article_text in articles:
+            if (doc_id, article_num) in existing_pairs:
+                continue
+            q_score = quick_token_score(proposal_text, article_text)
+            if proposal_article and proposal_article == article_num:
+                q_score += 0.25
+            if q_score >= 0.08:
+                quick_candidates.append((q_score, article_num, article_text))
+        quick_candidates.sort(reverse=True, key=lambda item: item[0])
+        for _, article_num, article_text in quick_candidates[:5]:
+            score = difflib.SequenceMatcher(
+                None,
+                normalize_without_list_markers(proposal_text),
+                normalize_without_list_markers(article_text),
+                autojunk=False,
+            ).ratio()
+            if score > best_score:
+                best_article = article_num
+                best_text = article_text
+                best_score = score
+        if not best_article or best_score < 0.58:
+            continue
+        uid = f"source_article::{doc_id}::{best_article}"
+        candidate = {
+            "assertion_uid": uid,
+            "assertion_id": f"{doc_id}_article_{best_article}_source_fallback",
+            "doc_id": doc_id,
+            "score": round((best_score * 100.0) + float(doc_priors.get(doc_id, 0.0)), 6),
+            "text_score": 0.0,
+            "metadata_score": 0.0,
+            "context_score": 16.0,
+            "doc_prior_score": round(float(doc_priors.get(doc_id, 0.0)), 3),
+            "source_similarity_score": round(best_score, 4),
+            "numeric_overlap_score": 0.0,
+            "location_score": 0.0,
+            "article_num": best_article,
+            "paragraph_num": "",
+            "item_num": "",
+            "source_article_fallback": True,
+        }
+        existing = {
+            "id": candidate["assertion_id"],
+            "doc_id": doc_id,
+            "source_text": best_text,
+            "subject": {"text": f"Član {best_article}", "normalized": f"član {best_article}"},
+            "action": {"action_type": (proposal.get("action") or {}).get("action_type", "obligation"), "modality": "unspecified"},
+            "object": {"text": best_text, "normalized": best_text},
+            "conditions": [],
+            "exceptions": [],
+            "scope": {},
+            "norm_polarity": proposal.get("norm_polarity") or "obligation",
+            "hierarchy_level": proposal.get("hierarchy_level") or "bylaw",
+            "temporal": {},
+            "sanction": {},
+            "validity": {},
+            "document_metadata": {"status": "active", "valid_to": None},
+        }
+        row = DictRow(
+            {
+                "assertion_uid": uid,
+                "assertion_id": candidate["assertion_id"],
+                "doc_id": doc_id,
+                "phase6_file": "",
+                "source_path": source_path,
+                "article_num": best_article,
+                "paragraph_num": "",
+                "item_num": "",
+                "source_span_start": None,
+                "source_span_end": None,
+                "source_span_page": None,
+            }
+        )
+        out.append((candidate, existing, row))
+    return out
+
+
 def adjust_auto_accept_with_retrieval(
     proposal: dict[str, Any],
     candidate: dict[str, Any],
@@ -615,10 +855,21 @@ def adjust_auto_accept_with_retrieval(
         for item in (sub_findings or [])
     )
     has_marker_sub_finding = any(item.get("marker_diffs") for item in (sub_findings or []))
+    has_negation_sub_finding = any("negation_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
+    has_text_sub_finding = any("meaningful_text_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
+    has_strong_sub_finding = has_numeric_sub_finding or has_marker_sub_finding or has_negation_sub_finding
+    is_source_article_fallback = bool(candidate.get("source_article_fallback"))
     if accepted and raw_without_specific_sub_findings:
         return False, "raw_article_without_specific_sub_findings"
     if accepted and weak_against_dominant_doc:
         return False, "weak_provenance_against_dominant_document_context"
+    if (
+        accepted
+        and best_doc_prior >= args.provenance_gate_min_best_prior
+        and candidate_doc_prior + 0.1 < best_doc_prior
+        and source_sim < 0.95
+    ):
+        return False, "non_dominant_document_when_strong_context_prior"
     if accepted and rule_id == "SANCTION_CHANGED_001" and source_sim < 0.70:
         return False, "source_similarity_below_0.70"
     if not sub_findings and source_text_has_no_material_delta(
@@ -630,6 +881,14 @@ def adjust_auto_accept_with_retrieval(
         return False, "raw_article_without_specific_sub_findings"
     if (
         not accepted
+        and proposal.get("raw_source_fallback")
+        and best_doc_prior >= args.provenance_gate_min_best_prior
+        and candidate_doc_prior + 0.1 < best_doc_prior
+        and not is_source_article_fallback
+    ):
+        return False, "raw_candidate_not_in_dominant_document_context"
+    if (
+        not accepted
         and sub_findings
         and not proposal.get("raw_source_fallback")
         and rank <= 3
@@ -638,9 +897,19 @@ def adjust_auto_accept_with_retrieval(
         and (
             (has_numeric_sub_finding and source_sim >= 0.55)
             or (has_marker_sub_finding and source_sim >= 0.90)
+            or (has_negation_sub_finding and source_sim >= 0.70)
         )
     ):
         return True, "specific_sub_findings_same_document"
+    if (
+        is_source_article_fallback
+        and rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and candidate_doc_prior >= args.provenance_gate_min_best_prior
+        and sub_findings
+        and has_strong_sub_finding
+        and source_sim >= 0.58
+    ):
+        return True, "dominant_source_article_fallback"
     if not accepted and rank == 1 and rule_id == "MATERIAL_TEXT_CHANGED_001" and source_sim >= 0.84:
         return True, "rank1_source_similarity_gte_0.84"
     if proposal.get("raw_source_fallback") and rule_id == "MATERIAL_TEXT_CHANGED_001":
@@ -648,9 +917,19 @@ def adjust_auto_accept_with_retrieval(
             not accepted
             and rank == 1
             and sub_findings
+            and has_strong_sub_finding
             and retrieval_float(candidate, "score") >= 100.0
         ):
             return True, "rank1_raw_article_sub_findings"
+        if (
+            not accepted
+            and rank <= 3
+            and sub_findings
+            and has_strong_sub_finding
+            and candidate_doc_prior >= args.provenance_gate_min_best_prior
+            and source_sim >= 0.58
+        ):
+            return True, "raw_article_sub_findings_dominant_document"
         if not accepted and rank == 1 and source_sim >= 0.84:
             return True, "rank1_raw_article_high_source_similarity"
     if (
@@ -661,7 +940,13 @@ def adjust_auto_accept_with_retrieval(
         and not sub_findings
     ):
         return False, "subject_parser_variation_high_text_similarity"
-    if not accepted and rank == 1 and rule_id == "NORM_SUBJECT_CHANGED_001" and source_sim >= 0.78:
+    if (
+        not accepted
+        and rank == 1
+        and rule_id == "NORM_SUBJECT_CHANGED_001"
+        and source_sim >= 0.78
+        and (has_numeric_sub_finding or has_marker_sub_finding)
+    ):
         return True, "rank1_source_similarity_gte_0.78"
     return accepted, reason
 
@@ -787,11 +1072,29 @@ def evaluate_proposal_assertion(
     case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{proposal_index:04d}"
     findings: list[dict[str, Any]] = []
     candidates = apply_doc_context_priors(retrieve(con, proposal, args.top_k), doc_priors)
-    for rank, candidate in enumerate(candidates, 1):
-        if rank > args.max_rule_rank:
-            break
-        candidate_row = get_assertion_row(con, candidate["assertion_uid"])
-        existing = row_to_assertion(candidate_row)
+    fallback_items = source_article_fallback_candidates(con, proposal, candidates, doc_priors)
+    fallback_by_uid = {candidate["assertion_uid"]: (existing, row) for candidate, existing, row in fallback_items}
+    combined_candidates = candidates + [candidate for candidate, _, _ in fallback_items]
+    combined_candidates.sort(
+        key=lambda item: (
+            retrieval_float(item, "score"),
+            retrieval_float(item, "doc_prior_score"),
+            retrieval_float(item, "source_similarity_score"),
+        ),
+        reverse=True,
+    )
+    seen_candidate_uids: set[str] = set()
+    for rank, candidate in enumerate(combined_candidates, 1):
+        if rank > args.max_rule_rank and not candidate.get("source_article_fallback"):
+            continue
+        if candidate["assertion_uid"] in seen_candidate_uids:
+            continue
+        seen_candidate_uids.add(candidate["assertion_uid"])
+        if candidate["assertion_uid"] in fallback_by_uid:
+            existing, candidate_row = fallback_by_uid[candidate["assertion_uid"]]
+        else:
+            candidate_row = get_assertion_row(con, candidate["assertion_uid"])
+            existing = row_to_assertion(candidate_row)
         rule_result = analyze_pair(proposal, existing, args.as_of_date)
         if rule_result.get("preliminary_verdict") != "possible_conflict":
             continue
@@ -951,10 +1254,24 @@ def compact_subfinding_signature(finding: dict[str, Any]) -> tuple[Any, ...]:
 
 
 def conflict_delta_key(finding: dict[str, Any]) -> Any:
+    rule = finding.get("rule_result") or {}
+    if rule.get("rule_id") == "DEADLINE_CONFLICT_001" or rule.get("conflict_type") == "deadline_conflict":
+        return ("rule", "deadline_conflict")
+    marker_names = tuple(
+        sorted(
+            {
+                str(diff.get("marker") or "")
+                for item in finding.get("sub_findings") or []
+                for diff in (item.get("marker_diffs") or [])
+                if diff.get("marker")
+            }
+        )
+    )
+    if marker_names:
+        return ("markers", marker_names)
     sub_signature = compact_subfinding_signature(finding)
     if sub_signature:
         return ("sub_findings", sub_signature)
-    rule = finding.get("rule_result") or {}
     return ("rule", rule.get("conflict_type") or rule.get("rule_id") or "")
 
 

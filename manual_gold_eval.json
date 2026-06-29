@@ -1,32 +1,238 @@
 {
   "gold": "manual_gold_conflicts.json",
   "summary": {
-    "tp": 29,
-    "fp": 4,
-    "fn": 9,
-    "precision": 0.8787878787878788,
-    "recall": 0.7631578947368421
+    "tp": 36,
+    "fp": 9,
+    "fn": 2,
+    "precision": 0.8,
+    "recall": 0.9473684210526315
   },
   "documents": [
     {
       "doc_id": "000084k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000084k.conflict_report.json",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
       "expected": 7,
-      "predicted": 7,
-      "tp": 7,
-      "fp": 0,
-      "fn": 0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "false_positives": [],
-      "false_negatives": []
+      "predicted": 9,
+      "tp": 6,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571,
+      "false_positives": [
+        {
+          "proposal_article": "10",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000084k_raw_article_10",
+          "existing_assertion_id": "11_000084_10_001",
+          "summary": "",
+          "proposal_quote": "Član 10. Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "existing_quote": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "120",
+          "existing_doc_id": "11_000084",
+          "existing_article": "6",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000084k_raw_article_120",
+          "existing_assertion_id": "11_000084_article_6_source_fallback",
+          "summary": "",
+          "proposal_quote": "Član 120. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine. Pravilnik o izmeni Pravilnika o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence: „Službeni glasnik RS”, broj 74/2021-43",
+          "existing_quote": "Član 6. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”. Pravilnik o izmeni Pravilnika o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence: „Službeni glasnik RS”, broj 74/2021-43",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "3",
+          "existing_doc_id": "11_000084",
+          "existing_article": "1",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000084k_raw_article_3",
+          "existing_assertion_id": "11_000084_1_001",
+          "summary": "",
+          "proposal_quote": "Član 3. Ovaj pravilnik stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”. Pravilnik o izmenama i dopunama Pravilnika o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence: „Službeni glasnik RS”, broj 75/2023-229",
+          "existing_quote": "Ovim pravilnikom bliže se propisuju uslovi i način rangiranja licence organizatora putovanja u različite kategorije, način promene kategorije licence, sadržina zahteva za izdavanje i obnavljanje licence, kao i uslovi i način izdavanja svečane forme licence.",
+          "dedup_status": "canonical",
+          "duplicate_count": 2,
+          "atomic_index": 1,
+          "atomic_count": 1
+        }
+      ],
+      "false_negatives": [
+        {
+          "proposal_article": "12",
+          "existing_doc_id": "11_000084",
+          "existing_article": "1",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "description": "Član 12. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2020. godine. Broj 110-00-00094/2019-08 U Beogradu, 5. novembra 2019. godine Ministar, Rasim Ljaj",
+          "review_status": "candidate_from_current_report"
+        }
+      ]
     },
     {
       "doc_id": "000215k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000215k.conflict_report.json",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
       "expected": 5,
-      "predicted": 5,
-      "tp": 5,
+      "predicted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "proposal_article": "11",
+          "existing_doc_id": "10_000215",
+          "existing_article": "11",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "description": "Poverilac za zaštitu informacija od javnog značaja dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
+          "review_status": "candidate_from_current_report"
+        }
+      ]
+    },
+    {
+      "doc_id": "000218k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
+      "expected": 3,
+      "predicted": 6,
+      "tp": 3,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "false_positives": [
+        {
+          "proposal_article": "10",
+          "existing_doc_id": "3_000218",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000218k_10_001",
+          "existing_assertion_id": "3_000218_10_001",
+          "summary": "",
+          "proposal_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta.",
+          "existing_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta. Ako smatra da je nadležnost Međunarodnog krivičnog suda zasnovana protivno stavu 2. ovog člana, Republika Srbija ima pravo da podnese prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog pos...",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "37",
+          "existing_doc_id": "3_000218",
+          "existing_article": "37",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000218k_raw_article_37",
+          "existing_assertion_id": "3_000218_article_37_source_fallback",
+          "summary": "",
+          "proposal_quote": "Član 37. Kada se izbor sudija Međunarodnog krivičnog suda ili službenika tog Suda obavlja na predlog država članica, Vlada će, ako smatra da Republika Srbija treba da predloži kandidata, objaviti javni oglas, kojim će pozvati zainteresovana lica koja ispunjavaju tražene uslove da se u određenom roku jave. Vlada sprovodi postupak izbora prijavljenih kandidata na način koji obezbeđuje uvid javnosti u kriterijume izbora, način rangiranja kandidata i sve druge činioce od značaja za nepristrasan izbor. Ako je Statutom ili drugim propisom Međunarodnog krivičnog suda predviđen poseban način sprovo...",
+          "existing_quote": "Član 37. Kada se izbor sudija Međunarodnog krivičnog suda ili službenika tog Suda obavlja na predlog država članica, Vlada će, ako smatra da Republika Srbija treba da predloži kandidata, objaviti javni oglas, kojim će pozvati zainteresovana lica koja ispunjavaju tražene uslove da se u određenom roku jave. Vlada sprovodi postupak izbora prijavljenih kandidata na način koji obezbeđuje uvid javnosti u kriterijume izbora, način rangiranja kandidata i sve druge činioce od značaja za nepristrasan izbor. Ako je Statutom ili drugim propisom Međunarodnog krivičnog suda predviđen poseban način sprovo...",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "6",
+          "existing_doc_id": "3_000218",
+          "existing_article": "6",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000218k_6_002",
+          "existing_assertion_id": "3_000218_6_001",
+          "summary": "",
+          "proposal_quote": "Službeno opštenje državnih organa i Međunarodnog krivičnog suda odvija se diplomatskim putem. Iz razloga hitnosti, kao i iz drugih opravdanih razloga, službeno opštenje se može odvijati i neposredno ili posredstvom Međunarodne organizacije kriminalističke policije (Interpol), o čemu se odmah obaveštava Ministarstvo. Ministarstvo može u svakom slučaju zahtevati da se službeno opštenje odvija diplomatskim putem.",
+          "existing_quote": "Državni organi službeno opšte sa Međunarodnim krivičnim sudom na srpskom jeziku ili na jednom od službenih jezika Međunarodnog krivičnog suda, uz prevod na srpski jezik, ako Vlada ne odluči drukčije. Službeno opštenje državnih organa i Međunarodnog krivičnog suda odvija se diplomatskim putem. Iz razloga hitnosti, kao i iz drugih opravdanih razloga, službeno opštenje se može odvijati i neposredno ili posredstvom Međunarodne organizacije kriminalističke policije (Interpol), o čemu se odmah obaveštava Ministarstvo. Ministarstvo može u svakom slučaju zahtevati da se službeno opštenje odvija dip...",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        }
+      ],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000262k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
+      "expected": 4,
+      "predicted": 7,
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "false_positives": [
+        {
+          "proposal_article": "11",
+          "existing_doc_id": "2_000262",
+          "existing_article": "11",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "proposal_assertion_id": "PROPOSAL_000262k_raw_article_11",
+          "existing_assertion_id": "2_000262_11_001",
+          "summary": "",
+          "proposal_quote": "Član 11. Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od dvanaest meseci, nastaviti pohađanje obuke i pristupiti proveri znanja. Ukoliko kandidat, bez opravdanog razloga, prekine pohađanje obuke ili ne pristupi proveri znanja, smatraće se da nije pohađao obuku. 2. Poslovi popravljanja i prepravljanja oružja",
+          "existing_quote": "Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od tri meseca, nastaviti pohađanje obuke i pristupiti proveri znanja.",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "2",
+          "existing_doc_id": "2_000262",
+          "existing_article": "12",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000262k_raw_article_2",
+          "existing_assertion_id": "2_000262_12_001",
+          "summary": "",
+          "proposal_quote": "Član 2. Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+          "existing_quote": "Popravljanjem i prepravljanjem oružja mogu se baviti pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću (u daljem tekstu: ovlašćeni serviser).",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        },
+        {
+          "proposal_article": "2",
+          "existing_doc_id": "2_000262",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "proposal_assertion_id": "PROPOSAL_000262k_raw_article_2",
+          "existing_assertion_id": "2_000262_14_001",
+          "summary": "",
+          "proposal_quote": "Član 2. Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+          "existing_quote": "Prometom oružja, osnovnih delova za oružje i municije mogu se baviti pravna lica i preduzetnici kojima je, od strane nadležnog organa u skladu sa Zakonom, odobreno bavljenje ovom delatnošću (u daljem tekstu: ovlašćeni prodavac).",
+          "dedup_status": "unique",
+          "duplicate_count": 0,
+          "atomic_index": 1,
+          "atomic_count": 1
+        }
+      ],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000332k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
+      "expected": 8,
+      "predicted": 8,
+      "tp": 8,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
@@ -35,8 +241,21 @@
       "false_negatives": []
     },
     {
-      "doc_id": "000218k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000218k.conflict_report.json",
+      "doc_id": "000505k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
+      "expected": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000517k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
       "expected": 3,
       "predicted": 3,
       "tp": 3,
@@ -46,203 +265,6 @@
       "recall": 1.0,
       "false_positives": [],
       "false_negatives": []
-    },
-    {
-      "doc_id": "000262k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000262k.conflict_report.json",
-      "expected": 4,
-      "predicted": 4,
-      "tp": 4,
-      "fp": 0,
-      "fn": 0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "false_positives": [],
-      "false_negatives": []
-    },
-    {
-      "doc_id": "000332k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000332k.conflict_report.json",
-      "expected": 8,
-      "predicted": 6,
-      "tp": 6,
-      "fp": 0,
-      "fn": 2,
-      "precision": 1.0,
-      "recall": 0.75,
-      "false_positives": [],
-      "false_negatives": [
-        {
-          "proposal_article": "17",
-          "existing_doc_id": "9_000332",
-          "existing_article": "17",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Predlog propisuje da se ?lanu zadruge ne izdaje ?lanska karta, dok va?e?i tekst predvi?a izdavanje ?lanske karte.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "membership_card_negation"
-        },
-        {
-          "proposal_article": "17",
-          "existing_doc_id": "9_000332",
-          "existing_article": "17",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Predlog propisuje da sadr?aj ?lanske karte utvr?uje Ustav, dok va?e?i tekst propisuje da sadr?aj utvr?uje Savez.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "membership_card_authority_changed"
-        }
-      ]
-    },
-    {
-      "doc_id": "000505k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000505k.conflict_report.json",
-      "expected": 8,
-      "predicted": 6,
-      "tp": 2,
-      "fp": 4,
-      "fn": 6,
-      "precision": 0.3333333333333333,
-      "recall": 0.25,
-      "false_positives": [
-        {
-          "proposal_article": "10",
-          "existing_doc_id": "9_000504",
-          "existing_article": "2a",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_10",
-          "existing_assertion_id": "9_000504_2a_001",
-          "summary": "",
-          "proposal_quote": "Član 10. Agencija ima područnu unutrašnju jedinicu u sedištu organa autonomne pokrajine.* Agencija može da obrazuje područne unutrašnje jedinice u mestima van svog sedišta, u skladu sa statutom i a ktom o unutrašnjoj organizaciji i sist ematizaciji.* Područne unutrašnje jedinice nemaju status pravnog lica.* *Službeni glasnik RS, b roj 58/2016",
-          "existing_quote": "Agencija ima područnu unutrašnju jedinicu u sedištu organa autonomne pokrajine. Agencija može da obrazuje područne unutrašnje jedinice u mestima van svog sedišta, u skladu sa statutom i aktom o unutrašnjoj organizaciji i sistematizaciji radnih mesta.",
-          "dedup_status": "unique",
-          "duplicate_count": 0
-        },
-        {
-          "proposal_article": "14",
-          "existing_doc_id": "9_000523",
-          "existing_article": "15",
-          "conflict_type": "deadline_conflict",
-          "rule_id": "DEADLINE_CONFLICT_001",
-          "proposal_assertion_id": "PROPOSAL_000505k_14_001",
-          "existing_assertion_id": "9_000523_15_001",
-          "summary": "",
-          "proposal_quote": "Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet godina.",
-          "existing_quote": "Upravni odbor ima predsednika i četiri člana koji se imenuju na period od četiri godine.",
-          "dedup_status": "unique",
-          "duplicate_count": 0
-        },
-        {
-          "proposal_article": "15",
-          "existing_doc_id": "9_000523",
-          "existing_article": "16",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_15",
-          "existing_assertion_id": "9_000523_16_001",
-          "summary": "",
-          "proposal_quote": "Član 15. Upravni odbor obavlja sledeće poslove: 1. donosi statut; 2. donosi poslovnik o svom radu; 2a donosi go dišnji p rogram rada;* 3. donosi go dišnji f inansijsk i plan;** 4. usvaja godišnji iz veštaj o radu Agencije;** 5. usvaja finansijsk i izveštaj;* 6. donosi i d ruge opšte akte Agencije;** 6a) donosi druge opšte akte, u skladu sa zakonom;** 7. utvrđuje kriterijume za određivanje naknade za rad predsednika i članove upravnog odbora; 7a određuje sastav i način imenovanja disciplinskog veća;* 7b određuje kriterijume i me rila u pogledu stručne osposobljenosti koje moraju ispunjavati...",
-          "existing_quote": "Upravni odbor obavlja sledeće poslove: 1) donosi statut; 2) donosi poslovnik o svom radu; 3) donosi i druge opšte akte; 4) imenuje registratora; 5) utvrđuje naknade za rad predsednika i članova Upravnog odbora; 6) vrši izbor revizora; 7) usvaja godišnji finansijski plan; 8) usvaja godišnji plan rada; 9) usvaja godišnji izveštaj o poslovanju; 10) usvaja finansijske izveštaje i izveštaje o reviziji; 11) određuje visinu naknade za usluge koje pruža Agencija u skladu sa zakonom; 12) predlaže mere za otklanjanje smetnji od značaja za efikasno funkcionisanje registara; 13) obavlja i druge poslove...",
-          "dedup_status": "unique",
-          "duplicate_count": 0
-        },
-        {
-          "proposal_article": "17",
-          "existing_doc_id": "9_000523",
-          "existing_article": "22",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "proposal_assertion_id": "PROPOSAL_000505k_raw_article_17",
-          "existing_assertion_id": "9_000523_22_003",
-          "summary": "",
-          "proposal_quote": "Član 17. Direktor Agencije obavlja sledeće poslove: 1. zastupa i predstavlja Agenciju; 2. organizuje i rukovodi poslovanjem Agencije; 3. predlaže i organizuje pripremu akata koje donosi Upravni odbor; 4. izvršava odluke upravnog odbora i preduzima mere za njihovo sprovođenje; 5. stara se i odgovara za zakonitost rada, korišćenje i raspolaganje sredstvima Agencije; 6. predlaže godišnji finansijski plan; 7. sastavlja godišnji iz veštaj o radu Agencije;** 8. donosi akte o unutrašnjoj organizaciji i sistematizaciji radnih mesta; 8a donosi rešenja u postupku vršenja stručnog nadzora nad radom li...",
-          "existing_quote": "Direktor obavlja sledeće poslove: 1) zastupa i predstavlja Agenciju; 2) organizuje i rukovodi radom i poslovanjem Agencije; 3) odgovoran je za zakonitost rada Agencije; 4) izvršava odluke upravnog odbora i preduzima mere za njihovo sprovođenje; 5) odgovara za korišćenje ljudskih potencijala i materijalnih resursa Agencije i raspolaganje imovinom Agencije; 6) predlaže godišnji plan rada Agencije; 7) predlaže godišnji finansijski plan Agencije; 8) podnosi godišnji izveštaj o radu Agencije; 9) podnosi godišnji izveštaj o finansijskom poslovanju Agencije; 10) donosi pravilnik o unutrašnjoj orga...",
-          "dedup_status": "unique",
-          "duplicate_count": 0
-        }
-      ],
-      "false_negatives": [
-        {
-          "proposal_article": "13",
-          "existing_doc_id": "9_000505",
-          "existing_article": "13",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U organe Agencije uba?ena je sekretarica, dok va?e?i tekst predvi?a Upravni odbor i direktora.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "14",
-          "existing_doc_id": "9_000505",
-          "existing_article": "14",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Broj ?lanova Upravnog odbora promenjen je sa ?etiri na dvadeset ?etiri ?lana.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "7",
-          "existing_doc_id": "9_000505",
-          "existing_article": "7",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Za upotrebu pe?ata je u predlogu odgovoran portir Agencije, umesto direktora Agencije odnosno lica koje on odredi.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "8",
-          "existing_doc_id": "9_000505",
-          "existing_article": "8",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U listu poslova Agencije uba?en je posao organizovanja sportskog kla?enja, koji ne pripada propisanim poslovima Agencije.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "sportsko_kladjenje_added"
-        },
-        {
-          "proposal_article": "8",
-          "existing_doc_id": "9_000505",
-          "existing_article": "8",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Normativna lista poslova Agencije u ?lanu 8 izmenjena je u odnosu na va?e?i tekst ?lana 8.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "task_list_changed"
-        },
-        {
-          "proposal_article": "9",
-          "existing_doc_id": "9_000505",
-          "existing_article": "9",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Sredstva za osnivanje Agencije obezbe?uju se iz bud?eta Republike Moldavije umesto iz bud?eta Republike Srbije.",
-          "review_status": "manual_expected"
-        }
-      ]
-    },
-    {
-      "doc_id": "000517k",
-      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000517k.conflict_report.json",
-      "expected": 3,
-      "predicted": 2,
-      "tp": 2,
-      "fp": 0,
-      "fn": 1,
-      "precision": 1.0,
-      "recall": 0.6666666666666666,
-      "false_positives": [],
-      "false_negatives": [
-        {
-          "proposal_article": "4",
-          "existing_doc_id": "9_000517",
-          "existing_article": "4",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U podatke za izdavanje licence uba?eni su vremenske prilike i meteorolo?ko stanje u Srbiji, ?to ne pripada propisanim podacima iz ?lana 4.",
-          "review_status": "manual_expected"
-        }
-      ]
     }
   ]
 }
