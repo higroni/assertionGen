@@ -11,6 +11,8 @@ __pycache__/
 *.sqlite
 *.sqlite3
 phase8_retrieval_index/assertions.jsonl
+ui_runs/
+ui_analyses.db*
 
 # Runtime logs and caches
 *.log

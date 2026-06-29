@@ -1,0 +1,772 @@
+#!/usr/bin/env python3
+"""Local P0 web UI for proposal conflict/formal analysis.
+
+Run:
+    python ui_app.py
+
+Open:
+    http://127.0.0.1:8787/
+"""
+
+from __future__ import annotations
+
+import argparse
+from email import policy
+from email.parser import BytesParser
+import html
+import json
+import mimetypes
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+import uuid
+import zipfile
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+from xml.etree import ElementTree
+
+
+APP_DB = Path("ui_analyses.db")
+RUN_ROOT = Path("ui_runs")
+ASSERTION_DB = Path("legal_assertions.db")
+HOST = "127.0.0.1"
+PORT = 8787
+
+
+CYR_TO_LAT = str.maketrans(
+    {
+        "А": "A",
+        "Б": "B",
+        "В": "V",
+        "Г": "G",
+        "Д": "D",
+        "Ђ": "Đ",
+        "Е": "E",
+        "Ж": "Ž",
+        "З": "Z",
+        "И": "I",
+        "Ј": "J",
+        "К": "K",
+        "Л": "L",
+        "Љ": "Lj",
+        "М": "M",
+        "Н": "N",
+        "Њ": "Nj",
+        "О": "O",
+        "П": "P",
+        "Р": "R",
+        "С": "S",
+        "Т": "T",
+        "Ћ": "Ć",
+        "У": "U",
+        "Ф": "F",
+        "Х": "H",
+        "Ц": "C",
+        "Ч": "Č",
+        "Џ": "Dž",
+        "Ш": "Š",
+        "а": "a",
+        "б": "b",
+        "в": "v",
+        "г": "g",
+        "д": "d",
+        "ђ": "đ",
+        "е": "e",
+        "ж": "ž",
+        "з": "z",
+        "и": "i",
+        "ј": "j",
+        "к": "k",
+        "л": "l",
+        "љ": "lj",
+        "м": "m",
+        "н": "n",
+        "њ": "nj",
+        "о": "o",
+        "п": "p",
+        "р": "r",
+        "с": "s",
+        "т": "t",
+        "ћ": "ć",
+        "у": "u",
+        "ф": "f",
+        "х": "h",
+        "ц": "c",
+        "ч": "č",
+        "џ": "dž",
+        "ш": "š",
+    }
+)
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def read_text_file(path: Path) -> str:
+    raw = path.read_bytes()
+    for encoding in ("utf-8-sig", "utf-8", "cp1250", "cp1251", "latin-1"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def extract_docx(path: Path) -> str:
+    paragraphs: list[str] = []
+    with zipfile.ZipFile(path) as zf:
+        xml_names = ["word/document.xml"]
+        xml_names.extend(name for name in zf.namelist() if name.startswith("word/footnotes") and name.endswith(".xml"))
+        for name in xml_names:
+            if name not in zf.namelist():
+                continue
+            root = ElementTree.fromstring(zf.read(name))
+            for paragraph in root.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p"):
+                texts = [
+                    node.text or ""
+                    for node in paragraph.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t")
+                ]
+                line = "".join(texts).strip()
+                if line:
+                    paragraphs.append(line)
+    return "\n".join(paragraphs)
+
+
+def extract_pdf(path: Path) -> str:
+    try:
+        from pypdf import PdfReader  # type: ignore
+    except Exception as exc:  # pragma: no cover - depends on local optional package
+        raise RuntimeError("PDF ekstrakcija zahteva instaliran pypdf paket.") from exc
+    reader = PdfReader(str(path))
+    pages = [(page.extract_text() or "").strip() for page in reader.pages]
+    text = "\n\n".join(page for page in pages if page)
+    if not text.strip():
+        raise RuntimeError("PDF nema tekst koji se može ekstrahovati.")
+    return text
+
+
+def extract_upload_text(filename: str, data: bytes) -> tuple[str, list[str]]:
+    RUN_ROOT.mkdir(exist_ok=True)
+    suffix = Path(filename or "upload.txt").suffix.lower()
+    temp = RUN_ROOT / f"upload_{uuid.uuid4().hex}{suffix or '.txt'}"
+    temp.write_bytes(data)
+    warnings: list[str] = []
+    try:
+        if suffix == ".docx":
+            text = extract_docx(temp)
+        elif suffix == ".pdf":
+            text = extract_pdf(temp)
+        else:
+            text = read_text_file(temp)
+    finally:
+        try:
+            temp.unlink()
+        except OSError:
+            pass
+    if suffix not in {".txt", ".docx", ".pdf"}:
+        warnings.append(f"Tip fajla {suffix or '(bez ekstenzije)'} tretiran je kao tekst.")
+    return text, warnings
+
+
+def latinize(text: str) -> tuple[str, bool]:
+    cyr_count = len(re.findall(r"[А-Яа-яЉЊЂЋЏљњђћџ]", text or ""))
+    lat_count = len(re.findall(r"[A-Za-zČĆŽŠĐčćžšđ]", text or ""))
+    should_latinize = cyr_count > max(20, lat_count * 0.25)
+    return (text.translate(CYR_TO_LAT), True) if should_latinize else (text, False)
+
+
+def clean_text(text: str) -> str:
+    text = text.replace("\x00", " ")
+    text = re.sub(r"[\u200b-\u200f\ufeff]", "", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    lines = [line.rstrip() for line in text.splitlines()]
+    return "\n".join(lines).strip()
+
+
+def article_map(text: str) -> list[dict[str, Any]]:
+    matches = list(re.finditer(r"(?im)^\s*(?:Član|Clan)\s+([0-9]+[a-zA-Z]?)\.?", text or ""))
+    out = []
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        out.append(
+            {
+                "article": match.group(1),
+                "start": match.start(),
+                "end": end,
+                "preview": re.sub(r"\s+", " ", text[match.start() : min(end, match.start() + 260)]).strip(),
+            }
+        )
+    return out
+
+
+def preprocess_text(text: str) -> tuple[str, dict[str, Any]]:
+    original = text or ""
+    latin, transliterated = latinize(original)
+    cleaned = clean_text(latin)
+    articles = article_map(cleaned)
+    warnings = []
+    if len(cleaned) < 500:
+        warnings.append("Tekst je kratak za tipičan predlog propisa.")
+    if not articles:
+        warnings.append("Nisu detektovani članovi.")
+    return cleaned, {
+        "transliterated": transliterated,
+        "original_length": len(original),
+        "cleaned_length": len(cleaned),
+        "article_count": len(articles),
+        "articles": articles,
+        "warnings": warnings,
+    }
+
+
+def db_connect() -> sqlite3.Connection:
+    con = sqlite3.connect(APP_DB)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA journal_mode=WAL")
+    con.execute(
+        """
+        CREATE TABLE IF NOT EXISTS analyses (
+            id TEXT PRIMARY KEY,
+            title TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            filename TEXT NOT NULL DEFAULT '',
+            original_text TEXT NOT NULL DEFAULT '',
+            cleaned_text TEXT NOT NULL DEFAULT '',
+            preprocessing_json TEXT NOT NULL DEFAULT '{}',
+            status TEXT NOT NULL DEFAULT 'draft',
+            error TEXT NOT NULL DEFAULT '',
+            report_json TEXT NOT NULL DEFAULT '',
+            report_md TEXT NOT NULL DEFAULT '',
+            run_dir TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+    columns = {row["name"] for row in con.execute("PRAGMA table_info(analyses)")}
+    if "description" not in columns:
+        con.execute("ALTER TABLE analyses ADD COLUMN description TEXT NOT NULL DEFAULT ''")
+    con.execute(
+        """
+        CREATE TABLE IF NOT EXISTS feedback (
+            id TEXT PRIMARY KEY,
+            analysis_id TEXT NOT NULL,
+            finding_id TEXT NOT NULL,
+            finding_kind TEXT NOT NULL,
+            verdict TEXT NOT NULL,
+            note TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            UNIQUE(analysis_id, finding_id)
+        )
+        """
+    )
+    return con
+
+
+def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
+    return {key: row[key] for key in row.keys()}
+
+
+def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
+    row = con.execute("SELECT * FROM analyses WHERE id = ?", (analysis_id,)).fetchone()
+    if not row:
+        raise KeyError(analysis_id)
+    data = row_to_dict(row)
+    data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
+    data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
+    data["feedback"] = {
+        item["finding_id"]: row_to_dict(item)
+        for item in con.execute("SELECT * FROM feedback WHERE analysis_id = ?", (analysis_id,))
+    }
+    return data
+
+
+def create_analysis(
+    title: str,
+    description: str,
+    filename: str,
+    original_text: str,
+    upload_warnings: list[str] | None = None,
+) -> dict[str, Any]:
+    cleaned, prep = preprocess_text(original_text)
+    prep["warnings"] = list(prep.get("warnings") or []) + list(upload_warnings or [])
+    analysis_id = uuid.uuid4().hex[:12]
+    now = utc_now()
+    with db_connect() as con:
+        con.execute(
+            """
+            INSERT INTO analyses (
+                id, title, description, filename, original_text, cleaned_text, preprocessing_json,
+                status, run_dir, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                analysis_id,
+                title or filename or f"Analiza {analysis_id}",
+                description or "",
+                filename or "",
+                original_text or "",
+                cleaned,
+                json.dumps(prep, ensure_ascii=False),
+                "prepared",
+                str(RUN_ROOT / analysis_id),
+                now,
+                now,
+            ),
+        )
+        return load_analysis(con, analysis_id)
+
+
+def update_analysis_text(analysis_id: str, text: str, title: str = "", description: str = "") -> dict[str, Any]:
+    cleaned, prep = preprocess_text(text)
+    now = utc_now()
+    with db_connect() as con:
+        con.execute(
+            """
+            UPDATE analyses
+            SET title = COALESCE(NULLIF(?, ''), title),
+                description = ?,
+                original_text = ?, cleaned_text = ?, preprocessing_json = ?,
+                status = 'prepared', error = '', report_json = '', report_md = '', updated_at = ?
+            WHERE id = ?
+            """,
+            (title, description, text, cleaned, json.dumps(prep, ensure_ascii=False), now, analysis_id),
+        )
+        if con.total_changes == 0:
+            raise KeyError(analysis_id)
+        return load_analysis(con, analysis_id)
+
+
+def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
+    conflicts: list[dict[str, Any]] = []
+    candidates: list[dict[str, Any]] = []
+    for case in report.get("cases") or []:
+        for finding in case.get("findings") or []:
+            status = finding.get("final_status") or ""
+            if status not in {"conflict", "needs_verifier", "uncertain"}:
+                continue
+            rule = finding.get("rule_result") or {}
+            src = finding.get("existing_source") or {}
+            evidence = finding.get("evidence") or {}
+            item = {
+                "id": f"{status.upper()}_{len(conflicts) + len(candidates) + 1:04d}",
+                "kind": "substantive",
+                "status": status,
+                "severity": "red" if status == "conflict" else "yellow",
+                "proposal_article": (finding.get("proposal") or case.get("proposal") or {}).get("article_num") or "",
+                "existing_doc_id": src.get("doc_id") or "",
+                "existing_article": src.get("article_num") or "",
+                "type": rule.get("conflict_type") or rule.get("rule_id") or "",
+                "rule_id": rule.get("rule_id") or "",
+                "reason": rule.get("reason") or finding.get("final_reason") or "",
+                "proposal_quote": evidence.get("proposal_quote") or "",
+                "existing_quote": evidence.get("existing_quote") or "",
+                "source_path": src.get("source_path") or "",
+                "slot_diffs": rule.get("slot_diffs") or [],
+            }
+            (conflicts if status == "conflict" else candidates).append(item)
+    formal = []
+    for index, finding in enumerate((report.get("formal_review") or {}).get("findings") or [], start=1):
+        formal.append(
+            {
+                "id": finding.get("id") or f"FORMAL_{index:04d}",
+                "kind": "formal",
+                "status": finding.get("status") or "needs_review",
+                "severity": "yellow",
+                "proposal_article": finding.get("proposal_article") or "",
+                "existing_doc_id": finding.get("existing_doc_id") or "",
+                "existing_article": finding.get("existing_article") or "",
+                "type": finding.get("type") or "",
+                "rule_id": finding.get("methodology_article") or "",
+                "reason": finding.get("reason") or "",
+                "proposal_quote": finding.get("proposal_quote") or "",
+                "existing_quote": finding.get("existing_quote") or finding.get("date_iso") or "",
+                "slot_diffs": [],
+            }
+        )
+    return {
+        "summary": report.get("summary") or {},
+        "timing": report.get("timing") or {},
+        "conflicts": conflicts,
+        "candidates": candidates,
+        "formal": formal,
+    }
+
+
+def run_analysis(analysis_id: str) -> dict[str, Any]:
+    with db_connect() as con:
+        analysis = load_analysis(con, analysis_id)
+        run_dir = RUN_ROOT / analysis_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        proposal_txt = run_dir / "proposal.txt"
+        out_json = run_dir / "conflict_report.json"
+        out_md = run_dir / "conflict_report.md"
+        proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
+        con.execute(
+            "UPDATE analyses SET status = 'running', error = '', updated_at = ? WHERE id = ?",
+            (utc_now(), analysis_id),
+        )
+
+    cmd = [
+        sys.executable,
+        str(Path(__file__).with_name("run_single_proposal_test.py")),
+        "--proposal-txt",
+        str(proposal_txt),
+        "--generate",
+        "--overwrite-assertions",
+        "--db",
+        str(ASSERTION_DB),
+        "--out-dir",
+        str(run_dir),
+        "--out-json",
+        str(out_json),
+        "--out-md",
+        str(out_md),
+        "--timing-detail",
+        "phase",
+        "--max-rule-rank",
+        "8",
+    ]
+    started = time.perf_counter()
+    try:
+        proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
+        elapsed = round(time.perf_counter() - started, 2)
+        if proc.returncode != 0:
+            raise RuntimeError((proc.stderr or proc.stdout or "Analiza nije uspela.").strip())
+        report = json.loads(out_json.read_text(encoding="utf-8"))
+        report["ui_normalized"] = normalize_report(report)
+        md = out_md.read_text(encoding="utf-8") if out_md.exists() else ""
+        with db_connect() as con:
+            con.execute(
+                """
+                UPDATE analyses
+                SET status = 'done', error = '', report_json = ?, report_md = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (json.dumps(report, ensure_ascii=False), md, utc_now(), analysis_id),
+            )
+            result = load_analysis(con, analysis_id)
+            result["last_run_seconds"] = elapsed
+            result["stdout"] = proc.stdout[-4000:]
+            return result
+    except Exception as exc:
+        with db_connect() as con:
+            con.execute(
+                "UPDATE analyses SET status = 'error', error = ?, updated_at = ? WHERE id = ?",
+                (str(exc), utc_now(), analysis_id),
+            )
+            return load_analysis(con, analysis_id)
+
+
+def save_feedback(analysis_id: str, finding_id: str, kind: str, verdict: str, note: str) -> dict[str, Any]:
+    now = utc_now()
+    with db_connect() as con:
+        if not con.execute("SELECT 1 FROM analyses WHERE id = ?", (analysis_id,)).fetchone():
+            raise KeyError(analysis_id)
+        feedback_id = uuid.uuid4().hex
+        con.execute(
+            """
+            INSERT INTO feedback (id, analysis_id, finding_id, finding_kind, verdict, note, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(analysis_id, finding_id) DO UPDATE SET
+                finding_kind = excluded.finding_kind,
+                verdict = excluded.verdict,
+                note = excluded.note,
+                updated_at = excluded.updated_at
+            """,
+            (feedback_id, analysis_id, finding_id, kind, verdict, note, now, now),
+        )
+        return load_analysis(con, analysis_id)
+
+
+def json_response(handler: BaseHTTPRequestHandler, data: Any, status: int = 200) -> None:
+    payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    handler.send_response(status)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Content-Length", str(len(payload)))
+    handler.end_headers()
+    handler.wfile.write(payload)
+
+
+def text_response(handler: BaseHTTPRequestHandler, text: str, content_type: str = "text/html; charset=utf-8", status: int = 200) -> None:
+    payload = text.encode("utf-8")
+    handler.send_response(status)
+    handler.send_header("Content-Type", content_type)
+    handler.send_header("Content-Length", str(len(payload)))
+    handler.end_headers()
+    handler.wfile.write(payload)
+
+
+def read_json_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
+    length = int(handler.headers.get("Content-Length") or "0")
+    if not length:
+        return {}
+    return json.loads(handler.rfile.read(length).decode("utf-8"))
+
+
+def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, list[str]]:
+    ctype = handler.headers.get("Content-Type", "")
+    if ctype.startswith("multipart/form-data"):
+        length = int(handler.headers.get("Content-Length") or "0")
+        body = handler.rfile.read(length)
+        raw_message = b"Content-Type: " + ctype.encode("utf-8") + b"\r\nMIME-Version: 1.0\r\n\r\n" + body
+        message = BytesParser(policy=policy.default).parsebytes(raw_message)
+        fields: dict[str, str] = {}
+        files: dict[str, tuple[str, bytes]] = {}
+        for part in message.iter_parts():
+            name = part.get_param("name", header="content-disposition") or ""
+            if not name:
+                continue
+            filename = part.get_filename()
+            data = part.get_payload(decode=True) or b""
+            if filename:
+                files[name] = (Path(filename).name, data)
+            else:
+                charset = part.get_content_charset() or "utf-8"
+                fields[name] = data.decode(charset, errors="replace")
+        title = fields.get("title", "")
+        description = fields.get("description", "")
+        text = fields.get("text", "")
+        filename = ""
+        warnings: list[str] = []
+        if "file" in files:
+            filename, data = files["file"]
+            text, warnings = extract_upload_text(filename, data)
+        return title, description, filename, text, warnings
+    payload = read_json_body(handler)
+    return (
+        str(payload.get("title") or ""),
+        str(payload.get("description") or ""),
+        str(payload.get("filename") or ""),
+        str(payload.get("text") or ""),
+        [],
+    )
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "AssertionGenUI/0.1"
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        print(f"[ui] {self.address_string()} {fmt % args}", flush=True)
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        try:
+            if parsed.path == "/":
+                text_response(self, HTML)
+                return
+            if parsed.path == "/api/analyses":
+                with db_connect() as con:
+                    rows = [
+                        row_to_dict(row)
+                        for row in con.execute(
+                            """
+                            SELECT id, title, description, filename, status, error, created_at, updated_at
+                            FROM analyses ORDER BY updated_at DESC LIMIT 50
+                            """
+                        )
+                    ]
+                json_response(self, {"analyses": rows})
+                return
+            match = re.match(r"^/api/analyses/([0-9a-f]{12})$", parsed.path)
+            if match:
+                with db_connect() as con:
+                    json_response(self, load_analysis(con, match.group(1)))
+                return
+            text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
+        except KeyError:
+            json_response(self, {"error": "Analiza nije pronađena."}, HTTPStatus.NOT_FOUND)
+        except Exception as exc:
+            json_response(self, {"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+        try:
+            if parsed.path == "/api/analyses":
+                title, description, filename, text, warnings = read_create_payload(self)
+                if not text.strip():
+                    json_response(self, {"error": "Nema teksta za analizu."}, HTTPStatus.BAD_REQUEST)
+                    return
+                json_response(self, create_analysis(title, description, filename, text, warnings), HTTPStatus.CREATED)
+                return
+            match = re.match(r"^/api/analyses/([0-9a-f]{12})/analyze$", parsed.path)
+            if match:
+                json_response(self, run_analysis(match.group(1)))
+                return
+            match = re.match(r"^/api/analyses/([0-9a-f]{12})/text$", parsed.path)
+            if match:
+                payload = read_json_body(self)
+                json_response(
+                    self,
+                    update_analysis_text(
+                        match.group(1),
+                        str(payload.get("text") or ""),
+                        str(payload.get("title") or ""),
+                        str(payload.get("description") or ""),
+                    ),
+                )
+                return
+            match = re.match(r"^/api/analyses/([0-9a-f]{12})/feedback$", parsed.path)
+            if match:
+                payload = read_json_body(self)
+                json_response(
+                    self,
+                    save_feedback(
+                        match.group(1),
+                        str(payload.get("finding_id") or ""),
+                        str(payload.get("kind") or ""),
+                        str(payload.get("verdict") or ""),
+                        str(payload.get("note") or ""),
+                    ),
+                )
+                return
+            text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
+        except KeyError:
+            json_response(self, {"error": "Analiza nije pronađena."}, HTTPStatus.NOT_FOUND)
+        except Exception as exc:
+            json_response(self, {"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+
+HTML = r"""<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analiza predloga propisa</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#202428;background:#f5f6f8}
+    header{height:56px;background:#fff;border-bottom:1px solid #d8dee4;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:3}
+    h1{font-size:17px;margin:0}.status{font-weight:700;padding:4px 9px;border-radius:999px;background:#eaeef2;color:#57606a}.status.done{background:#dafbe1;color:#116329}.status.error{background:#ffebe9;color:#82071e}.status.running{background:#fff8c5;color:#7d4e00}
+    main{display:grid;grid-template-columns:minmax(360px,48%) 1fr;gap:14px;padding:14px;min-height:calc(100vh - 56px)}
+    section{background:#fff;border:1px solid #d8dee4;border-radius:6px;min-width:0}.pane{display:flex;flex-direction:column;min-height:calc(100vh - 84px)}
+    .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d8dee4}.tools input[type=text]{flex:1;min-width:180px}
+    .descrow{display:flex;gap:8px;padding:0 10px 10px;border-bottom:1px solid #d8dee4}.descrow textarea{min-height:54px}
+    button{border:1px solid #afb8c1;background:#fff;border-radius:5px;padding:7px 10px;font-weight:700;cursor:pointer}button.primary{background:#0969da;border-color:#0969da;color:#fff}button.danger{background:#cf222e;border-color:#cf222e;color:#fff}button.good{background:#1a7f37;border-color:#1a7f37;color:#fff}button.warn{background:#bf8700;border-color:#bf8700;color:#fff}
+    input,textarea,select{font:inherit;border:1px solid #d8dee4;border-radius:5px;padding:7px;background:#fff}textarea{width:100%;resize:vertical}
+    #editor{flex:1;min-height:520px;border:0;border-radius:0;padding:14px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;white-space:pre-wrap}
+    .tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid #d8dee4}.tab.active{background:#24292f;color:#fff;border-color:#24292f}
+    .results{padding:10px;overflow:auto}.finding{border:1px solid #d8dee4;border-radius:6px;margin-bottom:10px;overflow:hidden;background:#fff}.finding.red{border-left:5px solid #cf222e}.finding.yellow{border-left:5px solid #bf8700}
+    .fh{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 10px;background:#f6f8fa;border-bottom:1px solid #d8dee4}.fid{font-weight:900}.badge{font-size:12px;background:#eaeef2;color:#3b434b;border-radius:4px;padding:2px 6px}.spacer{margin-left:auto}
+    details{padding:10px}summary{font-weight:700;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.quote{border:1px solid #d8dee4;border-radius:5px;min-width:0}.ql{font-weight:800;font-size:11px;text-transform:uppercase;background:#f6f8fa;border-bottom:1px solid #d8dee4;padding:5px 7px}.qt{padding:7px;white-space:pre-wrap;max-height:220px;overflow:auto}
+    .diff{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin:6px 0;font-size:12px}.diff div{background:#f6f8fa;padding:6px;border-radius:4px;word-break:break-word}.reason{background:#fff8c5;border:1px solid #eac54f;border-radius:5px;padding:7px;margin:8px 0}.feedback{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.feedback textarea{min-height:34px;flex:1;min-width:240px}
+    .history{max-height:160px;overflow:auto;border-top:1px solid #d8dee4}.history button{display:block;width:100%;border:0;border-bottom:1px solid #edf0f2;border-radius:0;text-align:left;background:#fff}.meta{font-size:12px;color:#57606a;padding:8px 10px}.empty{padding:24px;color:#57606a;text-align:center}
+    @media(max-width:980px){main{grid-template-columns:1fr}.pane{min-height:auto}#editor{min-height:360px}.quotegrid,.diff{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Analiza predloga propisa</h1>
+    <div><span id="analysisId"></span> <span id="status" class="status">Nije pokrenuto</span></div>
+  </header>
+  <main>
+    <section class="pane">
+      <div class="tools">
+        <input id="title" type="text" placeholder="Naziv analize">
+        <input id="file" type="file" accept=".txt,.docx,.pdf">
+        <button id="createBtn">Pripremi</button>
+        <button id="saveTextBtn">Sačuvaj tekst</button>
+        <button id="analyzeBtn" class="primary">Pokreni analizu</button>
+      </div>
+      <div class="descrow">
+        <textarea id="description" placeholder="Opis analize (opciono)"></textarea>
+      </div>
+      <textarea id="editor" placeholder="Nalepi tekst predloga propisa ili učitaj fajl..."></textarea>
+      <div class="meta" id="prepMeta"></div>
+      <div class="history" id="history"></div>
+    </section>
+    <section class="pane">
+      <div class="tabs">
+        <button class="tab active" data-tab="conflicts">Konflikti</button>
+        <button class="tab" data-tab="candidates">Kandidati</button>
+        <button class="tab" data-tab="formal">Formalno</button>
+      </div>
+      <div class="results" id="results"><div class="empty">Rezultati će se prikazati ovde.</div></div>
+    </section>
+  </main>
+  <script>
+    let current=null, tab="conflicts";
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    async function api(url, opts={}) {
+      const r=await fetch(url, opts); const d=await r.json().catch(()=>({error:"Nevažeći odgovor servera"}));
+      if(!r.ok) throw new Error(d.error||r.statusText); return d;
+    }
+    function setStatus(s, err=""){const el=$("status"); el.textContent=err||s; el.className="status "+(s||"").toLowerCase();}
+    function normalized(){return current?.report?.ui_normalized || {conflicts:[],candidates:[],formal:[]};}
+    function feedbackFor(id){return current?.feedback?.[id] || null;}
+    function render(){
+      $("analysisId").textContent=current?`ID ${current.id}`:""; setStatus(current?.status||"Nije pokrenuto", current?.error||"");
+      if(current){$("title").value=current.title||""; $("description").value=current.description||""; $("editor").value=current.cleaned_text||""; const p=current.preprocessing||{};
+        $("prepMeta").textContent=`Članova: ${p.article_count||0}; karaktera: ${p.cleaned_length||0}`+(p.transliterated?"; latinizovano":"")+(p.warnings?.length?`; upozorenja: ${p.warnings.join(" | ")}`:"");
+      }
+      renderResults(); loadHistory();
+    }
+    function renderResults(){
+      const items=normalized()[tab]||[]; const root=$("results");
+      if(!items.length){root.innerHTML='<div class="empty">Nema nalaza za ovaj tab.</div>'; return;}
+      root.innerHTML=items.map((it,i)=>findingHtml(it,i)).join("");
+    }
+    function findingHtml(it,i){
+      const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot)}</b></div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
+      return `<article class="finding ${it.severity||'yellow'}">
+        <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
+        <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>
+          <div class="reason">${esc(it.reason||"")}</div>
+          <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${esc(it.proposal_quote||"")}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${esc(it.existing_quote||"")}</div></div></div>
+          ${diffs}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>
+          <div class="feedback"><button class="good" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','confirmed')">Jeste</button><button class="danger" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','false_positive')">Nije</button><button class="warn" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','uncertain')">Proveriti</button><textarea id="note_${esc(it.id)}" placeholder="Komentar">${esc(fb?.note||"")}</textarea></div>
+        </details></article>`;
+    }
+    async function createAnalysis(){
+      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("text",$("editor").value);
+      if($("file").files[0]) fd.append("file",$("file").files[0]);
+      current=await api("/api/analyses",{method:"POST",body:fd}); render();
+    }
+    async function saveText(){ if(!current) return createAnalysis(); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }
+    async function analyze(){ if(!current) await createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST"}); render(); }
+    async function sendFeedback(id,kind,verdict){ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); }
+    async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
+    async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
+    document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b)); renderResults();});
+    $("createBtn").onclick=createAnalysis; $("saveTextBtn").onclick=saveText; $("analyzeBtn").onclick=analyze; loadHistory();
+  </script>
+</body>
+</html>
+"""
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run local AssertionGen UI.")
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=PORT)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    RUN_ROOT.mkdir(exist_ok=True)
+    with db_connect():
+        pass
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"UI running at http://{args.host}:{args.port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Stopping UI.", flush=True)
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
