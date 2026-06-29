@@ -239,6 +239,37 @@ def deadline_days(assertion: dict[str, Any]) -> int | None:
     return None
 
 
+def duration_is_age_limit(assertion: dict[str, Any]) -> bool:
+    text = validator.normalize_token(source_text(assertion)).replace("_", " ")
+    return bool(re.search(r"\b(?:do|od|najvise\s+do)?\s*\d{1,3}\s+godin[aeu]\s+starosti\b", text))
+
+
+def is_commencement_or_application_clause(assertion: dict[str, Any]) -> bool:
+    text = validator.normalize_token(source_text(assertion)).replace("_", " ")
+    return any(
+        marker in text
+        for marker in (
+            "stupa na snagu",
+            "primenjuje se od",
+            "pocinje da se primenjuje",
+            "poceti da se primenjuje",
+        )
+    )
+
+
+def is_broad_scope_clause(assertion: dict[str, Any]) -> bool:
+    text = validator.normalize_token(source_text(assertion)).replace("_", " ").strip()
+    if "u daljem tekstu" in text:
+        return False
+    return bool(
+        re.match(
+            r"^ovim\s+(?:zakonom|pravilnikom|uredbom|odlukom)\s+"
+            r"(?:se\s+)?(?:uredjuje|uredjuju|utvrdjuje|utvrdjuju|propisuje|propisuju)",
+            text,
+        )
+    )
+
+
 def sanction_text(assertion: dict[str, Any]) -> str:
     sanction = first_dict(assertion.get("sanction"))
     return compact(" ".join([str(sanction.get("type") or ""), str(sanction.get("canonical_type") or ""), str(sanction.get("amount") or ""), str(sanction.get("text") or "")]))
@@ -471,6 +502,8 @@ def rule_deadline_conflict(proposal: dict[str, Any], existing: dict[str, Any], a
     e_days = deadline_days(existing)
     if not p_days or not e_days or p_days == e_days:
         return None
+    if duration_is_age_limit(proposal) or duration_is_age_limit(existing):
+        return None
     if not enough_same_topic(proposal, existing, 0.08):
         return None
     return verdict(
@@ -571,8 +604,14 @@ def rule_condition_removed(proposal: dict[str, Any], existing: dict[str, Any], a
 def rule_definition_changed(proposal: dict[str, Any], existing: dict[str, Any], app: dict[str, Any]) -> dict[str, Any] | None:
     if "definition" not in {polarity(proposal), polarity(existing), action_type(proposal), action_type(existing)}:
         return None
+    if is_commencement_or_application_clause(proposal) or is_commencement_or_application_clause(existing):
+        return None
+    if is_broad_scope_clause(proposal) or is_broad_scope_clause(existing):
+        return None
     subj_sim = jaccard(token_set(subject_text(proposal)), token_set(subject_text(existing)))
     if subj_sim < 0.35:
+        return None
+    if source_or_object_similarity(proposal, existing) < 0.65:
         return None
     p_obj, e_obj = object_text(proposal), object_text(existing)
     if not p_obj or not e_obj or validator.normalize_token(p_obj) == validator.normalize_token(e_obj):

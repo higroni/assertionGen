@@ -87,6 +87,15 @@
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
           "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "3",
+          "existing_doc_id": "3_000218",
+          "existing_article": "3",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "Primena Ustava umesto Zakonika o krivi?nom postupku menja primenjivi procesni re?im."
         }
       ]
     },

@@ -881,6 +881,11 @@ def is_commencement_article_text(text: str) -> bool:
     return "stupa na snagu" in normalized or "stupaju na snagu" in normalized
 
 
+def has_age_limit_text(text: str) -> bool:
+    normalized = normalize_light(text)
+    return bool(re.search(r"\b(?:do|od|najvise do)?\s*\d{1,3}\s+godin[aeu]\s+starosti\b", normalized))
+
+
 def proposal_is_prefix_of_existing(proposal_text: str, existing_text: str) -> bool:
     proposal_norm = normalize_light(proposal_text)
     existing_norm = normalize_light(existing_text)
@@ -1219,6 +1224,7 @@ def adjust_auto_accept_with_retrieval(
     has_negation_sub_finding = any("negation_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
     has_text_sub_finding = any("meaningful_text_delta" in (item.get("reasons") or []) for item in (sub_findings or []))
     has_strong_sub_finding = has_numeric_sub_finding or has_marker_sub_finding or has_negation_sub_finding
+    only_text_sub_finding = has_text_sub_finding and not has_numeric_sub_finding and not has_marker_sub_finding and not has_negation_sub_finding
     has_sentence_sub_finding = any(item.get("type") == "raw_article_sentence_delta" for item in (sub_findings or []))
     marker_names = {
         str(diff.get("marker") or "")
@@ -1263,6 +1269,28 @@ def adjust_auto_accept_with_retrieval(
         return False, "prefix_omission_routed_to_formal_review"
     if rule_id == "MATERIAL_TEXT_CHANGED_001" and only_weak_institution_marker and not has_numeric_sub_finding:
         return False, "weak_institution_marker_only"
+    if (
+        rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and is_commencement_article_text(str(proposal.get("source_text") or ""))
+        and is_commencement_article_text(str(existing.get("source_text") or ""))
+        and not has_numeric_sub_finding
+    ):
+        return False, "commencement_text_delta_not_substantive_conflict"
+    if rule_id == "MATERIAL_TEXT_CHANGED_001" and source_sim >= 0.90 and only_text_sub_finding:
+        return False, "high_similarity_text_delta_without_legal_marker"
+    if rule_id == "MATERIAL_TEXT_CHANGED_001" and source_sim < 0.54 and has_numeric_sub_finding and not has_marker_sub_finding and not has_negation_sub_finding:
+        return False, "low_similarity_numeric_delta_without_marker"
+    if (
+        rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and has_numeric_sub_finding
+        and not has_marker_sub_finding
+        and not has_negation_sub_finding
+        and has_age_limit_text(str(proposal.get("source_text") or ""))
+        and has_age_limit_text(str(existing.get("source_text") or ""))
+    ):
+        return False, "age_limit_delta_not_deadline_or_material_conflict"
+    if rule_id == "NORM_SUBJECT_CHANGED_001" and has_numeric_sub_finding and not has_marker_sub_finding and not has_text_sub_finding:
+        return False, "subject_change_numeric_delta_only"
     if rule_id == "NORM_SUBJECT_CHANGED_001" and subject_is_parser_narrowing(proposal, existing):
         return False, "subject_parser_narrowing_not_material_role_change"
     if (
