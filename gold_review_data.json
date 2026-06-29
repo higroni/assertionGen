@@ -1,0 +1,3181 @@
+{
+  "schema_version": 1,
+  "source": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix",
+  "documents": [
+    {
+      "doc_id": "000084k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000084k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "11_000084",
+          "existing_article": "7",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "confidence": 0.92,
+          "applicability": 0.7,
+          "proposal_quote": "Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 15 dana pre isteka roka važenja licence.",
+          "existing_quote": "Licenca se može obnoviti na način i pod uslovima pod kojima se izdaje. Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 35 dana pre isteka roka važenja licence.",
+          "slot_diffs": [
+            {
+              "slot": "deadline_days",
+              "proposal": 15,
+              "existing": 35,
+              "reason": "Different deadlines for the same obligation/procedure."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.9909,
+              "proposal_sentence": "Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 15 dana pre isteka roka važenja licence.",
+              "existing_sentence": "Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 35 dana pre isteka roka važenja licence.",
+              "proposal_numbers": [
+                "15"
+              ],
+              "existing_numbers": [
+                "35"
+              ],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000084.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "120",
+          "existing_doc_id": "8_000382",
+          "existing_article": "28",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine.",
+          "existing_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2023. godine.",
+          "slot_diffs": [
+            {
+              "slot": "object.normalized",
+              "proposal": "od 1 januara 2002 godine",
+              "existing": "osmog dana od dana objavljivanja u službenom glasniku republike srbije a primenjuje se od 1 januara 2023 godine",
+              "reason": "Different definition content for the same/similar term."
+            }
+          ],
+          "sub_findings": [],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\8 RAZVOJ\\2. Tehnički zahtevi za proizvode i ocenjivanje usaglašenosti\\000382.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "2",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "confidence": 0.88,
+          "applicability": 0.7,
+          "proposal_quote": "Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31. decembra 2021. godine. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "existing_quote": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "slot_diffs": [
+            {
+              "slot": "subject",
+              "proposal": "organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja",
+              "existing": "organizator putovanja kome je izdata licenca po propisima pre početka primene ovog pravilnika",
+              "reason": "Same/similar norm text assigns the rule to a different subject/addressat."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.6341,
+              "proposal_sentence": "Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "31"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "garanciju",
+                "najkasnije",
+                "obezbedio",
+                "pocetka",
+                "primene",
+                "propisa",
+                "propisanu",
+                "snagu",
+                "snazi",
+                "stupanja"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000084.txt"
+        },
+        {
+          "id": "CONFLICT_0004",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "002",
+          "existing_doc_id": "11_000077",
+          "existing_article": "11",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1. oktobra 2023. godine.",
+          "existing_quote": "Ovaj pravilnik stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1. oktobra 2023. godine.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1. oktobra 2023. godine.",
+              "existing": "Ovaj pravilnik stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1. oktobra 2023. godine.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 1.0,
+              "existing": 1.0,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9663,
+              "proposal_sentence": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1.",
+              "existing_sentence": "Ovaj pravilnik stupa na snagu narednog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1.",
+              "proposal_numbers": [
+                "1"
+              ],
+              "existing_numbers": [
+                "1"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "narednog",
+                "osmog"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000077.txt"
+        },
+        {
+          "id": "CONFLICT_0005",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "10",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 10. Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "existing_quote": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 10. Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "existing": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                10,
+                30,
+                1,
+                62,
+                3
+              ],
+              "existing": [
+                30,
+                1,
+                62,
+                3
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9419,
+              "proposal_sentence": "Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "30"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "organizator putovanja",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                },
+                {
+                  "marker": "vlasnik privrednog lica",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "organizator",
+                "privrednog",
+                "putovanja",
+                "vlasnik"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9648,
+              "proposal_sentence": "Član 10. Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "existing_sentence": "Član 10. Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "proposal_numbers": [
+                "10",
+                "30",
+                "1",
+                "62",
+                "3"
+              ],
+              "existing_numbers": [
+                "10",
+                "30",
+                "1",
+                "62",
+                "3"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "vlasnik privrednog lica",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000084.txt"
+        },
+        {
+          "id": "CONFLICT_0006",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "5",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 5. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izuzetno, organizator putovanja iz stava 1. ovog člana može, od dana stupanja na snagu ovog pravilnika, da uskladi svoje poslovanje sa odredbama ovog pravilnika. Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje u roku od 30...",
+          "existing_quote": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 5. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izuzetno, organizator putovanja iz stava 1. ovog člana može, od dana stupanja na snagu ovog pravilnika, da uskladi svoje poslovanje sa odredbama ovog pravilnika. Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje u roku od 30 dana od dana stupanja na snagu ovog pravilnika, u delu propisanih uslova za primaoca bankarske garancije. Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana stupanja na snagu ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 4. ovog člana registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "existing": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                5,
+                1,
+                30,
+                30,
+                4,
+                62,
+                3
+              ],
+              "existing": [
+                30,
+                1,
+                62,
+                3
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.7407,
+              "proposal_sentence": "Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje u roku od 30 dana od dana stupanja na snagu ovog pravilnika, u delu propisanih uslova za primaoca bankarske garancije.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "30"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "bankarske",
+                "garancije",
+                "osnovu",
+                "primaoca",
+                "propisanih",
+                "snagu",
+                "stupanja",
+                "uslova"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.7409,
+              "proposal_sentence": "Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana stupanja na snagu ovog pravilnika.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "30"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "garanciju",
+                "obezbedio",
+                "pocetka",
+                "primene",
+                "propisa",
+                "propisanu",
+                "snagu",
+                "snazi",
+                "stupanja"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.9841,
+              "proposal_sentence": "U slučaju da organizator putovanja ne postupi u roku iz stava 4.",
+              "existing_sentence": "U slučaju da organizator putovanja ne postupi u roku iz stava 1.",
+              "proposal_numbers": [
+                "4"
+              ],
+              "existing_numbers": [
+                "1"
+              ],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000084.txt"
+        },
+        {
+          "id": "CONFLICT_0007",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "2",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 2. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izuzetno, organizator putovanja iz stava 1. ovog člana može, od dana stupanja na snagu ovog pravilnika, da uskladi svoje poslovanje sa odredbama ovog pravilnika. Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje najkasnije d...",
+          "existing_quote": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 2. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izuzetno, organizator putovanja iz stava 1. ovog člana može, od dana stupanja na snagu ovog pravilnika, da uskladi svoje poslovanje sa odredbama ovog pravilnika. Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje najkasnije do 31. decembra 2021. godine, u delu propisanih uslova za primaoca bankarske garancije. Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31. decembra 2021. godine. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "existing": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                2,
+                1,
+                31,
+                2021,
+                31,
+                2021,
+                1,
+                62,
+                3
+              ],
+              "existing": [
+                30,
+                1,
+                62,
+                3
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.7273,
+              "proposal_sentence": "Organizator putovanja kome je izdata licenca na osnovu bankarske garancije, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje najkasnije do 31.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "31"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "bankarske",
+                "garancije",
+                "najkasnije",
+                "osnovu"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.6341,
+              "proposal_sentence": "Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31.",
+              "existing_sentence": "Organizator putovanja kome je izdata licenca po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.",
+              "proposal_numbers": [
+                "31"
+              ],
+              "existing_numbers": [
+                "30"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "garanciju",
+                "najkasnije",
+                "obezbedio",
+                "pocetka",
+                "primene",
+                "propisa",
+                "propisanu",
+                "snagu",
+                "snazi",
+                "stupanja"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\11 TRGOVINA, TURIZAM I UGOSTITELjSTVO\\2. Turizam i ugostiteljstvo\\000084.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "article_numbering_gap",
+          "category": "methodology_structure",
+          "severity": "warning",
+          "methodology_article": "Član 33",
+          "date_iso": "",
+          "reason": "Članovi treba da idu po redosledu do poslednjeg člana u propisu.",
+          "proposal_quote": "1, 2, 31, 4, 5, 6, 17, 8, 9, 10, 11, 12, 5, 120, 2, 3, 4",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "article_numbering_duplicate",
+          "category": "methodology_structure",
+          "severity": "warning",
+          "methodology_article": "Član 33",
+          "date_iso": "",
+          "reason": "Isti broj člana se pojavljuje više puta.",
+          "proposal_quote": "1, 2, 31, 4, 5, 6, 17, 8, 9, 10, 11, 12, 5, 120, 2, 3, 4",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0003",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "early_commencement_requires_reasoning",
+          "category": "methodology_temporal",
+          "severity": "warning",
+          "methodology_article": "Član 67 tačka 8",
+          "date_iso": "",
+          "reason": "Ako se predlaže stupanje na snagu pre osmog dana od objavljivanja, obrazloženje treba da sadrži razloge za to.",
+          "proposal_quote": "je, po odredbama propisa koji je bio na snazi do dana početka primene ovog pravilnika, uskladiće svoje poslovanje najkasnije do 31. decembra 2021. godine, u delu propisanih uslova za primaoca bankarske garancije. Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31. decembra 2021. godine. U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana registrator turizma postupa u skladu sa članom 62. stav 3. Zakona o tur...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0004",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 56. Zakona o turizmu („Službeni glasnik RS”, broj 17/19), Ministar trgovine, turizma i telekomunikacija donosi PRAVILNIK o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence \"Službeni glasnik RS\", br. 81 od 15. novembra 2019, 137 od 13. novembra 2020, 62 od 17. juna 2021, 74 od 23. jula 2021, 75 od 6. septembra 2023. NAPOMENA IZDAVAČA: Pravilnik o izmenama i dopunama Prav...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0005",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "12",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "effective_date_in_past",
+          "category": "temporal_formal",
+          "severity": "warning",
+          "methodology_article": "Član 17",
+          "date_iso": "2020-01-01",
+          "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+          "proposal_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2020. godine.",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0006",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "120",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "effective_date_in_past",
+          "category": "temporal_formal",
+          "severity": "warning",
+          "methodology_article": "Član 17",
+          "date_iso": "2002-01-01",
+          "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+          "proposal_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine.",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0007",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "120",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "effective_date_in_past",
+          "category": "temporal_formal",
+          "severity": "warning",
+          "methodology_article": "Član 17",
+          "date_iso": "2002-01-01",
+          "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+          "proposal_quote": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine.",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0008",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "12",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "effective_date_in_past",
+          "category": "temporal_formal",
+          "severity": "warning",
+          "methodology_article": "Član 17",
+          "date_iso": "2020-01-01",
+          "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+          "proposal_quote": "Član 12. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2020. godine. Broj 110-00-00094/2019-08 U Beogradu, 5. novembra 2019. godine Ministar, Rasim Ljajić, s.r. ODREDBE KOJE NISU UNETE U \"PREČIŠĆEN TEKST\" PRAVILNIKA Pravilnik o izmenama Pravilnika o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence: „Službeni glasnik RS”, broj...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0009",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "120",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "effective_date_in_past",
+          "category": "temporal_formal",
+          "severity": "warning",
+          "methodology_article": "Član 17",
+          "date_iso": "2002-01-01",
+          "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+          "proposal_quote": "Član 120. Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine. Pravilnik o izmeni Pravilnika o uslovima i načinu rangiranja licence organizatora putovanja u različite kategorije, načinu promene kategorije licence, sadržini zahteva za izdavanje i obnavljanje licence, kao i o uslovima i načinu izdavanja svečane forme licence: „Službeni glasnik RS”, broj 74/2021-43",
+          "existing_quote": ""
+        }
+      ],
+      "counts": {
+        "conflicts": 7,
+        "formal": 9
+      }
+    },
+    {
+      "doc_id": "000215k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000215k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "4",
+          "existing_doc_id": "10_000215",
+          "existing_article": "4",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "confidence": 0.88,
+          "applicability": 0.7,
+          "proposal_quote": "Republika Srbija stara se o njenom očuvanju, korišćenju, unapređenju i upravljanju, u skladu sa zakonom.",
+          "existing_quote": "Opština na čijem području se nalazi banja stara se o njenom očuvanju, korišćenju, unapređenju i upravljanju, u skladu sa zakonom.",
+          "slot_diffs": [
+            {
+              "slot": "subject",
+              "proposal": "republika srbija",
+              "existing": "opština na čijem području se nalazi banja",
+              "reason": "Same/similar norm text assigns the rule to a different subject/addressat."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.8178,
+              "proposal_sentence": "Republika Srbija stara se o njenom očuvanju, korišćenju, unapređenju i upravljanju, u skladu sa zakonom.",
+              "existing_sentence": "Opština na čijem području se nalazi banja stara se o njenom očuvanju, korišćenju, unapređenju i upravljanju, u skladu sa zakonom.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": [
+                "banja",
+                "cijem",
+                "nalazi",
+                "opstina",
+                "podrucju",
+                "republika",
+                "srbija"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "11",
+          "existing_doc_id": "10_000215",
+          "existing_article": "11",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "confidence": 0.88,
+          "applicability": 0.7,
+          "proposal_quote": "Poverilac za zaštitu informacija od javnog značaja dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
+          "existing_quote": "Korisnik prirodnog lekovitog faktora u banji dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
+          "slot_diffs": [
+            {
+              "slot": "subject",
+              "proposal": "poverilac za zaštitu informacija od javnog značaja",
+              "existing": "korisnik prirodnog lekovitog faktora u banji",
+              "reason": "Same/similar norm text assigns the rule to a different subject/addressat."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.795,
+              "proposal_sentence": "Poverilac za zaštitu informacija od javnog značaja dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
+              "existing_sentence": "Korisnik prirodnog lekovitog faktora u banji dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "poverilac za zastitu informacija",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                },
+                {
+                  "marker": "korisnik prirodnog lekovitog faktora",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                }
+              ],
+              "token_delta": [
+                "banji",
+                "informacija",
+                "javnog",
+                "korisnik",
+                "lekovitog",
+                "poverilac",
+                "prirodnog",
+                "znacaja"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "14",
+          "existing_doc_id": "10_000215",
+          "existing_article": "14",
+          "conflict_type": "sanction_changed",
+          "rule_id": "SANCTION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu.",
+          "existing_quote": "Novčanom kaznom od najmanje 2.500 dinara kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu.",
+          "slot_diffs": [
+            {
+              "slot": "sanction",
+              "proposal": "zatvor zatvor 30-60 dana Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup i odgovorno lice u pravnom licu.",
+              "existing": "fine fine najmanje 2.500 dinara Novčanom kaznom od najmanje 2.500 dinara kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu.",
+              "reason": "Different sanction for same/similar violation."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.775,
+              "proposal_sentence": "Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1.",
+              "existing_sentence": "Novčanom kaznom od najmanje 2.500 dinara kazniće se za privredni prestup iz stava 1.",
+              "proposal_numbers": [
+                "30",
+                "60",
+                "1"
+              ],
+              "existing_numbers": [
+                "2",
+                "500",
+                "1"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "dinara",
+                "najmanje",
+                "novcanom",
+                "zatvorskom"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215.txt"
+        },
+        {
+          "id": "CONFLICT_0004",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "10_000215",
+          "existing_article": "17",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "confidence": 0.92,
+          "applicability": 0.7,
+          "proposal_quote": "Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana stupanja na snagu ovog zakona, mogu nastaviti sa njegovim korišćenjem maksimalno 45 dana.",
+          "existing_quote": "Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana stupanja na snagu ovog zakona, mogu nastaviti sa njegovim korišćenjem pod uslovima pod kojima su ih koristili do tog dana, a najduže tri meseca od dana utvrđivanja područja banjom, na kome koriste prirodni lekoviti faktor u smislu člana 3. ovog zakona.",
+          "slot_diffs": [
+            {
+              "slot": "deadline_days",
+              "proposal": 45,
+              "existing": 90,
+              "reason": "Different deadlines for the same obligation/procedure."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.661,
+              "proposal_sentence": "Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana stupanja na snagu ovog zakona, mogu nastaviti sa njegovim korišćenjem maksimalno 45 dana.",
+              "existing_sentence": "Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana stupanja na snagu ovog zakona, mogu nastaviti sa njegovim korišćenjem pod uslovima pod kojima su ih koristili do tog dana, a najduže tri meseca od dana utvrđivanja područja banjom, na kome koriste prirodni lekoviti faktor u smislu člana 3.",
+              "proposal_numbers": [
+                "45"
+              ],
+              "existing_numbers": [
+                "3",
+                "3"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "banjom",
+                "kojima",
+                "koriste",
+                "lekoviti",
+                "maksimalno",
+                "meseca",
+                "najduze",
+                "podrucja",
+                "prirodni",
+                "smislu",
+                "uslovima",
+                "utvrdivanja"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215.txt"
+        },
+        {
+          "id": "CONFLICT_0005",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "14",
+          "existing_doc_id": "10_000215",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 14. Novčanom kaznom od najmanje 500.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona. Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu. Za privredni prestup iz stava 1. ovog člana može se izreći zaštitna mera zabrane vršenja delatnosti korišćenja prirodnog lekovitog faktora do deset godina.",
+          "existing_quote": "Novčanom kaznom od najmanje 45.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 14. Novčanom kaznom od najmanje 500.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona. Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu. Za privredni prestup iz stava 1. ovog člana može se izreći zaštitna mera zabrane vršenja delatnosti korišćenja prirodnog lekovitog faktora do deset godina.",
+              "existing": "Novčanom kaznom od najmanje 45.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                14,
+                500000,
+                10,
+                30,
+                60,
+                1,
+                1,
+                10
+              ],
+              "existing": [
+                45000,
+                10
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.9909,
+              "proposal_sentence": "Novčanom kaznom od najmanje 500.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10.",
+              "existing_sentence": "Novčanom kaznom od najmanje 45.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10.",
+              "proposal_numbers": [
+                "500",
+                "000",
+                "10"
+              ],
+              "existing_numbers": [
+                "45",
+                "000",
+                "10"
+              ],
+              "marker_diffs": [],
+              "token_delta": []
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.775,
+              "proposal_sentence": "Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1.",
+              "existing_sentence": "Novčanom kaznom od najmanje 2.500 dinara kazniće se za privredni prestup iz stava 1.",
+              "proposal_numbers": [
+                "30",
+                "60",
+                "1"
+              ],
+              "existing_numbers": [
+                "2",
+                "500",
+                "1"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "dinara",
+                "najmanje",
+                "novcanom",
+                "zatvorskom"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\8. Banje\\000215.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst ZAKON o banjama „Službeni glasnik RS”, br. 80 od 6. novembra 1992, 67 od 30. avgusta 1993 - dr. zakon, 95 od 8. decembra 2018 - dr. zakon NAPOMENA IZDAVAČA: Iznosi novčanih kazni u čl. 14. i 15. nisu menjani u odnosu na osnovni tekst Zakona. Zakonom o izmenama i dopunama Zakona o valorizovanju novčanih kazni za prekršaje iz republičkih zakona (\"Službeni glasnik RS\", broj 67/1993) su na uopšten način uvećani iznosi kazni u republičkim zakonima, a ostalim zakonima o valorizovanju kazni, Zakon o banjama nije bio obuhvaćen, kao ni docnijim zakonima kojima su određiva...",
+          "existing_quote": ""
+        }
+      ],
+      "counts": {
+        "conflicts": 5,
+        "formal": 1
+      }
+    },
+    {
+      "doc_id": "000218k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000218k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "1",
+          "existing_doc_id": "3_000218",
+          "existing_article": "1",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih međunarodnim pravom (Glava XXXIV Krivičnog zakonika).",
+          "existing_quote": "Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Međunarodnim krivičnim sudom, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih međunarodnim pravom (Glava XXXIV Krivičnog zakonika).",
+          "slot_diffs": [
+            {
+              "slot": "object.normalized",
+              "proposal": "način obim i oblici saradnje državnih organa republike srpske sa ministarstvom poljoprivrede pružanja pravne pomoći tom sudu i izvršenja njegovih odluka te osobenosti postupka za krivična dela propisana članom 5 statuta međunarodnog krivičnog suda odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih međunarodnim pravom glava xxxiv krivičnog zakonika",
+              "existing": "način obim i oblici saradnje državnih organa republike Srbije sa međunarodnim krivičnim sudom pružanje pravne pomoći tom sudu izvršenje njegovih odluka osobenosti postupka za krivična dela propisana člana 5 statuta međunarodnog krivičnog suda odnosno za krivična dela protiv čovečnosti drugih dobara zaštićenih međunarodnim pravom glava xxxiv krivičnog zakonika",
+              "reason": "Different definition content for the same/similar term."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9218,
+              "proposal_sentence": "Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5.",
+              "existing_sentence": "Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Međunarodnim krivičnim sudom, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5.",
+              "proposal_numbers": [
+                "5"
+              ],
+              "existing_numbers": [
+                "5"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "ministarstvo",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "krivicnim",
+                "medunarodnim",
+                "ministarstvom",
+                "poljoprivrede",
+                "sudom"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\7. Krivična dela i krivični postupak\\000218.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "3",
+          "existing_doc_id": "3_000218",
+          "existing_article": "3",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Na postupak protiv okrivljenih za krivična dela iz člana 1. ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Ustava, ako ovim ili posebnim zakonom nije drukčije određeno.",
+          "existing_quote": "Na postupak protiv okrivljenih za krivična dela iz člana 1. ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Zakonika o krivičnom postupku, ako ovim ili posebnim zakonom nije drukčije određeno.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Na postupak protiv okrivljenih za krivična dela iz člana 1. ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Ustava, ako ovim ili posebnim zakonom nije drukčije određeno.",
+              "existing": "Na postupak protiv okrivljenih za krivična dela iz člana 1. ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Zakonika o krivičnom postupku, ako ovim ili posebnim zakonom nije drukčije određeno.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 0.8461538461538461,
+              "existing": 0.8461538461538461,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.901,
+              "proposal_sentence": "ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Ustava, ako ovim ili posebnim zakonom nije drukčije određeno.",
+              "existing_sentence": "ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Zakonika o krivičnom postupku, ako ovim ili posebnim zakonom nije drukčije određeno.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "krivicnom",
+                "postupku",
+                "ustava",
+                "zakonika"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\7. Krivična dela i krivični postupak\\000218.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "3_000218",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 17. Ministarstvo ne može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom. Odlaganje izvršenja zahteva za pružanje pravne pomoći može trajati najduže do pravnosnažnog okončanja krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuh...",
+          "existing_quote": "Ministarstvo može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom. Odlaganje izvršenja zahteva za pružanje pravne pomoći može trajati najduže do pravnosnažnog okončanja krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahte...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 17. Ministarstvo ne može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom. Odlaganje izvršenja zahteva za pružanje pravne pomoći može trajati najduže do pravnosnažnog okončanja krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, ili dok se ne preduzmu potrebne mere za zaštitu nacionalnih interesa Republike Srbije odnosno dok se ne donese odluka o prigovoru nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom. Konsultacije",
+              "existing": "Ministarstvo može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom. Odlaganje izvršenja zahteva za pružanje pravne pomoći može trajati najduže do pravnosnažnog okončanja krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, ili dok se ne preduzmu potrebne mere za zaštitu nacionalnih interesa Republike Srbije odnosno dok se ne donese odluka o prigovoru nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                17,
+                1,
+                2,
+                3
+              ],
+              "existing": [
+                1,
+                2,
+                3
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.9963,
+              "proposal_sentence": "Ministarstvo ne može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom.",
+              "existing_sentence": "Ministarstvo može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita nacionalnih interesa i bezbednosti Republike Srbije, 3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog postupka pred Međunarodnim krivičnim sudom.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\3 PRAVOSUĐE, KAZNENO ZAKONODAVSTVO I POSTUPCI\\7. Krivična dela i krivični postupak\\000218.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "ZAKON o saradnji sa Međunarodnim krivičnim su dom “Službeni glasnik RS”, broj 72 od 3. septembra 2009. I. OSNOVNE ODREDBE Predmet Zakona Član 1. Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih međunarodnim pravom (Glava XXXIV Krivičnog zakonika). Značenje pojmova upotrebljenih u ovom zakonu Član...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "8",
+          "existing_doc_id": "3_000218",
+          "existing_article": "8",
+          "type": "possible_text_omission",
+          "category": "text_integrity",
+          "severity": "warning",
+          "methodology_article": "Član 34 i Član 35",
+          "date_iso": "",
+          "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+          "proposal_quote": "Protiv okrivljenog o čijoj je krivici pravnosnažno odlučio Međunarodni krivični sud ne može se za isto krivično delo pokrenuti niti voditi krivični postupak u Republici Srbiji.",
+          "existing_quote": "Protiv okrivljenog o čijoj je krivici pravnosnažno odlučio Međunarodni krivični sud ne može se za isto krivično delo pokrenuti niti voditi krivični postupak u Republici Srbiji, niti se može izvršiti prethodna presuda domaćeg suda, koja se odnosi na isto krivično delo."
+        },
+        {
+          "id": "FORMAL_0003",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "10",
+          "existing_doc_id": "3_000218",
+          "existing_article": "10",
+          "type": "possible_text_omission",
+          "category": "text_integrity",
+          "severity": "warning",
+          "methodology_article": "Član 34 i Član 35",
+          "date_iso": "",
+          "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+          "proposal_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta.",
+          "existing_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta. Ako smatra da je nadležnost Međunarodnog krivičnog suda zasnovana protivno stavu 2. ovog člana, Republika Srbija ima pravo da podnese prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog pos..."
+        }
+      ],
+      "counts": {
+        "conflicts": 3,
+        "formal": 3
+      }
+    },
+    {
+      "doc_id": "000262k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000262k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "2",
+          "existing_doc_id": "2_000262",
+          "existing_article": "2",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 2. Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+          "existing_quote": "Obukom mogu da se bave pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 2. Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+              "existing": "Obukom mogu da se bave pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                2
+              ],
+              "existing": [],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9668,
+              "proposal_sentence": "Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+              "existing_sentence": "Obukom mogu da se bave pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "fizicka lica",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "fizicka"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000262.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "10",
+          "existing_doc_id": "2_000262",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 10. Organizator obuke dužan je da evidentira prisustvo kandidata teoretskoj i praktičnoj obuci i način provere znanja stečenih tokom obuke, kao i ocenu nivoa obučenosti za rukovanje vatrenim oružjem. Provera znanja stečenih za vreme obuke vrši se pred komisijom sastavljenom od dva člana. Dva člana komisije određuje organizator obuke, a jednog člana komisije određuje nadležni organ, a imenuju se rešenjem organizatora obuke. Kandidatu koji je pohađao obuku u celini i koji je u potpunosti osposobljen za rukovanje vatrenim oružjem organizator obuke izdaće uverenje. Uverenje o pohađanju obu...",
+          "existing_quote": "Organizator obuke dužan je da evidentira prisustvo kandidata teoretskoj i praktičnoj obuci i način provere znanja stečenih tokom obuke, kao i ocenu nivoa obučenosti za rukovanje vatrenim oružjem.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 10. Organizator obuke dužan je da evidentira prisustvo kandidata teoretskoj i praktičnoj obuci i način provere znanja stečenih tokom obuke, kao i ocenu nivoa obučenosti za rukovanje vatrenim oružjem. Provera znanja stečenih za vreme obuke vrši se pred komisijom sastavljenom od dva člana. Dva člana komisije određuje organizator obuke, a jednog člana komisije određuje nadležni organ, a imenuju se rešenjem organizatora obuke. Kandidatu koji je pohađao obuku u celini i koji je u potpunosti osposobljen za rukovanje vatrenim oružjem organizator obuke izdaće uverenje. Uverenje o pohađanju obuke i obučenosti za rukovanje vatrenim oružjem (Obrazac), odštampan je u prilogu ovog pravilnika i čini njegov sastavni deo. *Službeni glasnik RS, broj 88/2016",
+              "existing": "Organizator obuke dužan je da evidentira prisustvo kandidata teoretskoj i praktičnoj obuci i način provere znanja stečenih tokom obuke, kao i ocenu nivoa obučenosti za rukovanje vatrenim oružjem.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                10,
+                88,
+                2016,
+                2
+              ],
+              "existing": [],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta"
+              ],
+              "similarity": 0.9655,
+              "proposal_sentence": "Provera znanja stečenih za vreme obuke vrši se pred komisijom sastavljenom od dva člana.",
+              "existing_sentence": "Provera znanja stečenih za vreme obuke vrši se pred komisijom sastavljenom od tri člana.",
+              "proposal_numbers": [
+                "2"
+              ],
+              "existing_numbers": [
+                "3"
+              ],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000262.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "11",
+          "existing_doc_id": "2_000262",
+          "existing_article": "11",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "confidence": 0.92,
+          "applicability": 0.7,
+          "proposal_quote": "Član 11. Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od dvanaest meseci, nastaviti pohađanje obuke i pristupiti proveri znanja. Ukoliko kandidat, bez opravdanog razloga, prekine pohađanje obuke ili ne pristupi proveri znanja, smatraće se da nije pohađao obuku. 2. Poslovi popravljanja i prepravljanja oružja",
+          "existing_quote": "Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od tri meseca, nastaviti pohađanje obuke i pristupiti proveri znanja.",
+          "slot_diffs": [
+            {
+              "slot": "deadline_days",
+              "proposal": 360,
+              "existing": 90,
+              "reason": "Different deadlines for the same obligation/procedure."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9681,
+              "proposal_sentence": "Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od dvanaest meseci, nastaviti pohađanje obuke i pristupiti proveri znanja.",
+              "existing_sentence": "Kandidat koji iz opravdanog razloga prekine pohađanje obuke ili ne pristupi proveri znanja može, u roku od tri meseca, nastaviti pohađanje obuke i pristupiti proveri znanja.",
+              "proposal_numbers": [
+                "12"
+              ],
+              "existing_numbers": [
+                "3"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "dvanaest",
+                "meseca",
+                "meseci"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000262.txt"
+        },
+        {
+          "id": "CONFLICT_0004",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "16",
+          "existing_doc_id": "2_000262",
+          "existing_article": "16",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 16. Nakon prodaje oružja iz kategorije B, ovlašćeni prodavac mora pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje. 4. Prelazna i završna odredba",
+          "existing_quote": "Pre prodaje oružja iz kategorije B, ovlašćeni prodavac može pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 16. Nakon prodaje oružja iz kategorije B, ovlašćeni prodavac mora pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje. 4. Prelazna i završna odredba",
+              "existing": "Pre prodaje oružja iz kategorije B, ovlašćeni prodavac može pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                16,
+                4
+              ],
+              "existing": [],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9735,
+              "proposal_sentence": "Nakon prodaje oružja iz kategorije B, ovlašćeni prodavac mora pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje.",
+              "existing_sentence": "Pre prodaje oružja iz kategorije B, ovlašćeni prodavac može pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "pre prodaje",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                },
+                {
+                  "marker": "nakon prodaje",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "nakon"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\2 ODBRANA, VOJSKA I UNUTRAŠNjI POSLOVI\\5. Oružje, municija, opasne i eksplozivne materije\\000262.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "broad_classification_under_20_articles",
+          "category": "methodology_structure",
+          "severity": "info",
+          "methodology_article": "Član 26",
+          "date_iso": "",
+          "reason": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 38. stav 13. Zakona o oružju i municiji („Službeni glasnik RS”, broj 20/15), Ministar unutrašnjih poslova donosi PRAVILNIK o obuci u rukovanju vatrenim oružjem, uslovima za bavljenje popravljanjem i prepravljanjem oružja i prometom oružja i municije \"Službeni glasnik RS\", br. 13 od 19. februara 2016, 88 od 28. oktobra 2016. Član 1. Ovim pravilnikom propisuju se uslovi za bavljenje obukom u rukovanju vatrenim oružjem (u daljem tekstu: obuka), program, uslovi i način sprovođenja obuke, uslovi i način popravljanja i prepravljanja oružja, prometa oruž...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 38. stav 13. Zakona o oružju i municiji („Službeni glasnik RS”, broj 20/15), Ministar unutrašnjih poslova donosi PRAVILNIK o obuci u rukovanju vatrenim oružjem, uslovima za bavljenje popravljanjem i prepravljanjem oružja i prometom oružja i municije \"Službeni glasnik RS\", br. 13 od 19. februara 2016, 88 od 28. oktobra 2016. Član 1. Ovim pravilnikom propisuju se uslovi za bavljenje obukom u rukovanju vatrenim oružjem (u daljem tekstu: obuka), program, uslovi i način sprovođenja obuke, uslovi i način popravljanja i prepravljanja oružja, prometa oruž...",
+          "existing_quote": ""
+        }
+      ],
+      "counts": {
+        "conflicts": 4,
+        "formal": 2
+      }
+    },
+    {
+      "doc_id": "000332k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000332k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "1",
+          "existing_doc_id": "9_000332",
+          "existing_article": "1",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Pravila (Kodeks) omladinskog i studentskog zadrugarstva (u daljem tekstu: Pravila) predstavljaju zbir pravila vezanih za odgoj goveda i pernate živine.",
+          "existing_quote": "Pravila (Kodeks) omladinskog i studentskog zadrugarstva (u daljem tekstu: Pravila) predstavljaju zbir moralnih i poslovnih pravila rada, poslovanja i organizovanja omladinskih i studentskih zadruga – članica Saveza (u daljem tekstu: Zadruga), uzimajući u obzir specifičnosti omladinskog zadrugarstva, njegovu tradiciju, ekonomsko-socijalnu, humanu i obrazovno-vaspitnu ulogu.",
+          "slot_diffs": [
+            {
+              "slot": "object.normalized",
+              "proposal": "zbir pravila vezanih za odgoj goveda i pernate zivine",
+              "existing": "zbir moralnih i poslovnih pravila rada poslovanja i organizovanja omladinskih i studentskih zadruga clanica saveza uzimajuci u obzir specificnosti omladinskog zadrugarstva njegovu tradiciju ekonomsko socijalnu humanu i obrazovno vaspitnu ulogu",
+              "reason": "Different definition content for the same/similar term."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.5119,
+              "proposal_sentence": "Pravila (Kodeks) omladinskog i studentskog zadrugarstva (u daljem tekstu: Pravila) predstavljaju zbir pravila vezanih za odgoj goveda i pernate živine.",
+              "existing_sentence": "Pravila (Kodeks) omladinskog i studentskog zadrugarstva (u daljem tekstu: Pravila) predstavljaju zbir moralnih i poslovnih pravila rada, poslovanja i organizovanja omladinskih i studentskih zadruga – članica Saveza (u daljem tekstu: Zadruga), uzimajući u obzir specifičnosti omladinskog zadrugarstva, njegovu tradiciju, ekonomsko-socijalnu, humanu i obrazovno-vaspitnu ulogu.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "savez",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "5",
+          "existing_doc_id": "9_000332",
+          "existing_article": "5",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Ministarstva kulture Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+          "existing_quote": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Saveza omladinskih zadruga Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Ministarstva kulture Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+              "existing": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Saveza omladinskih zadruga Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 0.8,
+              "existing": 0.8,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9216,
+              "proposal_sentence": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Ministarstva kulture Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+              "existing_sentence": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Saveza omladinskih zadruga Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": [
+                "kulture",
+                "ministarstva",
+                "omladinskih",
+                "saveza",
+                "zadruga"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "9",
+          "existing_doc_id": "9_000332",
+          "existing_article": "9",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "confidence": 0.92,
+          "applicability": 0.7,
+          "proposal_quote": "Zadruga se osniva u skladu sa Zakonom o zadrugama i ovim pravilima, a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 18 godina starosti.",
+          "existing_quote": "Zadrugu se osniva u skladu sa Zakonom o zadrugama i ovim pravilima, a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 35 godina starosti.",
+          "slot_diffs": [
+            {
+              "slot": "deadline_days",
+              "proposal": 6570,
+              "existing": 12775,
+              "reason": "Different deadlines for the same obligation/procedure."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9801,
+              "proposal_sentence": "Zadruga se osniva u skladu sa Zakonom o zadrugama i ovim pravilima, a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 18 godina starosti.",
+              "existing_sentence": "Zadrugu se osniva u skladu sa Zakonom o zadrugama i ovim pravilima, a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 35 godina starosti.",
+              "proposal_numbers": [
+                "18"
+              ],
+              "existing_numbers": [
+                "35"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "zadruga",
+                "zadrugu"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0004",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "14",
+          "existing_doc_id": "9_000332",
+          "existing_article": "14",
+          "conflict_type": "contradictory_obligation",
+          "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+          "confidence": 0.93,
+          "applicability": 0.7,
+          "proposal_quote": "Član 14. Zadruga može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu članovi zadruge.",
+          "existing_quote": "Zadruga ne može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu članovi zadruge.",
+          "slot_diffs": [
+            {
+              "slot": "norm_polarity",
+              "proposal": "obligation",
+              "existing": "prohibition",
+              "reason": "Obligation and prohibition collide for the same case."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.9859,
+              "proposal_sentence": "Zadruga može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu članovi zadruge.",
+              "existing_sentence": "Zadruga ne može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu članovi zadruge.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0005",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "15",
+          "existing_doc_id": "9_000332",
+          "existing_article": "15",
+          "conflict_type": "contradictory_obligation",
+          "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+          "confidence": 0.93,
+          "applicability": 0.7,
+          "proposal_quote": "Član 15. Zadruga se osniva i posluje u cilju sticanja dobiti.",
+          "existing_quote": "Zadruga se ne osniva i ne posluje u cilju sticanja dobiti.",
+          "slot_diffs": [
+            {
+              "slot": "norm_polarity",
+              "proposal": "obligation",
+              "existing": "prohibition",
+              "reason": "Obligation and prohibition collide for the same case."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.9444,
+              "proposal_sentence": "Zadruga se osniva i posluje u cilju sticanja dobiti.",
+              "existing_sentence": "Zadruga se ne osniva i ne posluje u cilju sticanja dobiti.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0006_1",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu...",
+          "existing_quote": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovrem...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.*",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                17,
+                15,
+                35,
+                18,
+                40,
+                41,
+                1993
+              ],
+              "existing": [
+                15,
+                35,
+                35,
+                10
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9906,
+              "proposal_sentence": "U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima: – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "existing_sentence": "U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima: – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "proposal_numbers": [
+                "18",
+                "40"
+              ],
+              "existing_numbers": [
+                "35",
+                "10"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "ezaposlena",
+                "materijalnog",
+                "nezaposlena",
+                "osebnim",
+                "oslovima",
+                "posebnim",
+                "poslovima",
+                "terijalnog"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.961,
+              "proposal_sentence": "Članu Zadruge se ne izdaje članska karta.",
+              "existing_sentence": "Članu Zadruge se izdaje članska karta.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9444,
+              "proposal_sentence": "Sadržaj članske karte utvrđuje Ustav.",
+              "existing_sentence": "Sadržaj članske karte utvrđuje Savez.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "savez",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                },
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "savez",
+                "ustav"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9939,
+              "proposal_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima:* – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se izdaje članska karta. Sadržaj članske karte utvrđuje Savez. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "proposal_numbers": [
+                "17",
+                "15",
+                "35",
+                "18",
+                "40",
+                "41",
+                "1993"
+              ],
+              "existing_numbers": [
+                "17",
+                "15",
+                "35",
+                "35",
+                "10",
+                "41",
+                "1993"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 3,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0006_2",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu...",
+          "existing_quote": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovrem...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.*",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                17,
+                15,
+                35,
+                18,
+                40,
+                41,
+                1993
+              ],
+              "existing": [
+                15,
+                35,
+                35,
+                10
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9906,
+              "proposal_sentence": "U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima: – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "existing_sentence": "U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima: – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "proposal_numbers": [
+                "18",
+                "40"
+              ],
+              "existing_numbers": [
+                "35",
+                "10"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "ezaposlena",
+                "materijalnog",
+                "nezaposlena",
+                "osebnim",
+                "oslovima",
+                "posebnim",
+                "poslovima",
+                "terijalnog"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.961,
+              "proposal_sentence": "Članu Zadruge se ne izdaje članska karta.",
+              "existing_sentence": "Članu Zadruge se izdaje članska karta.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9444,
+              "proposal_sentence": "Sadržaj članske karte utvrđuje Ustav.",
+              "existing_sentence": "Sadržaj članske karte utvrđuje Savez.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "savez",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                },
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "savez",
+                "ustav"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9939,
+              "proposal_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima:* – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se izdaje članska karta. Sadržaj članske karte utvrđuje Savez. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "proposal_numbers": [
+                "17",
+                "15",
+                "35",
+                "18",
+                "40",
+                "41",
+                "1993"
+              ],
+              "existing_numbers": [
+                "17",
+                "15",
+                "35",
+                "35",
+                "10",
+                "41",
+                "1993"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 2,
+          "atomic_count": 3,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        },
+        {
+          "id": "CONFLICT_0006_3",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu...",
+          "existing_quote": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovrem...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing": "Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.*",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                17,
+                15,
+                35,
+                18,
+                40,
+                41,
+                1993
+              ],
+              "existing": [
+                15,
+                35,
+                35,
+                10
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9906,
+              "proposal_sentence": "U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima: – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "existing_sentence": "U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima: – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove, – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica, – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.",
+              "proposal_numbers": [
+                "18",
+                "40"
+              ],
+              "existing_numbers": [
+                "35",
+                "10"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "ezaposlena",
+                "materijalnog",
+                "nezaposlena",
+                "osebnim",
+                "oslovima",
+                "posebnim",
+                "poslovima",
+                "terijalnog"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "negation_delta"
+              ],
+              "similarity": 0.961,
+              "proposal_sentence": "Članu Zadruge se ne izdaje članska karta.",
+              "existing_sentence": "Članu Zadruge se izdaje članska karta.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": []
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9444,
+              "proposal_sentence": "Sadržaj članske karte utvrđuje Ustav.",
+              "existing_sentence": "Sadržaj članske karte utvrđuje Savez.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "savez",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                },
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "savez",
+                "ustav"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9939,
+              "proposal_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebnim slučajevima:* – lica teškog socijalnog i materijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim poslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "existing_sentence": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i n ezaposlena lica starija od 35 godina, a najviše do 10% od ukupnog godišnjeg broja članova, u sledećim p osebnim slučajevima:* – lica teškog socijalnog i ma terijalnog stanja, a na preporuku odgovarajuće socijalne ustanove,* – materijalno nezbrinute izbeglice uz preporuku Crvenog krsta ili drugog opštinskog organa za zbrinjavanje izbeglica,* – za rad na specifičnim p oslovima u šumarstvu i poljoprivredi na zahtev poslodavca kada se određeni sezonski poslovi ne mogu blagovremeno i kvalitetno obaviti na drugi način.* Članu Zadruge se izdaje članska karta. Sadržaj članske karte utvrđuje Savez. Član Zadruge ne može biti lice stranog državljanstva, osim lica sa teritorije bivših jugoslovenskih republika. Član Zadruge ne može biti zaposleno lice, penzioner, vlasnik preduzeća, agencije i radnji. Na ime člana zadruge ne mogu se isplaćivati druga sredstva osim zarade ostvarene ličnim radom zadrugara. Zadruga mora imati za svoje članove urednu i potpunu personalnu evidenciju. Za svakog člana vodi se članski karton. Članski karton je jedinstven i njegov sadržaj utvrđuje Savez. Za učlanjenje u zadrugu moraju se podneti odgovarajući dokazi o ispunjenju uslova za članstvo, (lična karta, indeks, đačka knjižica ili potvrda škole, radna knjižica ili potvrda o nezaposlenosti). *Službeni glasnik RS, broj 41/1993",
+              "proposal_numbers": [
+                "17",
+                "15",
+                "35",
+                "18",
+                "40",
+                "41",
+                "1993"
+              ],
+              "existing_numbers": [
+                "17",
+                "15",
+                "35",
+                "35",
+                "10",
+                "41",
+                "1993"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "ustav",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 3,
+          "atomic_count": 3,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\4. Zadruge\\000332.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_commencement_clause",
+          "category": "methodology_temporal",
+          "severity": "warning",
+          "methodology_article": "Član 14 i Član 17",
+          "date_iso": "",
+          "reason": "Završne odredbe treba da sadrže informaciju o tome kada propis stupa na snagu.",
+          "proposal_quote": "a postupanja suprotno Pravilima ustanovljuje se Sud časti. Sud časti broji pet članova. Član 43. Sud pokreće postupak i izriče odgovarajuće mere u slučajevima rada i poslovanja zadruge suprotnog ovom kodeksu. Član 44. Sud otvara raspravu na osnovu sopstvenog zapažanja i saznanja iz prijava drugih zadruga, organa kontrole ili informacija dobijenih na drugi način. Član 45. Sud može izreći sledeće mere: – pismena opomena, – javna opomena sa objavljivanjem u sredstvima javnog informisanja, – prijava Službi za platni promet i Upravi prihoda radi usklađivanja olakšica u poslovanju, – podnošenje z...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu Zakona o zadrugama („Sl. list SFRJ“, br. 3/90), Zakona o zadrugama („Sl. glasnik SR Srbije“, broj 57/89), Zaključka prvog kongresa zadrugara Jugoslavije (8/9. novembra 90), Zakona o izmenama i dopunama Zakona na dohodak građana („Sl. glasnik RS“, broj 76/92), Odluke Skupštine Saveza omladinskih i studentskih zadruga Jugoslavije (18. aprila 1991, 23. oktobra 1992. i Odluke Upravnog odbora Saveza o izmenama i dopunama Kodeksa, Skupština Saveza omladinskih zadruga Srbije, na sednici održanoj 18. decembra 1992, usvojila je PRAVILA (Kodeks) omladinskog i stu...",
+          "existing_quote": ""
+        }
+      ],
+      "counts": {
+        "conflicts": 8,
+        "formal": 2
+      }
+    },
+    {
+      "doc_id": "000505k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000505k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "1",
+          "existing_doc_id": "9_000505",
+          "existing_article": "1",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Agencija za licenciranje stečajnih upravnika (u daljem tekstu: Agencija) osnovana je Krivičnim Zakonom.",
+          "existing_quote": "Agencija za licenciranje stečajnih upravnika (u daljem tekstu: Agencija) osnovana je Zakonom o Agenciji za licenciranje stečajnih upravnika.",
+          "slot_diffs": [
+            {
+              "slot": "object.normalized",
+              "proposal": "krivicnim zakonom",
+              "existing": "zakon o agenciji za licenciranje stecajnih upravnika",
+              "reason": "Different definition content for the same/similar term."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.7574,
+              "proposal_sentence": "Agencija za licenciranje stečajnih upravnika (u daljem tekstu: Agencija) osnovana je Krivičnim Zakonom.",
+              "existing_sentence": "Agencija za licenciranje stečajnih upravnika (u daljem tekstu: Agencija) osnovana je Zakonom o Agenciji za licenciranje stečajnih upravnika.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": [
+                "agenciji",
+                "krivicnim"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "2",
+          "existing_doc_id": "9_000505",
+          "existing_article": "2",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "confidence": 0.86,
+          "applicability": 0.7,
+          "proposal_quote": "Agencija je fizičko lice sa pravima, obavezama i odgovornostima utvrđenim zakonom i ovim statutom.",
+          "existing_quote": "Agencija je pravno lice sa pravima, obavezama i odgovornostima utvrđenim zakonom i ovim statutom.",
+          "slot_diffs": [
+            {
+              "slot": "object.normalized",
+              "proposal": "fizicko lice sa pravima obavezama i odgovornostima utvrdjenim zakonom i ovim statutom",
+              "existing": "pravno lice sa pravima obavezama i odgovornostima utvrdjenim zakonom i ovim statutom",
+              "reason": "Different definition content for the same/similar term."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9424,
+              "proposal_sentence": "Agencija je fizičko lice sa pravima, obavezama i odgovornostima utvrđenim zakonom i ovim statutom.",
+              "existing_sentence": "Agencija je pravno lice sa pravima, obavezama i odgovornostima utvrđenim zakonom i ovim statutom.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": [
+                "fizicko",
+                "pravno"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "14",
+          "existing_doc_id": "9_000505",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet godina.",
+          "existing_quote": "Član 14. Upravni odbor ima predsednika i četiri člana koji se imenuju na period od pet godina*. *Službeni glasnik RS, b roj 32/2010",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet godina.",
+              "existing": "Član 14. Upravni odbor ima predsednika i četiri člana koji se imenuju na period od pet godina*. *Službeni glasnik RS, b roj 32/2010",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                4,
+                5,
+                20
+              ],
+              "existing": [
+                14,
+                32,
+                2010,
+                4,
+                5
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "numeric_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9492,
+              "proposal_sentence": "Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet godina.",
+              "existing_sentence": "Upravni odbor ima predsednika i četiri člana koji se imenuju na period od pet godina .",
+              "proposal_numbers": [
+                "20",
+                "4",
+                "5"
+              ],
+              "existing_numbers": [
+                "4",
+                "5"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "dvadeset"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0004",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "7",
+          "existing_doc_id": "9_000505",
+          "existing_article": "7",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 7. Za upotrebu pečata odgovoran je portir Agencije, odnosno lice koje on odredi. II. POSLOVI AGENCIJE",
+          "existing_quote": "Za upotrebu pečata odgovoran je direktor Agencije, odnosno lice koje on odredi.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 7. Za upotrebu pečata odgovoran je portir Agencije, odnosno lice koje on odredi. II. POSLOVI AGENCIJE",
+              "existing": "Za upotrebu pečata odgovoran je direktor Agencije, odnosno lice koje on odredi.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                7
+              ],
+              "existing": [],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9342,
+              "proposal_sentence": "Za upotrebu pečata odgovoran je portir Agencije, odnosno lice koje on odredi.",
+              "existing_sentence": "Za upotrebu pečata odgovoran je direktor Agencije, odnosno lice koje on odredi.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "portir",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                },
+                {
+                  "marker": "direktor",
+                  "proposal_has": "False",
+                  "existing_has": "True"
+                }
+              ],
+              "token_delta": [
+                "direktor",
+                "portir"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0005_1",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6....",
+          "existing_quote": "Agencija obavlja sledeće poslove: 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika; 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom; 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj; 4. vodi imenik stečajnih upravnika; 5. priprema predlog nacionalnih standarda za upravljanje stečajnom masom i predlog kodeksa etike stečajnog upravnika; 6. poslove stečajn...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. organizuje sportsko klađenje; 6. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "existing": "Agencija obavlja sledeće poslove: 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika; 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom; 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj; 4. vodi imenik stečajnih upravnika; 5. priprema predlog nacionalnih standarda za upravljanje stečajnom masom i predlog kodeksa etike stečajnog upravnika; 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                8,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                1,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                1,
+                1,
+                2,
+                4,
+                6,
+                2,
+                1,
+                32,
+                2010,
+                58,
+                2016
+              ],
+              "existing": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9851,
+              "proposal_sentence": "vodi imenik stečajnih upravnika; 5.",
+              "existing_sentence": "vodi ime nik stečajnih upravnika; 5.",
+              "proposal_numbers": [
+                "5"
+              ],
+              "existing_numbers": [
+                "5"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "imenik"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9956,
+              "proposal_sentence": "organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika; 2.",
+              "existing_sentence": "organizuje i sp rovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika; 2.",
+              "proposal_numbers": [
+                "2"
+              ],
+              "existing_numbers": [
+                "2"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "rovodi",
+                "sprovodi"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9902,
+              "proposal_sentence": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. organizuje sportsko klađenje; 6. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "existing_sentence": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi ime nik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sp rovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "proposal_numbers": [
+                "8",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "2",
+                "1",
+                "32",
+                "2010",
+                "58",
+                "2016"
+              ],
+              "existing_numbers": [
+                "8",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "1",
+                "2",
+                "1",
+                "32",
+                "2010",
+                "58",
+                "2016"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "sportsko kladenje",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 2,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0005_2",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6....",
+          "existing_quote": "Agencija obavlja sledeće poslove: 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika; 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom; 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj; 4. vodi imenik stečajnih upravnika; 5. priprema predlog nacionalnih standarda za upravljanje stečajnom masom i predlog kodeksa etike stečajnog upravnika; 6. poslove stečajn...",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. organizuje sportsko klađenje; 6. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "existing": "Agencija obavlja sledeće poslove: 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika; 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom; 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj; 4. vodi imenik stečajnih upravnika; 5. priprema predlog nacionalnih standarda za upravljanje stečajnom masom i predlog kodeksa etike stečajnog upravnika; 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                8,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                1,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                1,
+                1,
+                2,
+                4,
+                6,
+                2,
+                1,
+                32,
+                2010,
+                58,
+                2016
+              ],
+              "existing": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9851,
+              "proposal_sentence": "vodi imenik stečajnih upravnika; 5.",
+              "existing_sentence": "vodi ime nik stečajnih upravnika; 5.",
+              "proposal_numbers": [
+                "5"
+              ],
+              "existing_numbers": [
+                "5"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "imenik"
+              ]
+            },
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9956,
+              "proposal_sentence": "organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika; 2.",
+              "existing_sentence": "organizuje i sp rovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika; 2.",
+              "proposal_numbers": [
+                "2"
+              ],
+              "existing_numbers": [
+                "2"
+              ],
+              "marker_diffs": [],
+              "token_delta": [
+                "rovodi",
+                "sprovodi"
+              ]
+            },
+            {
+              "type": "raw_article_marker_delta",
+              "reasons": [
+                "named_marker_delta"
+              ],
+              "similarity": 0.9902,
+              "proposal_sentence": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi imenik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sprovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. organizuje sportsko klađenje; 6. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "existing_sentence": "Član 8.* Agencija obavlja sledeće poslove:* 1. izdaje i obnavlja licencu za obavljanje poslova stečajnog upravnika;* 2. vrši stručni nadzor nad radom stečajnih upravnika (u daljem tekstu: stručni nadzor) oduzima licencu za obavljanje poslova stečajnog upravnika i iz riče druge mere propisane zakonom;* 3. izdaje obavezujuća uputstva stečajnim upravnicima kada je to potrebno radi ujednačavanja primene propisa kojima se uređuje stečaj;* 4. vodi ime nik stečajnih upravnika;* 5. priprema predlog nacionalnih standarda za upravljanje stečajnom ma som i predlog kodeksa etike stečajnog upravnika;* 6. poslove stečajnog upravnika, u skladu sa zakonom kojim se uređuje stečaj.** Pored poslova iz stava 1. ovog člana, Agencija:* 1. organizuje i sp rovodi polaganje stručnog ispita za dobijanje licence za obavljanje poslova stečajnog upravnika;* 2. prati primenu propisa kojima se uređuje stečaj;* 3. prikuplja i obrađuje podatke od značaja za sprovođenje stečajnog postupka;* 4. obavlja i druge poslove radi unapređenja i razvoja profesije stečajnog upravnika;* 5. obavlja i druge poslove, u skladu sa propisima kojima se uređuje stečaj i sa statutom Agencije.* Poslove* iz stava 1. tač. 1), 2), 4) i 6)** i stava 2. tačka 1. ovog člana Agencija obavlja kao poverene poslove.* Poslove stečajnog upravnika Agencija obavlja u stečajnim p ostupcima koji se sprovode nad pravnim l icima koja su sa većinskim ja vnim il i društvenim kapitalom, kao i u postupcima kada se tokom postupka stečaja promeni vlasnička struktura stečajnog dužnika tako da stečajni dužnik postane pravno lice sa većinskim ja vnim kapitalom, u skladu sa zakonom kojim se uređuje stečaj.** *Službeni glasnik RS, b roj 32/2010 **Službeni glasnik RS, b roj 58/2016 III. IZVORI FINANSIRANjA",
+              "proposal_numbers": [
+                "8",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "2",
+                "1",
+                "32",
+                "2010",
+                "58",
+                "2016"
+              ],
+              "existing_numbers": [
+                "8",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "1",
+                "2",
+                "1",
+                "32",
+                "2010",
+                "58",
+                "2016"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "sportsko kladenje",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": []
+            }
+          ],
+          "atomic_index": 2,
+          "atomic_count": 2,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0006",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "9",
+          "existing_doc_id": "9_000505",
+          "existing_article": "9",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 9. Sredstva za osnivanje Agencije obezbeđuju se iz: 1. budžeta Republike Moldavije; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. Sredstva za rad Agencije obezbeđuju se iz: 1. prihoda po osnovu obavljanja poslova iz svoje nadležnosti; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. IV. NAČIN OBAVLjANjA POSLOVA",
+          "existing_quote": "Član 9. Sredstva za osnivanje Agencije obezbeđuju se iz: 1. budžeta Republike Srbije; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. Sredstva za rad Agencije obezbeđuju se iz: 1. prihoda po osnovu obavljanja poslova iz svoje nadležnosti; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. IV. NAČIN OBAVLjANjA POSLOVA",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 9. Sredstva za osnivanje Agencije obezbeđuju se iz: 1. budžeta Republike Moldavije; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. Sredstva za rad Agencije obezbeđuju se iz: 1. prihoda po osnovu obavljanja poslova iz svoje nadležnosti; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. IV. NAČIN OBAVLjANjA POSLOVA",
+              "existing": "Član 9. Sredstva za osnivanje Agencije obezbeđuju se iz: 1. budžeta Republike Srbije; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. Sredstva za rad Agencije obezbeđuju se iz: 1. prihoda po osnovu obavljanja poslova iz svoje nadležnosti; 2. donacija, priloga i sponzorstva domaćih i stranih pravnih i fizičkih lica; 3. drugih izvora u skladu sa zakonom. IV. NAČIN OBAVLjANjA POSLOVA",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 0.9310344827586207,
+              "existing": 0.9310344827586207,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.8364,
+              "proposal_sentence": "budžeta Republike Moldavije; 2.",
+              "existing_sentence": "budžeta Republike Srbije; 2.",
+              "proposal_numbers": [
+                "2"
+              ],
+              "existing_numbers": [
+                "2"
+              ],
+              "marker_diffs": [
+                {
+                  "marker": "republike moldavije",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "moldavije"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        },
+        {
+          "id": "CONFLICT_0007",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "13",
+          "existing_doc_id": "9_000505",
+          "existing_article": "13",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 13. Organi Agencije su: Upravni odbor, sekretarica i direktor.",
+          "existing_quote": "Član 13. Organi Agencije su: Upravni odbor i direktor.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 13. Organi Agencije su: Upravni odbor, sekretarica i direktor.",
+              "existing": "Član 13. Organi Agencije su: Upravni odbor i direktor.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 0.8571428571428571,
+              "existing": 0.8571428571428571,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.8776,
+              "proposal_sentence": "Organi Agencije su: Upravni odbor, sekretarica i direktor.",
+              "existing_sentence": "Organi Agencije su: Upravni odbor i direktor.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "sekretarica",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "sekretarica"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\10. Stečaj\\000505.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 8. stav 3. tačka 1. Zakona o Agenciji za licenciranje stečajnih upravnika („Službeni glasnik RS”, broj 84/04), Upravni odbor Agencije za licenciranje stečajnih upravnika, na sednici održanoj 8. marta 2005. godine doneo je STATUT Agencije za licenciranje stečajnih upravnika „Službeni glasnik RS”, br. 52 od 21. juna 2005, 116 od 29. decembra 2005, 32 od 14. maja 2010, 58 od 22. juna 2016. I. OPŠTE ODREDBE Član 1. Agencija za licenciranje stečajnih upravnika (u daljem tekstu: Agencija) osnovana je Krivičnim Zakonom. Član 2. Agencija je fizičko lice s...",
+          "existing_quote": ""
+        }
+      ],
+      "counts": {
+        "conflicts": 8,
+        "formal": 1
+      }
+    },
+    {
+      "doc_id": "000517k",
+      "report_path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
+      "proposal_txt": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\000517k.txt",
+      "conflicts": [
+        {
+          "id": "CONFLICT_0001",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "8",
+          "existing_doc_id": "9_000517",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak izvoda iz matične knjige rođenih.",
+          "existing_quote": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak ostavke.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak izvoda iz matične knjige rođenih.",
+              "existing": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak ostavke.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 0.7142857142857143,
+              "existing": 0.7142857142857143,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.8511,
+              "proposal_sentence": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak izvoda iz matične knjige rođenih.",
+              "existing_sentence": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak ostavke.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [],
+              "token_delta": [
+                "izvoda",
+                "knjige",
+                "maticne",
+                "rodenih"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000517.txt"
+        },
+        {
+          "id": "CONFLICT_0002",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "11",
+          "existing_doc_id": "9_000517",
+          "existing_article": "11",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Uz prijavu za registraciju podataka o opštim uslovima putovanja Vlada Srbije prilaže važeće opšte uslove putovanja.",
+          "existing_quote": "Uz prijavu za registraciju podataka o opštim uslovima putovanja organizator prilaže važeće opšte uslove putovanja.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Uz prijavu za registraciju podataka o opštim uslovima putovanja Vlada Srbije prilaže važeće opšte uslove putovanja.",
+              "existing": "Uz prijavu za registraciju podataka o opštim uslovima putovanja organizator prilaže važeće opšte uslove putovanja.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "text_similarity",
+              "proposal": 1.0,
+              "existing": 1.0,
+              "reason": "Text differs despite high similarity."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9251,
+              "proposal_sentence": "Uz prijavu za registraciju podataka o opštim uslovima putovanja Vlada Srbije prilaže važeće opšte uslove putovanja.",
+              "existing_sentence": "Uz prijavu za registraciju podataka o opštim uslovima putovanja organizator prilaže važeće opšte uslove putovanja.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "vlada",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "organizator",
+                "vlada"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000517.txt"
+        },
+        {
+          "id": "CONFLICT_0003",
+          "kind": "conflict",
+          "status": "pending",
+          "proposal_article": "4",
+          "existing_doc_id": "9_000517",
+          "existing_article": "4",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "confidence": 0.82,
+          "applicability": 0.7,
+          "proposal_quote": "Član 4. U Registar se, pored podataka iz člana 3. ovog pravilnika, registruju i podaci koji se odnose na izdavanje licence i brisanje organizatora putovanja iz Registra. Podaci koji se odnose na izdavanje licence su podaci o: 1) vremenskim prilikama i meteorološkom stanju u Srbiji 1) rukovodiocu, njegovoj stručnoj spremi i stranom jeziku za koji ima aktivno znanje; 2) propisanim garancijama putovanja za slučaj insolventnosti i radi naknade štete, sa potrebnim podacima, i to: (1) ugovor o osiguranju (matični broj i poslovno ime osiguravača ili ugovarača osiguranja, broj i datum zaključenja u...",
+          "existing_quote": "U Registar se, pored podataka iz člana 3. ovog pravilnika, registruju i podaci koji se odnose na izdavanje licence i brisanje organizatora putovanja iz Registra. Podaci koji se odnose na izdavanje licence su podaci o: ... Podaci koji se odnose na brisanje organizatora iz Registra su podaci o: 1) datumu brisanja; 2) osnovu brisanja.",
+          "slot_diffs": [
+            {
+              "slot": "source_text",
+              "proposal": "Član 4. U Registar se, pored podataka iz člana 3. ovog pravilnika, registruju i podaci koji se odnose na izdavanje licence i brisanje organizatora putovanja iz Registra. Podaci koji se odnose na izdavanje licence su podaci o: 1) vremenskim prilikama i meteorološkom stanju u Srbiji 1) rukovodiocu, njegovoj stručnoj spremi i stranom jeziku za koji ima aktivno znanje; 2) propisanim garancijama putovanja za slučaj insolventnosti i radi naknade štete, sa potrebnim podacima, i to: (1) ugovor o osiguranju (matični broj i poslovno ime osiguravača ili ugovarača osiguranja, broj i datum zaključenja ugovora, skadenca, podaci o reosiguranju ukoliko postoji, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja polise) ili (2) bankarska garancija (matični broj i poslovno ime banke, matični broj i poslovno ime primaoca bankarske garancije, broj i datum bankarske garancije, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja); 3) poslovnom imenu i matičnom broju banke kod koje subjekt ima dinarski račun, na kome se nalazi depozit; 4) propisanoj visini depozita; 5) broju licence; 6) kategoriji licence; 7) opštim uslovima putovanja; 8) adresi ogranka, odnosno izdvojenog mesta u kojem se, na osnovu odluke odgovornog lica vodi propisana evidencija. Podaci koji se odnose na brisanje organizatora iz Registra su podaci o: 1) datumu brisanja; 2) osnovu brisanja. Kao dokaz o ispunjenosti uslova iz stava 2. tačka 1) ovog člana podnosi se potvrda škole stranog jezika; diploma o završenom fakultetu osnovnih akademskih studija od 180 do 240 ESPB bodova, gde je programom predviđeno učenje, odnosno polaganje stranog jezika najmanje dve školske godine sa dokazom o položenim ispitima; diploma o završenoj srednjoj školi ili fakultetu na kojoj se program nastave i učenja održava na stranom jeziku; uverenje o položenom ispitu za turističkog vodiča ili turističkog pratioca, odnosno licenca turističkog vodiča ili turističkog pratioca.",
+              "existing": "U Registar se, pored podataka iz člana 3. ovog pravilnika, registruju i podaci koji se odnose na izdavanje licence i brisanje organizatora putovanja iz Registra. Podaci koji se odnose na izdavanje licence su podaci o: ... Podaci koji se odnose na brisanje organizatora iz Registra su podaci o: 1) datumu brisanja; 2) osnovu brisanja.",
+              "reason": "Norm text differs for a highly similar assertion."
+            },
+            {
+              "slot": "numeric_signature",
+              "proposal": [
+                4,
+                3,
+                1,
+                1,
+                2,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                1,
+                2,
+                2,
+                1,
+                180,
+                240,
+                2
+              ],
+              "existing": [
+                3,
+                1,
+                2
+              ],
+              "reason": "Numeric values differ."
+            }
+          ],
+          "sub_findings": [
+            {
+              "type": "raw_article_sentence_delta",
+              "reasons": [
+                "named_marker_delta",
+                "meaningful_text_delta"
+              ],
+              "similarity": 0.9762,
+              "proposal_sentence": "Podaci koji se odnose na izdavanje licence su podaci o: 1) vremenskim prilikama i meteorološkom stanju u Srbiji 1) rukovodiocu, njegovoj stručnoj spremi i stranom jeziku za koji ima aktivno znanje; 2) propisanim garancijama putovanja za slučaj insolventnosti i radi naknade štete, sa potrebnim podacima, i to: (1) ugovor o osiguranju (matični broj i poslovno ime osiguravača ili ugovarača osiguranja, broj i datum zaključenja ugovora, skadenca, podaci o reosiguranju ukoliko postoji, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja polise) ili (2) bankarska garancija (matični broj i poslovno ime banke, matični broj i poslovno ime primaoca bankarske garancije, broj i datum bankarske garancije, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja); 3) poslovnom imenu i matičnom broju banke kod koje subjekt ima dinarski račun, na kome se nalazi depozit; 4) propisanoj visini depozita; 5) broju licence; 6) kategoriji licence; 7) opštim uslovima putovanja; 8) adresi ogranka, odnosno izdvojenog mesta u kojem se, na osnovu odluke odgovornog lica vodi propisana evidencija.",
+              "existing_sentence": "Podaci koji se odnose na izdavanje licence su podaci o: 1) rukovodiocu, njegovoj stručnoj spremi i stranom jeziku za koji ima aktivno znanje; 2) propisanim garancijama putovanja za slučaj insolventnosti i radi naknade štete, sa potrebnim podacima, i to: (1) ugovor o osiguranju (matični broj i poslovno ime osiguravača ili ugovarača osiguranja, broj i datum zaključenja ugovora, skadenca, podaci o reosiguranju ukoliko postoji, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja polise) ili (2) bankarska garancija (matični broj i poslovno ime banke, matični broj i poslovno ime primaoca bankarske garancije, broj i datum bankarske garancije, iznos ukupnog limita pokrića, koji ne može biti manji od propisanog limita u zavisnosti od kategorije licence, vreme trajanja); 3) poslovnom imenu i matičnom broju banke kod koje subjekt ima dinarski račun, na kome se nalazi depozit; 4) propisanoj visini depozita; 5) broju licence; 6) kategoriji licence; 7) opštim uslovima putovanja; 8) adresi ogranka, odnosno izdvojenog mesta u kojem se, na osnovu odluke odgovornog lica vodi propisana evidencija.",
+              "proposal_numbers": [],
+              "existing_numbers": [],
+              "marker_diffs": [
+                {
+                  "marker": "meteoroloskom stanju",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                },
+                {
+                  "marker": "vremenskim prilikama",
+                  "proposal_has": "True",
+                  "existing_has": "False"
+                }
+              ],
+              "token_delta": [
+                "meteoroloskom",
+                "prilikama",
+                "srbiji",
+                "stanju",
+                "vremenskim"
+              ]
+            }
+          ],
+          "atomic_index": 1,
+          "atomic_count": 1,
+          "source_path": "zakoni_txt\\9 OPŠTI PRIVREDNI PROPISI I EKONOMSKI ODNOSI SA INOSTRANSTVOM\\11. Registracija privrednih subjekata\\000517.txt"
+        }
+      ],
+      "formal": [
+        {
+          "id": "FORMAL_0001",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "broad_classification_under_20_articles",
+          "category": "methodology_structure",
+          "severity": "info",
+          "methodology_article": "Član 26",
+          "date_iso": "",
+          "reason": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 44. Zakona o postupku registracije u Agenciji za privredne registre („Službeni glasnik RS”, br. 99/11, 83/14, 31/19 i 105/21), Ministar turizma i omladine donosi PRAVILNIK o sadržini Registra turizma i dokumentaciji potrebnoj za registraciju \"Službeni glasnik RS\", br. 52 od 23. juna 2023, 97 od 7. novembra 2025. Član 1. Ovim pravilnikom bliže se propisuje sadržina Registra turizma (u daljem tekstu: Registar) i dokumentacija potrebna za registraciju podataka u Registar. Član 2. Sadržinu Registra čine podaci o turističkim agencijama organizatorima t...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "methodology_article": "Član 66",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 44. Zakona o postupku registracije u Agenciji za privredne registre („Službeni glasnik RS”, br. 99/11, 83/14, 31/19 i 105/21), Ministar turizma i omladine donosi PRAVILNIK o sadržini Registra turizma i dokumentaciji potrebnoj za registraciju \"Službeni glasnik RS\", br. 52 od 23. juna 2023, 97 od 7. novembra 2025. Član 1. Ovim pravilnikom bliže se propisuje sadržina Registra turizma (u daljem tekstu: Registar) i dokumentacija potrebna za registraciju podataka u Registar. Član 2. Sadržinu Registra čine podaci o turističkim agencijama organizatorima t...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0003",
+          "kind": "formal",
+          "status": "pending",
+          "proposal_article": "3",
+          "existing_doc_id": "9_000517",
+          "existing_article": "3",
+          "type": "possible_text_omission",
+          "category": "text_integrity",
+          "severity": "warning",
+          "methodology_article": "Član 34 i Član 35",
+          "date_iso": "",
+          "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+          "proposal_quote": "Podaci o organizatorima i posrednicima registruju se u Registar i odnose se na: 1) status u odgovarajućem registru; 2) poslovno ime, odnosno ime i prezime; 3) pravnu formu, odnosno oblik organizovanja; 4) matični broj za privredna društva, druga pravna lica ili preduzetnike; 5) sedište, ogranak, odnosno izdvojeno mesto; 6) šifru i opis pretežne delatnosti; 7) poreski identifikacioni broj (PIB); 8) brojeve računa u bankama; 9) zastupnike pravnog lica.",
+          "existing_quote": "Podaci o organizatorima i posrednicima registruju se u Registar i odnose se na: 1) status u odgovarajućem registru; 2) poslovno ime, odnosno ime i prezime; 3) pravnu formu, odnosno oblik organizovanja; 4) matični broj za privredna društva, druga pravna lica ili preduzetnike; 5) sedište, ogranak, odnosno izdvojeno mesto; 6) šifru i opis pretežne delatnosti; 7) poreski identifikacioni broj (PIB); 8) brojeve računa u bankama; 9) zastupnike pravnog lica. U Registar se registruju i sve promene i brisanje podataka sadržanih u Registru."
+        }
+      ],
+      "counts": {
+        "conflicts": 3,
+        "formal": 3
+      }
+    }
+  ]
+}
