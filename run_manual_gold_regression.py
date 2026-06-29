@@ -33,6 +33,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-rule-rank", type=int, default=8)
     parser.add_argument("--retrieve-internal-pool", type=int, default=160)
     parser.add_argument("--char-similarity-limit", type=int, default=80)
+    parser.add_argument("--no-retrieval-cache", action="store_true")
     parser.add_argument("--timing-detail", choices=["none", "phase", "assertion"], default="phase")
     parser.add_argument("--show-worker-output", action="store_true")
     return parser.parse_args()
@@ -66,6 +67,8 @@ def run_doc(stem: str, args: argparse.Namespace) -> dict[str, Any]:
         "--timing-detail",
         args.timing_detail,
     ]
+    if args.no_retrieval_cache:
+        cmd.append("--no-retrieval-cache")
     proc = subprocess.run(cmd, text=True, capture_output=True)
     elapsed = round(time.perf_counter() - started, 2)
     return {

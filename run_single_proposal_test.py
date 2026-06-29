@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -49,6 +50,7 @@ from rule_engine import analyze_pair
 DEFAULT_DB = Path("legal_assertions.db")
 DEFAULT_OUT_DIR = Path("proposal_test_output")
 DEFAULT_LEGALFILES_ROOT = Path(r"D:\POSAO\OllamaProjects\LEGALFILES")
+RETRIEVAL_CACHE_VERSION = "retrieval_cache_v1"
 
 
 class TimingLog:
@@ -128,6 +130,67 @@ class TimingLog:
 NULL_TIMING = TimingLog(enabled=False, detail="none")
 
 
+def file_fingerprint(path: Path | None) -> dict[str, Any]:
+    if not path or not path.exists():
+        return {"path": str(path or ""), "mtime": None, "size": None}
+    stat = path.stat()
+    return {"path": str(path), "mtime": round(stat.st_mtime, 6), "size": stat.st_size}
+
+
+def text_hash(value: str) -> str:
+    return hashlib.sha256((value or "").encode("utf-8", errors="ignore")).hexdigest()
+
+
+def proposal_cache_key(proposal: dict[str, Any]) -> str:
+    proposal_id = str(proposal.get("id") or proposal.get("assertion_id") or "")
+    return proposal_id or text_hash(str(proposal.get("source_text") or ""))
+
+
+def proposal_cache_signature(proposal: dict[str, Any]) -> str:
+    parts = [
+        str(proposal.get("source_text") or ""),
+        json.dumps(proposal.get("subject") or {}, ensure_ascii=False, sort_keys=True),
+        json.dumps(proposal.get("action") or {}, ensure_ascii=False, sort_keys=True),
+        json.dumps(proposal.get("object") or {}, ensure_ascii=False, sort_keys=True),
+        json.dumps(proposal.get("scope") or {}, ensure_ascii=False, sort_keys=True),
+    ]
+    return text_hash("\n".join(parts))
+
+
+def retrieval_cache_meta(args: argparse.Namespace, proposal_json: Path) -> dict[str, Any]:
+    return {
+        "version": RETRIEVAL_CACHE_VERSION,
+        "db": file_fingerprint(args.db),
+        "proposal_json": file_fingerprint(proposal_json),
+        "top_k": args.top_k,
+        "retrieve_internal_pool": args.retrieve_internal_pool,
+        "char_similarity_limit": args.char_similarity_limit,
+    }
+
+
+def default_retrieval_cache_file(args: argparse.Namespace, out_stem: str) -> Path:
+    if args.retrieval_cache_file:
+        return args.retrieval_cache_file
+    return args.out_dir / f"{out_stem}.retrieval_cache.json"
+
+
+def load_retrieval_cache(path: Path, meta: dict[str, Any]) -> dict[str, Any]:
+    if not path.exists():
+        return {"meta": meta, "items": {}}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {"meta": meta, "items": {}}
+    if payload.get("meta") != meta or not isinstance(payload.get("items"), dict):
+        return {"meta": meta, "items": {}}
+    return payload
+
+
+def save_retrieval_cache(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 if hasattr(sys.stderr, "reconfigure"):
@@ -159,6 +222,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top-k", type=int, default=25)
     parser.add_argument("--retrieve-internal-pool", type=int, default=160)
     parser.add_argument("--char-similarity-limit", type=int, default=80)
+    parser.add_argument("--retrieval-cache", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--retrieval-cache-file", type=Path, default=None)
     parser.add_argument("--max-rule-rank", type=int, default=5)
     parser.add_argument("--doc-context-prior", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--doc-prior-min-source-sim", type=float, default=0.75)
@@ -886,22 +951,41 @@ def build_doc_context_priors(
     con: Any,
     assertions: list[dict[str, Any]],
     args: argparse.Namespace,
+    persistent_cache: dict[str, Any] | None = None,
 ) -> tuple[dict[str, float], dict[str, list[dict[str, Any]]]]:
     retrieval_cache: dict[str, list[dict[str, Any]]] = {}
+    persistent_items = (persistent_cache or {}).setdefault("items", {})
+    timing: TimingLog = getattr(args, "timing", NULL_TIMING)
     if not args.doc_context_prior:
         return {}, retrieval_cache
     evidence: Counter[str] = Counter()
     for proposal in assertions:
-        proposal_id = str(proposal.get("id") or proposal.get("assertion_id") or "")
-        candidates = retrieve(
-            con,
-            proposal,
-            args.top_k,
-            internal_pool=args.retrieve_internal_pool,
-            char_similarity_limit=args.char_similarity_limit,
-        )
+        proposal_id = proposal_cache_key(proposal)
+        signature = proposal_cache_signature(proposal)
+        cached_item = persistent_items.get(proposal_id)
+        if cached_item and cached_item.get("signature") == signature and isinstance(cached_item.get("candidates"), list):
+            candidates = [dict(candidate) for candidate in cached_item["candidates"]]
+            timing.add_event("method.retrieve_persistent_cache", 0.0, proposal_id=proposal_id, cache_hit=True, candidates=len(candidates))
+        else:
+            started = time.perf_counter()
+            candidates = retrieve(
+                con,
+                proposal,
+                args.top_k,
+                internal_pool=args.retrieve_internal_pool,
+                char_similarity_limit=args.char_similarity_limit,
+            )
+            timing.add_event(
+                "method.retrieve_for_doc_priors",
+                time.perf_counter() - started,
+                proposal_id=proposal_id,
+                cache_hit=False,
+                candidates=len(candidates),
+            )
+            if args.retrieval_cache and proposal_id:
+                persistent_items[proposal_id] = {"signature": signature, "candidates": candidates}
         if proposal_id:
-            retrieval_cache[proposal_id] = candidates
+            retrieval_cache[proposal_id] = [dict(candidate) for candidate in candidates]
         if not candidates:
             continue
         best = candidates[0]
@@ -2266,11 +2350,15 @@ def main() -> int:
     out_json = args.out_json or (args.out_dir / f"{out_stem}.conflict_report.json")
     out_md = args.out_md or (args.out_dir / f"{out_stem}.CONFLICT_REPORT.md")
     queue_json = args.out_dir / f"{out_stem}.needs_verifier_queue.json"
+    retrieval_cache_file = default_retrieval_cache_file(args, out_stem)
+    cache_meta = retrieval_cache_meta(args, proposal_json)
+    with timing.span("main.load_retrieval_cache", file=str(retrieval_cache_file)):
+        persistent_retrieval_cache = load_retrieval_cache(retrieval_cache_file, cache_meta) if args.retrieval_cache else {"meta": cache_meta, "items": {}}
 
     with timing.span("main.connect_db", db=str(args.db)):
         con = connect(args.db)
     with timing.span("build_doc_context_priors"):
-        doc_priors, retrieval_cache = build_doc_context_priors(con, assertions, args)
+        doc_priors, retrieval_cache = build_doc_context_priors(con, assertions, args, persistent_retrieval_cache)
     with timing.span("main.load_verifier_cache"):
         verifier_cache = load_verifier_cache(args.verifier_json)
     cases = []
@@ -2309,6 +2397,8 @@ def main() -> int:
         "retrieval_cache": {
             "entries": len(retrieval_cache),
             "candidate_count": sum(len(value) for value in retrieval_cache.values()),
+            "file": str(retrieval_cache_file),
+            "persistent_entries": len((persistent_retrieval_cache.get("items") or {})),
         },
         "summary": summary,
         "formal_review": formal_review,
@@ -2317,6 +2407,8 @@ def main() -> int:
     }
     with timing.span("write_outputs"):
         payload["timing"] = timing.payload()
+        if args.retrieval_cache:
+            save_retrieval_cache(retrieval_cache_file, persistent_retrieval_cache)
         write_json(out_json, payload)
         write_report(out_md, payload, args)
         write_json(queue_json, verifier_queue_payload(cases))
