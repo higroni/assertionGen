@@ -12,6 +12,8 @@ import sys
 import time
 import urllib.error
 from collections import Counter, defaultdict
+from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -74,7 +76,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-chunk-chars", type=int, default=7000)
     parser.add_argument("--max-chunk-articles", type=int, default=6)
     parser.add_argument("--raw-article-fallback", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--source-article-fallback", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--source-article-fallback-direct", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--top-k", type=int, default=25)
+    parser.add_argument("--retrieve-internal-pool", type=int, default=160)
+    parser.add_argument("--char-similarity-limit", type=int, default=80)
     parser.add_argument("--max-rule-rank", type=int, default=5)
     parser.add_argument("--doc-context-prior", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--doc-prior-min-source-sim", type=float, default=0.75)
@@ -192,10 +198,26 @@ def iter_article_sections(text: str) -> list[tuple[str, str]]:
     return sections
 
 
+def iter_article_headers(text: str) -> list[dict[str, Any]]:
+    headers: list[dict[str, Any]] = []
+    header_re = re.compile(r"(?im)^\s*(?:\u010clan|Clan)\s+(\d+[a-zA-Z]*)\s*(\.?)")
+    for match in header_re.finditer(text or ""):
+        headers.append(
+            {
+                "article": match.group(1),
+                "has_period": match.group(2) == ".",
+                "line": (text[: match.start()].count("\n") + 1),
+                "text": match.group(0).strip(),
+            }
+        )
+    return headers
+
+
 def compact_ws(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
 
 
+@lru_cache(maxsize=200_000)
 def normalize_light(value: str) -> str:
     value = value.lower()
     replacements = str.maketrans({"č": "c", "ć": "c", "š": "s", "ž": "z", "đ": "d"})
@@ -221,16 +243,22 @@ def source_text_has_no_material_delta(left: str, right: str) -> bool:
     return len(shorter) >= 120 and shorter in longer
 
 
-def sentence_units(text: str) -> list[str]:
+@lru_cache(maxsize=50_000)
+def sentence_units_cached(text: str) -> tuple[str, ...]:
     text = compact_ws(text.replace("*", " "))
     parts = []
     for sentence in SENTENCE_SPLIT_RE.split(text):
         sentence = compact_ws(sentence)
         if len(sentence) >= 18:
             parts.append(sentence)
-    return parts
+    return tuple(parts)
 
 
+def sentence_units(text: str) -> list[str]:
+    return list(sentence_units_cached(text or ""))
+
+
+@lru_cache(maxsize=200_000)
 def numeric_values(text: str) -> tuple[str, ...]:
     text = re.sub(r"\b\d+\)\s*", " ", text or "")
     normalized = normalize_light(text)
@@ -269,6 +297,7 @@ def numeric_values(text: str) -> tuple[str, ...]:
     return tuple(values)
 
 
+@lru_cache(maxsize=200_000)
 def contains_negation(text: str) -> bool:
     return bool(re.search(r"\bne\s+(?:moze|mogu|sme|smeju|izdaje|izdaju|osniva|posluje|isplacivati)\b", normalize_light(text)))
 
@@ -304,6 +333,28 @@ def named_marker_changes(proposal_sentence: str, existing_sentence: str) -> list
         if (marker in p_norm) != (marker in e_norm):
             diffs.append({"marker": marker, "proposal_has": str(marker in p_norm), "existing_has": str(marker in e_norm)})
     return diffs
+
+
+ARTICLE_LEVEL_STRONG_MARKERS = {
+    "savez",
+    "ustav",
+    "republika moldavija",
+    "republike moldavije",
+    "fizicka lica",
+    "pravna lica",
+    "preduzetnici",
+    "pre prodaje",
+    "nakon prodaje",
+    "portir",
+    "direktor",
+    "sekretarica",
+    "sportsko kladenje",
+    "meteoroloskom stanju",
+    "vremenskim prilikama",
+    "vlasnik privrednog lica",
+    "poverilac za zastitu informacija",
+    "korisnik prirodnog lekovitog faktora",
+}
 
 
 CONTENT_DELTA_STOPWORDS = {
@@ -352,20 +403,33 @@ def resolve_existing_source_path(source_path: str) -> Path | None:
     return None
 
 
-def full_existing_article_text(candidate_row: Any) -> str:
-    source_path = str(candidate_row["source_path"] or "") if "source_path" in candidate_row.keys() else ""
-    article_num = str(candidate_row["article_num"] or "") if "article_num" in candidate_row.keys() else ""
+ARTICLE_TEXT_BY_SOURCE_CACHE: dict[str, dict[str, str]] = {}
+
+
+def article_text_map_for_source(source_path: str) -> dict[str, str]:
     path = resolve_existing_source_path(source_path)
-    if not path or not article_num:
-        return ""
+    if not path:
+        return {}
+    cache_key = str(path)
+    cached = ARTICLE_TEXT_BY_SOURCE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     try:
         text = read_text(path)
     except Exception:
+        ARTICLE_TEXT_BY_SOURCE_CACHE[cache_key] = {}
+        return {}
+    article_map = {num: article_text for num, article_text in iter_article_sections(text)}
+    ARTICLE_TEXT_BY_SOURCE_CACHE[cache_key] = article_map
+    return article_map
+
+
+def full_existing_article_text(candidate_row: Any) -> str:
+    source_path = str(candidate_row["source_path"] or "") if "source_path" in candidate_row.keys() else ""
+    article_num = str(candidate_row["article_num"] or "") if "article_num" in candidate_row.keys() else ""
+    if not source_path or not article_num:
         return ""
-    for num, article_text in iter_article_sections(text):
-        if num == article_num:
-            return article_text
-    return ""
+    return article_text_map_for_source(source_path).get(article_num, "")
 
 
 def best_sentence_match(sentence: str, candidates: list[str]) -> tuple[str, float]:
@@ -429,7 +493,11 @@ def raw_article_sub_findings(proposal: dict[str, Any], candidate_row: Any, exist
                 "token_delta": token_delta,
             }
         )
-    article_marker_diffs = named_marker_changes(str(proposal.get("source_text") or ""), existing_article)
+    article_marker_diffs = [
+        diff
+        for diff in named_marker_changes(str(proposal.get("source_text") or ""), existing_article)
+        if diff.get("marker") in ARTICLE_LEVEL_STRONG_MARKERS
+    ]
     existing_marker_keys = {
         tuple(sorted(str(diff.get("marker") or "") for diff in item.get("marker_diffs") or []))
         for item in sub_findings
@@ -674,6 +742,66 @@ def proposal_is_prefix_of_existing(proposal_text: str, existing_text: str) -> bo
     return len(proposal_norm) >= 120 and len(existing_norm) > len(proposal_norm) + 40 and existing_norm.startswith(proposal_norm)
 
 
+SERBIAN_MONTHS = {
+    "januar": 1,
+    "januara": 1,
+    "februar": 2,
+    "februara": 2,
+    "mart": 3,
+    "marta": 3,
+    "april": 4,
+    "aprila": 4,
+    "maj": 5,
+    "maja": 5,
+    "jun": 6,
+    "juna": 6,
+    "jul": 7,
+    "jula": 7,
+    "avgust": 8,
+    "avgusta": 8,
+    "septembar": 9,
+    "septembra": 9,
+    "oktobar": 10,
+    "oktobra": 10,
+    "novembar": 11,
+    "novembra": 11,
+    "decembar": 12,
+    "decembra": 12,
+}
+
+
+FORMAL_DATE_RE = re.compile(
+    r"\b(\d{1,2})\.\s*"
+    r"(januar(?:a)?|februar(?:a)?|mart(?:a)?|april(?:a)?|maj(?:a)?|jun(?:a)?|jul(?:a)?|"
+    r"avgust(?:a)?|septembar(?:a)?|oktobar(?:a)?|novembar(?:a)?|decembar(?:a)?)\s+"
+    r"(\d{4})\.?\s*godine",
+    re.IGNORECASE,
+)
+
+
+def parse_as_of_date(value: str) -> date:
+    try:
+        year, month, day = (int(part) for part in value.split("-", 2))
+        return date(year, month, day)
+    except Exception:
+        return date.today()
+
+
+def iter_serbian_dates(text: str) -> list[tuple[str, date]]:
+    dates: list[tuple[str, date]] = []
+    for match in FORMAL_DATE_RE.finditer(text or ""):
+        day = int(match.group(1))
+        month = SERBIAN_MONTHS.get(normalize_light(match.group(2)).replace(" ", ""), 0)
+        year = int(match.group(3))
+        if not month:
+            continue
+        try:
+            dates.append((match.group(0), date(year, month, day)))
+        except ValueError:
+            continue
+    return dates
+
+
 def build_doc_context_priors(
     con: Any,
     assertions: list[dict[str, Any]],
@@ -683,7 +811,13 @@ def build_doc_context_priors(
         return {}
     evidence: Counter[str] = Counter()
     for proposal in assertions:
-        candidates = retrieve(con, proposal, min(max(args.top_k, 5), 10))
+        candidates = retrieve(
+            con,
+            proposal,
+            min(max(args.top_k, 5), 10),
+            internal_pool=args.retrieve_internal_pool,
+            char_similarity_limit=args.char_similarity_limit,
+        )
         if not candidates:
             continue
         best = candidates[0]
@@ -926,6 +1060,14 @@ def adjust_auto_accept_with_retrieval(
     is_source_article_fallback = bool(candidate.get("source_article_fallback"))
     proposal_article = proposal_article_number(proposal)
     existing_article = candidate_article_number(candidate)
+    cross_article_commencement_material = (
+        rule_id == "MATERIAL_TEXT_CHANGED_001"
+        and proposal_article
+        and existing_article
+        and proposal_article != existing_article
+        and is_source_article_fallback
+        and is_commencement_article_text(str(proposal.get("source_text") or ""))
+    )
     raw_cross_article_weak_match = (
         bool(proposal.get("raw_source_fallback"))
         and rule_id == "MATERIAL_TEXT_CHANGED_001"
@@ -940,6 +1082,8 @@ def adjust_auto_accept_with_retrieval(
         return False, "raw_article_without_specific_sub_findings"
     if raw_cross_article_weak_match:
         return False, "raw_cross_article_weak_material_match"
+    if cross_article_commencement_material:
+        return False, "cross_article_commencement_routed_to_formal_review"
     if (
         rule_id == "MATERIAL_TEXT_CHANGED_001"
         and proposal_is_prefix_of_existing(
@@ -1023,6 +1167,7 @@ def adjust_auto_accept_with_retrieval(
             and rank == 1
             and sub_findings
             and has_strong_sub_finding
+            and has_sentence_sub_finding
             and retrieval_float(candidate, "score") >= 100.0
         ):
             return True, "rank1_raw_article_sub_findings"
@@ -1108,7 +1253,8 @@ def finding_from_candidate(
 ) -> dict[str, Any] | None:
     route = route_rule_result(rule_result, auto_accepted)
     if route["route"] in {"ignore", "no_conflict"}:
-        return None
+        if auto_reason not in {"prefix_omission_routed_to_formal_review", "weak_institution_marker_only"}:
+            return None
 
     key = verifier_key(case_id, candidate["assertion_uid"], rank)
     cached = verifier_cache.get(key)
@@ -1118,7 +1264,14 @@ def finding_from_candidate(
     final_status = "needs_verifier"
     final_reason = route["reason"]
     final_source = "policy"
-    if route["route"] == "auto_final":
+    if route["route"] in {"ignore", "no_conflict"} and auto_reason in {
+        "prefix_omission_routed_to_formal_review",
+        "weak_institution_marker_only",
+    }:
+        final_status = "formal_review"
+        final_reason = auto_reason
+        final_source = "formal_review"
+    elif route["route"] == "auto_final":
         final_status = "conflict"
         final_source = "rule"
     elif route["route"] == "verify" and verifier_result:
@@ -1184,8 +1337,21 @@ def evaluate_proposal_assertion(
 ) -> dict[str, Any]:
     case_id = f"{proposal.get('doc_id') or 'PROPOSAL'}_{proposal_index:04d}"
     findings: list[dict[str, Any]] = []
-    candidates = apply_doc_context_priors(retrieve(con, proposal, args.top_k), doc_priors)
-    fallback_items = source_article_fallback_candidates(con, proposal, candidates, doc_priors)
+    candidates = apply_doc_context_priors(
+        retrieve(
+            con,
+            proposal,
+            args.top_k,
+            internal_pool=args.retrieve_internal_pool,
+            char_similarity_limit=args.char_similarity_limit,
+        ),
+        doc_priors,
+    )
+    use_source_article_fallback = (
+        args.source_article_fallback
+        and (proposal.get("raw_source_fallback") or args.source_article_fallback_direct)
+    )
+    fallback_items = source_article_fallback_candidates(con, proposal, candidates, doc_priors) if use_source_article_fallback else []
     fallback_by_uid = {candidate["assertion_uid"]: (existing, row) for candidate, existing, row in fallback_items}
     combined_candidates = candidates + [candidate for candidate, _, _ in fallback_items]
     combined_candidates.sort(
@@ -1339,13 +1505,304 @@ def verifier_queue_payload(cases: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def proposal_article_from_assertion(assertion: dict[str, Any]) -> str:
+    article = str(assertion.get("article_num") or "").strip()
+    if article:
+        return article
+    assertion_id = str(assertion.get("id") or assertion.get("assertion_id") or "")
+    if "_raw_article_" in assertion_id:
+        return assertion_id.rsplit("_raw_article_", 1)[-1].split("_", 1)[0]
+    match = re.search(r"_(\d+[a-zA-Z]*)_\d+(?:_dup\d+)?$", assertion_id)
+    return match.group(1) if match else ""
+
+
+def formal_finding_id(index: int) -> str:
+    return f"FORMAL_{index:04d}"
+
+
+def add_formal_finding(
+    findings: list[dict[str, Any]],
+    seen: set[tuple[Any, ...]],
+    key: tuple[Any, ...],
+    item: dict[str, Any],
+) -> None:
+    if key in seen:
+        return
+    seen.add(key)
+    findings.append({"id": formal_finding_id(len(findings) + 1), **item})
+
+
+def build_formal_review(
+    assertions: list[dict[str, Any]],
+    cases: list[dict[str, Any]],
+    args: argparse.Namespace,
+    proposal_text: str = "",
+) -> dict[str, Any]:
+    as_of = parse_as_of_date(args.as_of_date)
+    findings: list[dict[str, Any]] = []
+    seen: set[tuple[Any, ...]] = set()
+    clean_text = strip_qa_markers(proposal_text or "")
+    normalized_text = normalize_light(clean_text)
+    article_headers = iter_article_headers(clean_text)
+    article_numbers = [str(item["article"]) for item in article_headers]
+
+    if clean_text:
+        if len(article_headers) < 2:
+            add_formal_finding(
+                findings,
+                seen,
+                ("methodology_minimum_two_articles",),
+                {
+                    "status": "needs_review",
+                    "severity": "warning",
+                    "category": "methodology_structure",
+                    "type": "methodology_minimum_two_articles",
+                    "methodology_article": "Član 25",
+                    "reason": "Metodološka pravila propisuju da propis ne može imati manje od dva člana.",
+                    "proposal_quote": short_text(clean_text),
+                },
+            )
+
+        for header in article_headers:
+            if header.get("has_period"):
+                continue
+            add_formal_finding(
+                findings,
+                seen,
+                ("article_header_missing_period", header.get("article"), header.get("line")),
+                {
+                    "status": "needs_review",
+                    "severity": "info",
+                    "category": "methodology_structure",
+                    "type": "article_header_missing_period",
+                    "methodology_article": "Član 33",
+                    "proposal_article": header.get("article"),
+                    "line": header.get("line"),
+                    "reason": "Oznaka člana treba da ima arapski broj iza kojeg se stavlja tačka.",
+                    "proposal_quote": str(header.get("text") or ""),
+                },
+            )
+
+        numeric_articles = [int(value) for value in article_numbers if value.isdigit()]
+        if numeric_articles:
+            expected = list(range(1, max(numeric_articles) + 1))
+            missing = [value for value in expected if value not in numeric_articles]
+            duplicates = sorted(value for value, count in Counter(numeric_articles).items() if count > 1)
+            if numeric_articles and numeric_articles[0] != 1:
+                add_formal_finding(
+                    findings,
+                    seen,
+                    ("article_numbering_not_starting_at_one", numeric_articles[0]),
+                    {
+                        "status": "needs_review",
+                        "severity": "warning",
+                        "category": "methodology_structure",
+                        "type": "article_numbering_not_starting_at_one",
+                        "methodology_article": "Član 33",
+                        "proposal_article": str(numeric_articles[0]),
+                        "reason": "Članovi treba da počinju od broja jedan.",
+                        "proposal_quote": ", ".join(article_numbers[:12]),
+                    },
+                )
+            if missing:
+                add_formal_finding(
+                    findings,
+                    seen,
+                    ("article_numbering_gap", tuple(missing[:20])),
+                    {
+                        "status": "needs_review",
+                        "severity": "warning",
+                        "category": "methodology_structure",
+                        "type": "article_numbering_gap",
+                        "methodology_article": "Član 33",
+                        "reason": "Članovi treba da idu po redosledu do poslednjeg člana u propisu.",
+                        "missing_articles": missing[:50],
+                        "proposal_quote": ", ".join(article_numbers[:40]),
+                    },
+                )
+            if duplicates:
+                add_formal_finding(
+                    findings,
+                    seen,
+                    ("article_numbering_duplicate", tuple(duplicates[:20])),
+                    {
+                        "status": "needs_review",
+                        "severity": "warning",
+                        "category": "methodology_structure",
+                        "type": "article_numbering_duplicate",
+                        "methodology_article": "Član 33",
+                        "reason": "Isti broj člana se pojavljuje više puta.",
+                        "duplicate_articles": duplicates[:50],
+                        "proposal_quote": ", ".join(article_numbers[:40]),
+                    },
+                )
+
+        if len(article_headers) < 20 and re.search(r"(?im)^\s*(deo\s+\w+|glava\s+[ivxlcdm]+|[0-9]+\.\s+\S+)", clean_text):
+            add_formal_finding(
+                findings,
+                seen,
+                ("broad_classification_under_20_articles",),
+                {
+                    "status": "needs_review",
+                    "severity": "info",
+                    "category": "methodology_structure",
+                    "type": "broad_classification_under_20_articles",
+                    "methodology_article": "Član 26",
+                    "reason": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
+                    "proposal_quote": short_text(clean_text),
+                },
+            )
+
+        if "stupa na snagu" not in normalized_text and article_headers:
+            add_formal_finding(
+                findings,
+                seen,
+                ("missing_commencement_clause",),
+                {
+                    "status": "needs_review",
+                    "severity": "warning",
+                    "category": "methodology_temporal",
+                    "type": "missing_commencement_clause",
+                    "methodology_article": "Član 14 i Član 17",
+                    "reason": "Završne odredbe treba da sadrže informaciju o tome kada propis stupa na snagu.",
+                    "proposal_quote": short_text(clean_text[-1200:]),
+                },
+            )
+
+        if re.search(r"\bstupa\s+na\s+snagu\s+(?:danom|narednog\s+dana|prvog\s+dana)", normalized_text):
+            add_formal_finding(
+                findings,
+                seen,
+                ("early_commencement_requires_reasoning",),
+                {
+                    "status": "needs_review",
+                    "severity": "warning",
+                    "category": "methodology_temporal",
+                    "type": "early_commencement_requires_reasoning",
+                    "methodology_article": "Član 67 tačka 8",
+                    "reason": "Ako se predlaže stupanje na snagu pre osmog dana od objavljivanja, obrazloženje treba da sadrži razloge za to.",
+                    "proposal_quote": short_text(clean_text[-1200:]),
+                },
+            )
+
+        if "obrazlozenje" not in normalized_text:
+            add_formal_finding(
+                findings,
+                seen,
+                ("missing_explanatory_statement",),
+                {
+                    "status": "needs_review",
+                    "severity": "info",
+                    "category": "methodology_submission",
+                    "type": "missing_explanatory_statement",
+                    "methodology_article": "Član 66",
+                    "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+                    "proposal_quote": short_text(clean_text[:1200]),
+                },
+            )
+
+    for assertion in assertions:
+        text = str(assertion.get("source_text") or "")
+        normalized = normalize_light(text)
+        if not ("primenjuje se od" in normalized or "pocinje da se primenjuje" in normalized):
+            continue
+        for original, parsed in iter_serbian_dates(text):
+            if parsed >= as_of:
+                continue
+            add_formal_finding(
+                findings,
+                seen,
+                ("effective_date_in_past", assertion.get("id"), original),
+                {
+                    "status": "needs_review",
+                    "severity": "warning",
+                    "category": "temporal_formal",
+                    "type": "effective_date_in_past",
+                    "methodology_article": "Član 17",
+                    "proposal_assertion_id": assertion.get("id") or assertion.get("assertion_id") or "",
+                    "proposal_article": proposal_article_from_assertion(assertion),
+                    "date_text": original,
+                    "date_iso": parsed.isoformat(),
+                    "as_of_date": as_of.isoformat(),
+                    "reason": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
+                    "proposal_quote": short_text(text),
+                }
+            )
+
+    for case in cases:
+        for finding in case.get("findings") or []:
+            formal_reason = finding.get("final_reason")
+            auto_reason = finding.get("auto_reason")
+            if formal_reason not in {
+                "prefix_omission_routed_to_formal_review",
+                "weak_institution_marker_only",
+            } and auto_reason not in {"prefix_omission_routed_to_formal_review", "weak_institution_marker_only"}:
+                continue
+            prefix_like = proposal_is_prefix_of_existing(
+                (finding.get("evidence") or {}).get("proposal_quote") or "",
+                (finding.get("evidence") or {}).get("existing_quote") or "",
+            )
+            if not prefix_like:
+                for sub in finding.get("sub_findings") or []:
+                    if proposal_is_prefix_of_existing(
+                        str(sub.get("proposal_sentence") or ""),
+                        str(sub.get("existing_sentence") or ""),
+                    ):
+                        prefix_like = True
+                        break
+            if not prefix_like:
+                continue
+            src = finding.get("existing_source") or {}
+            add_formal_finding(
+                findings,
+                seen,
+                (
+                    "possible_text_omission",
+                    case.get("proposal_assertion_id"),
+                    src.get("doc_id"),
+                    src.get("article_num"),
+                ),
+                {
+                    "status": "needs_review",
+                    "severity": "warning",
+                    "category": "text_integrity",
+                    "type": "possible_text_omission",
+                    "methodology_article": "Član 34 i Član 35",
+                    "proposal_assertion_id": case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "",
+                    "proposal_article": proposal_article_for_finding(case, finding),
+                    "existing_doc_id": src.get("doc_id") or "",
+                    "existing_article": src.get("article_num") or "",
+                    "existing_assertion_id": src.get("assertion_id") or "",
+                    "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+                    "proposal_quote": (finding.get("evidence") or {}).get("proposal_quote") or "",
+                    "existing_quote": (finding.get("evidence") or {}).get("existing_quote") or "",
+                }
+            )
+
+    counts = Counter(str(item.get("type") or "") for item in findings)
+    severity_counts = Counter(str(item.get("severity") or "") for item in findings)
+    return {
+        "summary": {
+            "counts": {
+                "findings": len(findings),
+                "needs_review": sum(1 for item in findings if item.get("status") == "needs_review"),
+            },
+            "by_type": dict(counts),
+            "by_severity": dict(severity_counts),
+        },
+        "findings": findings,
+    }
+
+
 def proposal_article_for_finding(case: dict[str, Any], finding: dict[str, Any]) -> str:
     proposal = finding.get("proposal") or case.get("proposal") or {}
     article = str(proposal.get("article_num") or "").strip()
     if article:
         return article
     assertion_id = str(case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "")
-    match = re.search(r"(?:^|_)(?:raw_article_)?([0-9]+[a-zA-Z]*)", assertion_id)
+    if "_raw_article_" in assertion_id:
+        return assertion_id.rsplit("_raw_article_", 1)[-1].split("_", 1)[0]
+    match = re.search(r"_(\d+[a-zA-Z]*)_\d+(?:_dup\d+)?$", assertion_id)
     return match.group(1) if match else ""
 
 
@@ -1540,6 +1997,35 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
         for key, value in sorted(summary["needs_verifier_by_rule"].items(), key=lambda item: (-item[1], item[0])):
             lines.append(f"| {key} | {value} |")
 
+    formal_review = payload.get("formal_review") or {}
+    formal_summary = formal_review.get("summary") or {}
+    formal_findings = formal_review.get("findings") or []
+    if formal_findings:
+        lines.extend(["", "## Formal Review", "", "| Counter | Count |", "| --- | ---: |"])
+        for key, value in (formal_summary.get("counts") or {}).items():
+            lines.append(f"| {key} | {value} |")
+        if formal_summary.get("by_type"):
+            lines.extend(["", "### Formal Findings By Type", "", "| Type | Count |", "| --- | ---: |"])
+            for key, value in sorted((formal_summary.get("by_type") or {}).items(), key=lambda item: (-item[1], item[0])):
+                lines.append(f"| `{key}` | {value} |")
+        lines.extend(["", "### Formal Findings", ""])
+        for item in formal_findings[: args.max_md_findings]:
+            lines.append(
+                f"- `{item.get('severity')}` `{item.get('type')}` article `{item.get('proposal_article')}`: "
+                f"{item.get('reason')}"
+            )
+            if item.get("methodology_article"):
+                lines.append(f"  - methodology: `{item.get('methodology_article')}`")
+            if item.get("date_text"):
+                lines.append(f"  - date: `{item.get('date_text')}` (`{item.get('date_iso')}`)")
+            if item.get("existing_doc_id"):
+                lines.append(
+                    f"  - source: `{item.get('existing_doc_id')}` article `{item.get('existing_article')}`"
+                )
+            lines.append(f"  - proposal: {short_text(item.get('proposal_quote'), 220)}")
+            if item.get("existing_quote"):
+                lines.append(f"  - existing: {short_text(item.get('existing_quote'), 220)}")
+
     findings = [
         (case, finding)
         for case in payload["cases"]
@@ -1640,12 +2126,15 @@ def main() -> int:
 
     cases = deduplicate_conflicts(cases)
     summary = summarize(cases)
+    proposal_text = strip_qa_markers(read_text(args.proposal_txt)) if args.proposal_txt and args.proposal_txt.exists() else ""
+    formal_review = build_formal_review(assertions, cases, args, proposal_text)
     payload = {
         "proposal_txt": str(args.proposal_txt or ""),
         "proposal_json": str(proposal_json),
         "generated_assertions": generated,
         "doc_context_priors": doc_priors,
         "summary": summary,
+        "formal_review": formal_review,
         "cases": cases,
     }
     write_json(out_json, payload)

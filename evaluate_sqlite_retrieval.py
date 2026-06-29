@@ -224,14 +224,14 @@ def token_jaccard(left: set[str], right: set[str]) -> float:
     return len(left & right) / len(left | right)
 
 
-def source_similarity(proposal: dict[str, Any], row: sqlite3.Row) -> float:
+def source_similarity(proposal: dict[str, Any], row: sqlite3.Row, *, use_char_ratio: bool = True) -> float:
     proposal_text = str(proposal.get("source_text") or "")
     existing_text = str(row["source_text"] or "")
     lexical = token_jaccard(
         normalized_token_set(proposal_text, keep_numbers=True),
         normalized_token_set(existing_text, keep_numbers=True),
     )
-    if not proposal_text or not existing_text:
+    if not use_char_ratio or not proposal_text or not existing_text:
         return lexical
     char_ratio = difflib.SequenceMatcher(
         None,
@@ -315,8 +315,16 @@ def candidate_metadata_score(row: sqlite3.Row, filters: dict[str, Any]) -> float
     return score
 
 
-def retrieve(con: sqlite3.Connection, proposal: dict[str, Any], candidate_limit: int) -> list[dict[str, Any]]:
-    internal_limit = max(candidate_limit, min(DEFAULT_INTERNAL_POOL, candidate_limit * 20))
+def retrieve(
+    con: sqlite3.Connection,
+    proposal: dict[str, Any],
+    candidate_limit: int,
+    *,
+    internal_pool: int | None = None,
+    char_similarity_limit: int | None = None,
+) -> list[dict[str, Any]]:
+    pool_limit = DEFAULT_INTERNAL_POOL if internal_pool is None else max(candidate_limit, internal_pool)
+    internal_limit = max(candidate_limit, min(pool_limit, candidate_limit * 20))
     tokens = normalize_tokens(*proposal_text_parts(proposal), keep_numbers=True)
     query = fts_query(tokens)
     filters = proposal_filters(proposal)
@@ -341,7 +349,7 @@ def retrieve(con: sqlite3.Connection, proposal: dict[str, Any], candidate_limit:
 
     seen: set[str] = set()
     scored: list[dict[str, Any]] = []
-    for row in rows:
+    for row_index, row in enumerate(rows, 1):
         uid = row["assertion_uid"]
         if uid in seen:
             continue
@@ -349,7 +357,8 @@ def retrieve(con: sqlite3.Connection, proposal: dict[str, Any], candidate_limit:
         bm25_rank = row["bm25_rank"] if "bm25_rank" in row.keys() and row["bm25_rank"] is not None else 0.0
         text_score = -float(bm25_rank)
         meta_score = candidate_metadata_score(row, filters)
-        src_score = source_similarity(proposal, row)
+        use_char_ratio = char_similarity_limit is None or row_index <= char_similarity_limit
+        src_score = source_similarity(proposal, row, use_char_ratio=use_char_ratio)
         num_score = numeric_overlap_score(proposal, row)
         ctx_score = document_context_score(proposal, row)
         loc_score = location_score(row, location)
