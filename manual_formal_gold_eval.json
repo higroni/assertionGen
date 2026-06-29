@@ -1,0 +1,169 @@
+{
+  "gold": "manual_formal_gold.json",
+  "summary": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "by_type": [
+    {
+      "type": "article_numbering_duplicate",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "article_numbering_gap",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "broad_classification_under_20_articles",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "early_commencement_requires_reasoning",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "effective_date_in_past",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "missing_commencement_clause",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "missing_explanatory_statement",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "type": "possible_text_omission",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "000084k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
+      "expected": 9,
+      "predicted": 9,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000215k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000218k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000262k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000332k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000505k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000517k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    }
+  ]
+}

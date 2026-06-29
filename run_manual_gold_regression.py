@@ -29,6 +29,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gold", type=Path, default=Path("manual_gold_conflicts.json"))
     parser.add_argument("--out-json", type=Path, default=Path("manual_gold_eval.json"))
     parser.add_argument("--out-md", type=Path, default=Path("MANUAL_GOLD_EVAL.md"))
+    parser.add_argument("--formal-gold", type=Path, default=Path("manual_formal_gold.json"))
+    parser.add_argument("--formal-out-json", type=Path, default=Path("manual_formal_gold_eval.json"))
+    parser.add_argument("--formal-out-md", type=Path, default=Path("MANUAL_FORMAL_GOLD_EVAL.md"))
+    parser.add_argument("--skip-formal-eval", action="store_true")
     parser.add_argument("--top-k", type=int, default=25)
     parser.add_argument("--max-rule-rank", type=int, default=8)
     parser.add_argument("--retrieve-internal-pool", type=int, default=160)
@@ -117,13 +121,40 @@ def main() -> int:
         str(args.out_md),
     ]
     eval_proc = subprocess.run(eval_cmd, text=True, capture_output=True)
-    elapsed = round(time.perf_counter() - started, 2)
     if eval_proc.stdout.strip():
         print(eval_proc.stdout.strip(), flush=True)
     if eval_proc.stderr.strip():
         print(eval_proc.stderr.strip(), file=sys.stderr)
+    if eval_proc.returncode != 0:
+        elapsed = round(time.perf_counter() - started, 2)
+        print(f"Total elapsed: {elapsed}s", flush=True)
+        return eval_proc.returncode
+
+    if not args.skip_formal_eval and args.formal_gold.exists():
+        formal_eval_cmd = [
+            sys.executable,
+            "evaluate_formal_review_gold.py",
+            "--gold",
+            str(args.formal_gold),
+            "--report-root",
+            str(args.out_root),
+            "--out-json",
+            str(args.formal_out_json),
+            "--out-md",
+            str(args.formal_out_md),
+        ]
+        formal_eval_proc = subprocess.run(formal_eval_cmd, text=True, capture_output=True)
+        if formal_eval_proc.stdout.strip():
+            print(formal_eval_proc.stdout.strip(), flush=True)
+        if formal_eval_proc.stderr.strip():
+            print(formal_eval_proc.stderr.strip(), file=sys.stderr)
+        if formal_eval_proc.returncode != 0:
+            elapsed = round(time.perf_counter() - started, 2)
+            print(f"Total elapsed: {elapsed}s", flush=True)
+            return formal_eval_proc.returncode
+    elapsed = round(time.perf_counter() - started, 2)
     print(f"Total elapsed: {elapsed}s", flush=True)
-    return eval_proc.returncode
+    return 0
 
 
 if __name__ == "__main__":
