@@ -1,12 +1,13 @@
 {
-  "schema_version": 1,
-  "description": "Manual gold labels for formal review findings. Review candidate_from_current_report rows.",
-  "match_policy": "proposal_article + existing_doc_id + existing_article + type + date_iso/proposal_quote",
+  "schema_version": 2,
+  "description": "Manual reviewed gold labels for formal review findings.",
+  "match_policy": "proposal_article + existing_doc_id + existing_article + type + date_iso",
+  "source_review_export": "C:\\Users\\brank\\Downloads\\manual_gold_reviewed.json",
   "documents": [
     {
       "doc_id": "000084k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
         {
           "proposal_article": "",
@@ -17,8 +18,7 @@
           "severity": "warning",
           "methodology_article": "Član 33",
           "date_iso": "",
-          "description": "Članovi treba da idu po redosledu do poslednjeg člana u propisu.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "",
@@ -29,8 +29,7 @@
           "severity": "warning",
           "methodology_article": "Član 33",
           "date_iso": "",
-          "description": "Isti broj člana se pojavljuje više puta.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "",
@@ -41,8 +40,7 @@
           "severity": "warning",
           "methodology_article": "Član 67 tačka 8",
           "date_iso": "",
-          "description": "Ako se predlaže stupanje na snagu pre osmog dana od objavljivanja, obrazloženje treba da sadrži razloge za to.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "",
@@ -53,8 +51,7 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "12",
@@ -65,8 +62,7 @@
           "severity": "warning",
           "methodology_article": "Član 17",
           "date_iso": "2020-01-01",
-          "description": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "120",
@@ -77,8 +73,7 @@
           "severity": "warning",
           "methodology_article": "Član 17",
           "date_iso": "2002-01-01",
-          "description": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "120",
@@ -89,8 +84,7 @@
           "severity": "warning",
           "methodology_article": "Član 17",
           "date_iso": "2002-01-01",
-          "description": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "12",
@@ -101,8 +95,7 @@
           "severity": "warning",
           "methodology_article": "Član 17",
           "date_iso": "2020-01-01",
-          "description": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "120",
@@ -113,15 +106,14 @@
           "severity": "warning",
           "methodology_article": "Član 17",
           "date_iso": "2002-01-01",
-          "description": "Predlog propisa sadrži početak primene koji je pre datuma analize.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000215k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
         {
           "proposal_article": "",
@@ -132,58 +124,20 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000218k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
-      "review_status": "needs_human_review",
-      "expected_formal_findings": [
-        {
-          "proposal_article": "",
-          "existing_doc_id": "",
-          "existing_article": "",
-          "type": "missing_explanatory_statement",
-          "category": "methodology_submission",
-          "severity": "info",
-          "methodology_article": "Član 66",
-          "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "8",
-          "existing_doc_id": "3_000218",
-          "existing_article": "8",
-          "type": "possible_text_omission",
-          "category": "text_integrity",
-          "severity": "warning",
-          "methodology_article": "Član 34 i Član 35",
-          "date_iso": "",
-          "description": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "10",
-          "existing_doc_id": "3_000218",
-          "existing_article": "10",
-          "type": "possible_text_omission",
-          "category": "text_integrity",
-          "severity": "warning",
-          "methodology_article": "Član 34 i Član 35",
-          "date_iso": "",
-          "description": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
-          "review_status": "candidate_from_current_report"
-        }
-      ]
+      "review_status": "reviewed",
+      "expected_formal_findings": []
     },
     {
       "doc_id": "000262k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
         {
           "proposal_article": "",
@@ -194,8 +148,7 @@
           "severity": "info",
           "methodology_article": "Član 26",
           "date_iso": "",
-          "description": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "",
@@ -206,15 +159,14 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000332k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
         {
           "proposal_article": "",
@@ -225,8 +177,7 @@
           "severity": "warning",
           "methodology_article": "Član 14 i Član 17",
           "date_iso": "",
-          "description": "Završne odredbe treba da sadrže informaciju o tome kada propis stupa na snagu.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "",
@@ -237,15 +188,14 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000505k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
         {
           "proposal_article": "",
@@ -256,28 +206,15 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000517k",
       "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "review_status": "reviewed",
       "expected_formal_findings": [
-        {
-          "proposal_article": "",
-          "existing_doc_id": "",
-          "existing_article": "",
-          "type": "broad_classification_under_20_articles",
-          "category": "methodology_structure",
-          "severity": "info",
-          "methodology_article": "Član 26",
-          "date_iso": "",
-          "description": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
-          "review_status": "candidate_from_current_report"
-        },
         {
           "proposal_article": "",
           "existing_doc_id": "",
@@ -287,8 +224,7 @@
           "severity": "info",
           "methodology_article": "Član 66",
           "date_iso": "",
-          "description": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "3",
@@ -299,8 +235,7 @@
           "severity": "warning",
           "methodology_article": "Član 34 i Član 35",
           "date_iso": "",
-          "description": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     }

@@ -1,10 +1,10 @@
 {
   "gold": "manual_formal_gold.json",
   "summary": {
-    "tp": 21,
-    "fp": 0,
+    "tp": 17,
+    "fp": 4,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.8095238095238095,
     "recall": 1.0
   },
   "by_type": [
@@ -26,10 +26,10 @@
     },
     {
       "type": "broad_classification_under_20_articles",
-      "tp": 2,
-      "fp": 0,
+      "tp": 1,
+      "fp": 1,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.5,
       "recall": 1.0
     },
     {
@@ -58,18 +58,18 @@
     },
     {
       "type": "missing_explanatory_statement",
-      "tp": 7,
-      "fp": 0,
+      "tp": 6,
+      "fp": 1,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.8571428571428571,
       "recall": 1.0
     },
     {
       "type": "possible_text_omission",
-      "tp": 3,
-      "fp": 0,
+      "tp": 1,
+      "fp": 2,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.3333333333333333,
       "recall": 1.0
     }
   ],
@@ -103,14 +103,69 @@
     {
       "doc_id": "000218k",
       "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
-      "expected": 3,
+      "expected": 0,
       "predicted": 3,
-      "tp": 3,
-      "fp": 0,
+      "tp": 0,
+      "fp": 3,
       "fn": 0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "false_positives": [],
+      "precision": 0.0,
+      "recall": null,
+      "false_positives": [
+        {
+          "id": "FORMAL_0001",
+          "type": "missing_explanatory_statement",
+          "category": "methodology_submission",
+          "severity": "info",
+          "status": "needs_review",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "methodology_article": "Član 66",
+          "proposal_assertion_id": "",
+          "existing_assertion_id": "",
+          "date_text": "",
+          "date_iso": "",
+          "reason": "Uz predlog propisa dostavlja se obrazloženje; u ulaznom tekstu nije prepoznata sekcija obrazloženja.",
+          "proposal_quote": "ZAKON o saradnji sa Međunarodnim krivičnim su dom “Službeni glasnik RS”, broj 72 od 3. septembra 2009. I. OSNOVNE ODREDBE Predmet Zakona Član 1. Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih međunarodnim pravom (Glava XXXIV Krivičnog zakonika). Značenje pojmova upotrebljenih u ovom zakonu Član...",
+          "existing_quote": ""
+        },
+        {
+          "id": "FORMAL_0002",
+          "type": "possible_text_omission",
+          "category": "text_integrity",
+          "severity": "warning",
+          "status": "needs_review",
+          "proposal_article": "8",
+          "existing_doc_id": "3_000218",
+          "existing_article": "8",
+          "methodology_article": "Član 34 i Član 35",
+          "proposal_assertion_id": "PROPOSAL_000218k_8_001",
+          "existing_assertion_id": "3_000218_8_001",
+          "date_text": "",
+          "date_iso": "",
+          "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+          "proposal_quote": "Protiv okrivljenog o čijoj je krivici pravnosnažno odlučio Međunarodni krivični sud ne može se za isto krivično delo pokrenuti niti voditi krivični postupak u Republici Srbiji.",
+          "existing_quote": "Protiv okrivljenog o čijoj je krivici pravnosnažno odlučio Međunarodni krivični sud ne može se za isto krivično delo pokrenuti niti voditi krivični postupak u Republici Srbiji, niti se može izvršiti prethodna presuda domaćeg suda, koja se odnosi na isto krivično delo."
+        },
+        {
+          "id": "FORMAL_0003",
+          "type": "possible_text_omission",
+          "category": "text_integrity",
+          "severity": "warning",
+          "status": "needs_review",
+          "proposal_article": "10",
+          "existing_doc_id": "3_000218",
+          "existing_article": "10",
+          "methodology_article": "Član 34 i Član 35",
+          "proposal_assertion_id": "PROPOSAL_000218k_10_001",
+          "existing_assertion_id": "3_000218_10_001",
+          "date_text": "",
+          "date_iso": "",
+          "reason": "Tekst predloga izgleda kao početak važeće norme, ali važeća norma ima dodatni nastavak.",
+          "proposal_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta.",
+          "existing_quote": "Krivično gonjenje okrivljenih za krivična dela iz člana 1. ovog zakona preduzima nadležni javni tužilac a sudi im nadležni sud u Republici Srbiji. Međunarodni krivični sud nadležan je za vođenje krivičnog postupka protiv okrivljenih za krivična dela iz člana 1. ovog zakona, kada bi inače bili nadležni državni organi Republike Srbije, samo ako su ispunjeni uslovi iz člana 17. Statuta. Ako smatra da je nadležnost Međunarodnog krivičnog suda zasnovana protivno stavu 2. ovog člana, Republika Srbija ima pravo da podnese prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog pos..."
+        }
+      ],
       "false_negatives": []
     },
     {
@@ -155,14 +210,33 @@
     {
       "doc_id": "000517k",
       "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
-      "expected": 3,
+      "expected": 2,
       "predicted": 3,
-      "tp": 3,
-      "fp": 0,
+      "tp": 2,
+      "fp": 1,
       "fn": 0,
-      "precision": 1.0,
+      "precision": 0.6666666666666666,
       "recall": 1.0,
-      "false_positives": [],
+      "false_positives": [
+        {
+          "id": "FORMAL_0001",
+          "type": "broad_classification_under_20_articles",
+          "category": "methodology_structure",
+          "severity": "info",
+          "status": "needs_review",
+          "proposal_article": "",
+          "existing_doc_id": "",
+          "existing_article": "",
+          "methodology_article": "Član 26",
+          "proposal_assertion_id": "",
+          "existing_assertion_id": "",
+          "date_text": "",
+          "date_iso": "",
+          "reason": "Propis koji sadrži manje od 20 članova, po pravilu, ne sadrži šire klasifikacione jedinice.",
+          "proposal_quote": "Redakcijski prečišćen tekst Na osnovu člana 44. Zakona o postupku registracije u Agenciji za privredne registre („Službeni glasnik RS”, br. 99/11, 83/14, 31/19 i 105/21), Ministar turizma i omladine donosi PRAVILNIK o sadržini Registra turizma i dokumentaciji potrebnoj za registraciju \"Službeni glasnik RS\", br. 52 od 23. juna 2023, 97 od 7. novembra 2025. Član 1. Ovim pravilnikom bliže se propisuje sadržina Registra turizma (u daljem tekstu: Registar) i dokumentacija potrebna za registraciju podataka u Registar. Član 2. Sadržinu Registra čine podaci o turističkim agencijama organizatorima t...",
+          "existing_quote": ""
+        }
+      ],
       "false_negatives": []
     }
   ]

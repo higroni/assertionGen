@@ -1,12 +1,13 @@
 {
-  "schema_version": 1,
-  "description": "Manual gold labels for real proposal conflict tests. Rows with manual_expected are reviewer-corrected expected conflicts.",
+  "schema_version": 2,
+  "description": "Manual reviewed gold labels for real proposal conflict tests.",
   "match_policy": "proposal_article + existing_doc_id + existing_article; conflict_type is checked when present",
+  "source_review_export": "C:\\Users\\brank\\Downloads\\manual_gold_reviewed.json",
   "documents": [
     {
       "doc_id": "000084k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000084k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
         {
           "proposal_article": "17",
@@ -14,35 +15,7 @@
           "existing_article": "7",
           "conflict_type": "deadline_conflict",
           "rule_id": "DEADLINE_CONFLICT_001",
-          "description": "Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 15 dana pre isteka roka važenja licence.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "120",
-          "existing_doc_id": "8_000382",
-          "existing_article": "28",
-          "conflict_type": "definition_changed",
-          "rule_id": "DEFINITION_CHANGED_001",
-          "description": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a primenjuje se od 1. januara 2002. godine.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "2",
-          "existing_doc_id": "11_000084",
-          "existing_article": "10",
-          "conflict_type": "changed_norm_subject",
-          "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Organizator putovanja kome je izdata licenca i koji do dana stupanja na snagu ovog pravilnika nije obezbedio propisanu garanciju putovanja, uskladiće svoje poslovanje sa odredbama ovog pravilnika najkasnije do 31. decembra 2021. godine. U s",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "002",
-          "existing_doc_id": "11_000077",
-          "existing_article": "11",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Ovaj pravilnik stupa na snagu osmog dana od dana objavljivanja u „Službenom glasniku Republike Srbije”, a počinje da se primenjuje od 1. oktobra 2023. godine.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "10",
@@ -50,33 +23,15 @@
           "existing_article": "10",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Predlog menja adresata prelazne obaveze sa organizatora putovanja na vlasnika privrednog lica.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "5",
-          "existing_doc_id": "11_000084",
-          "existing_article": "10",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 5. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izu",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "2",
-          "existing_doc_id": "11_000084",
-          "existing_article": "10",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 2. Licence izdate po odredbama propisa koji je bio na snazi do dana početka stupanja na snagu ovog pravilnika, važiće do prestanka ispunjenja uslova pod kojima su izdate u pogledu roka važenja licence i iz date garancije putovanja. Izu",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed",
+          "reviewer_note": "drugačija rola"
         }
       ]
     },
     {
       "doc_id": "000215k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000215k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
         {
           "proposal_article": "4",
@@ -84,8 +39,7 @@
           "existing_article": "4",
           "conflict_type": "changed_norm_subject",
           "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Republika Srbija stara se o njenom očuvanju, korišćenju, unapređenju i upravljanju, u skladu sa zakonom.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "11",
@@ -93,8 +47,7 @@
           "existing_article": "11",
           "conflict_type": "changed_norm_subject",
           "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Poverilac za zaštitu informacija od javnog značaja dužan je da obezbedi uređaje i opremu za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju tog faktora.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "14",
@@ -102,8 +55,7 @@
           "existing_article": "14",
           "conflict_type": "sanction_changed",
           "rule_id": "SANCTION_CHANGED_001",
-          "description": "Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1. ovog člana i odgovorno lice u pravnom licu.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "17",
@@ -111,8 +63,7 @@
           "existing_article": "17",
           "conflict_type": "deadline_conflict",
           "rule_id": "DEADLINE_CONFLICT_001",
-          "description": "Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana stupanja na snagu ovog zakona, mogu nastaviti sa njegovim korišćenjem maksimalno 45 dana.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "14",
@@ -120,67 +71,37 @@
           "existing_article": "14",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 14. Novčanom kaznom od najmanje 500.000 dinara kazniće se za privredni prestup preduzeće ili drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona. Zatvorskom kaznom od 30 do 60 dana kazniće se za p",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000218k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000218k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
-        {
-          "proposal_article": "1",
-          "existing_doc_id": "3_000218",
-          "existing_article": "1",
-          "conflict_type": "definition_changed",
-          "rule_id": "DEFINITION_CHANGED_001",
-          "description": "Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih odluka, te osobenosti postupka za krivična dela propisana članom 5.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "3",
-          "existing_doc_id": "3_000218",
-          "existing_article": "3",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Na postupak protiv okrivljenih za krivična dela iz člana 1. ovog zakona i postupak saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Ustava, ako ovim ili posebnim zakonom nije drukčije određeno.",
-          "review_status": "candidate_from_current_report"
-        },
         {
           "proposal_article": "17",
           "existing_doc_id": "3_000218",
           "existing_article": "17",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 17. Ministarstvo ne može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom krivičnom sudu, kada to nalaže: 1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno zahtevom, 2) zaštita n",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000262k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000262k.conflict_report.json",
-      "review_status": "needs_human_review",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
         {
           "proposal_article": "2",
           "existing_doc_id": "2_000262",
           "existing_article": "2",
-          "conflict_type": "changed_norm_subject",
-          "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Obukom mogu da se bave fizička lica, pravna lica i preduzetnici kojima je, od strane nadležnog organa, u skladu sa zakonom, odobreno bavljenje tom delatnošću, odnosno obukom (u daljem tekstu: organizator obuke).",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "10",
-          "existing_doc_id": "2_000262",
-          "existing_article": "10",
-          "conflict_type": "changed_norm_subject",
-          "rule_id": "NORM_SUBJECT_CHANGED_001",
-          "description": "Provera znanja stečenih za vreme obuke vrši se pred komisijom sastavljenom od dva člana. Dva člana komisije određuje organizator obuke, a jednog člana komisije određuje nadležni organ, a imenuju se rešenjem organizatora obuke.",
-          "review_status": "candidate_from_current_report"
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "11",
@@ -188,8 +109,7 @@
           "existing_article": "11",
           "conflict_type": "deadline_conflict",
           "rule_id": "DEADLINE_CONFLICT_001",
-          "description": "Predlog menja rok za nastavak obuke/proveru znanja sa tri meseca na dvanaest meseci.",
-          "review_status": "manual_expected"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "16",
@@ -197,51 +117,22 @@
           "existing_article": "16",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 16. Nakon prodaje oružja iz kategorije B, ovlašćeni prodavac mora pristupiti softverskoj aplikaciji Ministarstva unutrašnjih poslova radi provere autentičnosti priloženog odobrenja za nabavljanje oružja ili osnovnih delova za oružje. 4",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000332k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000332k.conflict_report.json",
-      "review_status": "reviewer_corrected_partial",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
-        {
-          "proposal_article": "1",
-          "existing_doc_id": "9_000332",
-          "existing_article": "1",
-          "conflict_type": "definition_changed",
-          "rule_id": "DEFINITION_CHANGED_001",
-          "description": "Pravila (Kodeks) omladinskog i studentskog zadrugarstva (u daljem tekstu: Pravila) predstavljaju zbir pravila vezanih za odgoj goveda i pernate živine.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "5",
-          "existing_doc_id": "9_000332",
-          "existing_article": "5",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Samo zadruge koje su organizovane i posluju u skladu sa ovim Pravilima mogu biti članice Ministarstva kulture Srbije i koristiti se olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.",
-          "review_status": "candidate_from_current_report"
-        },
-        {
-          "proposal_article": "9",
-          "existing_doc_id": "9_000332",
-          "existing_article": "9",
-          "conflict_type": "deadline_conflict",
-          "rule_id": "DEADLINE_CONFLICT_001",
-          "description": "Zadruga se osniva u skladu sa Zakonom o zadrugama i ovim pravilima, a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 18 godina starosti.",
-          "review_status": "candidate_from_current_report"
-        },
         {
           "proposal_article": "14",
           "existing_doc_id": "9_000332",
           "existing_article": "14",
           "conflict_type": "contradictory_obligation",
           "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
-          "description": "Član 14. Zadruga može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu članovi zadruge.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "15",
@@ -249,8 +140,7 @@
           "existing_article": "15",
           "conflict_type": "contradictory_obligation",
           "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
-          "description": "Član 15. Zadruga se osniva i posluje u cilju sticanja dobiti.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "17",
@@ -258,8 +148,7 @@
           "existing_article": "17",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Član 17. Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do 40% od ukupnog godišnjeg broja članova, u sledećim posebni",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "17",
@@ -267,9 +156,8 @@
           "existing_article": "17",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Predlog propisuje da se ?lanu zadruge ne izdaje ?lanska karta, dok va?e?i tekst predvi?a izdavanje ?lanske karte.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "membership_card_negation"
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
         },
         {
           "proposal_article": "17",
@@ -277,16 +165,15 @@
           "existing_article": "17",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Predlog propisuje da sadr?aj ?lanske karte utvr?uje Ustav, dok va?e?i tekst propisuje da sadr?aj utvr?uje Savez.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "membership_card_authority_changed"
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
         }
       ]
     },
     {
       "doc_id": "000505k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000505k.conflict_report.json",
-      "review_status": "reviewer_corrected",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
         {
           "proposal_article": "1",
@@ -294,8 +181,7 @@
           "existing_article": "1",
           "conflict_type": "definition_changed",
           "rule_id": "DEFINITION_CHANGED_001",
-          "description": "Agencija je u predlogu osnovana Krivi?nim zakonom, umesto propisanim aktom o osnivanju Agencije.",
-          "review_status": "manual_expected"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "2",
@@ -303,55 +189,7 @@
           "existing_article": "2",
           "conflict_type": "definition_changed",
           "rule_id": "DEFINITION_CHANGED_001",
-          "description": "Agencija je u predlogu ozna?ena kao fizi?ko lice, dok je u va?e?em tekstu pravno lice.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "7",
-          "existing_doc_id": "9_000505",
-          "existing_article": "7",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Za upotrebu pe?ata je u predlogu odgovoran portir Agencije, umesto direktora Agencije odnosno lica koje on odredi.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "8",
-          "existing_doc_id": "9_000505",
-          "existing_article": "8",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U listu poslova Agencije uba?en je posao organizovanja sportskog kla?enja, koji ne pripada propisanim poslovima Agencije.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "sportsko_kladjenje_added"
-        },
-        {
-          "proposal_article": "8",
-          "existing_doc_id": "9_000505",
-          "existing_article": "8",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Normativna lista poslova Agencije u ?lanu 8 izmenjena je u odnosu na va?e?i tekst ?lana 8.",
-          "review_status": "manual_expected",
-          "atomic_conflict_id": "task_list_changed"
-        },
-        {
-          "proposal_article": "9",
-          "existing_doc_id": "9_000505",
-          "existing_article": "9",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Sredstva za osnivanje Agencije obezbe?uju se iz bud?eta Republike Moldavije umesto iz bud?eta Republike Srbije.",
-          "review_status": "manual_expected"
-        },
-        {
-          "proposal_article": "13",
-          "existing_doc_id": "9_000505",
-          "existing_article": "13",
-          "conflict_type": "material_norm_text_changed",
-          "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U organe Agencije uba?ena je sekretarica, dok va?e?i tekst predvi?a Upravni odbor i direktora.",
-          "review_status": "manual_expected"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "14",
@@ -359,15 +197,55 @@
           "existing_article": "14",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Broj ?lanova Upravnog odbora promenjen je sa ?etiri na dvadeset ?etiri ?lana.",
-          "review_status": "manual_expected"
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "7",
+          "existing_doc_id": "9_000505",
+          "existing_article": "7",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
+        },
+        {
+          "proposal_article": "9",
+          "existing_doc_id": "9_000505",
+          "existing_article": "9",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "13",
+          "existing_doc_id": "9_000505",
+          "existing_article": "13",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
         }
       ]
     },
     {
       "doc_id": "000517k",
-      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_newalgo\\000517k.conflict_report.json",
-      "review_status": "reviewer_corrected_partial",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
+      "review_status": "reviewed",
       "expected_conflicts": [
         {
           "proposal_article": "8",
@@ -375,8 +253,7 @@
           "existing_article": "8",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se primerak izvoda iz matične knjige rođenih.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "11",
@@ -384,8 +261,7 @@
           "existing_article": "11",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "Uz prijavu za registraciju podataka o opštim uslovima putovanja Vlada Srbije prilaže važeće opšte uslove putovanja.",
-          "review_status": "candidate_from_current_report"
+          "review_status": "confirmed"
         },
         {
           "proposal_article": "4",
@@ -393,15 +269,9 @@
           "existing_article": "4",
           "conflict_type": "material_norm_text_changed",
           "rule_id": "MATERIAL_TEXT_CHANGED_001",
-          "description": "U podatke za izdavanje licence uba?eni su vremenske prilike i meteorolo?ko stanje u Srbiji, ?to ne pripada propisanim podacima iz ?lana 4.",
-          "review_status": "manual_expected"
+          "review_status": "confirmed"
         }
       ]
     }
-  ],
-  "target_counts_from_user": {
-    "000517k": 3,
-    "000505k": 8,
-    "000332k": "8_strict_atomic; user said 7_or_8"
-  }
+  ]
 }
