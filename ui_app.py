@@ -264,12 +264,16 @@ def db_connect() -> sqlite3.Connection:
             finding_kind TEXT NOT NULL,
             verdict TEXT NOT NULL,
             note TEXT NOT NULL DEFAULT '',
+            finding_snapshot_json TEXT NOT NULL DEFAULT '',
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL,
             UNIQUE(analysis_id, finding_id)
         )
         """
     )
+    feedback_columns = {row["name"] for row in con.execute("PRAGMA table_info(feedback)")}
+    if "finding_snapshot_json" not in feedback_columns:
+        con.execute("ALTER TABLE feedback ADD COLUMN finding_snapshot_json TEXT NOT NULL DEFAULT ''")
     return con
 
 
@@ -295,6 +299,27 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
         for item in con.execute("SELECT * FROM feedback WHERE analysis_id = ?", (analysis_id,))
     }
     return data
+
+
+def current_finding_snapshot(con: sqlite3.Connection, analysis_id: str, finding_id: str) -> str:
+    row = con.execute("SELECT report_json, run_dir FROM analyses WHERE id = ?", (analysis_id,)).fetchone()
+    if not row:
+        return ""
+    report = json.loads(row["report_json"]) if row["report_json"] else None
+    if not report:
+        report_path = Path(row["run_dir"] or "") / "conflict_report.json"
+        if report_path.exists():
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+    if not report:
+        return ""
+    normalized = normalize_report(report)
+    for bucket in ("conflicts", "candidates", "formal"):
+        for item in normalized.get(bucket) or []:
+            if item.get("id") == finding_id:
+                snapshot = dict(item)
+                snapshot["ui_bucket"] = bucket
+                return json.dumps(snapshot, ensure_ascii=False)
+    return ""
 
 
 def create_analysis(
@@ -568,17 +593,22 @@ def save_feedback(analysis_id: str, finding_id: str, kind: str, verdict: str, no
         if not con.execute("SELECT 1 FROM analyses WHERE id = ?", (analysis_id,)).fetchone():
             raise KeyError(analysis_id)
         feedback_id = uuid.uuid4().hex
+        snapshot_json = current_finding_snapshot(con, analysis_id, finding_id)
         con.execute(
             """
-            INSERT INTO feedback (id, analysis_id, finding_id, finding_kind, verdict, note, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO feedback (
+                id, analysis_id, finding_id, finding_kind, verdict, note,
+                finding_snapshot_json, created_at, updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(analysis_id, finding_id) DO UPDATE SET
                 finding_kind = excluded.finding_kind,
                 verdict = excluded.verdict,
                 note = excluded.note,
+                finding_snapshot_json = COALESCE(NULLIF(excluded.finding_snapshot_json, ''), feedback.finding_snapshot_json),
                 updated_at = excluded.updated_at
             """,
-            (feedback_id, analysis_id, finding_id, kind, verdict, note, now, now),
+            (feedback_id, analysis_id, finding_id, kind, verdict, note, snapshot_json, now, now),
         )
         return load_analysis(con, analysis_id)
 
