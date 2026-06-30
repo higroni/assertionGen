@@ -284,6 +284,10 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
     data = row_to_dict(row)
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
     data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
+    if not data["report"]:
+        report_path = Path(data.get("run_dir") or "") / "conflict_report.json"
+        if report_path.exists():
+            data["report"] = json.loads(report_path.read_text(encoding="utf-8"))
     if data["report"]:
         data["report"]["ui_normalized"] = normalize_report(data["report"])
     data["feedback"] = {
@@ -789,11 +793,27 @@ HTML = r"""<!doctype html>
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
     const normToken=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"dj").replace(/[^0-9a-z%]+/g," ").trim();
     function diffTokenSet(a,b){
-      const ta=normToken(a).split(/\s+/).filter(x=>x.length>3&&!/^\d+$/.test(x));
+      const ta=normToken(a).split(/\s+/).filter(x=>(x.length>3||/^\d+$/.test(x)));
       const tb=new Set(normToken(b).split(/\s+/).filter(Boolean));
       return new Set(ta.filter(x=>!tb.has(x)));
     }
-    function highlightText(text, ownDiff, otherDiff){
+    function phrasePatterns(phrases){
+      return (phrases||[]).filter(Boolean).map(p=>String(p).trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+    }
+    function highlightPhrases(text, phrases){
+      let html=esc(text||"");
+      for(const phrase of phrasePatterns(phrases)){
+        const escaped=phrase.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
+        html=html.replace(new RegExp(`(^|[^\\p{L}\\p{N}])(${escaped})(?=$|[^\\p{L}\\p{N}])`,"giu"),(m,prefix,hit)=>`${prefix}<mark class="hl">${hit}</mark>`);
+      }
+      return html;
+    }
+    function deadlinePhrase(value){
+      if(value===null || value===undefined || value==="") return "";
+      return `${value} dana`;
+    }
+    function highlightText(text, ownDiff, otherDiff, phrases=[]){
+      if((phrases||[]).length) return highlightPhrases(text, phrases);
       const own=String(ownDiff||text||""), other=String(otherDiff||"");
       const changed=diffTokenSet(own, other);
       if(!changed.size) return esc(text||"");
@@ -802,8 +822,13 @@ HTML = r"""<!doctype html>
         return changed.has(n)?`<mark class="hl">${esc(m)}</mark>`:esc(m);
       });
     }
+    function highlightHints(it){
+      const deadline=(it.slot_diffs||[]).find(x=>x.slot==="deadline_days");
+      if(deadline) return {proposal:[deadlinePhrase(deadline.proposal)], existing:[deadlinePhrase(deadline.existing)]};
+      return {proposal:[], existing:[]};
+    }
     function sourceDiff(it){
-      const d=(it.slot_diffs||[]).find(x=>x.slot==="source_text") || (it.slot_diffs||[]).find(x=>x.slot==="object.normalized") || null;
+      const d=(it.slot_diffs||[]).find(x=>x.slot==="deadline_text") || (it.slot_diffs||[]).find(x=>x.slot==="time") || (it.slot_diffs||[]).find(x=>x.slot==="source_text") || (it.slot_diffs||[]).find(x=>x.slot==="object.normalized") || null;
       return d || {};
     }
     async function api(url, opts={}) {
@@ -828,8 +853,9 @@ HTML = r"""<!doctype html>
     function findingHtml(it,i){
       const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot)}</b></div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
       const sd=sourceDiff(it);
-      const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"");
-      const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"");
+      const hints=highlightHints(it);
+      const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"", hints.proposal);
+      const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"", hints.existing);
       const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
       return `<article class="finding ${it.severity||'yellow'}">
         <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
