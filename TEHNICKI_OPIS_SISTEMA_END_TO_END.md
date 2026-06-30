@@ -211,6 +211,7 @@ UI podrzava:
 - inline feedback: `Jeste`, `Nije`, `Proveriti`;
 - edit teksta predloga i cuvanje master teksta;
 - cuvanje analize u SQLite pod jedinstvenim ID-em.
+- feedback/policy dashboard sa stopama potvrde po crvenim nalazima, zutim kandidatima i formalnim nalazima.
 
 Feedback tabela sada cuva i `finding_snapshot_json`, tako da ljudska ocena ostaje vezana za tacan nalaz koji je sluzbenik video, cak i ako se kasnije promeni algoritam ili grouping.
 
@@ -272,6 +273,7 @@ Postoje sledeci evaluacioni artefakti:
 - `evaluate_sqlite_retrieval.py`;
 - `evaluate_formal_review_gold.py`;
 - `evaluate_ui_feedback.py`;
+- `calibrate_policy_from_feedback.py`;
 - `generate_mutated_proposals.py`;
 - `evaluate_mutated_proposals.py`;
 - `analyze_mutated_eval_failures.py`;
@@ -281,6 +283,8 @@ Postoje sledeci evaluacioni artefakti:
 - `synthetic_dataset_v2/*`.
 
 Najvazniji izvor za dalji tuning postaje UI feedback, jer je to jedini sloj koji hvata realnu procenu korisnika nad stvarnim nalazom.
+
+`calibrate_policy_from_feedback.py` koristi isti payload kao UI endpoint `/api/feedback-dashboard` i pravi policy snapshot. Trenutni presek: 34 feedbacka ukupno, 10 sa novim `finding_snapshot_json`; zuti kandidati imaju 5 potvrda i 1 false positive u snapshotovanom delu. To znaci da se signal skuplja, ali jos nema dovoljno uzorka za automatsko podizanje konkretnih zuto->crveno pravila.
 
 Posebno: `synthetic_proposals_v1` je UI/pipeline regresioni skup, a ne LLM training skup. Svaki fajl je proposal `.txt`, a `gold_labels.json` cuva ocekivane konflikte i negativne kontrole. Evaluator pokrece isti backend kao UI, ali bez API poziva, preko lokalnih article-level assertiona. Failure analyzer zatim deli propuste na retrieval, rule/applicability, policy i false-positive kategorije, sto omogucava tuning bez nagadjanja.
 

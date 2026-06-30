@@ -25,6 +25,7 @@ import sys
 import time
 import uuid
 import zipfile
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -446,6 +447,141 @@ def current_finding_snapshot(con: sqlite3.Connection, analysis_id: str, finding_
                 snapshot["ui_bucket"] = bucket
                 return json.dumps(snapshot, ensure_ascii=False)
     return ""
+
+
+def load_json_object(value: str | None) -> dict[str, Any]:
+    if not value:
+        return {}
+    try:
+        loaded = json.loads(value)
+    except json.JSONDecodeError:
+        return {}
+    return loaded if isinstance(loaded, dict) else {}
+
+
+def verdict_rate(counter: Counter[str]) -> dict[str, Any]:
+    confirmed = counter.get("confirmed", 0)
+    false_positive = counter.get("false_positive", 0)
+    uncertain = counter.get("uncertain", 0)
+    decided = confirmed + false_positive
+    return {
+        "confirmed": confirmed,
+        "false_positive": false_positive,
+        "uncertain": uncertain,
+        "decided": decided,
+        "total": sum(counter.values()),
+        "positive_rate_percent": round(confirmed * 100.0 / decided, 2) if decided else None,
+    }
+
+
+def policy_recommendation(stats: dict[str, Any]) -> str:
+    decided = int(stats.get("decided") or 0)
+    positive_rate = stats.get("positive_rate_percent")
+    false_positive = int(stats.get("false_positive") or 0)
+    if decided < 5:
+        return "needs_more_feedback"
+    if positive_rate is not None and positive_rate >= 95.0 and false_positive == 0:
+        return "candidate_for_auto_red_review"
+    if positive_rate is not None and positive_rate >= 85.0:
+        return "candidate_for_stronger_rule"
+    if false_positive:
+        return "keep_yellow_or_tighten"
+    return "review_manually"
+
+
+def feedback_dashboard_payload(con: sqlite3.Connection) -> dict[str, Any]:
+    rows = [
+        row_to_dict(row)
+        for row in con.execute(
+            """
+            SELECT f.*, a.title AS analysis_title, a.algorithm_version, a.llm_enabled
+            FROM feedback f
+            LEFT JOIN analyses a ON a.id = f.analysis_id
+            ORDER BY f.updated_at
+            """
+        )
+    ]
+    analyses_total = con.execute("SELECT COUNT(*) AS count FROM analyses").fetchone()["count"]
+    by_verdict: Counter[str] = Counter()
+    by_bucket: dict[str, Counter[str]] = defaultdict(Counter)
+    by_rule: dict[str, Counter[str]] = defaultdict(Counter)
+    by_type: dict[str, Counter[str]] = defaultdict(Counter)
+    candidate_groups: dict[str, Counter[str]] = defaultdict(Counter)
+    candidate_examples: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    red_fp_groups: dict[str, Counter[str]] = defaultdict(Counter)
+    snapshot_count = 0
+
+    for row in rows:
+        verdict = str(row.get("verdict") or "")
+        by_verdict[verdict] += 1
+        snapshot = load_json_object(row.get("finding_snapshot_json"))
+        if snapshot:
+            snapshot_count += 1
+        bucket = str(snapshot.get("ui_bucket") or row.get("finding_kind") or "unknown")
+        rule_id = str(snapshot.get("rule_id") or "")
+        finding_type = str(snapshot.get("type") or snapshot.get("category") or "")
+        key = rule_id or finding_type or "(missing)"
+        by_bucket[bucket][verdict] += 1
+        if rule_id:
+            by_rule[rule_id][verdict] += 1
+        if finding_type:
+            by_type[finding_type][verdict] += 1
+        if bucket == "candidates":
+            candidate_groups[key][verdict] += 1
+            if len(candidate_examples[key]) < 5:
+                candidate_examples[key].append(
+                    {
+                        "analysis_id": row.get("analysis_id") or "",
+                        "finding_id": row.get("finding_id") or "",
+                        "analysis_title": row.get("analysis_title") or "",
+                        "type": finding_type,
+                        "rule_id": rule_id,
+                        "verdict": verdict,
+                        "proposal_article": snapshot.get("proposal_article") or "",
+                        "existing_doc_id": snapshot.get("existing_doc_id") or "",
+                        "existing_article": snapshot.get("existing_article") or "",
+                        "note": row.get("note") or "",
+                    }
+                )
+        if bucket == "conflicts" and verdict == "false_positive":
+            red_fp_groups[key][verdict] += 1
+
+    candidate_policy = []
+    for key, counter in candidate_groups.items():
+        stats = verdict_rate(counter)
+        candidate_policy.append(
+            {
+                "rule_or_type": key,
+                **stats,
+                "recommendation": policy_recommendation(stats),
+                "examples": candidate_examples.get(key, []),
+            }
+        )
+    candidate_policy.sort(
+        key=lambda item: (
+            item["recommendation"] != "candidate_for_auto_red_review",
+            -(item.get("positive_rate_percent") or 0),
+            -item["confirmed"],
+            item["rule_or_type"],
+        )
+    )
+
+    return {
+        "summary": {
+            "analyses_total": analyses_total,
+            "feedback_total": len(rows),
+            "feedback_with_snapshot": snapshot_count,
+            "verdicts": dict(by_verdict),
+            "overall": verdict_rate(by_verdict),
+            "by_bucket": {bucket: verdict_rate(counter) for bucket, counter in sorted(by_bucket.items())},
+        },
+        "by_rule": {key: verdict_rate(counter) for key, counter in sorted(by_rule.items())},
+        "by_type": {key: verdict_rate(counter) for key, counter in sorted(by_type.items())},
+        "candidate_policy": candidate_policy,
+        "red_false_positive_groups": {
+            key: verdict_rate(counter) for key, counter in sorted(red_fp_groups.items())
+        },
+    }
 
 
 def create_analysis(
@@ -976,6 +1112,10 @@ class Handler(BaseHTTPRequestHandler):
                     ]
                 json_response(self, {"analyses": rows})
                 return
+            if parsed.path == "/api/feedback-dashboard":
+                with db_connect() as con:
+                    json_response(self, feedback_dashboard_payload(con))
+                return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})$", parsed.path)
             if match:
                 with db_connect() as con:
@@ -1060,6 +1200,7 @@ HTML = r"""<!doctype html>
     details{padding:10px}summary{font-weight:700;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.quote{border:1px solid #d8dee4;border-radius:5px;min-width:0}.ql{font-weight:800;font-size:11px;text-transform:uppercase;background:#f6f8fa;border-bottom:1px solid #d8dee4;padding:5px 7px}.qt{padding:7px;white-space:pre-wrap;max-height:220px;overflow:auto}.hl{background:#fff59d;border-radius:2px;padding:0 1px}
     .diff{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin:6px 0;font-size:12px}.diff div{background:#f6f8fa;padding:6px;border-radius:4px;word-break:break-word}.reason{background:#fff8c5;border:1px solid #eac54f;border-radius:5px;padding:7px;margin:8px 0}.feedback{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.feedback textarea{min-height:34px;flex:1;min-width:240px}
     .history{max-height:160px;overflow:auto;border-top:1px solid #d8dee4}.history button{display:block;width:100%;border:0;border-bottom:1px solid #edf0f2;border-radius:0;text-align:left;background:#fff}.meta{font-size:12px;color:#57606a;padding:8px 10px}.empty{padding:24px;color:#57606a;text-align:center}
+    .quality{border-bottom:1px solid #d8dee4;background:#fff;padding:9px 10px}.qualitybar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.metric{font-size:12px;border:1px solid #d8dee4;border-radius:5px;padding:4px 7px;background:#f6f8fa}.policylist{display:grid;gap:4px;margin-top:7px;font-size:12px}.policyrow{display:grid;grid-template-columns:minmax(120px,1fr) 70px 78px 1fr;gap:6px;align-items:center}.policyrow span{background:#f6f8fa;border-radius:4px;padding:4px 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
     @media(max-width:980px){main{grid-template-columns:1fr}.pane{min-height:auto}#editor{min-height:360px}.quotegrid,.diff{grid-template-columns:1fr}}
   </style>
 </head>
@@ -1086,6 +1227,13 @@ HTML = r"""<!doctype html>
       <div class="history" id="history"></div>
     </section>
     <section class="pane">
+      <div class="quality">
+        <div class="qualitybar">
+          <button id="qualityBtn">Osveži kvalitet</button>
+          <span id="qualitySummary" class="meta">Feedback nije učitan.</span>
+        </div>
+        <div id="qualityDetails" class="policylist"></div>
+      </div>
       <div class="tabs">
         <button class="tab active" data-tab="conflicts">Konflikti</button>
         <button class="tab" data-tab="candidates">Kandidati</button>
@@ -1095,7 +1243,7 @@ HTML = r"""<!doctype html>
     </section>
   </main>
   <script>
-    let current=null, tab="conflicts";
+    let current=null, tab="conflicts", dashboard=null;
     const $=id=>document.getElementById(id);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
     const normToken=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"dj").replace(/[^0-9a-z%]+/g," ").trim();
@@ -1145,6 +1293,19 @@ HTML = r"""<!doctype html>
     function setStatus(s, err=""){const el=$("status"); el.textContent=err||s; el.className="status "+(s||"").toLowerCase();}
     function normalized(){return current?.report?.ui_normalized || {conflicts:[],candidates:[],formal:[]};}
     function feedbackFor(id){return current?.feedback?.[id] || null;}
+    function pctText(v){return v===null||v===undefined?"n/a":`${v}%`;}
+    function renderDashboard(){
+      const summary=dashboard?.summary||{};
+      const byBucket=summary.by_bucket||{};
+      const overall=summary.overall||{};
+      const q=$("qualitySummary"), d=$("qualityDetails");
+      if(!dashboard || !summary.feedback_total){q.textContent="Nema feedbacka."; d.innerHTML=""; return;}
+      const red=byBucket.conflicts||{}, yellow=byBucket.candidates||{}, formal=byBucket.formal||{};
+      q.innerHTML=`Feedback ${esc(summary.feedback_total)} · snapshot ${esc(summary.feedback_with_snapshot||0)} · ukupno ${esc(pctText(overall.positive_rate_percent))} · crveno ${esc(pctText(red.positive_rate_percent))} · žuto ${esc(pctText(yellow.positive_rate_percent))} · formalno ${esc(pctText(formal.positive_rate_percent))}`;
+      const rows=(dashboard.candidate_policy||[]).slice(0,5);
+      d.innerHTML=rows.length?rows.map(r=>`<div class="policyrow"><span title="${esc(r.rule_or_type)}">${esc(r.rule_or_type)}</span><span>${esc(r.confirmed)}/${esc(r.decided)}</span><span>${esc(pctText(r.positive_rate_percent))}</span><span>${esc(r.recommendation)}</span></div>`).join(""):"";
+    }
+    async function loadDashboard(){dashboard=await api("/api/feedback-dashboard").catch(()=>null); renderDashboard();}
     function render(){
       $("analysisId").textContent=current?`ID ${current.id}`:""; setStatus(current?.status||"Nije pokrenuto", current?.error||"");
       if(current){$("title").value=current.title||""; $("description").value=current.description||""; $("editor").value=current.cleaned_text||""; const p=current.preprocessing||{};
@@ -1182,11 +1343,11 @@ HTML = r"""<!doctype html>
     }
     async function saveText(){ if(!current) return createAnalysis(); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }
     async function analyze(){ if(!current) await createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked})}); render(); }
-    async function sendFeedback(id,kind,verdict){ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); }
+    async function sendFeedback(id,kind,verdict){ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }
     async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
     async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
     document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b)); renderResults();});
-    $("createBtn").onclick=createAnalysis; $("saveTextBtn").onclick=saveText; $("analyzeBtn").onclick=analyze; loadHistory();
+    $("createBtn").onclick=createAnalysis; $("saveTextBtn").onclick=saveText; $("analyzeBtn").onclick=analyze; $("qualityBtn").onclick=loadDashboard; loadHistory(); loadDashboard();
   </script>
 </body>
 </html>

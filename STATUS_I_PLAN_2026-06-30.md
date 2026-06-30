@@ -72,12 +72,15 @@ LLM nalaz iz prakse:
 - Checkbox `LLM analiza kandidata`, default off.
 - Feedback dugmad: `Jeste`, `Nije`, `Proveriti`.
 - Feedback cuva `finding_snapshot_json`.
+- Dodat je mali feedback/policy dashboard u UI-u: ukupna potvrda, crveno/zuto/formalno i najvaznije zute grupe za buducu policy kalibraciju.
 
 ### Evaluacija
 
 - `evaluate_ui_feedback.py` cita direktno iz SQLite UI baze.
 - Generise `UI_FEEDBACK_EVAL.md` i `ui_feedback_eval.json`.
 - Izvestaj sada ukljucuje i human/LLM matricu.
+- `calibrate_policy_from_feedback.py` generise `POLICY_FEEDBACK_CALIBRATION.md` i `policy_feedback_calibration.json`.
+- Trenutno ima `34` feedbacka, ali samo `10` sa novim snapshot formatom, pa je jos rano za automatsko menjanje crveno/zuto politike.
 
 ## 3. Sta jos nije zavrseno
 

@@ -1,0 +1,280 @@
+{
+  "summary": {
+    "analyses_total": 10,
+    "feedback_total": 34,
+    "feedback_with_snapshot": 10,
+    "verdicts": {
+      "confirmed": 31,
+      "false_positive": 3
+    },
+    "overall": {
+      "confirmed": 31,
+      "false_positive": 3,
+      "uncertain": 0,
+      "decided": 34,
+      "total": 34,
+      "positive_rate_percent": 91.18
+    },
+    "by_bucket": {
+      "candidates": {
+        "confirmed": 5,
+        "false_positive": 1,
+        "uncertain": 0,
+        "decided": 6,
+        "total": 6,
+        "positive_rate_percent": 83.33
+      },
+      "conflicts": {
+        "confirmed": 1,
+        "false_positive": 0,
+        "uncertain": 0,
+        "decided": 1,
+        "total": 1,
+        "positive_rate_percent": 100.0
+      },
+      "formal": {
+        "confirmed": 6,
+        "false_positive": 0,
+        "uncertain": 0,
+        "decided": 6,
+        "total": 6,
+        "positive_rate_percent": 100.0
+      },
+      "substantive": {
+        "confirmed": 19,
+        "false_positive": 2,
+        "uncertain": 0,
+        "decided": 21,
+        "total": 21,
+        "positive_rate_percent": 90.48
+      }
+    }
+  },
+  "by_rule": {
+    "COMPETENCE_TRANSFER_001": {
+      "confirmed": 2,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 2,
+      "total": 2,
+      "positive_rate_percent": 100.0
+    },
+    "DEADLINE_CONFLICT_001": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "MATERIAL_TEXT_CHANGED_001": {
+      "confirmed": 2,
+      "false_positive": 1,
+      "uncertain": 0,
+      "decided": 3,
+      "total": 3,
+      "positive_rate_percent": 66.67
+    },
+    "NORM_SUBJECT_CHANGED_001": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "Član 14 i Član 17": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "Član 33": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "Član 66": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    }
+  },
+  "by_type": {
+    "article_numbering_gap": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "changed_competent_institution": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "competence_transfer": {
+      "confirmed": 2,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 2,
+      "total": 2,
+      "positive_rate_percent": 100.0
+    },
+    "deadline_conflict": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "material_norm_text_changed": {
+      "confirmed": 2,
+      "false_positive": 1,
+      "uncertain": 0,
+      "decided": 3,
+      "total": 3,
+      "positive_rate_percent": 66.67
+    },
+    "missing_commencement_clause": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    },
+    "missing_explanatory_statement": {
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0
+    }
+  },
+  "candidate_policy": [
+    {
+      "rule_or_type": "COMPETENCE_TRANSFER_001",
+      "confirmed": 2,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 2,
+      "total": 2,
+      "positive_rate_percent": 100.0,
+      "recommendation": "needs_more_feedback",
+      "examples": [
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0005",
+          "analysis_title": "shortAI run 1",
+          "type": "competence_transfer",
+          "rule_id": "COMPETENCE_TRANSFER_001",
+          "verdict": "confirmed",
+          "proposal_article": "10",
+          "existing_doc_id": "2_000131",
+          "existing_article": "4",
+          "note": ""
+        },
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0004",
+          "analysis_title": "shortAI run 1",
+          "type": "competence_transfer",
+          "rule_id": "COMPETENCE_TRANSFER_001",
+          "verdict": "confirmed",
+          "proposal_article": "10",
+          "existing_doc_id": "3_000234",
+          "existing_article": "5",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "rule_or_type": "DEADLINE_CONFLICT_001",
+      "confirmed": 1,
+      "false_positive": 0,
+      "uncertain": 0,
+      "decided": 1,
+      "total": 1,
+      "positive_rate_percent": 100.0,
+      "recommendation": "needs_more_feedback",
+      "examples": [
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0014",
+          "analysis_title": "shortAI run 1",
+          "type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "verdict": "confirmed",
+          "proposal_article": "7",
+          "existing_doc_id": "3_000064",
+          "existing_article": "11",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "rule_or_type": "MATERIAL_TEXT_CHANGED_001",
+      "confirmed": 2,
+      "false_positive": 1,
+      "uncertain": 0,
+      "decided": 3,
+      "total": 3,
+      "positive_rate_percent": 66.67,
+      "recommendation": "needs_more_feedback",
+      "examples": [
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0006",
+          "analysis_title": "shortAI run 1",
+          "type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "verdict": "confirmed",
+          "proposal_article": "1",
+          "existing_doc_id": "3_000230",
+          "existing_article": "1",
+          "note": ""
+        },
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0010",
+          "analysis_title": "shortAI run 1",
+          "type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "verdict": "false_positive",
+          "proposal_article": "5",
+          "existing_doc_id": "3_000230",
+          "existing_article": "5",
+          "note": ""
+        },
+        {
+          "analysis_id": "566ce7ebeeb5",
+          "finding_id": "NO_FINAL_CONFLICT_0012",
+          "analysis_title": "shortAI run 1",
+          "type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "verdict": "confirmed",
+          "proposal_article": "7",
+          "existing_doc_id": "3_000230",
+          "existing_article": "5",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "red_false_positive_groups": {}
+}
