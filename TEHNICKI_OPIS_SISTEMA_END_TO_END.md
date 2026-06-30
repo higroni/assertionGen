@@ -275,6 +275,7 @@ Postoje sledeci evaluacioni artefakti:
 - `generate_mutated_proposals.py`;
 - `evaluate_mutated_proposals.py`;
 - `analyze_mutated_eval_failures.py`;
+- `analyze_retrieval_misses.py`;
 - `synthetic_proposals_v1/*`;
 - `conflict_type_suite/*`;
 - `synthetic_dataset_v2/*`.
@@ -283,7 +284,23 @@ Najvazniji izvor za dalji tuning postaje UI feedback, jer je to jedini sloj koji
 
 Posebno: `synthetic_proposals_v1` je UI/pipeline regresioni skup, a ne LLM training skup. Svaki fajl je proposal `.txt`, a `gold_labels.json` cuva ocekivane konflikte i negativne kontrole. Evaluator pokrece isti backend kao UI, ali bez API poziva, preko lokalnih article-level assertiona. Failure analyzer zatim deli propuste na retrieval, rule/applicability, policy i false-positive kategorije, sto omogucava tuning bez nagadjanja.
 
-Trenutni lokalni baseline nad 100 sinteticno-mutiranih predloga: strict red recall 16.67%, surfaced red/yellow recall 75.56%, red precision 62.5%. Definicije i sankcije se sada 100% pojavljuju bar kao kandidati; preostale rupe su uglavnom retrieval/applicability za rokove, nadleznost, role, uslove i izuzetke.
+Trenutni skup:
+
+- 100 proposal fajlova;
+- 140 oznacenih mutacija;
+- 90 ocekivanih konflikata;
+- 50 negativnih/no-conflict kontrola;
+- 22 mutation kategorije.
+
+Aktuelni lokalni baseline nad 100 sinteticno-mutiranih predloga, bez API/LLM poziva:
+
+- strict red precision: 79.31%;
+- strict red recall: 25.56%;
+- surfaced red/yellow recall: 86.67%;
+- red false positive rate vs red: 20.69%;
+- no-conflict red FP rate: 4.0%.
+
+`analyze_retrieval_misses.py` pokazuje da je broj retrieval miss-eva pao na 6. Svi preostali miss-evi postoje u FTS bazenu, a 83.33% se nadje tek u siroj rerank listi. Test globalnog sirenja na `top_k=300` nije prihvatljiv kao default: vreme je poraslo sa oko 24s na oko 559s, a recall dobitak je bio mali uz veliki rast zutih/noise kandidata. Zakljucak je da retrieval tuning mora biti selektivan, dok je glavni naredni rad policy kalibracija: sta ostaje kandidat, a sta sme automatski u crveno.
 
 ## 12. Spoljni realni predlozi zakona
 
@@ -323,9 +340,10 @@ Sistem danas ima:
 - ljudski feedback sa snapshotom nalaza;
 - feedback evaluator.
 
-Najvazniji sledeci korak je izgradnja veceg, kontrolisanog tuning/eval skupa koji kombinuje:
+Najvazniji sledeci korak je kalibracija decision policy-ja na vecem, kontrolisanom eval skupu i UI feedbacku:
 
 - 7 rucnih konflikt test fajlova;
-- 100ak novih sinteticno-mutiranih realnih predloga;
+- 100 novih sinteticno-mutiranih realnih predloga u `synthetic_proposals_v1`;
 - najcesce tipove konflikata koji nose vecinu prakticne vrednosti;
-- UI feedback kao finalni gold sloj.
+- UI feedback kao finalni gold sloj;
+- dalje prosirenje skupa samo tamo gde failure analyzer pokaze rupu po tipu konflikta.

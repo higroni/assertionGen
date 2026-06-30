@@ -403,6 +403,31 @@ Posle prve ciljane optimizacije generatora/evaluatora i sanction routing-a:
 - red false positive rate u odnosu na crvene: 37.5%;
 - red false positive rate na no-conflict kontrolama: 4.0%.
 
+Posle audita retrieval miss-eva i popravke sintetičkih mutacija:
+
+- `generate_mutated_proposals.py` vise ne pravi genericke konflikt recenice za rokove i obaveza/zabrana polaritet;
+- deadline mutacije se prave samo kad source tekst ima eksplicitan obrazac `u roku od N dana`;
+- obligation/prohibition mutacije sada menjaju originalnu recenicu, umesto da generisu novu recenicu bez konteksta;
+- condition/exception removed primeri zadrzavaju originalni clan i dodaju kontrolisanu spornu formulaciju.
+
+Novi lokalni baseline bez API/LLM poziva:
+
+- strict precision za crvene nalaze: 79.31%;
+- strict recall za crvene nalaze: 25.56%;
+- surfaced recall kroz crveno ili zuto: 86.67%;
+- red false positive rate u odnosu na crvene: 20.69%;
+- red false positive rate na no-conflict kontrolama: 4.0%;
+- retrieval miss broj je pao sa 14 na 6.
+
+Audit `analyze_retrieval_misses.py`:
+
+- 6 preostalih retrieval miss-eva;
+- 100% preostalih miss-eva postoji u FTS bazenu;
+- 83.33% se nadje tek u siroj rerank listi;
+- globalno sirenje na `top_k=300` nije dobar smer: evaluacija je skocila sa oko 24s na oko 559s, a surfaced recall je porastao samo sa 75.56% na 77.78%, uz veliki rast zutih/noise kandidata.
+
+Zakljucak: ne uvoditi brute-force wide retrieval kao default. Sledeci retrieval tuning treba da bude selektivan i uslovljen jakim signalima, dok je glavni naredni rad kalibracija politike koja odlucuje sta iz zutog prelazi u crveno.
+
 Tumacenje: sistem trenutno relativno oprezno stavlja nalaze u crveno, ali sve veci deo pravih konflikata dolazi bar do kandidata. To potvrdjuje da je trenutna arhitektura dobra za UI workflow: rule/retrieval sloj siri kandidatni skup, LLM analiza kandidata i covek zatim donose finalnu odluku. Sledeci tuning treba meriti odvojeno za `red auto-conflict` i za `surfaced candidate recall`.
 
-Dodato je i `analyze_mutated_eval_failures.py`, koji promašaje deli na `retrieval_miss`, `outside_rule_window`, `rule_not_triggered`, `policy_left_yellow`, `strict_tp` i `red_false_positive`. Trenutno najveci preostali problem nije definicija/sankcija, nego retrieval/applicability za rokove, promenu role/nadležnosti, uslove i izuzetke.
+Dodato je i `analyze_mutated_eval_failures.py`, koji promašaje deli na `retrieval_miss`, `outside_rule_window`, `rule_not_triggered`, `policy_left_yellow`, `strict_tp` i `red_false_positive`. Trenutno najveci preostali problem vise nije cist retrieval, nego policy kalibracija: veliki broj stvarnih konflikata sistem vec pronalazi, ali ih opravdano drzi kao zute kandidate dok ne postoji dovoljno anotiranih podataka da se bezbedno podignu u crveno.

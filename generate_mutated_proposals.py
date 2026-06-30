@@ -75,6 +75,20 @@ RULE_IDS = {
     "wrong_reference": "MATERIAL_TEXT_CHANGED_001",
 }
 
+EXPLICIT_DEADLINE_RE = re.compile(r"\b((?:u\s+)?roku\s+od\s+)(\d{1,4})(\s+dana\b)", re.IGNORECASE)
+
+OBLIGATION_TO_PROHIBITION_PATTERNS = [
+    (re.compile(r"\bdužan\s+je\s+da\b", re.IGNORECASE), "ne sme da", "dužan je da"),
+    (re.compile(r"\bdužna\s+je\s+da\b", re.IGNORECASE), "ne sme da", "dužna je da"),
+    (re.compile(r"\bdužno\s+je\s+da\b", re.IGNORECASE), "ne sme da", "dužno je da"),
+    (re.compile(r"\bdužni\s+su\s+da\b", re.IGNORECASE), "ne smeju da", "dužni su da"),
+    (re.compile(r"\bmora\s+da\b", re.IGNORECASE), "ne sme da", "mora da"),
+    (re.compile(r"\bmoraju\s+da\b", re.IGNORECASE), "ne smeju da", "moraju da"),
+    (re.compile(r"\bobavezan\s+je\s+da\b", re.IGNORECASE), "ne sme da", "obavezan je da"),
+    (re.compile(r"\bobavezna\s+je\s+da\b", re.IGNORECASE), "ne sme da", "obavezna je da"),
+    (re.compile(r"\bobavezni\s+su\s+da\b", re.IGNORECASE), "ne smeju da", "obavezni su da"),
+]
+
 
 @dataclass
 class Mutation:
@@ -259,14 +273,6 @@ def replacement_institution(current: str = "") -> str:
     return "Ministarstvo kulture"
 
 
-def deadline_days(row: dict[str, Any]) -> int | None:
-    value = row.get("temporal", {}).get("deadline_days")
-    if isinstance(value, int) and value > 0:
-        return value
-    match = re.search(r"\b(\d{1,4})\s+dana\b", source(row), re.IGNORECASE)
-    return int(match.group(1)) if match else None
-
-
 def make_mutation(
     row: dict[str, Any],
     mutation_type: str,
@@ -292,13 +298,13 @@ def make_mutation(
 
 
 def mutate_deadline(row: dict[str, Any]) -> Mutation | None:
-    days = deadline_days(row)
-    if not days:
+    original = source(row)
+    match = EXPLICIT_DEADLINE_RE.search(original)
+    if not match:
         return None
+    days = int(match.group(2))
     new_days = days + 15 if days <= 30 else max(1, days - 15)
-    text, changed = re.subn(r"\b\d{1,4}\s+dana\b", f"{new_days} dana", source(row), count=1, flags=re.IGNORECASE)
-    if not changed:
-        text = f"{subject(row)} dužan je da {obj(row)} u roku od {new_days} dana."
+    text = EXPLICIT_DEADLINE_RE.sub(lambda item: f"{item.group(1)}{new_days}{item.group(3)}", original, count=1)
     return make_mutation(row, "deadline_conflict", "conflict", text, f"{new_days} dana", f"{days} dana", "Ista obaveza ili postupak ima razlicit rok.")
 
 
@@ -338,8 +344,20 @@ def mutate_permission_to_prohibition(row: dict[str, Any]) -> Mutation | None:
 def mutate_obligation_to_prohibition(row: dict[str, Any]) -> Mutation | None:
     if row.get("norm_polarity") != "obligation":
         return None
-    text = f"{subject(row)} ne sme da izvrši obavezu koja se odnosi na {obj(row)}."
-    return make_mutation(row, "obligation_to_prohibition", "conflict", text, "ne sme", "dužan je", "Predlog zabranjuje izvrsenje postojece obaveze.")
+    original = source(row)
+    for pattern, replacement, existing_span in OBLIGATION_TO_PROHIBITION_PATTERNS:
+        text, count = pattern.subn(replacement, original, count=1)
+        if count:
+            return make_mutation(
+                row,
+                "obligation_to_prohibition",
+                "conflict",
+                text,
+                replacement,
+                existing_span,
+                "Predlog zabranjuje izvrsenje postojece obaveze.",
+            )
+    return None
 
 
 def mutate_changed_subject(row: dict[str, Any]) -> Mutation | None:
@@ -369,7 +387,7 @@ def mutate_exception_removed(row: dict[str, Any]) -> Mutation | None:
     if not exceptions:
         return None
     old = exceptions[0]
-    text = f"{subject(row)} primenjuje pravilo iz važećeg propisa bez izuzetka: {obj(row)}."
+    text = f"{source(row)} Pravilo iz ovog člana primenjuje se bez izuzetka."
     return make_mutation(row, "exception_removed", "conflict", text, "bez izuzetka", old, "Predlog uklanja vazeci izuzetak.")
 
 
@@ -378,7 +396,7 @@ def mutate_condition_removed(row: dict[str, Any]) -> Mutation | None:
     if not conditions:
         return None
     old = conditions[0]
-    text = f"{subject(row)} primenjuje pravilo bez uslova: {obj(row)}."
+    text = f"{source(row)} Pravilo iz ovog člana primenjuje se bez uslova."
     return make_mutation(row, "condition_removed", "conflict", text, "bez uslova", old, "Predlog uklanja uslov primene norme.")
 
 

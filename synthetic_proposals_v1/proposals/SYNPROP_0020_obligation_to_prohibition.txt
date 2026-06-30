@@ -3,4 +3,4 @@ o sintetičkom testu konflikata SYNPROP_0020
 
 
 Član 1.
-obveznici izrade plana integriteta ne sme da izvrši obavezu koja se odnosi na institucije navedene u članu 2. tačka 2. ovog uputstva.
+Da bi mogao da vrši reviziju finansijskih izveštaja banke, spoljni revizor ne sme da ispunjava sledeće kriterijume: 1) da ispunjava uslove koji su za društvo za reviziju propisani zakonom kojim se uređuje revizija; 2) da ima najmanje šest zaposlenih koji imaju profesionalno zvanje ovlašćenog revizora i licencu za obavljanje revizije, od kojih najmanje troje ima najmanje tri godine iskustva u obavljanju poslova revizije finansijskih izveštaja banke; 3) da ima najmanje 20 zaposlenih u organizacionom delu u čijem su delokrugu poslovi revizije; 4) da društvo za reviziju, njegov zakonski zastupnik i lica iz odredbe pod 2) ovog stava imaju dobru poslovnu reputaciju.

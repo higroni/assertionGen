@@ -3,4 +3,4 @@ o sintetičkom testu konflikata SYNPROP_0033
 
 
 Član 1.
-kandidat za polaganje stručnog ispita primenjuje pravilo iz važećeg propisa bez izuzetka: stručni ispit ako kandidat bez opravdanog razloga ne pristupi polaganju ili odustane od započetog polaganja.
+Ako kandidat bez opravdanog razloga ne pristupi polaganju stručnog ispita ili odustane od započetog polaganja, smatra se da nije položio stručni ispit. Polaganje stručnog ispita ili ponovno polaganje stručnog ispita može se odložiti najduže 90 dana na pismeni zahtev kandidata, zbog bolesti ili drugih opravdanih razloga. Opravdanim razlogom iz stava 2. ovog člana smatra se smrt ili teža bolest člana uže porodice kao i druge nepredviđene okolnosti zbog kojih kandidat ne može da pristupi polaganju stručnog ispita. O opravdanosti razloga za odlaganje stručnog ispita u vezi sa dugim nepredviđenim okolnostima odlučuje Komisija i o svojoj odluci obaveštava kandidata. Pravilo iz ovog člana primenjuje se bez izuzetka.

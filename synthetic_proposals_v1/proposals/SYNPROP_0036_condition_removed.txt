@@ -3,4 +3,4 @@ o sintetičkom testu konflikata SYNPROP_0036
 
 
 Član 1.
-utvrđivanje naknade za korišćenje zaštićenog područja primenjuje pravilo bez uslova: upravljač zaštićenog područja JP Resavska pećina rešenjem za kalendarsku godinu ili srazmerno periodu korišćenja.
+Utvrđivanje naknade za korišćenje zaštićenog područja vrši upravljač zaštićenog područja JP „Resavska pećina” rešenjem za kalendarsku godinu, odnosno srazmerno periodu korišćenja, kada je period korišćenja kraći od kalendarske godine. Pravilo iz ovog člana primenjuje se bez uslova.
