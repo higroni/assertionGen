@@ -290,6 +290,8 @@ Najvazniji izvor za dalji tuning postaje UI feedback, jer je to jedini sloj koji
 
 `calibrate_policy_from_feedback.py` koristi isti payload kao UI endpoint `/api/feedback-dashboard` i pravi policy snapshot. Trenutni presek: 34 feedbacka ukupno, 10 sa novim `finding_snapshot_json`; zuti kandidati imaju 5 potvrda i 1 false positive u snapshotovanom delu. To znaci da se signal skuplja, ali jos nema dovoljno uzorka za automatsko podizanje konkretnih zuto->crveno pravila.
 
+Za pripremu novog rucnog anotacionog batch-a postoji `prepare_annotation_snippets.py`. Skripta cita `.txt`, `.docx` i tekstualne `.pdf` predloge, koristi isti cleanup/latinizaciju kao UI i pravi krace `.txt` isecke po clanovima. Ako je pojedinacni clan predug, deli ga u nastavke, tako da sluzbenik moze brzo da ubaci 1-3 konflikta i pusti manji fajl kroz UI.
+
 Posebno: `synthetic_proposals_v1` je UI/pipeline regresioni skup, a ne LLM training skup. Svaki fajl je proposal `.txt`, a `gold_labels.json` cuva ocekivane konflikte i negativne kontrole. Evaluator pokrece isti backend kao UI, ali bez API poziva, preko lokalnih article-level assertiona. Failure analyzer zatim deli propuste na retrieval, rule/applicability, policy i false-positive kategorije, sto omogucava tuning bez nagadjanja.
 
 Trenutni skup:

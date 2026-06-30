@@ -84,6 +84,13 @@ LLM nalaz iz prakse:
 - `calibrate_policy_from_feedback.py` generise `POLICY_FEEDBACK_CALIBRATION.md` i `policy_feedback_calibration.json`.
 - Trenutno ima `34` feedbacka, ali samo `10` sa novim snapshot formatom, pa je jos rano za automatsko menjanje crveno/zuto politike.
 - Test na dugom PDF predlogu `688f6c026cbd` je posle promene zavrsio za oko `29s` umesto timeout-a od `900s`.
+- Dodat je `prepare_annotation_snippets.py` za sečenje dugih `.txt/.docx/.pdf` predloga u kraće `.txt` isečke za ručno ubacivanje konflikata.
+
+Primer:
+
+```powershell
+python .\prepare_annotation_snippets.py "D:\putanja\predlog.pdf" --out-dir annotation_snippets --articles-per-snippet 6 --max-snippet-chars 30000
+```
 
 ## 3. Sta jos nije zavrseno
 
