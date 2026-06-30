@@ -182,6 +182,7 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
     type_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     rule_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     match_scopes = Counter()
+    llm_human_matrix: Counter[str] = Counter()
     unmatched_feedback = []
     reviewed_items = []
 
@@ -212,6 +213,10 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         type_verdicts[finding_type][verdict] += 1
         if rule_id:
             rule_verdicts[rule_id][verdict] += 1
+        algorithm_assessment = finding.get("algorithm_assessment") or {}
+        llm_assessment = finding.get("llm_assessment") or {}
+        llm_verdict = str(llm_assessment.get("verdict") or "not_run")
+        llm_human_matrix[f"{verdict}|{llm_verdict}"] += 1
         reviewed_items.append(
             {
                 "analysis_id": analysis_id,
@@ -229,6 +234,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
                 "status": finding.get("status") or "",
                 "severity": finding.get("severity") or "",
                 "match_scope": finding.get("match_scope") or "",
+                "algorithm_assessment": algorithm_assessment,
+                "llm_assessment": llm_assessment,
             }
         )
 
@@ -246,7 +253,21 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "yellow_confirmation_rate_percent": rate(bucket_verdicts["candidates"])["positive_rate_percent"],
         "formal_confirmation_rate_percent": rate(bucket_verdicts["formal"])["positive_rate_percent"],
         "match_scopes": dict(match_scopes),
+        "llm_human_matrix": dict(llm_human_matrix),
     }
+
+    llm_rejected_human_confirmed = [
+        item
+        for item in reviewed_items
+        if item["verdict"] == "confirmed"
+        and str((item.get("llm_assessment") or {}).get("verdict") or "") in {"no_conflict", "uncertain"}
+    ]
+    llm_confirmed_human_fp = [
+        item
+        for item in reviewed_items
+        if item["verdict"] == "false_positive"
+        and str((item.get("llm_assessment") or {}).get("verdict") or "") == "conflict"
+    ]
 
     return {
         "summary": summary,
@@ -254,6 +275,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "by_type": {key or "(missing)": rate(counter) for key, counter in sorted(type_verdicts.items())},
         "by_rule_id": {key: rate(counter) for key, counter in sorted(rule_verdicts.items())},
         "reviewed_items": reviewed_items,
+        "llm_rejected_human_confirmed": llm_rejected_human_confirmed,
+        "llm_confirmed_human_false_positive": llm_confirmed_human_fp,
         "unmatched_feedback": unmatched_feedback,
         "missing_reports": missing_reports,
     }
@@ -281,6 +304,7 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         f"- Yellow confirmation rate: {summary['yellow_confirmation_rate_percent'] if summary['yellow_confirmation_rate_percent'] is not None else 'n/a'}%",
         f"- Formal confirmation rate: {summary['formal_confirmation_rate_percent'] if summary['formal_confirmation_rate_percent'] is not None else 'n/a'}%",
         f"- Match scopes: {summary['match_scopes']}",
+        f"- Human/LLM matrix: {summary['llm_human_matrix']}",
         "",
         "## By UI Bucket",
         "",
@@ -315,6 +339,23 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
             note = f" - {item['note']}" if item.get("note") else ""
             lines.append(
                 f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']}{note}"
+            )
+
+    llm_rejected = payload.get("llm_rejected_human_confirmed") or []
+    if llm_rejected:
+        lines.extend(["", "## LLM Rejected Human-Confirmed", ""])
+        for item in llm_rejected[:30]:
+            llm = item.get("llm_assessment") or {}
+            lines.append(
+                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']} LLM `{llm.get('verdict')}`"
+            )
+
+    llm_fp = payload.get("llm_confirmed_human_false_positive") or []
+    if llm_fp:
+        lines.extend(["", "## LLM Confirmed Human-FP", ""])
+        for item in llm_fp[:30]:
+            lines.append(
+                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']}"
             )
 
     unmatched = payload.get("unmatched_feedback") or []

@@ -615,7 +615,6 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
                 "--from-final-report",
                 str(out_json),
                 "--execute",
-                "--include-auto",
                 "--max-tasks",
                 "0",
                 "--db",
@@ -898,7 +897,7 @@ HTML = r"""<!doctype html>
         <input id="file" type="file" accept=".txt,.docx,.pdf">
         <button id="createBtn">Pripremi</button>
         <button id="saveTextBtn">Sačuvaj tekst</button>
-        <label class="check"><input id="llmAnalysis" type="checkbox"> LLM analiza</label>
+        <label class="check"><input id="llmAnalysis" type="checkbox"> LLM analiza kandidata</label>
         <button id="analyzeBtn" class="primary">Pokreni analizu</button>
       </div>
       <div class="descrow">

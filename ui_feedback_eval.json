@@ -1,80 +1,64 @@
 {
   "summary": {
     "db": "ui_analyses.db",
-    "analyses_considered": 8,
-    "analyses_with_reports": 3,
-    "feedback_total": 24,
-    "feedback_matched_to_report_findings": 22,
+    "analyses_considered": 9,
+    "analyses_with_reports": 4,
+    "feedback_total": 34,
+    "feedback_matched_to_report_findings": 32,
     "feedback_unmatched": 2,
     "missing_report_count": 5,
     "verdicts": {
-      "confirmed": 22,
-      "false_positive": 2
+      "confirmed": 31,
+      "false_positive": 3
     },
     "finding_kinds": {
-      "substantive": 21,
-      "formal": 3
+      "substantive": 28,
+      "formal": 6
     },
     "red_precision_percent": 100.0,
-    "yellow_confirmation_rate_percent": 93.75,
+    "yellow_confirmation_rate_percent": 90.91,
     "formal_confirmation_rate_percent": 100.0,
     "match_scopes": {
       "visible": 15,
-      "raw_report": 7
+      "raw_report": 7,
+      "feedback_snapshot": 10
+    },
+    "llm_human_matrix": {
+      "confirmed|not_run": 24,
+      "false_positive|not_run": 1,
+      "confirmed|conflict": 1,
+      "confirmed|no_conflict": 5,
+      "false_positive|no_conflict": 1
     }
   },
   "by_ui_bucket": {
     "candidates": {
-      "confirmed": 15,
-      "false_positive": 1,
+      "confirmed": 20,
+      "false_positive": 2,
       "uncertain": 0,
       "other": 0,
-      "decided": 16,
-      "positive_rate_percent": 93.75
+      "decided": 22,
+      "positive_rate_percent": 90.91
     },
     "conflicts": {
-      "confirmed": 3,
+      "confirmed": 4,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 3,
+      "decided": 4,
       "positive_rate_percent": 100.0
     },
     "formal": {
-      "confirmed": 3,
+      "confirmed": 6,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 3,
+      "decided": 6,
       "positive_rate_percent": 100.0
     }
   },
   "by_type": {
     "article_numbering_gap": {
-      "confirmed": 1,
-      "false_positive": 0,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 1,
-      "positive_rate_percent": 100.0
-    },
-    "changed_competent_institution": {
-      "confirmed": 6,
-      "false_positive": 0,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 6,
-      "positive_rate_percent": 100.0
-    },
-    "competence_transfer": {
-      "confirmed": 2,
-      "false_positive": 1,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 3,
-      "positive_rate_percent": 66.67
-    },
-    "deadline_conflict": {
       "confirmed": 2,
       "false_positive": 0,
       "uncertain": 0,
@@ -82,41 +66,89 @@
       "decided": 2,
       "positive_rate_percent": 100.0
     },
-    "material_norm_text_changed": {
-      "confirmed": 8,
+    "changed_competent_institution": {
+      "confirmed": 7,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 8,
+      "decided": 7,
       "positive_rate_percent": 100.0
     },
-    "missing_commencement_clause": {
-      "confirmed": 1,
+    "competence_transfer": {
+      "confirmed": 4,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 5,
+      "positive_rate_percent": 80.0
+    },
+    "deadline_conflict": {
+      "confirmed": 3,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 1,
+      "decided": 3,
+      "positive_rate_percent": 100.0
+    },
+    "material_norm_text_changed": {
+      "confirmed": 10,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 11,
+      "positive_rate_percent": 90.91
+    },
+    "missing_commencement_clause": {
+      "confirmed": 2,
+      "false_positive": 0,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 2,
       "positive_rate_percent": 100.0
     },
     "missing_explanatory_statement": {
-      "confirmed": 1,
+      "confirmed": 2,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 1,
+      "decided": 2,
       "positive_rate_percent": 100.0
     }
   },
   "by_rule_id": {
     "COMPETENCE_TRANSFER_001": {
-      "confirmed": 2,
+      "confirmed": 4,
       "false_positive": 1,
       "uncertain": 0,
       "other": 0,
-      "decided": 3,
-      "positive_rate_percent": 66.67
+      "decided": 5,
+      "positive_rate_percent": 80.0
     },
     "DEADLINE_CONFLICT_001": {
+      "confirmed": 3,
+      "false_positive": 0,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 3,
+      "positive_rate_percent": 100.0
+    },
+    "MATERIAL_TEXT_CHANGED_001": {
+      "confirmed": 10,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 11,
+      "positive_rate_percent": 90.91
+    },
+    "NORM_SUBJECT_CHANGED_001": {
+      "confirmed": 7,
+      "false_positive": 0,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 7,
+      "positive_rate_percent": 100.0
+    },
+    "Član 14 i Član 17": {
       "confirmed": 2,
       "false_positive": 0,
       "uncertain": 0,
@@ -124,44 +156,20 @@
       "decided": 2,
       "positive_rate_percent": 100.0
     },
-    "MATERIAL_TEXT_CHANGED_001": {
-      "confirmed": 8,
-      "false_positive": 0,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 8,
-      "positive_rate_percent": 100.0
-    },
-    "NORM_SUBJECT_CHANGED_001": {
-      "confirmed": 6,
-      "false_positive": 0,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 6,
-      "positive_rate_percent": 100.0
-    },
-    "Član 14 i Član 17": {
-      "confirmed": 1,
-      "false_positive": 0,
-      "uncertain": 0,
-      "other": 0,
-      "decided": 1,
-      "positive_rate_percent": 100.0
-    },
     "Član 33": {
-      "confirmed": 1,
+      "confirmed": 2,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 1,
+      "decided": 2,
       "positive_rate_percent": 100.0
     },
     "Član 66": {
-      "confirmed": 1,
+      "confirmed": 2,
       "false_positive": 0,
       "uncertain": 0,
       "other": 0,
-      "decided": 1,
+      "decided": 2,
       "positive_rate_percent": 100.0
     }
   },
@@ -181,7 +189,26 @@
       "existing_article": "1",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rule_not_auto_accepted",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -198,7 +225,26 @@
       "existing_article": "1",
       "status": "strong_candidate",
       "severity": "red",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_delta_without_legal_marker",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -215,7 +261,26 @@
       "existing_article": "6",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "subject_parser_narrowing_not_material_role_change",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -232,7 +297,26 @@
       "existing_article": "4",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rule_not_auto_accepted",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -249,7 +333,9 @@
       "existing_article": "9",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -266,7 +352,9 @@
       "existing_article": "1",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -283,7 +371,9 @@
       "existing_article": "1",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -300,7 +390,9 @@
       "existing_article": "",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -317,7 +409,26 @@
       "existing_article": "5",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_cross_article_weak_material_match",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -334,7 +445,9 @@
       "existing_article": "6",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -351,7 +464,9 @@
       "existing_article": "11",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -368,7 +483,9 @@
       "existing_article": "14",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "raw_report"
+      "match_scope": "raw_report",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -385,7 +502,9 @@
       "existing_article": "",
       "status": "needs_review",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -402,7 +521,9 @@
       "existing_article": "",
       "status": "needs_review",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "eb6aa118995f",
@@ -419,7 +540,9 @@
       "existing_article": "",
       "status": "needs_review",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -436,7 +559,26 @@
       "existing_article": "10",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rule_not_auto_accepted",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -453,7 +595,26 @@
       "existing_article": "11",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -470,7 +631,26 @@
       "existing_article": "5",
       "status": "strong_candidate",
       "severity": "red",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_spelling_delta_only",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -487,7 +667,26 @@
       "existing_article": "9",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -504,7 +703,26 @@
       "existing_article": "10",
       "status": "strong_candidate",
       "severity": "red",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_delta_without_legal_marker",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -521,7 +739,26 @@
       "existing_article": "4",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rule_not_auto_accepted",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
     },
     {
       "analysis_id": "f6c9549ef7bb",
@@ -538,9 +775,520 @@
       "existing_article": "5",
       "status": "needs_verifier",
       "severity": "yellow",
-      "match_scope": "visible"
+      "match_scope": "visible",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "CONFLICT_0002",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "changed_competent_institution",
+      "rule_id": "NORM_SUBJECT_CHANGED_001",
+      "proposal_article": "10",
+      "existing_doc_id": "3_000230",
+      "existing_article": "10",
+      "status": "conflict",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_conflict_passed_final_gate",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_spelling_delta_only",
+        "rule_id": "NORM_SUBJECT_CHANGED_001",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution"
+      },
+      "llm_assessment": {
+        "verdict": "conflict",
+        "confidence": 0.88,
+        "conflict_type": "changed_competent_institution",
+        "explanation": "Both the proposal and existing norm assert competence over the same legal matter (criminal cases under article 3) and same territory (Republic of Serbia), but designate different competent courts (Opštinski sud u Beogradu vs Viši sud u Beogradu). There are no differentiating conditions, exceptions, time, or procedural contexts that would justify this difference, therefore this is a direct conflict regarding assignment of legal competence.",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0006",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "1",
+      "existing_doc_id": "3_000230",
+      "existing_article": "1",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_delta_without_legal_marker",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.82,
+        "conflict_type": "",
+        "explanation": "Although the texts are similar, the proposal specifies the scope is limited to criminal offenses within the area of customs offenses, while the existing norm applies more broadly to offenses defined in the law without such limitation. Additionally, the proposal norm is an obligation at bylaw level while the existing norm is a definition at law level, indicating different legal functions. The lack of clear matching scope in institutions, procedures, or territory, and differences in norm polarity and hierarchy level suggest that these should not be treated as conflicting norms but rather as complementary or sequential provisions.",
+        "blocking_reason_if_no_conflict": "Difference in norm polarity and hierarchy level indicates different normative functions (obligation vs definition, bylaw vs law). Lack of clear overlapping scope in institutions, territory, procedure, and time increases uncertainty but leans towards no conflict.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0005",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "competence_transfer",
+      "rule_id": "COMPETENCE_TRANSFER_001",
+      "proposal_article": "10",
+      "existing_doc_id": "2_000131",
+      "existing_article": "4",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.9,
+        "conflict_type": "",
+        "explanation": "Iako pravilo ukazuje na mogući konflikt zbog prenosa nadležnosti između Apelacionog suda u Beogradu i Vrhovnog suda Srbije, postoje jasne razlike u proceduri i institucijama. Ovo znači da nije direktni konflikt već kompetentnost se menja u skladu sa različitim normama i procedurama, stoga nema pravnog konflikta u tradicionalnom smislu.",
+        "blocking_reason_if_no_conflict": "Razlika u nadležnosti je uslovljena drugačijom procedurom i institucijama, što implicira transfer nadležnosti, ne direktan konflikt.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0010",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "5",
+      "existing_doc_id": "3_000230",
+      "existing_article": "5",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rule_not_auto_accepted",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.8,
+        "conflict_type": "",
+        "explanation": "While the proposal includes additional requirements for the appointment of the head of the Special Department and term limits, the existing norm simply states the appointment authority without contradicting these stipulations. Due to the uncertain matching on institutions, legal roles, and procedure, and the addition rather than negation of conditions, there is no direct conflict established between the proposal and existing norm.",
+        "blocking_reason_if_no_conflict": "Differences relate to additional procedural details and duration in proposal, which do not directly contradict existing competence assignment. Uncertain institutional and procedural scope advises caution.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0004",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "competence_transfer",
+      "rule_id": "COMPETENCE_TRANSFER_001",
+      "proposal_article": "10",
+      "existing_doc_id": "3_000234",
+      "existing_article": "5",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.9,
+        "conflict_type": "",
+        "explanation": "Although the proposal assigns competence to the Opštinski sud u Beogradu and the existing norm assigns competence to the Javno tužilaštvo za organizovani kriminal, these institutions have different legal roles (court versus prosecutor). The norms apply within the same territory, but the competence assignments are complementary rather than contradictory. There is no indication that one competence excludes the other due to exceptions, procedures, or territorial differences. Therefore, no conflict is determined.",
+        "blocking_reason_if_no_conflict": "Different institutions with different roles are assigned competence without evidence of contradiction in the same procedural context; the institutions serve distinct functions (court vs. public prosecutor).",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0012",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "7",
+      "existing_doc_id": "3_000230",
+      "existing_article": "5",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_cross_article_weak_material_match",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.82,
+        "conflict_type": "",
+        "explanation": "The proposal imposes a time-bound obligation for the appointment of the head of the Special Department, whereas the existing norm defines the competence and origin of the appointer. Since the differences pertain to timing and qualifications rather than conflicting instructions about the same procedure, and given uncertainties about institutions and roles, there is no material conflict.",
+        "blocking_reason_if_no_conflict": "Differences relate to timing (2 days deadline) and specification of origin (from specific ranks), but do not represent a direct contradiction. Also, institution and legal role details are uncertain or incomplete.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0014",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "deadline_conflict",
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "proposal_article": "7",
+      "existing_doc_id": "3_000064",
+      "existing_article": "11",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.92,
+        "conflict_type": "",
+        "explanation": "Though there is a difference in deadline days (2 vs 30), the obligations regulate different actions (appointing a department head vs preparing personal records) and relate to different documents and institutions (law vs pravilnik). There is also uncertainty in institution scopes and procedural context. Therefore, there is no direct conflict between the proposal and the existing norm.",
+        "blocking_reason_if_no_conflict": "The proposal and existing norm regulate different obligations with different objects and institutions, with unclear overlapping scope in institutions, procedure and territory. Deadlines apply to distinct obligations, thus no direct conflict.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "FORMAL_0001",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "article_numbering_gap",
+      "rule_id": "Član 33",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "FORMAL_0002",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "missing_commencement_clause",
+      "rule_id": "Član 14 i Član 17",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "FORMAL_0003",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "missing_explanatory_statement",
+      "rule_id": "Član 66",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {}
     }
   ],
+  "llm_rejected_human_confirmed": [
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0006",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "1",
+      "existing_doc_id": "3_000230",
+      "existing_article": "1",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "high_similarity_text_delta_without_legal_marker",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.82,
+        "conflict_type": "",
+        "explanation": "Although the texts are similar, the proposal specifies the scope is limited to criminal offenses within the area of customs offenses, while the existing norm applies more broadly to offenses defined in the law without such limitation. Additionally, the proposal norm is an obligation at bylaw level while the existing norm is a definition at law level, indicating different legal functions. The lack of clear matching scope in institutions, procedures, or territory, and differences in norm polarity and hierarchy level suggest that these should not be treated as conflicting norms but rather as complementary or sequential provisions.",
+        "blocking_reason_if_no_conflict": "Difference in norm polarity and hierarchy level indicates different normative functions (obligation vs definition, bylaw vs law). Lack of clear overlapping scope in institutions, territory, procedure, and time increases uncertainty but leans towards no conflict.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0005",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "competence_transfer",
+      "rule_id": "COMPETENCE_TRANSFER_001",
+      "proposal_article": "10",
+      "existing_doc_id": "2_000131",
+      "existing_article": "4",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.9,
+        "conflict_type": "",
+        "explanation": "Iako pravilo ukazuje na mogući konflikt zbog prenosa nadležnosti između Apelacionog suda u Beogradu i Vrhovnog suda Srbije, postoje jasne razlike u proceduri i institucijama. Ovo znači da nije direktni konflikt već kompetentnost se menja u skladu sa različitim normama i procedurama, stoga nema pravnog konflikta u tradicionalnom smislu.",
+        "blocking_reason_if_no_conflict": "Razlika u nadležnosti je uslovljena drugačijom procedurom i institucijama, što implicira transfer nadležnosti, ne direktan konflikt.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0004",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "competence_transfer",
+      "rule_id": "COMPETENCE_TRANSFER_001",
+      "proposal_article": "10",
+      "existing_doc_id": "3_000234",
+      "existing_article": "5",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "rank_gt_1",
+        "rule_id": "COMPETENCE_TRANSFER_001",
+        "confidence": 0.9,
+        "conflict_type": "competence_transfer"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.9,
+        "conflict_type": "",
+        "explanation": "Although the proposal assigns competence to the Opštinski sud u Beogradu and the existing norm assigns competence to the Javno tužilaštvo za organizovani kriminal, these institutions have different legal roles (court versus prosecutor). The norms apply within the same territory, but the competence assignments are complementary rather than contradictory. There is no indication that one competence excludes the other due to exceptions, procedures, or territorial differences. Therefore, no conflict is determined.",
+        "blocking_reason_if_no_conflict": "Different institutions with different roles are assigned competence without evidence of contradiction in the same procedural context; the institutions serve distinct functions (court vs. public prosecutor).",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0012",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "7",
+      "existing_doc_id": "3_000230",
+      "existing_article": "5",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_cross_article_weak_material_match",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.82,
+        "conflict_type": "",
+        "explanation": "The proposal imposes a time-bound obligation for the appointment of the head of the Special Department, whereas the existing norm defines the competence and origin of the appointer. Since the differences pertain to timing and qualifications rather than conflicting instructions about the same procedure, and given uncertainties about institutions and roles, there is no material conflict.",
+        "blocking_reason_if_no_conflict": "Differences relate to timing (2 days deadline) and specification of origin (from specific ranks), but do not represent a direct contradiction. Also, institution and legal role details are uncertain or incomplete.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    },
+    {
+      "analysis_id": "566ce7ebeeb5",
+      "analysis_title": "shortAI run 1",
+      "finding_id": "NO_FINAL_CONFLICT_0014",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "confirmed",
+      "note": "",
+      "type": "deadline_conflict",
+      "rule_id": "DEADLINE_CONFLICT_001",
+      "proposal_article": "7",
+      "existing_doc_id": "3_000064",
+      "existing_article": "11",
+      "status": "no_final_conflict",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "no_final_conflict",
+        "final_source": "verifier",
+        "final_reason": "verifier_did_not_return_conflict",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "DEADLINE_CONFLICT_001",
+        "confidence": 0.92,
+        "conflict_type": "deadline_conflict"
+      },
+      "llm_assessment": {
+        "verdict": "no_conflict",
+        "confidence": 0.92,
+        "conflict_type": "",
+        "explanation": "Though there is a difference in deadline days (2 vs 30), the obligations regulate different actions (appointing a department head vs preparing personal records) and relate to different documents and institutions (law vs pravilnik). There is also uncertainty in institution scopes and procedural context. Therefore, there is no direct conflict between the proposal and the existing norm.",
+        "blocking_reason_if_no_conflict": "The proposal and existing norm regulate different obligations with different objects and institutions, with unclear overlapping scope in institutions, procedure and territory. Deadlines apply to distinct obligations, thus no direct conflict.",
+        "cache_file": "ui_runs\\566ce7ebeeb5\\proposal.llm_verifier.json"
+      }
+    }
+  ],
+  "llm_confirmed_human_false_positive": [],
   "unmatched_feedback": [
     {
       "id": "2e01407f379b4f8788432d801beaad87",
