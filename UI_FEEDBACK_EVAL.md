@@ -3,12 +3,15 @@
 ## Summary
 
 - DB: `ui_analyses.db`
-- Analyses considered: 9
-- Analyses with reports: 4
+- Analyses considered: 10
+- Analyses with reports: 5
 - Feedback total: 34
 - Matched to report findings: 32
 - Unmatched feedback: 2
 - Missing reports: 5
+- Analysis versions: {'legacy-before-versioning': 10}
+- Feedback by algorithm version: {'legacy-before-versioning': 34}
+- Feedback by LLM enabled: {'false': 24, 'true': 10}
 - Red precision: 100.0%
 - Yellow confirmation rate: 90.91%
 - Formal confirmation rate: 100.0%

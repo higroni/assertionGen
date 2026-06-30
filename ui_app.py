@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 from email import policy
 from email.parser import BytesParser
+import hashlib
 import html
 import json
 import mimetypes
@@ -38,6 +39,13 @@ RUN_ROOT = Path("ui_runs")
 ASSERTION_DB = Path("legal_assertions.db")
 HOST = "127.0.0.1"
 PORT = 8787
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-06-30.2"
+PROMPT_FILE = Path("prompt_assertions.txt")
+DEFAULT_ANALYSIS_OPTIONS = {
+    "max_rule_rank": 8,
+    "timing_detail": "phase",
+    "llm_scope": "candidates_only",
+}
 
 
 CYR_TO_LAT = str.maketrans(
@@ -108,6 +116,46 @@ CYR_TO_LAT = str.maketrans(
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def local_env_values() -> dict[str, str]:
+    path = Path(".env")
+    if not path.exists():
+        return {}
+    values: dict[str, str] = {}
+    for raw_line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
+def configured_model() -> str:
+    env_values = local_env_values()
+    return os.getenv("OPENAI_MODEL") or env_values.get("OPENAI_MODEL") or ""
+
+
+def file_hash_version(path: Path) -> str:
+    if not path.exists():
+        return "missing"
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return f"{path.name}:{digest}"
+
+
+def prompt_version() -> str:
+    return file_hash_version(PROMPT_FILE)
+
+
+def analysis_options(llm_analysis: bool) -> dict[str, Any]:
+    return {
+        **DEFAULT_ANALYSIS_OPTIONS,
+        "llm_analysis": bool(llm_analysis),
+        "algorithm_version": APP_ALGORITHM_VERSION,
+        "prompt_version": prompt_version(),
+        "llm_model": configured_model(),
+    }
 
 
 def read_text_file(path: Path) -> str:
@@ -247,6 +295,11 @@ def db_connect() -> sqlite3.Connection:
             report_json TEXT NOT NULL DEFAULT '',
             report_md TEXT NOT NULL DEFAULT '',
             run_dir TEXT NOT NULL DEFAULT '',
+            algorithm_version TEXT NOT NULL DEFAULT '',
+            prompt_version TEXT NOT NULL DEFAULT '',
+            llm_model TEXT NOT NULL DEFAULT '',
+            llm_enabled INTEGER NOT NULL DEFAULT 0,
+            analysis_options_json TEXT NOT NULL DEFAULT '{}',
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         )
@@ -255,6 +308,15 @@ def db_connect() -> sqlite3.Connection:
     columns = {row["name"] for row in con.execute("PRAGMA table_info(analyses)")}
     if "description" not in columns:
         con.execute("ALTER TABLE analyses ADD COLUMN description TEXT NOT NULL DEFAULT ''")
+    for column, ddl in {
+        "algorithm_version": "ALTER TABLE analyses ADD COLUMN algorithm_version TEXT NOT NULL DEFAULT ''",
+        "prompt_version": "ALTER TABLE analyses ADD COLUMN prompt_version TEXT NOT NULL DEFAULT ''",
+        "llm_model": "ALTER TABLE analyses ADD COLUMN llm_model TEXT NOT NULL DEFAULT ''",
+        "llm_enabled": "ALTER TABLE analyses ADD COLUMN llm_enabled INTEGER NOT NULL DEFAULT 0",
+        "analysis_options_json": "ALTER TABLE analyses ADD COLUMN analysis_options_json TEXT NOT NULL DEFAULT '{}'",
+    }.items():
+        if column not in columns:
+            con.execute(ddl)
     con.execute(
         """
         CREATE TABLE IF NOT EXISTS feedback (
@@ -274,7 +336,70 @@ def db_connect() -> sqlite3.Connection:
     feedback_columns = {row["name"] for row in con.execute("PRAGMA table_info(feedback)")}
     if "finding_snapshot_json" not in feedback_columns:
         con.execute("ALTER TABLE feedback ADD COLUMN finding_snapshot_json TEXT NOT NULL DEFAULT ''")
+    backfill_analysis_versions(con)
+    con.commit()
     return con
+
+
+def report_has_llm_results(report: dict[str, Any]) -> bool:
+    for case in report.get("cases") or []:
+        for finding in case.get("findings") or []:
+            if finding.get("verifier_result"):
+                return True
+    return False
+
+
+def read_analysis_report_for_backfill(row: sqlite3.Row) -> dict[str, Any] | None:
+    if row["report_json"]:
+        try:
+            return json.loads(row["report_json"])
+        except json.JSONDecodeError:
+            return None
+    report_path = Path(row["run_dir"] or "") / "conflict_report.json"
+    if report_path.exists():
+        try:
+            return json.loads(report_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
+def backfill_analysis_versions(con: sqlite3.Connection) -> None:
+    rows = con.execute(
+        """
+        SELECT id, report_json, run_dir, algorithm_version, analysis_options_json
+        FROM analyses
+        WHERE algorithm_version = '' OR analysis_options_json = '' OR analysis_options_json = '{}'
+        """
+    ).fetchall()
+    for row in rows:
+        report = read_analysis_report_for_backfill(row)
+        report_options = (report or {}).get("ui_options") or {}
+        llm_enabled = bool(report_options.get("llm_analysis")) or bool(report and report_has_llm_results(report))
+        version = report_options.get("algorithm_version") or "legacy-before-versioning"
+        options = {
+            **DEFAULT_ANALYSIS_OPTIONS,
+            "llm_analysis": llm_enabled,
+            "algorithm_version": version,
+            "prompt_version": report_options.get("prompt_version") or prompt_version(),
+            "llm_model": report_options.get("llm_model") or "",
+        }
+        con.execute(
+            """
+            UPDATE analyses
+            SET algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
+                analysis_options_json = ?
+            WHERE id = ?
+            """,
+            (
+                options["algorithm_version"],
+                options["prompt_version"],
+                options["llm_model"],
+                int(options["llm_analysis"]),
+                json.dumps(options, ensure_ascii=False),
+                row["id"],
+            ),
+        )
 
 
 def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
@@ -287,6 +412,7 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
         raise KeyError(analysis_id)
     data = row_to_dict(row)
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
+    data["analysis_options"] = json.loads(data.pop("analysis_options_json") or "{}")
     data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
     if not data["report"]:
         report_path = Path(data.get("run_dir") or "") / "conflict_report.json"
@@ -333,13 +459,15 @@ def create_analysis(
     prep["warnings"] = list(prep.get("warnings") or []) + list(upload_warnings or [])
     analysis_id = uuid.uuid4().hex[:12]
     now = utc_now()
+    options = analysis_options(False)
     with db_connect() as con:
         con.execute(
             """
             INSERT INTO analyses (
                 id, title, description, filename, original_text, cleaned_text, preprocessing_json,
-                status, run_dir, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                status, run_dir, algorithm_version, prompt_version, llm_model, llm_enabled,
+                analysis_options_json, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 analysis_id,
@@ -351,6 +479,11 @@ def create_analysis(
                 json.dumps(prep, ensure_ascii=False),
                 "prepared",
                 str(RUN_ROOT / analysis_id),
+                options["algorithm_version"],
+                options["prompt_version"],
+                options["llm_model"],
+                int(options["llm_analysis"]),
+                json.dumps(options, ensure_ascii=False),
                 now,
                 now,
             ),
@@ -361,6 +494,7 @@ def create_analysis(
 def update_analysis_text(analysis_id: str, text: str, title: str = "", description: str = "") -> dict[str, Any]:
     cleaned, prep = preprocess_text(text)
     now = utc_now()
+    options = analysis_options(False)
     with db_connect() as con:
         con.execute(
             """
@@ -368,10 +502,25 @@ def update_analysis_text(analysis_id: str, text: str, title: str = "", descripti
             SET title = COALESCE(NULLIF(?, ''), title),
                 description = ?,
                 original_text = ?, cleaned_text = ?, preprocessing_json = ?,
-                status = 'prepared', error = '', report_json = '', report_md = '', updated_at = ?
+                status = 'prepared', error = '', report_json = '', report_md = '',
+                algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
+                analysis_options_json = ?, updated_at = ?
             WHERE id = ?
             """,
-            (title, description, text, cleaned, json.dumps(prep, ensure_ascii=False), now, analysis_id),
+            (
+                title,
+                description,
+                text,
+                cleaned,
+                json.dumps(prep, ensure_ascii=False),
+                options["algorithm_version"],
+                options["prompt_version"],
+                options["llm_model"],
+                int(options["llm_analysis"]),
+                json.dumps(options, ensure_ascii=False),
+                now,
+                analysis_id,
+            ),
         )
         if con.total_changes == 0:
             raise KeyError(analysis_id)
@@ -580,6 +729,7 @@ def analysis_command(
 
 
 def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]:
+    options = analysis_options(llm_analysis)
     with db_connect() as con:
         analysis = load_analysis(con, analysis_id)
         run_dir = RUN_ROOT / analysis_id
@@ -589,8 +739,22 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
         out_md = run_dir / "conflict_report.md"
         proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
         con.execute(
-            "UPDATE analyses SET status = 'running', error = '', updated_at = ? WHERE id = ?",
-            (utc_now(), analysis_id),
+            """
+            UPDATE analyses
+            SET status = 'running', error = '',
+                algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
+                analysis_options_json = ?, updated_at = ?
+            WHERE id = ?
+            """,
+            (
+                options["algorithm_version"],
+                options["prompt_version"],
+                options["llm_model"],
+                int(options["llm_analysis"]),
+                json.dumps(options, ensure_ascii=False),
+                utc_now(),
+                analysis_id,
+            ),
         )
 
     cmd = analysis_command(proposal_txt, run_dir, out_json, out_md, generate=True)
@@ -658,17 +822,29 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
             proc = rerun_proc
             elapsed = round(time.perf_counter() - started, 2)
         report = json.loads(out_json.read_text(encoding="utf-8"))
-        report["ui_options"] = {"llm_analysis": bool(llm_analysis)}
+        report["ui_options"] = options
         report["ui_normalized"] = normalize_report(report)
         md = out_md.read_text(encoding="utf-8") if out_md.exists() else ""
         with db_connect() as con:
             con.execute(
                 """
                 UPDATE analyses
-                SET status = 'done', error = '', report_json = ?, report_md = ?, updated_at = ?
+                SET status = 'done', error = '', report_json = ?, report_md = ?,
+                    algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
+                    analysis_options_json = ?, updated_at = ?
                 WHERE id = ?
                 """,
-                (json.dumps(report, ensure_ascii=False), md, utc_now(), analysis_id),
+                (
+                    json.dumps(report, ensure_ascii=False),
+                    md,
+                    options["algorithm_version"],
+                    options["prompt_version"],
+                    options["llm_model"],
+                    int(options["llm_analysis"]),
+                    json.dumps(options, ensure_ascii=False),
+                    utc_now(),
+                    analysis_id,
+                ),
             )
             result = load_analysis(con, analysis_id)
             result["last_run_seconds"] = elapsed
@@ -791,7 +967,9 @@ class Handler(BaseHTTPRequestHandler):
                         row_to_dict(row)
                         for row in con.execute(
                             """
-                            SELECT id, title, description, filename, status, error, created_at, updated_at
+                            SELECT id, title, description, filename, status, error,
+                                   algorithm_version, prompt_version, llm_model, llm_enabled,
+                                   created_at, updated_at
                             FROM analyses ORDER BY updated_at DESC LIMIT 50
                             """
                         )

@@ -149,6 +149,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
             continue
         analyses[item["id"]] = item
 
+    analysis_versions = Counter(str(item.get("algorithm_version") or "unknown") for item in analyses.values())
+
     feedback_rows = []
     for row in con.execute("SELECT * FROM feedback ORDER BY updated_at"):
         item = row_to_dict(row)
@@ -178,6 +180,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
 
     verdicts = Counter()
     kind_counts = Counter()
+    feedback_versions = Counter()
+    feedback_llm_enabled = Counter()
     bucket_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     type_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     rule_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
@@ -194,6 +198,11 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
 
         analysis_id = str(fb.get("analysis_id") or "")
         finding_id = str(fb.get("finding_id") or "")
+        analysis_row = analyses.get(analysis_id, {})
+        algorithm_version = str(analysis_row.get("algorithm_version") or "unknown")
+        llm_enabled = bool(analysis_row.get("llm_enabled") or False)
+        feedback_versions[algorithm_version] += 1
+        feedback_llm_enabled[str(llm_enabled).lower()] += 1
         snapshot_json = fb.get("finding_snapshot_json") or ""
         finding = None
         if snapshot_json:
@@ -221,6 +230,10 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
             {
                 "analysis_id": analysis_id,
                 "analysis_title": analyses.get(analysis_id, {}).get("title") or "",
+                "algorithm_version": algorithm_version,
+                "prompt_version": analysis_row.get("prompt_version") or "",
+                "llm_model": analysis_row.get("llm_model") or "",
+                "llm_enabled": llm_enabled,
                 "finding_id": finding_id,
                 "finding_kind": kind,
                 "ui_bucket": bucket,
@@ -249,6 +262,9 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "missing_report_count": len(missing_reports),
         "verdicts": dict(verdicts),
         "finding_kinds": dict(kind_counts),
+        "analysis_versions": dict(analysis_versions),
+        "feedback_by_algorithm_version": dict(feedback_versions),
+        "feedback_by_llm_enabled": dict(feedback_llm_enabled),
         "red_precision_percent": rate(bucket_verdicts["conflicts"])["positive_rate_percent"],
         "yellow_confirmation_rate_percent": rate(bucket_verdicts["candidates"])["positive_rate_percent"],
         "formal_confirmation_rate_percent": rate(bucket_verdicts["formal"])["positive_rate_percent"],
@@ -300,6 +316,9 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         f"- Matched to report findings: {summary['feedback_matched_to_report_findings']}",
         f"- Unmatched feedback: {summary['feedback_unmatched']}",
         f"- Missing reports: {summary['missing_report_count']}",
+        f"- Analysis versions: {summary['analysis_versions']}",
+        f"- Feedback by algorithm version: {summary['feedback_by_algorithm_version']}",
+        f"- Feedback by LLM enabled: {summary['feedback_by_llm_enabled']}",
         f"- Red precision: {summary['red_precision_percent'] if summary['red_precision_percent'] is not None else 'n/a'}%",
         f"- Yellow confirmation rate: {summary['yellow_confirmation_rate_percent'] if summary['yellow_confirmation_rate_percent'] is not None else 'n/a'}%",
         f"- Formal confirmation rate: {summary['formal_confirmation_rate_percent'] if summary['formal_confirmation_rate_percent'] is not None else 'n/a'}%",
