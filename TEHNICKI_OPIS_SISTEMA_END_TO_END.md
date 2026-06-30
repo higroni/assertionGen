@@ -198,6 +198,8 @@ UI podrzava:
 
 - paste teksta predloga;
 - upload `.txt`, `.docx`, `.pdf`;
+- `.pdf` upload radi za tekstualne PDF-ove uz Python paket `pypdf`; skenirani PDF zahteva budući OCR;
+- stari Word `.doc` nije podržan i treba ga konvertovati u `.docx` ili `.txt`;
 - latinicizaciju cirilicnog teksta;
 - uklanjanje netekstualnog sadrzaja koliko parser dozvoljava;
 - opis analize kao opciono polje;
@@ -212,6 +214,8 @@ UI podrzava:
 - edit teksta predloga i cuvanje master teksta;
 - cuvanje analize u SQLite pod jedinstvenim ID-em.
 - feedback/policy dashboard sa stopama potvrde po crvenim nalazima, zutim kandidatima i formalnim nalazima.
+
+Za UI analize predloga koristi se `local_article_fallback` assertion mode: sistem lokalno pravi jedan assertion po članu sa punim `source_text`, bez obavezne LLM assertivizacije celog dokumenta. Ovo sprečava timeout na dugim PDF predlozima i čuva dovoljno teksta za retrieval/rule engine. LLM ostaje opcioni sloj samo za analizu kandidata.
 
 Feedback tabela sada cuva i `finding_snapshot_json`, tako da ljudska ocena ostaje vezana za tacan nalaz koji je sluzbenik video, cak i ako se kasnije promeni algoritam ili grouping.
 

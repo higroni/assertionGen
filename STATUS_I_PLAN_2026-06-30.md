@@ -68,6 +68,8 @@ LLM nalaz iz prakse:
 - Windows launcher: `startServer.bat`
 - URL: `http://127.0.0.1:8787/`
 - Upload/paste `.txt`, `.docx`, `.pdf`
+- PDF upload radi za tekstualne PDF-ove uz `pypdf`; `.doc` se mora konvertovati u `.docx` ili `.txt`.
+- UI analiza sada koristi `local_article_fallback` umesto obavezne LLM assertivizacije celog predloga.
 - Opciono polje opisa analize.
 - Checkbox `LLM analiza kandidata`, default off.
 - Feedback dugmad: `Jeste`, `Nije`, `Proveriti`.
@@ -81,6 +83,7 @@ LLM nalaz iz prakse:
 - Izvestaj sada ukljucuje i human/LLM matricu.
 - `calibrate_policy_from_feedback.py` generise `POLICY_FEEDBACK_CALIBRATION.md` i `policy_feedback_calibration.json`.
 - Trenutno ima `34` feedbacka, ali samo `10` sa novim snapshot formatom, pa je jos rano za automatsko menjanje crveno/zuto politike.
+- Test na dugom PDF predlogu `688f6c026cbd` je posle promene zavrsio za oko `29s` umesto timeout-a od `900s`.
 
 ## 3. Sta jos nije zavrseno
 

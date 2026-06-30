@@ -40,12 +40,14 @@ RUN_ROOT = Path("ui_runs")
 ASSERTION_DB = Path("legal_assertions.db")
 HOST = "127.0.0.1"
 PORT = 8787
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-06-30.2"
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-06-30.3"
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
     "timing_detail": "phase",
     "llm_scope": "candidates_only",
+    "assertion_mode": "local_article_fallback",
+    "char_similarity_limit": 10,
 }
 
 
@@ -261,6 +263,132 @@ def article_map(text: str) -> list[dict[str, Any]]:
             }
         )
     return out
+
+
+def compact_ws(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
+def iter_article_sections(text: str) -> list[tuple[str, str]]:
+    matches = list(re.finditer(r"(?im)^\s*(?:Član|Clan)\s+([0-9]+[a-zA-Z]?)\.?", text or ""))
+    sections: list[tuple[str, str]] = []
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        article_num = match.group(1)
+        article_text = compact_ws(text[match.start() : end])
+        if article_text:
+            sections.append((article_num, article_text))
+    return sections
+
+
+def document_context_text(text: str, max_chars: int = 2200) -> str:
+    match = re.search(r"(?im)^\s*(?:Član|Clan)\s+[0-9]+[a-zA-Z]?\s*\.?", text or "")
+    if match:
+        preamble = compact_ws(text[: match.start()])
+        if preamble:
+            return preamble[:max_chars]
+    return compact_ws(text)[:max_chars]
+
+
+def strip_article_heading(article_text: str) -> str:
+    return compact_ws(re.sub(r"(?im)^\s*(?:Član|Clan)\s+[0-9]+[a-zA-Z]?\s*\.?", "", article_text or "", count=1))
+
+
+def infer_article_structure(article_num: str, article_text: str) -> dict[str, Any]:
+    body = strip_article_heading(article_text)
+    definition_matches = list(
+        re.finditer(
+            r"(?is)(?:u\s+smislu\s+ovog\s+propisa,\s*)?(?P<subject>[^.;]{2,180}?)\s+(?:označava|oznacava|znači|znaci|jeste|podrazumeva)\s+(?P<object>[^.]+)",
+            body,
+        )
+    )
+    if definition_matches:
+        definition = definition_matches[-1]
+        subject = compact_ws(definition.group("subject"))
+        obj = compact_ws(definition.group("object"))
+        return {
+            "subject": {"text": subject, "normalized": subject},
+            "action": {"action_type": "definition", "modality": "definition"},
+            "object": {"text": obj, "normalized": obj},
+            "norm_polarity": "definition",
+            "sanction": {},
+        }
+    sanction_match = re.search(
+        r"(?is)(?P<sanction>(?:novčana|novcana|zatvorska)?\s*kazna[^.;]*|kazniće se[^.;]*|kaznice se[^.;]*|izriče se[^.;]*kazna[^.;]*)",
+        body,
+    )
+    if sanction_match:
+        sanction_text = compact_ws(sanction_match.group("sanction"))
+        subject = compact_ws(body[: sanction_match.start()] or f"Član {article_num}")
+        return {
+            "subject": {"text": subject, "normalized": subject},
+            "action": {"action_type": "sanction", "modality": "sanction"},
+            "object": {"text": body, "normalized": body},
+            "norm_polarity": "sanction",
+            "sanction": {"exists": True, "text": sanction_text, "type": sanction_text, "amount": sanction_text},
+        }
+    return {
+        "subject": {"text": f"Član {article_num}", "normalized": f"član {article_num}"},
+        "action": {"action_type": "obligation", "modality": "unspecified"},
+        "object": {"text": article_text, "normalized": article_text},
+        "norm_polarity": "obligation",
+        "sanction": {},
+    }
+
+
+def write_local_proposal_assertions(path: Path, text: str, analysis_id: str, source_path: Path) -> None:
+    doc_id = f"PROPOSAL_{analysis_id}"
+    context = document_context_text(text)
+    assertions: list[dict[str, Any]] = []
+    for article_num, article_text in iter_article_sections(text):
+        structured = infer_article_structure(article_num, article_text)
+        assertions.append(
+            {
+                "id": f"{doc_id}_raw_article_{article_num}",
+                "doc_id": doc_id,
+                "source_path": str(source_path),
+                "document_context_text": context,
+                "source_text": article_text,
+                "article_num": article_num,
+                "raw_source_fallback": True,
+                "subject": structured["subject"],
+                "action": structured["action"],
+                "object": structured["object"],
+                "conditions": [],
+                "exceptions": [],
+                "scope": {},
+                "norm_polarity": structured["norm_polarity"],
+                "hierarchy_level": "law",
+                "temporal": {},
+                "sanction": structured["sanction"],
+                "validity": {},
+            }
+        )
+    if not assertions:
+        structured = infer_article_structure("1", text)
+        assertions.append(
+            {
+                "id": f"{doc_id}_raw_article_1",
+                "doc_id": doc_id,
+                "source_path": str(source_path),
+                "document_context_text": context,
+                "source_text": compact_ws(text),
+                "article_num": "1",
+                "raw_source_fallback": True,
+                "subject": structured["subject"],
+                "action": structured["action"],
+                "object": structured["object"],
+                "conditions": [],
+                "exceptions": [],
+                "scope": {},
+                "norm_polarity": structured["norm_polarity"],
+                "hierarchy_level": "law",
+                "temporal": {},
+                "sanction": structured["sanction"],
+                "validity": {},
+            }
+        )
+    path.write_text(json.dumps(assertions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def preprocess_text(text: str) -> tuple[str, dict[str, Any]]:
@@ -860,6 +988,8 @@ def analysis_command(
         "phase",
         "--max-rule-rank",
         "8",
+        "--char-similarity-limit",
+        "10",
     ]
     if proposal_json:
         cmd.extend(["--proposal-json", str(proposal_json)])
@@ -877,9 +1007,11 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
         run_dir = RUN_ROOT / analysis_id
         run_dir.mkdir(parents=True, exist_ok=True)
         proposal_txt = run_dir / "proposal.txt"
+        proposal_json = run_dir / "proposal.assertions.json"
         out_json = run_dir / "conflict_report.json"
         out_md = run_dir / "conflict_report.md"
         proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
+        write_local_proposal_assertions(proposal_json, analysis["cleaned_text"], analysis_id, proposal_txt)
         con.execute(
             """
             UPDATE analyses
@@ -899,7 +1031,7 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
             ),
         )
 
-    cmd = analysis_command(proposal_txt, run_dir, out_json, out_md, generate=True)
+    cmd = analysis_command(proposal_txt, run_dir, out_json, out_md, proposal_json=proposal_json, generate=False)
     started = time.perf_counter()
     try:
         proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
@@ -942,7 +1074,6 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
             if verifier_proc.returncode != 0:
                 raise RuntimeError((verifier_proc.stderr or verifier_proc.stdout or "LLM analiza nije uspela.").strip())
             verifier_stdout = verifier_proc.stdout[-4000:]
-            proposal_json = run_dir / "proposal.assertions.json"
             rerun_cmd = analysis_command(
                 proposal_txt,
                 run_dir,
