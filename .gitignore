@@ -15,6 +15,8 @@ __pycache__/
 phase8_retrieval_index/assertions.jsonl
 ui_runs/
 ui_analyses.db*
+synthetic_proposals_v1/eval_results/
+synthetic_proposals_v1/smoke_results/
 
 # Runtime logs and caches
 *.log

@@ -366,3 +366,31 @@ Najbolji naredni potez je kombinacija:
 7. tek onda podesavati threshold-e, rule policy i LLM prompt.
 
 Ovo daje najbolji odnos cena/kvalitet: realan jezik + kontrolisan gold + dovoljno pokrivenosti da se ne overfitujemo na mali skup primera.
+
+## 11. Dodatak: izvrseno posle plana
+
+Implementirano je prvo kontrolisano prosirenje evaluacionog skupa:
+
+- `generate_mutated_proposals.py`
+- `synthetic_proposals_v1/proposals/*.txt`
+- `synthetic_proposals_v1/gold_labels.json`
+- `synthetic_proposals_v1/MANIFEST.md`
+- `evaluate_mutated_proposals.py`
+
+Skup trenutno ima:
+
+- 100 proposal fajlova;
+- 140 oznacenih mutacija;
+- 90 ocekivanih konflikata;
+- 50 negativnih/no-conflict kontrola;
+- 22 mutation kategorije.
+
+Prvi lokalni baseline bez API/LLM poziva:
+
+- strict precision za crvene nalaze: 62.5%;
+- strict recall za crvene nalaze: 16.67%;
+- surfaced recall kroz crveno ili zuto: 64.44%;
+- red false positive rate u odnosu na crvene: 37.5%;
+- red false positive rate na no-conflict kontrolama: 4.0%.
+
+Tumacenje: sistem trenutno relativno oprezno stavlja nalaze u crveno, ali veliki deo pravih konflikata ostaje u kandidatima. To potvrdjuje da je trenutna arhitektura dobra za UI workflow: rule/retrieval sloj siri kandidatni skup, LLM analiza kandidata i covek zatim donose finalnu odluku. Sledeci tuning treba meriti odvojeno za `red auto-conflict` i za `surfaced candidate recall`.
