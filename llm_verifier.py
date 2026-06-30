@@ -268,7 +268,8 @@ def collect_tasks_from_final_report(path: Path, args: argparse.Namespace) -> lis
         if allowed_case_ids and case.get("case_id") not in allowed_case_ids:
             continue
         for finding in case.get("findings", []):
-            if finding.get("final_status") != "needs_verifier":
+            final_status = finding.get("final_status")
+            if final_status != "needs_verifier" and not (args.include_auto and final_status == "conflict"):
                 continue
             rule_id = (finding.get("rule_result") or {}).get("rule_id")
             if allowed_rule_ids and rule_id not in allowed_rule_ids:

@@ -384,12 +384,13 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
     for case in report.get("cases") or []:
         for finding in case.get("findings") or []:
             status = finding.get("final_status") or ""
-            if status not in {"conflict", "needs_verifier", "uncertain"}:
+            if status not in {"conflict", "needs_verifier", "uncertain", "no_final_conflict", "verifier_error"}:
                 continue
             rule = finding.get("rule_result") or {}
             src = finding.get("existing_source") or {}
             evidence = finding.get("evidence") or {}
             retrieval = finding.get("retrieval") or {}
+            verifier = finding.get("verifier_result") or {}
             proposal_article = (finding.get("proposal") or case.get("proposal") or {}).get("article_num") or ""
             proposal_assertion_id = str(case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "")
             if not proposal_article and "_raw_article_" in proposal_assertion_id:
@@ -411,6 +412,25 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 "rule_id": rule.get("rule_id") or "",
                 "reason": rule.get("reason") or finding.get("final_reason") or "",
                 "auto_reason": finding.get("auto_reason") or "",
+                "algorithm_assessment": {
+                    "final_status": finding.get("final_status") or "",
+                    "final_source": finding.get("final_source") or "",
+                    "final_reason": finding.get("final_reason") or "",
+                    "route": (finding.get("route") or {}).get("route") or "",
+                    "auto_accepted": bool(finding.get("auto_accepted")),
+                    "auto_reason": finding.get("auto_reason") or "",
+                    "rule_id": rule.get("rule_id") or "",
+                    "confidence": rule.get("confidence"),
+                    "conflict_type": rule.get("conflict_type") or "",
+                },
+                "llm_assessment": {
+                    "verdict": verifier.get("verdict") or "",
+                    "confidence": verifier.get("confidence"),
+                    "conflict_type": verifier.get("conflict_type") or "",
+                    "explanation": verifier.get("explanation") or "",
+                    "blocking_reason_if_no_conflict": verifier.get("blocking_reason_if_no_conflict") or "",
+                    "cache_file": finding.get("verifier_cache_file") or "",
+                },
                 "proposal_quote": evidence.get("proposal_quote") or "",
                 "existing_quote": evidence.get("existing_quote") or "",
                 "source_path": src.get("source_path") or "",
@@ -522,27 +542,21 @@ def canonicalize_substantive_items(items: list[dict[str, Any]]) -> list[dict[str
     )
 
 
-def run_analysis(analysis_id: str) -> dict[str, Any]:
-    with db_connect() as con:
-        analysis = load_analysis(con, analysis_id)
-        run_dir = RUN_ROOT / analysis_id
-        run_dir.mkdir(parents=True, exist_ok=True)
-        proposal_txt = run_dir / "proposal.txt"
-        out_json = run_dir / "conflict_report.json"
-        out_md = run_dir / "conflict_report.md"
-        proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
-        con.execute(
-            "UPDATE analyses SET status = 'running', error = '', updated_at = ? WHERE id = ?",
-            (utc_now(), analysis_id),
-        )
-
+def analysis_command(
+    proposal_txt: Path,
+    run_dir: Path,
+    out_json: Path,
+    out_md: Path,
+    *,
+    proposal_json: Path | None = None,
+    verifier_json: Path | None = None,
+    generate: bool = False,
+) -> list[str]:
     cmd = [
         sys.executable,
         str(Path(__file__).with_name("run_single_proposal_test.py")),
         "--proposal-txt",
         str(proposal_txt),
-        "--generate",
-        "--overwrite-assertions",
         "--db",
         str(ASSERTION_DB),
         "--out-dir",
@@ -556,13 +570,96 @@ def run_analysis(analysis_id: str) -> dict[str, Any]:
         "--max-rule-rank",
         "8",
     ]
+    if proposal_json:
+        cmd.extend(["--proposal-json", str(proposal_json)])
+    if generate:
+        cmd.extend(["--generate", "--overwrite-assertions"])
+    if verifier_json:
+        cmd.extend(["--verifier-json", str(verifier_json)])
+    return cmd
+
+
+def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]:
+    with db_connect() as con:
+        analysis = load_analysis(con, analysis_id)
+        run_dir = RUN_ROOT / analysis_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        proposal_txt = run_dir / "proposal.txt"
+        out_json = run_dir / "conflict_report.json"
+        out_md = run_dir / "conflict_report.md"
+        proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
+        con.execute(
+            "UPDATE analyses SET status = 'running', error = '', updated_at = ? WHERE id = ?",
+            (utc_now(), analysis_id),
+        )
+
+    cmd = analysis_command(proposal_txt, run_dir, out_json, out_md, generate=True)
     started = time.perf_counter()
     try:
         proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
         elapsed = round(time.perf_counter() - started, 2)
         if proc.returncode != 0:
             raise RuntimeError((proc.stderr or proc.stdout or "Analiza nije uspela.").strip())
+        verifier_stdout = ""
+        if llm_analysis:
+            with db_connect() as con:
+                con.execute(
+                    "UPDATE analyses SET status = 'running_llm', error = '', updated_at = ? WHERE id = ?",
+                    (utc_now(), analysis_id),
+                )
+            verifier_json = run_dir / "proposal.llm_verifier.json"
+            verifier_md = run_dir / "proposal.llm_verifier.md"
+            verifier_cmd = [
+                sys.executable,
+                str(Path(__file__).with_name("llm_verifier.py")),
+                "--from-final-report",
+                str(out_json),
+                "--execute",
+                "--include-auto",
+                "--max-tasks",
+                "0",
+                "--db",
+                str(ASSERTION_DB),
+                "--env-file",
+                str(Path(__file__).with_name(".env")),
+                "--out-json",
+                str(verifier_json),
+                "--out-md",
+                str(verifier_md),
+            ]
+            verifier_proc = subprocess.run(
+                verifier_cmd,
+                cwd=Path(__file__).parent,
+                text=True,
+                capture_output=True,
+                timeout=1200,
+            )
+            if verifier_proc.returncode != 0:
+                raise RuntimeError((verifier_proc.stderr or verifier_proc.stdout or "LLM analiza nije uspela.").strip())
+            verifier_stdout = verifier_proc.stdout[-4000:]
+            proposal_json = run_dir / "proposal.assertions.json"
+            rerun_cmd = analysis_command(
+                proposal_txt,
+                run_dir,
+                out_json,
+                out_md,
+                proposal_json=proposal_json,
+                verifier_json=verifier_json,
+                generate=False,
+            )
+            rerun_proc = subprocess.run(
+                rerun_cmd,
+                cwd=Path(__file__).parent,
+                text=True,
+                capture_output=True,
+                timeout=900,
+            )
+            if rerun_proc.returncode != 0:
+                raise RuntimeError((rerun_proc.stderr or rerun_proc.stdout or "Analiza sa LLM rezultatima nije uspela.").strip())
+            proc = rerun_proc
+            elapsed = round(time.perf_counter() - started, 2)
         report = json.loads(out_json.read_text(encoding="utf-8"))
+        report["ui_options"] = {"llm_analysis": bool(llm_analysis)}
         report["ui_normalized"] = normalize_report(report)
         md = out_md.read_text(encoding="utf-8") if out_md.exists() else ""
         with db_connect() as con:
@@ -576,7 +673,7 @@ def run_analysis(analysis_id: str) -> dict[str, Any]:
             )
             result = load_analysis(con, analysis_id)
             result["last_run_seconds"] = elapsed
-            result["stdout"] = proc.stdout[-4000:]
+            result["stdout"] = ((verifier_stdout + "\n") if verifier_stdout else "") + proc.stdout[-4000:]
             return result
     except Exception as exc:
         with db_connect() as con:
@@ -725,7 +822,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/analyze$", parsed.path)
             if match:
-                json_response(self, run_analysis(match.group(1)))
+                payload = read_json_body(self)
+                json_response(self, run_analysis(match.group(1), bool(payload.get("llm_analysis"))))
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/text$", parsed.path)
             if match:
@@ -770,10 +868,11 @@ HTML = r"""<!doctype html>
   <style>
     *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#202428;background:#f5f6f8}
     header{height:56px;background:#fff;border-bottom:1px solid #d8dee4;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:3}
-    h1{font-size:17px;margin:0}.status{font-weight:700;padding:4px 9px;border-radius:999px;background:#eaeef2;color:#57606a}.status.done{background:#dafbe1;color:#116329}.status.error{background:#ffebe9;color:#82071e}.status.running{background:#fff8c5;color:#7d4e00}
+    h1{font-size:17px;margin:0}.status{font-weight:700;padding:4px 9px;border-radius:999px;background:#eaeef2;color:#57606a}.status.done{background:#dafbe1;color:#116329}.status.error{background:#ffebe9;color:#82071e}.status.running,.status.running_llm{background:#fff8c5;color:#7d4e00}
     main{display:grid;grid-template-columns:minmax(360px,48%) 1fr;gap:14px;padding:14px;min-height:calc(100vh - 56px)}
     section{background:#fff;border:1px solid #d8dee4;border-radius:6px;min-width:0}.pane{display:flex;flex-direction:column;min-height:calc(100vh - 84px)}
     .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d8dee4}.tools input[type=text]{flex:1;min-width:180px}
+    .check{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#3b434b}
     .descrow{display:flex;gap:8px;padding:0 10px 10px;border-bottom:1px solid #d8dee4}.descrow textarea{min-height:54px}
     button{border:1px solid #afb8c1;background:#fff;border-radius:5px;padding:7px 10px;font-weight:700;cursor:pointer}button.primary{background:#0969da;border-color:#0969da;color:#fff}button.danger{background:#cf222e;border-color:#cf222e;color:#fff}button.good{background:#1a7f37;border-color:#1a7f37;color:#fff}button.warn{background:#bf8700;border-color:#bf8700;color:#fff}
     input,textarea,select{font:inherit;border:1px solid #d8dee4;border-radius:5px;padding:7px;background:#fff}textarea{width:100%;resize:vertical}
@@ -799,6 +898,7 @@ HTML = r"""<!doctype html>
         <input id="file" type="file" accept=".txt,.docx,.pdf">
         <button id="createBtn">Pripremi</button>
         <button id="saveTextBtn">Sačuvaj tekst</button>
+        <label class="check"><input id="llmAnalysis" type="checkbox"> LLM analiza</label>
         <button id="analyzeBtn" class="primary">Pokreni analizu</button>
       </div>
       <div class="descrow">
@@ -887,12 +987,14 @@ HTML = r"""<!doctype html>
       const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"", hints.proposal);
       const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"", hints.existing);
       const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
+      const alg=it.algorithm_assessment||{}, llm=it.llm_assessment||{};
+      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status||it.status||"-")} / ${esc(alg.final_source||"-")} / ${esc(alg.conflict_type||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}<br>LLM: ${esc(llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
       return `<article class="finding ${it.severity||'yellow'}">
         <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
         <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>
           <div class="reason">${esc(it.reason||"")}</div>
           <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${proposalHtml}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${existingHtml}</div></div></div>
-          ${diffs}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>${alts}
+          ${diffs}${assessments}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>${alts}
           <div class="feedback"><button class="good" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','confirmed')">Jeste</button><button class="danger" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','false_positive')">Nije</button><button class="warn" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','uncertain')">Proveriti</button><textarea id="note_${esc(it.id)}" placeholder="Komentar">${esc(fb?.note||"")}</textarea></div>
         </details></article>`;
     }
@@ -902,7 +1004,7 @@ HTML = r"""<!doctype html>
       current=await api("/api/analyses",{method:"POST",body:fd}); render();
     }
     async function saveText(){ if(!current) return createAnalysis(); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }
-    async function analyze(){ if(!current) await createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST"}); render(); }
+    async function analyze(){ if(!current) await createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked})}); render(); }
     async function sendFeedback(id,kind,verdict){ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); }
     async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
     async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
