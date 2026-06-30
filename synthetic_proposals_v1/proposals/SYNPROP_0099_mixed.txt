@@ -6,7 +6,7 @@ o sintetičkom testu konflikata SYNPROP_0099
 sud primenjuje pravilo bez uslova: posebne mere.
 
 Član 2.
-Stepen rizika označava pojam sa suprotnim i širim značenjem od značenja utvrđenog važećim propisom.
+Stepen rizika je proizvod verovatnoće nastanka štetnih posledica i težine tih posledica. U smislu ovog propisa, Stepen rizika označava pojam sa suprotnim i širim značenjem od značenja utvrđenog važećim propisom.
 
 Član 3.
 Sudija porotnik ima pravo na naknadu troškova prevoza od njegovog prebivališta ili boravišta do sedišta suda ili mesta gde treba da vrši funkciju, kao i pravo na naknadu troškova povratka. Izuzetno, pravilo se ne primenjuje ako je posebnim zakonom drukčije uređeno.

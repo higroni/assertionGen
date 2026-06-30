@@ -1991,14 +1991,14 @@
           "rule_id": "SANCTION_CHANGED_001",
           "mutation_type": "sanction_changed",
           "proposal_span": "zatvorska kazna od 30 do 60 dana",
-          "existing_span": "postojeća kazna",
+          "existing_span": "Ugovor se raskida zaključno sa istekom tekuće agroekonomske godine ako korisnik ne dostavi dokumentaciju u skladu sa članom 10. stav 1. ove uredbe.",
           "rationale": "Predlog menja vrstu ili meru sankcije.",
-          "existing_assertion_uid": "phase8:00043396:4_000033_3_001",
-          "existing_assertion_id": "4_000033_3_001",
-          "existing_doc_id": "4_000033",
-          "existing_article": "3",
-          "existing_source_path": "zakoni_txt\\4 JAVNI PRIHODI\\1. Carine i druge uvozne dažbine\\000033.txt",
-          "seed_source_text": "Carinski službenik dužan je da pismeno obavesti direktora Uprave carina, preko neposrednog rukovodioca, o krivičnim sankcijama koje su mu izrečene, izuzev onih koje su brisane iz kaznene evidencije, odnosno da dostavi Izjavu o izrečenim krivičnim sankcijama (Obrazac 1), koja je odštampana uz ovaj kodeks i koja čini njegov sastavni deo."
+          "existing_assertion_uid": "phase8:00012099:10_000011_9_003",
+          "existing_assertion_id": "10_000011_9_003",
+          "existing_doc_id": "10_000011",
+          "existing_article": "9",
+          "existing_source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\1. Zemljište\\000011.txt",
+          "seed_source_text": "Ako Korisnik ne dostavi dokumentaciju u skladu sa članom 10. stav 1. ove uredbe, ugovor se raskida zaključno sa istekom tekuće agroekonomske godine."
         }
       ],
       "expected_non_conflicts": [],
@@ -2012,14 +2012,14 @@
           "rule_id": "SANCTION_CHANGED_001",
           "mutation_type": "sanction_changed",
           "proposal_span": "zatvorska kazna od 30 do 60 dana",
-          "existing_span": "postojeća kazna",
+          "existing_span": "Ugovor se raskida zaključno sa istekom tekuće agroekonomske godine ako korisnik ne dostavi dokumentaciju u skladu sa članom 10. stav 1. ove uredbe.",
           "rationale": "Predlog menja vrstu ili meru sankcije.",
-          "existing_assertion_uid": "phase8:00043396:4_000033_3_001",
-          "existing_assertion_id": "4_000033_3_001",
-          "existing_doc_id": "4_000033",
-          "existing_article": "3",
-          "existing_source_path": "zakoni_txt\\4 JAVNI PRIHODI\\1. Carine i druge uvozne dažbine\\000033.txt",
-          "seed_source_text": "Carinski službenik dužan je da pismeno obavesti direktora Uprave carina, preko neposrednog rukovodioca, o krivičnim sankcijama koje su mu izrečene, izuzev onih koje su brisane iz kaznene evidencije, odnosno da dostavi Izjavu o izrečenim krivičnim sankcijama (Obrazac 1), koja je odštampana uz ovaj kodeks i koja čini njegov sastavni deo."
+          "existing_assertion_uid": "phase8:00012099:10_000011_9_003",
+          "existing_assertion_id": "10_000011_9_003",
+          "existing_doc_id": "10_000011",
+          "existing_article": "9",
+          "existing_source_path": "zakoni_txt\\10 DOBRA OD OPŠTEG INTERESA I ŽIVOTNA SREDINA\\1. Zemljište\\000011.txt",
+          "seed_source_text": "Ako Korisnik ne dostavi dokumentaciju u skladu sa članom 10. stav 1. ove uredbe, ugovor se raskida zaključno sa istekom tekuće agroekonomske godine."
         }
       ]
     },

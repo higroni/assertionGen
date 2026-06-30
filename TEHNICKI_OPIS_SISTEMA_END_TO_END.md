@@ -274,13 +274,16 @@ Postoje sledeci evaluacioni artefakti:
 - `evaluate_ui_feedback.py`;
 - `generate_mutated_proposals.py`;
 - `evaluate_mutated_proposals.py`;
+- `analyze_mutated_eval_failures.py`;
 - `synthetic_proposals_v1/*`;
 - `conflict_type_suite/*`;
 - `synthetic_dataset_v2/*`.
 
 Najvazniji izvor za dalji tuning postaje UI feedback, jer je to jedini sloj koji hvata realnu procenu korisnika nad stvarnim nalazom.
 
-Posebno: `synthetic_proposals_v1` je UI/pipeline regresioni skup, a ne LLM training skup. Svaki fajl je proposal `.txt`, a `gold_labels.json` cuva ocekivane konflikte i negativne kontrole. Evaluator pokrece isti backend kao UI, ali bez API poziva, preko lokalnih article-level assertiona.
+Posebno: `synthetic_proposals_v1` je UI/pipeline regresioni skup, a ne LLM training skup. Svaki fajl je proposal `.txt`, a `gold_labels.json` cuva ocekivane konflikte i negativne kontrole. Evaluator pokrece isti backend kao UI, ali bez API poziva, preko lokalnih article-level assertiona. Failure analyzer zatim deli propuste na retrieval, rule/applicability, policy i false-positive kategorije, sto omogucava tuning bez nagadjanja.
+
+Trenutni lokalni baseline nad 100 sinteticno-mutiranih predloga: strict red recall 16.67%, surfaced red/yellow recall 75.56%, red precision 62.5%. Definicije i sankcije se sada 100% pojavljuju bar kao kandidati; preostale rupe su uglavnom retrieval/applicability za rokove, nadleznost, role, uslove i izuzetke.
 
 ## 12. Spoljni realni predlozi zakona
 

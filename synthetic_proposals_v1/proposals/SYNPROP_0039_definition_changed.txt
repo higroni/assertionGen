@@ -3,4 +3,4 @@ o sintetičkom testu konflikata SYNPROP_0039
 
 
 Član 1.
-rezultat kandidata označava pojam sa suprotnim i širim značenjem od značenja utvrđenog važećim propisom.
+Rezultat kandidata dobija se tako što se izračunava prosečna vrednost ocena kojima je kandidat vrednovan. Prosečna vrednost ocena računa se samo onom kandidatu kojeg je svaki član konkursne komisije vrednovao ocenom 2 ili 3. U smislu ovog propisa, rezultat kandidata označava pojam sa suprotnim i širim značenjem od značenja utvrđenog važećim propisom.

@@ -121,6 +121,7 @@ def article_assertions(proposal_txt: Path) -> list[dict[str, Any]]:
     context = document_context_text(text)
     assertions = []
     for article_num, article_text in iter_article_sections(text):
+        structured = infer_article_structure(article_num, article_text)
         assertions.append(
             {
                 "id": f"{doc_id}_article_{article_num}",
@@ -130,20 +131,68 @@ def article_assertions(proposal_txt: Path) -> list[dict[str, Any]]:
                 "source_text": article_text,
                 "article_num": article_num,
                 "raw_source_fallback": True,
-                "subject": {"text": f"Clan {article_num}", "normalized": f"clan {article_num}"},
-                "action": {"action_type": "obligation", "modality": "unspecified"},
-                "object": {"text": article_text, "normalized": article_text},
+                "subject": structured["subject"],
+                "action": structured["action"],
+                "object": structured["object"],
                 "conditions": [],
                 "exceptions": [],
                 "scope": {},
-                "norm_polarity": "obligation",
+                "norm_polarity": structured["norm_polarity"],
                 "hierarchy_level": "law",
                 "temporal": {},
-                "sanction": {},
+                "sanction": structured["sanction"],
                 "validity": {},
             }
         )
     return assertions
+
+
+def strip_article_heading(article_text: str) -> str:
+    return compact_ws(ARTICLE_HEADER_RE.sub("", article_text, count=1))
+
+
+def infer_article_structure(article_num: str, article_text: str) -> dict[str, Any]:
+    body = strip_article_heading(article_text)
+    definition_matches = list(
+        re.finditer(
+            r"(?is)(?:u\s+smislu\s+ovog\s+propisa,\s*)?(?P<subject>[^.;]{2,180}?)\s+(?:označava|oznacava|znači|znaci|jeste|podrazumeva)\s+(?P<object>[^.]+)",
+            body,
+        )
+    )
+    if definition_matches:
+        definition = definition_matches[-1]
+        subject = compact_ws(definition.group("subject"))
+        obj = compact_ws(definition.group("object"))
+        return {
+            "subject": {"text": subject, "normalized": subject},
+            "action": {"action_type": "definition", "modality": "definition"},
+            "object": {"text": obj, "normalized": obj},
+            "norm_polarity": "definition",
+            "sanction": {},
+        }
+
+    sanction_match = re.search(
+        r"(?is)(?P<sanction>(?:novčana|novcana|zatvorska)?\s*kazna[^.;]*|kazniće se[^.;]*|kaznice se[^.;]*|izriče se[^.;]*kazna[^.;]*)",
+        body,
+    )
+    if sanction_match:
+        sanction_text = compact_ws(sanction_match.group("sanction"))
+        subject = compact_ws(body[: sanction_match.start()] or f"Član {article_num}")
+        return {
+            "subject": {"text": subject, "normalized": subject},
+            "action": {"action_type": "sanction", "modality": "sanction"},
+            "object": {"text": body, "normalized": body},
+            "norm_polarity": "sanction",
+            "sanction": {"exists": True, "text": sanction_text, "type": sanction_text, "amount": sanction_text},
+        }
+
+    return {
+        "subject": {"text": f"Clan {article_num}", "normalized": f"clan {article_num}"},
+        "action": {"action_type": "obligation", "modality": "unspecified"},
+        "object": {"text": article_text, "normalized": article_text},
+        "norm_polarity": "obligation",
+        "sanction": {},
+    }
 
 
 def ensure_article_assertions(path: Path, proposal_txt: Path, overwrite: bool) -> None:

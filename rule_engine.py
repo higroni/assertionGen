@@ -642,7 +642,11 @@ def rule_sanction_changed(proposal: dict[str, Any], existing: dict[str, Any], ap
     if not enough_same_topic(proposal, existing, 0.05):
         return None
     subject_sim = jaccard(token_set(subject_text(proposal)), token_set(subject_text(existing)))
-    if subject_sim < 0.25 and source_or_object_similarity(proposal, existing) < 0.75:
+    if (
+        subject_sim < 0.25
+        and source_or_object_similarity(proposal, existing) < 0.75
+        and source_char_similarity(proposal, existing) < 0.72
+    ):
         return None
     return verdict(
         "SANCTION_CHANGED_001",

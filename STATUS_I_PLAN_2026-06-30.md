@@ -393,4 +393,16 @@ Prvi lokalni baseline bez API/LLM poziva:
 - red false positive rate u odnosu na crvene: 37.5%;
 - red false positive rate na no-conflict kontrolama: 4.0%.
 
-Tumacenje: sistem trenutno relativno oprezno stavlja nalaze u crveno, ali veliki deo pravih konflikata ostaje u kandidatima. To potvrdjuje da je trenutna arhitektura dobra za UI workflow: rule/retrieval sloj siri kandidatni skup, LLM analiza kandidata i covek zatim donose finalnu odluku. Sledeci tuning treba meriti odvojeno za `red auto-conflict` i za `surfaced candidate recall`.
+Posle prve ciljane optimizacije generatora/evaluatora i sanction routing-a:
+
+- strict precision za crvene nalaze: 62.5%;
+- strict recall za crvene nalaze: 16.67%;
+- surfaced recall kroz crveno ili zuto: 75.56%;
+- definition_changed surfaced recall: 100%;
+- sanction_changed surfaced recall: 100%;
+- red false positive rate u odnosu na crvene: 37.5%;
+- red false positive rate na no-conflict kontrolama: 4.0%.
+
+Tumacenje: sistem trenutno relativno oprezno stavlja nalaze u crveno, ali sve veci deo pravih konflikata dolazi bar do kandidata. To potvrdjuje da je trenutna arhitektura dobra za UI workflow: rule/retrieval sloj siri kandidatni skup, LLM analiza kandidata i covek zatim donose finalnu odluku. Sledeci tuning treba meriti odvojeno za `red auto-conflict` i za `surfaced candidate recall`.
+
+Dodato je i `analyze_mutated_eval_failures.py`, koji promašaje deli na `retrieval_miss`, `outside_rule_window`, `rule_not_triggered`, `policy_left_yellow`, `strict_tp` i `red_false_positive`. Trenutno najveci preostali problem nije definicija/sankcija, nego retrieval/applicability za rokove, promenu role/nadležnosti, uslove i izuzetke.

@@ -389,18 +389,27 @@ def mutate_definition_changed(row: dict[str, Any]) -> Mutation | None:
     if len(old) < 8:
         return None
     new = "pojam sa suprotnim i širim značenjem od značenja utvrđenog važećim propisom"
-    text = f"{subject(row)} označava {new}."
+    text = f"{source(row)} U smislu ovog propisa, {subject(row)} označava {new}."
     return make_mutation(row, "definition_changed", "conflict", text, new, old[:180], "Promenjena je definicija istog pojma.")
 
 
 def mutate_sanction_changed(row: dict[str, Any]) -> Mutation | None:
     sanction = row.get("sanction") or {}
     old = compact(sanction.get("text") or sanction.get("amount") or "")
-    if not old and row.get("norm_polarity") != "sanction" and "kazn" not in source(row).lower():
+    source_text = source(row)
+    source_norm = source_text.lower()
+    real_sanction_marker = re.search(
+        r"kazni[cć]e se|kaznice se|kazniti|novčanom kaznom|novcana kazna|novčanom|zatvor|prekršaj.*kazn|kazna od",
+        source_norm,
+        re.IGNORECASE,
+    )
+    if not old and row.get("norm_polarity") != "sanction" and not real_sanction_marker:
         return None
-    old = old or "postojeća kazna"
+    if not real_sanction_marker and "sankcij" in source_norm and row.get("norm_polarity") != "sanction":
+        return None
+    old = old or "postojeća sankcija"
     new = "zatvorska kazna od 30 do 60 dana"
-    text = f"Za povredu obaveze iz ovog člana izriče se {new}."
+    text = f"{source_text} Umesto propisane sankcije, za istu povredu izriče se {new}."
     return make_mutation(row, "sanction_changed", "conflict", text, new, old[:180], "Predlog menja vrstu ili meru sankcije.")
 
 
