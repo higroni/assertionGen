@@ -284,6 +284,8 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
     data = row_to_dict(row)
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
     data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
+    if data["report"]:
+        data["report"]["ui_normalized"] = normalize_report(data["report"])
     data["feedback"] = {
         item["finding_id"]: row_to_dict(item)
         for item in con.execute("SELECT * FROM feedback WHERE analysis_id = ?", (analysis_id,))
@@ -348,8 +350,8 @@ def update_analysis_text(analysis_id: str, text: str, title: str = "", descripti
 
 
 def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
-    conflicts: list[dict[str, Any]] = []
-    candidates: list[dict[str, Any]] = []
+    conflicts_raw: list[dict[str, Any]] = []
+    candidates_raw: list[dict[str, Any]] = []
     for case in report.get("cases") or []:
         for finding in case.get("findings") or []:
             status = finding.get("final_status") or ""
@@ -358,23 +360,42 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
             rule = finding.get("rule_result") or {}
             src = finding.get("existing_source") or {}
             evidence = finding.get("evidence") or {}
+            retrieval = finding.get("retrieval") or {}
+            proposal_article = (finding.get("proposal") or case.get("proposal") or {}).get("article_num") or ""
+            proposal_assertion_id = str(case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "")
+            if not proposal_article and "_raw_article_" in proposal_assertion_id:
+                proposal_article = proposal_assertion_id.rsplit("_raw_article_", 1)[-1].split("_", 1)[0]
+            if not proposal_article:
+                article_match = re.search(r"_([0-9]+[A-Za-z]?)_\d+(?:_|$)", proposal_assertion_id)
+                if article_match:
+                    proposal_article = article_match.group(1)
             item = {
-                "id": f"{status.upper()}_{len(conflicts) + len(candidates) + 1:04d}",
+                "id": f"{status.upper()}_{len(conflicts_raw) + len(candidates_raw) + 1:04d}",
                 "kind": "substantive",
                 "status": status,
                 "severity": "red" if status == "conflict" else "yellow",
-                "proposal_article": (finding.get("proposal") or case.get("proposal") or {}).get("article_num") or "",
+                "proposal_assertion_id": proposal_assertion_id,
+                "proposal_article": proposal_article,
                 "existing_doc_id": src.get("doc_id") or "",
                 "existing_article": src.get("article_num") or "",
                 "type": rule.get("conflict_type") or rule.get("rule_id") or "",
                 "rule_id": rule.get("rule_id") or "",
                 "reason": rule.get("reason") or finding.get("final_reason") or "",
+                "auto_reason": finding.get("auto_reason") or "",
                 "proposal_quote": evidence.get("proposal_quote") or "",
                 "existing_quote": evidence.get("existing_quote") or "",
                 "source_path": src.get("source_path") or "",
                 "slot_diffs": rule.get("slot_diffs") or [],
+                "rank": finding.get("rank"),
+                "source_similarity": retrieval.get("source_similarity_score"),
+                "score": retrieval.get("score"),
+                "doc_prior_score": retrieval.get("doc_prior_score"),
             }
-            (conflicts if status == "conflict" else candidates).append(item)
+            if is_strong_display_candidate(item):
+                item["status"] = "strong_candidate"
+                item["severity"] = "red"
+                item["reason"] = item["reason"] or "Jak kandidat za konflikt; potvrditi kroz feedback."
+            (conflicts_raw if item["severity"] == "red" else candidates_raw).append(item)
     formal = []
     for index, finding in enumerate((report.get("formal_review") or {}).get("findings") or [], start=1):
         formal.append(
@@ -397,10 +418,79 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
     return {
         "summary": report.get("summary") or {},
         "timing": report.get("timing") or {},
-        "conflicts": conflicts,
-        "candidates": candidates,
+        "conflicts": canonicalize_substantive_items(conflicts_raw),
+        "candidates": canonicalize_substantive_items(candidates_raw),
         "formal": formal,
     }
+
+
+def normalized_finding_text(value: str, article: str = "") -> str:
+    text = re.sub(r"\s+", " ", value or "").strip().lower()
+    if article:
+        text = re.sub(rf"^član\s+{re.escape(article)}\.\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(rf"^clan\s+{re.escape(article)}\.\s*", "", text, flags=re.IGNORECASE)
+    return text[:220]
+
+
+def is_strong_display_candidate(item: dict[str, Any]) -> bool:
+    if item.get("status") != "needs_verifier":
+        return False
+    doc_prior = float(item.get("doc_prior_score") or 0.0)
+    source_sim = float(item.get("source_similarity") or 0.0)
+    rank = int(item.get("rank") or 999)
+    if doc_prior < 8.0 or rank > 1:
+        return False
+    if item.get("rule_id") == "MATERIAL_TEXT_CHANGED_001" and source_sim >= 0.90:
+        return True
+    if item.get("rule_id") in {"NORM_SUBJECT_CHANGED_001", "COMPETENCE_TRANSFER_001"} and source_sim >= 0.82:
+        return True
+    if item.get("rule_id") == "DEADLINE_CONFLICT_001" and source_sim >= 0.70:
+        return True
+    return False
+
+
+def canonicalize_substantive_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for item in items:
+        key = (
+            str(item.get("proposal_article") or ""),
+            str(item.get("type") or item.get("rule_id") or ""),
+            normalized_finding_text(str(item.get("proposal_quote") or ""), str(item.get("proposal_article") or "")),
+        )
+        groups.setdefault(key, []).append(item)
+    out = []
+    for values in groups.values():
+        ordered = sorted(
+            values,
+            key=lambda item: (
+                0 if item.get("status") == "conflict" else 1,
+                -float(item.get("doc_prior_score") or 0.0),
+                int(item.get("rank") or 999),
+                -float(item.get("score") or 0.0),
+            ),
+        )
+        primary = dict(ordered[0])
+        alternatives = [
+            {
+                "existing_doc_id": item.get("existing_doc_id") or "",
+                "existing_article": item.get("existing_article") or "",
+                "rank": item.get("rank"),
+                "source_similarity": item.get("source_similarity"),
+                "status": item.get("status") or "",
+            }
+            for item in ordered[1:]
+        ]
+        primary["alternative_count"] = len(alternatives)
+        primary["alternatives"] = alternatives
+        out.append(primary)
+    return sorted(
+        out,
+        key=lambda item: (
+            str(item.get("proposal_article") or "9999"),
+            0 if item.get("severity") == "red" else 1,
+            int(item.get("rank") or 999),
+        ),
+    )
 
 
 def run_analysis(analysis_id: str) -> dict[str, Any]:
@@ -657,7 +747,7 @@ HTML = r"""<!doctype html>
     .tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid #d8dee4}.tab.active{background:#24292f;color:#fff;border-color:#24292f}
     .results{padding:10px;overflow:auto}.finding{border:1px solid #d8dee4;border-radius:6px;margin-bottom:10px;overflow:hidden;background:#fff}.finding.red{border-left:5px solid #cf222e}.finding.yellow{border-left:5px solid #bf8700}
     .fh{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 10px;background:#f6f8fa;border-bottom:1px solid #d8dee4}.fid{font-weight:900}.badge{font-size:12px;background:#eaeef2;color:#3b434b;border-radius:4px;padding:2px 6px}.spacer{margin-left:auto}
-    details{padding:10px}summary{font-weight:700;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.quote{border:1px solid #d8dee4;border-radius:5px;min-width:0}.ql{font-weight:800;font-size:11px;text-transform:uppercase;background:#f6f8fa;border-bottom:1px solid #d8dee4;padding:5px 7px}.qt{padding:7px;white-space:pre-wrap;max-height:220px;overflow:auto}
+    details{padding:10px}summary{font-weight:700;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.quote{border:1px solid #d8dee4;border-radius:5px;min-width:0}.ql{font-weight:800;font-size:11px;text-transform:uppercase;background:#f6f8fa;border-bottom:1px solid #d8dee4;padding:5px 7px}.qt{padding:7px;white-space:pre-wrap;max-height:220px;overflow:auto}.hl{background:#fff59d;border-radius:2px;padding:0 1px}
     .diff{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin:6px 0;font-size:12px}.diff div{background:#f6f8fa;padding:6px;border-radius:4px;word-break:break-word}.reason{background:#fff8c5;border:1px solid #eac54f;border-radius:5px;padding:7px;margin:8px 0}.feedback{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.feedback textarea{min-height:34px;flex:1;min-width:240px}
     .history{max-height:160px;overflow:auto;border-top:1px solid #d8dee4}.history button{display:block;width:100%;border:0;border-bottom:1px solid #edf0f2;border-radius:0;text-align:left;background:#fff}.meta{font-size:12px;color:#57606a;padding:8px 10px}.empty{padding:24px;color:#57606a;text-align:center}
     @media(max-width:980px){main{grid-template-columns:1fr}.pane{min-height:auto}#editor{min-height:360px}.quotegrid,.diff{grid-template-columns:1fr}}
@@ -697,6 +787,25 @@ HTML = r"""<!doctype html>
     let current=null, tab="conflicts";
     const $=id=>document.getElementById(id);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    const normToken=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"dj").replace(/[^0-9a-z%]+/g," ").trim();
+    function diffTokenSet(a,b){
+      const ta=normToken(a).split(/\s+/).filter(x=>x.length>3&&!/^\d+$/.test(x));
+      const tb=new Set(normToken(b).split(/\s+/).filter(Boolean));
+      return new Set(ta.filter(x=>!tb.has(x)));
+    }
+    function highlightText(text, ownDiff, otherDiff){
+      const own=String(ownDiff||text||""), other=String(otherDiff||"");
+      const changed=diffTokenSet(own, other);
+      if(!changed.size) return esc(text||"");
+      return esc(text||"").replace(/([\p{L}\p{N}%]+)/gu,(m)=>{
+        const n=normToken(m);
+        return changed.has(n)?`<mark class="hl">${esc(m)}</mark>`:esc(m);
+      });
+    }
+    function sourceDiff(it){
+      const d=(it.slot_diffs||[]).find(x=>x.slot==="source_text") || (it.slot_diffs||[]).find(x=>x.slot==="object.normalized") || null;
+      return d || {};
+    }
     async function api(url, opts={}) {
       const r=await fetch(url, opts); const d=await r.json().catch(()=>({error:"Nevažeći odgovor servera"}));
       if(!r.ok) throw new Error(d.error||r.statusText); return d;
@@ -718,12 +827,16 @@ HTML = r"""<!doctype html>
     }
     function findingHtml(it,i){
       const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot)}</b></div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
+      const sd=sourceDiff(it);
+      const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"");
+      const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"");
+      const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
       return `<article class="finding ${it.severity||'yellow'}">
         <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
         <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>
           <div class="reason">${esc(it.reason||"")}</div>
-          <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${esc(it.proposal_quote||"")}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${esc(it.existing_quote||"")}</div></div></div>
-          ${diffs}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>
+          <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${proposalHtml}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${existingHtml}</div></div></div>
+          ${diffs}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>${alts}
           <div class="feedback"><button class="good" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','confirmed')">Jeste</button><button class="danger" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','false_positive')">Nije</button><button class="warn" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','uncertain')">Proveriti</button><textarea id="note_${esc(it.id)}" placeholder="Komentar">${esc(fb?.note||"")}</textarea></div>
         </details></article>`;
     }
