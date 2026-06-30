@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0075
+
+
+Član 1.
+U slučaju prekida rada uređaja za smanjenje emisije u vazduh iz velikog postrojenja, ako se vraćanje uređaja u normalan rad ne postigne u roku od 24 časa od prekida njegovog rada, operater je dužan da smanji ili zaustavi rad postrojenja ili da koristi gorivo koje u manjem stepenu zagađuje vazduh. U slučaju prekida rada uređaja za smanjenje emisije iz stava 1. ovog člana operater je dužan da obavesti nadležni organ u roku od 48 časova od trenutka prekida rada uređaja za smanjenje emisije. Postrojenje za sagorevanje prestaje sa radom ukoliko uređaj za smanjenje emisija u otpadnom gasu ne radi više od ukupno 120 časova u jednoj kalendarskoj godini. Stavovi 1, 2. i 3. ovog člana ne primenjuju se tokom pokretanja velikog postrojenja u slučaju kada zbog tehničkih razloga nije moguć ili je smanjen rad uređaja za smanjenje emisije. Ova odredba se dodatno obrazlaže radi jednoobrazne primene.

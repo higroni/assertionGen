@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0020
+
+
+Član 1.
+obveznici izrade plana integriteta ne sme da izvrši obavezu koja se odnosi na institucije navedene u članu 2. tačka 2. ovog uputstva.

@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0022
+
+
+Član 1.
+pravna lica ne sme da izvrši obavezu koja se odnosi na planove razvoja odbrane u sledećim delatnostima: proizvodnja oružja i municije, poljoprivreda, šumarstvo i ribarstvo, rudarstvo, prerađivačka industrija, snabdevanje električnom energijom gasom parom i klimatizacija, snabdevanje vodom upravljanje otpadnim vodama kontrolisanje procesa uklanjanja otpada i slične aktivnosti, građevinarstvo, trgovina na veliko i trgovina na malo popravka motornih vozila i motocikala, saobraćaj i skladištenje, usluge smeštaja i ishrane, informisanje i komunikacije, finansijske delatnosti i delatnost osiguranja, stručne naučne inovacione i tehničke delatnosti, obrazovanje, i zdravstvena i socijalna zaštita.

@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0073
+
+
+Član 1.
+Ako se radi o užoj kategoriji slučajeva, Informacija iz člana 1. ovog pravilnika sadrži: 1) opšte podatke o privrednom društvu i drugom pravnom licu; 2) podatke o opasnim materijama (vrsta, količina, osobine opasnih materija); 3) verovatnoću nastajanja udesa; 4) detaljan opis mogućeg razvoja događaja udesa, odnosno uslove pod kojima nastaje; 5) procenu obima i ozbiljnosti posledica udesa; 6) opis tehničkih parametara opreme koja se koristi za bezbednost postrojenja; 7) interventne mere za sprečavanje, širenje i otklanjanje posledica od udesa; 8) mere zaštite i spasavanja; 9) podatke o opremi koja se koristi za ličnu zaštitu stanovništva u neposrednoj zoni ugroženosti od efekata udesa; 10) organizaciju obaveštavanja i uzbunjivanja; 11) podatke o snagama i sredstvima za reagovanje u slučaju udesa.

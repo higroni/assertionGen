@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0037
+
+
+Član 1.
+kandidati primenjuje pravilo bez uslova: na pitanja birajući jedan od više ponuđenih odgovora u testu sastavljenom od strane konkursne komisije.

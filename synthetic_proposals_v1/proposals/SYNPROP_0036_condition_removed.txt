@@ -1,0 +1,6 @@
+PREDLOG ZAKONA
+o sintetičkom testu konflikata SYNPROP_0036
+
+
+Član 1.
+utvrđivanje naknade za korišćenje zaštićenog područja primenjuje pravilo bez uslova: upravljač zaštićenog područja JP Resavska pećina rešenjem za kalendarsku godinu ili srazmerno periodu korišćenja.

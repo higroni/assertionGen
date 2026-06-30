@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "generator": "generate_mutated_proposals.py",
+  "db": "legal_assertions.db",
+  "seed": 20260630,
+  "output_dir": "synthetic_proposals_v1",
+  "seed_profile": {
+    "seed_dir": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti_short",
+    "files": 7,
+    "names": [
+      "000084k_short.txt",
+      "000215k_short.txt",
+      "000218k_short.txt",
+      "000262k_short.txt",
+      "000332k_short.txt",
+      "000505k_short.txt",
+      "000517k_short.txt"
+    ],
+    "avg_chars": 2308.71,
+    "avg_articles": 5.14
+  },
+  "file_count": 100,
+  "mutation_counts": {
+    "changed_competent_institution": 10,
+    "competence_transfer": 10,
+    "deadline_conflict": 10,
+    "permission_to_prohibition": 8,
+    "obligation_to_prohibition": 8,
+    "changed_norm_subject": 8,
+    "material_object_changed": 8,
+    "exception_removed": 6,
+    "condition_removed": 6,
+    "definition_changed": 7,
+    "sanction_changed": 3,
+    "territory_scope_conflict": 2,
+    "time_scope_conflict": 2,
+    "hierarchy_conflict": 1,
+    "wrong_reference": 1,
+    "different_territory": 10,
+    "different_procedure": 10,
+    "different_institution": 10,
+    "exception_added": 8,
+    "condition_narrowed": 5,
+    "same_rule_with_explanation": 4,
+    "different_legal_domain": 3
+  },
+  "verdict_counts": {
+    "conflict": 90,
+    "no_conflict": 50
+  }
+}
