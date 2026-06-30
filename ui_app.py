@@ -193,7 +193,7 @@ def extract_pdf(path: Path) -> str:
     try:
         from pypdf import PdfReader  # type: ignore
     except Exception as exc:  # pragma: no cover - depends on local optional package
-        raise RuntimeError("PDF ekstrakcija zahteva instaliran pypdf paket.") from exc
+        raise RuntimeError("PDF ekstrakcija zahteva pypdf paket. Pokreni: python -m pip install pypdf") from exc
     reader = PdfReader(str(path))
     pages = [(page.extract_text() or "").strip() for page in reader.pages]
     text = "\n\n".join(page for page in pages if page)
@@ -205,6 +205,12 @@ def extract_pdf(path: Path) -> str:
 def extract_upload_text(filename: str, data: bytes) -> tuple[str, list[str]]:
     RUN_ROOT.mkdir(exist_ok=True)
     suffix = Path(filename or "upload.txt").suffix.lower()
+    if suffix == ".doc":
+        raise RuntimeError(
+            "Stari Word .doc format nije podržan. Otvori fajl u Word/LibreOffice i sačuvaj kao .docx ili .txt."
+        )
+    if suffix not in {".txt", ".docx", ".pdf"}:
+        raise RuntimeError(f"Tip fajla {suffix or '(bez ekstenzije)'} nije podržan. Koristi .txt, .docx ili tekstualni .pdf.")
     temp = RUN_ROOT / f"upload_{uuid.uuid4().hex}{suffix or '.txt'}"
     temp.write_bytes(data)
     warnings: list[str] = []
@@ -220,8 +226,8 @@ def extract_upload_text(filename: str, data: bytes) -> tuple[str, list[str]]:
             temp.unlink()
         except OSError:
             pass
-    if suffix not in {".txt", ".docx", ".pdf"}:
-        warnings.append(f"Tip fajla {suffix or '(bez ekstenzije)'} tretiran je kao tekst.")
+    if not text.strip():
+        raise RuntimeError("Iz fajla nije izvučen tekst. Probaj .txt/.docx verziju ili nalepi tekst ručno.")
     return text, warnings
 
 
@@ -1337,13 +1343,14 @@ HTML = r"""<!doctype html>
         </details></article>`;
     }
     async function createAnalysis(){
+      setStatus("running");
       const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("text",$("editor").value);
       if($("file").files[0]) fd.append("file",$("file").files[0]);
-      current=await api("/api/analyses",{method:"POST",body:fd}); render();
+      try{current=await api("/api/analyses",{method:"POST",body:fd}); render();}catch(e){setStatus("error",e.message);}
     }
-    async function saveText(){ if(!current) return createAnalysis(); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }
-    async function analyze(){ if(!current) await createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked})}); render(); }
-    async function sendFeedback(id,kind,verdict){ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }
+    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function sendFeedback(id,kind,verdict){ try{ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }catch(e){setStatus("error",e.message);} }
     async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
     async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
     document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b)); renderResults();});
