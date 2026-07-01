@@ -610,6 +610,44 @@ def verdict_rate(counter: Counter[str]) -> dict[str, Any]:
     }
 
 
+def pair_model_score_range(score: Any) -> str:
+    try:
+        value = float(score)
+    except (TypeError, ValueError):
+        return "missing"
+    if value < 0.4763613131:
+        return "<0.476"
+    if value < 0.5199362785:
+        return "0.476-0.520"
+    if value < 0.70:
+        return "0.520-0.700"
+    if value < 0.85:
+        return "0.700-0.850"
+    if value < 0.90:
+        return "0.850-0.900"
+    if value < 0.95:
+        return "0.900-0.950"
+    return ">=0.950"
+
+
+def has_pair_model_data(pair_model: Any) -> bool:
+    if not isinstance(pair_model, dict) or not pair_model:
+        return False
+    return any(
+        pair_model.get(key) not in (None, "", {}, [])
+        for key in ("score", "bucket", "model_name", "error")
+    )
+
+
+def pair_model_bucket(snapshot: dict[str, Any]) -> str:
+    pair_model = snapshot.get("pair_model_assessment") if isinstance(snapshot, dict) else {}
+    if not has_pair_model_data(pair_model):
+        return "missing"
+    if pair_model.get("error"):
+        return "error"
+    return str(pair_model.get("bucket") or "unknown")
+
+
 def policy_recommendation(stats: dict[str, Any]) -> str:
     decided = int(stats.get("decided") or 0)
     positive_rate = stats.get("positive_rate_percent")
@@ -642,10 +680,14 @@ def feedback_dashboard_payload(con: sqlite3.Connection) -> dict[str, Any]:
     by_bucket: dict[str, Counter[str]] = defaultdict(Counter)
     by_rule: dict[str, Counter[str]] = defaultdict(Counter)
     by_type: dict[str, Counter[str]] = defaultdict(Counter)
+    by_pair_model_bucket: dict[str, Counter[str]] = defaultdict(Counter)
+    by_pair_model_score_range: dict[str, Counter[str]] = defaultdict(Counter)
     candidate_groups: dict[str, Counter[str]] = defaultdict(Counter)
     candidate_examples: dict[str, list[dict[str, Any]]] = defaultdict(list)
     red_fp_groups: dict[str, Counter[str]] = defaultdict(Counter)
+    pair_model_examples: dict[str, list[dict[str, Any]]] = defaultdict(list)
     snapshot_count = 0
+    pair_model_snapshot_count = 0
 
     for row in rows:
         verdict = str(row.get("verdict") or "")
@@ -662,6 +704,32 @@ def feedback_dashboard_payload(con: sqlite3.Connection) -> dict[str, Any]:
             by_rule[rule_id][verdict] += 1
         if finding_type:
             by_type[finding_type][verdict] += 1
+        substantive = (snapshot.get("kind") == "substantive") or bool(snapshot.get("pair_model_assessment"))
+        if substantive:
+            pair_model = snapshot.get("pair_model_assessment") if isinstance(snapshot.get("pair_model_assessment"), dict) else {}
+            pm_bucket = pair_model_bucket(snapshot)
+            pm_score = pair_model.get("score") if isinstance(pair_model, dict) else None
+            pm_range = pair_model_score_range(pm_score)
+            by_pair_model_bucket[pm_bucket][verdict] += 1
+            by_pair_model_score_range[pm_range][verdict] += 1
+            if has_pair_model_data(pair_model):
+                pair_model_snapshot_count += 1
+            if len(pair_model_examples[pm_range]) < 5:
+                pair_model_examples[pm_range].append(
+                    {
+                        "analysis_id": row.get("analysis_id") or "",
+                        "finding_id": row.get("finding_id") or "",
+                        "analysis_title": row.get("analysis_title") or "",
+                        "type": finding_type,
+                        "rule_id": rule_id,
+                        "bucket": pm_bucket,
+                        "score": pm_score,
+                        "verdict": verdict,
+                        "proposal_article": snapshot.get("proposal_article") or "",
+                        "existing_doc_id": snapshot.get("existing_doc_id") or "",
+                        "existing_article": snapshot.get("existing_article") or "",
+                    }
+                )
         if bucket == "candidates":
             candidate_groups[key][verdict] += 1
             if len(candidate_examples[key]) < 5:
@@ -701,19 +769,42 @@ def feedback_dashboard_payload(con: sqlite3.Connection) -> dict[str, Any]:
             item["rule_or_type"],
         )
     )
+    pair_model_policy = []
+    for key, counter in by_pair_model_score_range.items():
+        if key == "missing":
+            continue
+        stats = verdict_rate(counter)
+        pair_model_policy.append(
+            {
+                "score_range": key,
+                **stats,
+                "recommendation": policy_recommendation(stats),
+                "examples": pair_model_examples.get(key, []),
+            }
+        )
+    pair_model_policy.sort(
+        key=lambda item: (
+            item["score_range"] == "missing",
+            item["score_range"],
+        )
+    )
 
     return {
         "summary": {
             "analyses_total": analyses_total,
             "feedback_total": len(rows),
             "feedback_with_snapshot": snapshot_count,
+            "feedback_with_pair_model": pair_model_snapshot_count,
             "verdicts": dict(by_verdict),
             "overall": verdict_rate(by_verdict),
             "by_bucket": {bucket: verdict_rate(counter) for bucket, counter in sorted(by_bucket.items())},
+            "by_pair_model_bucket": {bucket: verdict_rate(counter) for bucket, counter in sorted(by_pair_model_bucket.items())},
+            "by_pair_model_score_range": {bucket: verdict_rate(counter) for bucket, counter in sorted(by_pair_model_score_range.items())},
         },
         "by_rule": {key: verdict_rate(counter) for key, counter in sorted(by_rule.items())},
         "by_type": {key: verdict_rate(counter) for key, counter in sorted(by_type.items())},
         "candidate_policy": candidate_policy,
+        "pair_model_policy": pair_model_policy,
         "red_false_positive_groups": {
             key: verdict_rate(counter) for key, counter in sorted(red_fp_groups.items())
         },
@@ -1451,9 +1542,15 @@ HTML = r"""<!doctype html>
       const q=$("qualitySummary"), d=$("qualityDetails");
       if(!dashboard || !summary.feedback_total){q.textContent="Nema feedbacka."; d.innerHTML=""; return;}
       const red=byBucket.conflicts||{}, yellow=byBucket.candidates||{}, formal=byBucket.formal||{};
-      q.innerHTML=`Feedback ${esc(summary.feedback_total)} · snapshot ${esc(summary.feedback_with_snapshot||0)} · ukupno ${esc(pctText(overall.positive_rate_percent))} · crveno ${esc(pctText(red.positive_rate_percent))} · žuto ${esc(pctText(yellow.positive_rate_percent))} · formalno ${esc(pctText(formal.positive_rate_percent))}`;
-      const rows=(dashboard.candidate_policy||[]).slice(0,5);
-      d.innerHTML=rows.length?rows.map(r=>`<div class="policyrow"><span title="${esc(r.rule_or_type)}">${esc(r.rule_or_type)}</span><span>${esc(r.confirmed)}/${esc(r.decided)}</span><span>${esc(pctText(r.positive_rate_percent))}</span><span>${esc(r.recommendation)}</span></div>`).join(""):"";
+      q.innerHTML=`Feedback ${esc(summary.feedback_total)} · snapshot ${esc(summary.feedback_with_snapshot||0)} · pair ${esc(summary.feedback_with_pair_model||0)} · ukupno ${esc(pctText(overall.positive_rate_percent))} · crveno ${esc(pctText(red.positive_rate_percent))} · žuto ${esc(pctText(yellow.positive_rate_percent))} · formalno ${esc(pctText(formal.positive_rate_percent))}`;
+      const candidateRows=(dashboard.candidate_policy||[]).slice(0,5);
+      const pairRows=(dashboard.pair_model_policy||[]).slice(0,7);
+      const renderRows=(title,rows,key)=>
+        rows.length?`<div class="meta">${esc(title)}</div>`+rows.map(r=>`<div class="policyrow"><span title="${esc(r[key])}">${esc(r[key])}</span><span>${esc(r.confirmed)}/${esc(r.decided)}</span><span>${esc(pctText(r.positive_rate_percent))}</span><span>${esc(r.recommendation)}</span></div>`).join(""):"";
+      d.innerHTML=[
+        renderRows("Kandidati po rule/type",candidateRows,"rule_or_type"),
+        renderRows("Pair model score opsezi",pairRows,"score_range")
+      ].filter(Boolean).join("");
     }
     async function loadDashboard(){dashboard=await api("/api/feedback-dashboard").catch(()=>null); renderDashboard();}
     function render(){

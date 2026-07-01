@@ -65,6 +65,44 @@ def rate(counter: Counter[str], positive: str = "confirmed") -> dict[str, Any]:
     }
 
 
+def pair_model_score_range(score: Any) -> str:
+    try:
+        value = float(score)
+    except (TypeError, ValueError):
+        return "missing"
+    if value < 0.4763613131:
+        return "<0.476"
+    if value < 0.5199362785:
+        return "0.476-0.520"
+    if value < 0.70:
+        return "0.520-0.700"
+    if value < 0.85:
+        return "0.700-0.850"
+    if value < 0.90:
+        return "0.850-0.900"
+    if value < 0.95:
+        return "0.900-0.950"
+    return ">=0.950"
+
+
+def has_pair_model_data(pair_model: Any) -> bool:
+    if not isinstance(pair_model, dict) or not pair_model:
+        return False
+    return any(
+        pair_model.get(key) not in (None, "", {}, [])
+        for key in ("score", "bucket", "model_name", "error")
+    )
+
+
+def pair_model_bucket(finding: dict[str, Any]) -> str:
+    pair_model = finding.get("pair_model_assessment") if isinstance(finding, dict) else {}
+    if not has_pair_model_data(pair_model):
+        return "missing"
+    if pair_model.get("error"):
+        return "error"
+    return str(pair_model.get("bucket") or "unknown")
+
+
 def finding_index(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
     normalized = normalize_report(report)
     index: dict[str, dict[str, Any]] = {}
@@ -106,6 +144,7 @@ def raw_finding_index(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
             src = finding.get("existing_source") or {}
             evidence = finding.get("evidence") or {}
             retrieval = finding.get("retrieval") or {}
+            pair_model = finding.get("pair_model_assessment") or {}
             item = {
                 "id": f"{status.upper()}_{raw_count:04d}",
                 "kind": "substantive",
@@ -123,6 +162,13 @@ def raw_finding_index(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "source_similarity": retrieval.get("source_similarity_score"),
                 "score": retrieval.get("score"),
                 "doc_prior_score": retrieval.get("doc_prior_score"),
+                "pair_model_assessment": {
+                    "score": pair_model.get("score") if isinstance(pair_model, dict) else None,
+                    "bucket": pair_model.get("bucket") if isinstance(pair_model, dict) else "",
+                    "model_name": pair_model.get("model_name") if isinstance(pair_model, dict) else "",
+                    "thresholds": pair_model.get("thresholds") if isinstance(pair_model, dict) else {},
+                    "error": pair_model.get("error") if isinstance(pair_model, dict) else "",
+                },
             }
             if is_strong_display_candidate(item):
                 item["status"] = "strong_candidate"
@@ -185,6 +231,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
     bucket_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     type_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     rule_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
+    pair_model_bucket_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
+    pair_model_score_verdicts: dict[str, Counter[str]] = defaultdict(Counter)
     match_scopes = Counter()
     llm_human_matrix: Counter[str] = Counter()
     unmatched_feedback = []
@@ -222,6 +270,13 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         type_verdicts[finding_type][verdict] += 1
         if rule_id:
             rule_verdicts[rule_id][verdict] += 1
+        substantive = (finding.get("kind") == "substantive") or bool(finding.get("pair_model_assessment"))
+        pair_model_assessment = finding.get("pair_model_assessment") if isinstance(finding.get("pair_model_assessment"), dict) else {}
+        if substantive:
+            pm_bucket = pair_model_bucket(finding)
+            pm_range = pair_model_score_range(pair_model_assessment.get("score") if pair_model_assessment else None)
+            pair_model_bucket_verdicts[pm_bucket][verdict] += 1
+            pair_model_score_verdicts[pm_range][verdict] += 1
         algorithm_assessment = finding.get("algorithm_assessment") or {}
         llm_assessment = finding.get("llm_assessment") or {}
         llm_verdict = str(llm_assessment.get("verdict") or "not_run")
@@ -249,9 +304,11 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
                 "match_scope": finding.get("match_scope") or "",
                 "algorithm_assessment": algorithm_assessment,
                 "llm_assessment": llm_assessment,
+                "pair_model_assessment": pair_model_assessment or {},
             }
         )
 
+    pair_model_feedback_total = sum(sum(counter.values()) for key, counter in pair_model_bucket_verdicts.items() if key != "missing")
     summary = {
         "db": str(args.db),
         "analyses_considered": len(analyses),
@@ -259,6 +316,7 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "feedback_total": len(feedback_rows),
         "feedback_matched_to_report_findings": len(reviewed_items),
         "feedback_unmatched": len(unmatched_feedback),
+        "feedback_with_pair_model": pair_model_feedback_total,
         "missing_report_count": len(missing_reports),
         "verdicts": dict(verdicts),
         "finding_kinds": dict(kind_counts),
@@ -290,6 +348,8 @@ def evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "by_ui_bucket": {key: rate(counter) for key, counter in sorted(bucket_verdicts.items())},
         "by_type": {key or "(missing)": rate(counter) for key, counter in sorted(type_verdicts.items())},
         "by_rule_id": {key: rate(counter) for key, counter in sorted(rule_verdicts.items())},
+        "by_pair_model_bucket": {key: rate(counter) for key, counter in sorted(pair_model_bucket_verdicts.items())},
+        "by_pair_model_score_range": {key: rate(counter) for key, counter in sorted(pair_model_score_verdicts.items())},
         "reviewed_items": reviewed_items,
         "llm_rejected_human_confirmed": llm_rejected_human_confirmed,
         "llm_confirmed_human_false_positive": llm_confirmed_human_fp,
@@ -315,6 +375,7 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         f"- Feedback total: {summary['feedback_total']}",
         f"- Matched to report findings: {summary['feedback_matched_to_report_findings']}",
         f"- Unmatched feedback: {summary['feedback_unmatched']}",
+        f"- Feedback with pair model: {summary['feedback_with_pair_model']}",
         f"- Missing reports: {summary['missing_report_count']}",
         f"- Analysis versions: {summary['analysis_versions']}",
         f"- Feedback by algorithm version: {summary['feedback_by_algorithm_version']}",
@@ -334,6 +395,36 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         rate_value = data["positive_rate_percent"]
         lines.append(
             f"| {bucket} | {data['confirmed']} | {data['false_positive']} | {data['uncertain']} | {data['decided']} | {rate_value if rate_value is not None else 'n/a'}% |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## By Pair Model Bucket",
+            "",
+            "| Bucket | Confirmed | False positive | Uncertain | Decided | Positive rate |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for bucket, data in payload["by_pair_model_bucket"].items():
+        rate_value = data["positive_rate_percent"]
+        lines.append(
+            f"| {bucket} | {data['confirmed']} | {data['false_positive']} | {data['uncertain']} | {data['decided']} | {rate_value if rate_value is not None else 'n/a'}% |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## By Pair Model Score Range",
+            "",
+            "| Score range | Confirmed | False positive | Uncertain | Decided | Positive rate |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for score_range, data in payload["by_pair_model_score_range"].items():
+        rate_value = data["positive_rate_percent"]
+        lines.append(
+            f"| {score_range} | {data['confirmed']} | {data['false_positive']} | {data['uncertain']} | {data['decided']} | {rate_value if rate_value is not None else 'n/a'}% |"
         )
 
     lines.extend(
