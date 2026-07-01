@@ -23,9 +23,14 @@ datasets/*/interim/
 real_no_conflicts*/_tmp/
 synthetic_proposals_v1/eval_results/
 synthetic_proposals_v1/smoke_results/
+outputs/**/*.joblib
+outputs/**/*predictions*.jsonl
+outputs/**/*errors*.json
+outputs/**/pair_baseline_eval*.json
 
 # Runtime logs and caches
 *.log
+*.zip
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

@@ -761,20 +761,53 @@ Status 2026-07-01:
 
 ### Korak 7: evaluacija sistema
 
-Sledeci tehnicki korak je pair-level baseline evaluator/trainer nad `train/dev/test` fajlovima. Postojeci
-`evaluate_rule_pipeline.py` je koristan za document-level pipeline, ali za ovaj novi pair-level dataset treba
-dodati poseban adapter ili novu skriptu, npr.:
+Pair-level baseline evaluator/trainer je dodat za `train/dev/test` fajlove. Postojeci
+`evaluate_rule_pipeline.py` ostaje koristan za document-level pipeline, a novi pair-level baseline meri
+da li pojedinacni par `proposal_text` / `existing_text` treba tretirati kao konflikt.
 
 ```powershell
-python .\train_pair_baseline.py --train datasets\legal_conflicts_v1\final\train.jsonl --dev datasets\legal_conflicts_v1\final\dev.jsonl
-python .\evaluate_pair_baseline.py --model outputs\pair_baseline --test datasets\legal_conflicts_v1\final\test.jsonl
+python .\train_pair_baseline.py --train datasets\legal_conflicts_v1\final\train.jsonl --dev datasets\legal_conflicts_v1\final\dev.jsonl --out-dir outputs\pair_baseline_v1
+python .\evaluate_pair_baseline.py --model outputs\pair_baseline_v1\tfidf_logreg.joblib --metadata outputs\pair_baseline_v1\tfidf_logreg.metadata.json --dataset datasets\legal_conflicts_v1\final\test.jsonl --threshold-name red
+python .\evaluate_pair_baseline.py --model outputs\pair_baseline_v1\tfidf_logreg.joblib --metadata outputs\pair_baseline_v1\tfidf_logreg.metadata.json --dataset datasets\legal_conflicts_v1\final\test.jsonl --threshold-name candidate
 ```
 
-Zatim:
+Implementirano:
 
-- tuning pragova na dev;
-- finalno merenje na test;
-- locked gold se koristi samo za sanity/regression.
+- `pair_sklearn_common.py`;
+- `train_pair_baseline.py`;
+- `evaluate_pair_baseline.py`;
+- `requirements.txt` sa `scikit-learn` i `joblib`.
+
+Baseline:
+
+- `scikit-learn` 1.9.0;
+- `FeatureUnion(TfidfVectorizer word 1-2gram + char_wb 3-5gram)`;
+- `LogisticRegression(class_weight="balanced")`;
+- ulaz koristi tekst predloga, tekst vazece norme i opste numericke/modalne markere;
+- ne koristi `source_dataset` ni `label_strength`, da ne nauci poreklo primera umesto pravne razlike.
+
+Dev pragovi:
+
+| Prag | Svrha | Precision | Recall | FP | FN |
+|---|---|---:|---:|---:|---:|
+| red | visoka preciznost | 0.9655 | 0.3544 | 1 | 51 |
+| candidate | visok recall | 0.7170 | 0.9620 | 30 | 3 |
+
+Test rezultati:
+
+| Prag | Precision | Recall | F1 | FP | FN |
+|---|---:|---:|---:|---:|---:|
+| red | 0.9574 | 0.4545 | 0.6164 | 4 | 108 |
+| candidate | 0.7449 | 0.9141 | 0.8209 | 62 | 17 |
+| f1 | 0.7510 | 0.9141 | 0.8246 | 60 | 17 |
+
+Zakljucak:
+
+- TF-IDF baseline je dobar kao transparentna donja referenca i vec postize ciljanu preciznost za crvene nalaze;
+- samostalno nije dovoljan za visok recall uz precision 95%+;
+- false positives uglavnom dolaze iz hard negativa koji su tekstualno veoma slicni stvarnim konfliktima;
+- false negatives su cesto proceduralni, scope i hijerarhijski konflikti gde je razlika pravna, a ne samo tekstualna;
+- sledeci korak je dodati semanticki/embedding reranker i/ili model koji koristi strukturisane slot razlike.
 
 ## 15. P1 target sastav dataseta
 
@@ -828,8 +861,8 @@ Zato:
 
 Nastavljamo ovim redom:
 
-1. Dodati pair-level baseline evaluator/trainer.
-2. Izmeriti baseline na `dev` i `test`.
+1. Dodati embedding/semantic reranker baseline i uporediti ga sa TF-IDF baseline-om.
+2. Dodati feature set koji koristi strukturisane slot razlike (`slot_diffs`, norm polarity, scope, temporal, sanction).
 3. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
 4. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
 5. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.
