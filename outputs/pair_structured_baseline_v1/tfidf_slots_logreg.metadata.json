@@ -1,0 +1,155 @@
+{
+  "dev_metrics_candidate": {
+    "accuracy": 0.867925,
+    "f0_5": 0.835165,
+    "f1": 0.878613,
+    "fn": 3,
+    "fp": 18,
+    "precision": 0.808511,
+    "recall": 0.962025,
+    "specificity": 0.775,
+    "threshold": 0.4720042971,
+    "tn": 62,
+    "total": 159,
+    "tp": 76
+  },
+  "dev_metrics_f1": {
+    "accuracy": 0.90566,
+    "f0_5": 0.886525,
+    "f1": 0.909091,
+    "fn": 4,
+    "fp": 11,
+    "precision": 0.872093,
+    "recall": 0.949367,
+    "specificity": 0.8625,
+    "threshold": 0.5065090814,
+    "tn": 69,
+    "total": 159,
+    "tp": 75
+  },
+  "dev_metrics_red": {
+    "accuracy": 0.830189,
+    "f0_5": 0.891089,
+    "f1": 0.8,
+    "fn": 25,
+    "fp": 2,
+    "precision": 0.964286,
+    "recall": 0.683544,
+    "specificity": 0.975,
+    "threshold": 0.6356807922,
+    "tn": 78,
+    "total": 159,
+    "tp": 54
+  },
+  "dev_path": "datasets\\legal_conflicts_v1\\final\\dev.jsonl",
+  "dev_summary": {
+    "categories": {
+      "definitional": 55,
+      "hierarchical": 12,
+      "implementation": 3,
+      "normative": 65,
+      "procedural": 12,
+      "scope": 2,
+      "temporal": 10
+    },
+    "labels": {
+      "conflict": 79,
+      "no_conflict": 80
+    },
+    "rows": 159,
+    "sources": {
+      "hneg_v1": 59,
+      "pos_v2": 36,
+      "pos_v3": 43,
+      "realneg_v1": 21
+    }
+  },
+  "feature_config": {
+    "c": 2.0,
+    "char_max_features": 80000,
+    "include_metadata": false,
+    "include_slot_diffs": true,
+    "min_df": 2,
+    "word_max_features": 80000
+  },
+  "model_name": "tfidf_slots_logreg",
+  "model_path": "outputs\\pair_structured_baseline_v1\\tfidf_slots_logreg.joblib",
+  "notes": [
+    "Default features use proposal/existing text plus generic numeric/modal markers.",
+    "source_dataset and label_strength are intentionally excluded to avoid provenance leakage."
+  ],
+  "sklearn_version": "1.9.0",
+  "thresholds": {
+    "candidate": {
+      "accuracy": 0.867925,
+      "f0_5": 0.835165,
+      "f1": 0.878613,
+      "fn": 3,
+      "fp": 18,
+      "mode": "target_recall_met",
+      "precision": 0.808511,
+      "recall": 0.962025,
+      "specificity": 0.775,
+      "threshold": 0.4720042971,
+      "tn": 62,
+      "total": 159,
+      "tp": 76
+    },
+    "f1": {
+      "accuracy": 0.90566,
+      "f0_5": 0.886525,
+      "f1": 0.909091,
+      "fn": 4,
+      "fp": 11,
+      "precision": 0.872093,
+      "recall": 0.949367,
+      "specificity": 0.8625,
+      "threshold": 0.5065090814,
+      "tn": 69,
+      "total": 159,
+      "tp": 75
+    },
+    "red": {
+      "accuracy": 0.830189,
+      "f0_5": 0.891089,
+      "f1": 0.8,
+      "fn": 25,
+      "fp": 2,
+      "mode": "target_precision_met",
+      "precision": 0.964286,
+      "recall": 0.683544,
+      "specificity": 0.975,
+      "threshold": 0.6356807922,
+      "tn": 78,
+      "total": 159,
+      "tp": 54
+    },
+    "target_precision": 0.95,
+    "target_recall": 0.95
+  },
+  "train_path": "datasets\\legal_conflicts_v1\\final\\train.jsonl",
+  "train_summary": {
+    "categories": {
+      "definitional": 218,
+      "hierarchical": 234,
+      "implementation": 78,
+      "interpretive": 28,
+      "normative": 294,
+      "procedural": 217,
+      "scope": 151,
+      "temporal": 212
+    },
+    "labels": {
+      "conflict": 712,
+      "no_conflict": 720
+    },
+    "rows": 1432,
+    "sources": {
+      "hneg_v1": 320,
+      "pos_v2": 359,
+      "pos_v3": 353,
+      "realneg_v1": 400
+    }
+  },
+  "trained_at": "2026-07-01T18:29:07Z"
+}

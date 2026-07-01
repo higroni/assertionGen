@@ -809,6 +809,33 @@ Zakljucak:
 - false negatives su cesto proceduralni, scope i hijerarhijski konflikti gde je razlika pravna, a ne samo tekstualna;
 - sledeci korak je dodati semanticki/embedding reranker i/ili model koji koristi strukturisane slot razlike.
 
+LSA/embedding baseline:
+
+- dodat je `train_pair_lsa_baseline.py`;
+- model je `TfidfVectorizer + TruncatedSVD + LogisticRegression`;
+- ovo je lokalni latent semantic analysis embedding baseline, ne transformer;
+- reporti su u `outputs/pair_lsa_baseline_v1`;
+- poredjenje je u `outputs/PAIR_BASELINE_COMPARISON.md`.
+
+Test poredjenje:
+
+| Model | Prag | Precision | Recall | F1 | FP | FN |
+|---|---|---:|---:|---:|---:|---:|
+| TF-IDF | red | 0.9574 | 0.4545 | 0.6164 | 4 | 108 |
+| TF-IDF | candidate | 0.7449 | 0.9141 | 0.8209 | 62 | 17 |
+| LSA | red | 0.9474 | 0.2727 | 0.4235 | 3 | 144 |
+| LSA | candidate | 0.6073 | 0.9293 | 0.7345 | 119 | 14 |
+| TF-IDF + slot values | red | 0.9560 | 0.7677 | 0.8515 | 7 | 46 |
+| TF-IDF + slot values | candidate | 0.8411 | 0.9091 | 0.8738 | 34 | 18 |
+
+Zakljucak iz poredjenja:
+
+- LSA kompresija gubi fine tekstualno-pravne razlike;
+- TF-IDF ostaje bolji lokalni baseline;
+- najkorisniji lokalni pomak dolazi od strukturisanih slot vrednosti;
+- `slot_diffs.reason` se ne koristi u feature tekstu da bi se izbegao label leakage;
+- sledeci semantic korak ne treba da bude LSA tuning, nego pravi sentence-transformer/ModernBERT reranker i dublje strukturisani feature model.
+
 ## 15. P1 target sastav dataseta
 
 Predlog minimalnog P1 dataseta:
@@ -861,8 +888,8 @@ Zato:
 
 Nastavljamo ovim redom:
 
-1. Dodati embedding/semantic reranker baseline i uporediti ga sa TF-IDF baseline-om.
-2. Dodati feature set koji koristi strukturisane slot razlike (`slot_diffs`, norm polarity, scope, temporal, sanction).
+1. Prosiriti strukturisani feature model na posebna polja za norm polarity, scope, temporal i sanction umesto samo tekstualnih slot vrednosti.
+2. Dodati pravi sentence-transformer/ModernBERT reranker kada bude smisleno povuci/hostovati model.
 3. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
 4. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
 5. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.

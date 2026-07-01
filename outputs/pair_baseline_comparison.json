@@ -1,0 +1,167 @@
+{
+  "compared_at": "2026-07-01T18:29:45Z",
+  "rows": [
+    {
+      "name": "tfidf_red",
+      "overall": {
+        "accuracy": 0.718593,
+        "f0_5": 0.783972,
+        "f1": 0.616438,
+        "fn": 108,
+        "fp": 4,
+        "precision": 0.957447,
+        "recall": 0.454545,
+        "specificity": 0.98,
+        "threshold": 0.6723722222,
+        "tn": 196,
+        "total": 398,
+        "tp": 90
+      },
+      "report_path": "outputs/pair_baseline_v1/pair_baseline_eval.test.red.json"
+    },
+    {
+      "name": "tfidf_candidate",
+      "overall": {
+        "accuracy": 0.801508,
+        "f0_5": 0.773504,
+        "f1": 0.820862,
+        "fn": 17,
+        "fp": 62,
+        "precision": 0.744856,
+        "recall": 0.914141,
+        "specificity": 0.69,
+        "threshold": 0.3647590527,
+        "tn": 138,
+        "total": 398,
+        "tp": 181
+      },
+      "report_path": "outputs/pair_baseline_v1/pair_baseline_eval.test.candidate.json"
+    },
+    {
+      "name": "tfidf_f1",
+      "overall": {
+        "accuracy": 0.806533,
+        "f0_5": 0.77883,
+        "f1": 0.824601,
+        "fn": 17,
+        "fp": 60,
+        "precision": 0.751037,
+        "recall": 0.914141,
+        "specificity": 0.7,
+        "threshold": 0.3657640672,
+        "tn": 140,
+        "total": 398,
+        "tp": 181
+      },
+      "report_path": "outputs/pair_baseline_v1/pair_baseline_eval.test.f1.json"
+    },
+    {
+      "name": "lsa_red",
+      "overall": {
+        "accuracy": 0.630653,
+        "f0_5": 0.633803,
+        "f1": 0.423529,
+        "fn": 144,
+        "fp": 3,
+        "precision": 0.947368,
+        "recall": 0.272727,
+        "specificity": 0.985,
+        "threshold": 0.8390722365,
+        "tn": 197,
+        "total": 398,
+        "tp": 54
+      },
+      "report_path": "outputs/pair_lsa_baseline_v1/pair_baseline_eval.test.red.json"
+    },
+    {
+      "name": "lsa_candidate",
+      "overall": {
+        "accuracy": 0.665829,
+        "f0_5": 0.652482,
+        "f1": 0.734531,
+        "fn": 14,
+        "fp": 119,
+        "precision": 0.607261,
+        "recall": 0.929293,
+        "specificity": 0.405,
+        "threshold": 0.2501690707,
+        "tn": 81,
+        "total": 398,
+        "tp": 184
+      },
+      "report_path": "outputs/pair_lsa_baseline_v1/pair_baseline_eval.test.candidate.json"
+    },
+    {
+      "name": "lsa_f1",
+      "overall": {
+        "accuracy": 0.723618,
+        "f0_5": 0.712341,
+        "f1": 0.740566,
+        "fn": 41,
+        "fp": 69,
+        "precision": 0.69469,
+        "recall": 0.792929,
+        "specificity": 0.655,
+        "threshold": 0.4681385165,
+        "tn": 131,
+        "total": 398,
+        "tp": 157
+      },
+      "report_path": "outputs/pair_lsa_baseline_v1/pair_baseline_eval.test.f1.json"
+    },
+    {
+      "name": "tfidf_slots_red",
+      "overall": {
+        "accuracy": 0.866834,
+        "f0_5": 0.911271,
+        "f1": 0.851541,
+        "fn": 46,
+        "fp": 7,
+        "precision": 0.955975,
+        "recall": 0.767677,
+        "specificity": 0.965,
+        "threshold": 0.6356807922,
+        "tn": 193,
+        "total": 398,
+        "tp": 152
+      },
+      "report_path": "outputs/pair_structured_baseline_v1/pair_baseline_eval.test.red.json"
+    },
+    {
+      "name": "tfidf_slots_candidate",
+      "overall": {
+        "accuracy": 0.869347,
+        "f0_5": 0.85389,
+        "f1": 0.873786,
+        "fn": 18,
+        "fp": 34,
+        "precision": 0.841121,
+        "recall": 0.909091,
+        "specificity": 0.83,
+        "threshold": 0.4720042971,
+        "tn": 166,
+        "total": 398,
+        "tp": 180
+      },
+      "report_path": "outputs/pair_structured_baseline_v1/pair_baseline_eval.test.candidate.json"
+    },
+    {
+      "name": "tfidf_slots_f1",
+      "overall": {
+        "accuracy": 0.88191,
+        "f0_5": 0.880282,
+        "f1": 0.881612,
+        "fn": 23,
+        "fp": 24,
+        "precision": 0.879397,
+        "recall": 0.883838,
+        "specificity": 0.88,
+        "threshold": 0.5065090814,
+        "tn": 176,
+        "total": 398,
+        "tp": 175
+      },
+      "report_path": "outputs/pair_structured_baseline_v1/pair_baseline_eval.test.f1.json"
+    }
+  ]
+}

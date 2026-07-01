@@ -1,0 +1,158 @@
+{
+  "dev_metrics_candidate": {
+    "accuracy": 0.641509,
+    "f0_5": 0.634391,
+    "f1": 0.727273,
+    "fn": 3,
+    "fp": 54,
+    "precision": 0.584615,
+    "recall": 0.962025,
+    "specificity": 0.325,
+    "threshold": 0.2501690707,
+    "tn": 26,
+    "total": 159,
+    "tp": 76
+  },
+  "dev_metrics_f1": {
+    "accuracy": 0.72327,
+    "f0_5": 0.703934,
+    "f1": 0.755556,
+    "fn": 11,
+    "fp": 33,
+    "precision": 0.673267,
+    "recall": 0.860759,
+    "specificity": 0.5875,
+    "threshold": 0.4681385165,
+    "tn": 47,
+    "total": 159,
+    "tp": 68
+  },
+  "dev_metrics_red": {
+    "accuracy": 0.628931,
+    "f0_5": 0.628931,
+    "f1": 0.40404,
+    "fn": 59,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.253165,
+    "specificity": 1.0,
+    "threshold": 0.8390722365,
+    "tn": 80,
+    "total": 159,
+    "tp": 20
+  },
+  "dev_path": "datasets\\legal_conflicts_v1\\final\\dev.jsonl",
+  "dev_summary": {
+    "categories": {
+      "definitional": 55,
+      "hierarchical": 12,
+      "implementation": 3,
+      "normative": 65,
+      "procedural": 12,
+      "scope": 2,
+      "temporal": 10
+    },
+    "labels": {
+      "conflict": 79,
+      "no_conflict": 80
+    },
+    "rows": 159,
+    "sources": {
+      "hneg_v1": 59,
+      "pos_v2": 36,
+      "pos_v3": 43,
+      "realneg_v1": 21
+    }
+  },
+  "feature_config": {
+    "c": 2.0,
+    "char_components": 192,
+    "char_max_features": 90000,
+    "include_metadata": false,
+    "include_slot_diffs": false,
+    "min_df": 2,
+    "word_components": 192,
+    "word_max_features": 90000
+  },
+  "model_family": "tfidf_lsa_logreg",
+  "model_name": "lsa_logreg",
+  "model_path": "outputs\\pair_lsa_baseline_v1\\lsa_logreg.joblib",
+  "notes": [
+    "This is a local latent semantic analysis embedding baseline, not a transformer model.",
+    "It is useful as a reproducible semantic bridge before adding sentence-transformer/ModernBERT reranking."
+  ],
+  "sklearn_version": "1.9.0",
+  "thresholds": {
+    "candidate": {
+      "accuracy": 0.641509,
+      "f0_5": 0.634391,
+      "f1": 0.727273,
+      "fn": 3,
+      "fp": 54,
+      "mode": "target_recall_met",
+      "precision": 0.584615,
+      "recall": 0.962025,
+      "specificity": 0.325,
+      "threshold": 0.2501690707,
+      "tn": 26,
+      "total": 159,
+      "tp": 76
+    },
+    "f1": {
+      "accuracy": 0.72956,
+      "f0_5": 0.708419,
+      "f1": 0.762431,
+      "fn": 10,
+      "fp": 33,
+      "precision": 0.676471,
+      "recall": 0.873418,
+      "specificity": 0.5875,
+      "threshold": 0.4681385165,
+      "tn": 47,
+      "total": 159,
+      "tp": 69
+    },
+    "red": {
+      "accuracy": 0.628931,
+      "f0_5": 0.628931,
+      "f1": 0.40404,
+      "fn": 59,
+      "fp": 0,
+      "mode": "target_precision_met",
+      "precision": 1.0,
+      "recall": 0.253165,
+      "specificity": 1.0,
+      "threshold": 0.8390722365,
+      "tn": 80,
+      "total": 159,
+      "tp": 20
+    },
+    "target_precision": 0.95,
+    "target_recall": 0.95
+  },
+  "train_path": "datasets\\legal_conflicts_v1\\final\\train.jsonl",
+  "train_summary": {
+    "categories": {
+      "definitional": 218,
+      "hierarchical": 234,
+      "implementation": 78,
+      "interpretive": 28,
+      "normative": 294,
+      "procedural": 217,
+      "scope": 151,
+      "temporal": 212
+    },
+    "labels": {
+      "conflict": 712,
+      "no_conflict": 720
+    },
+    "rows": 1432,
+    "sources": {
+      "hneg_v1": 320,
+      "pos_v2": 359,
+      "pos_v3": 353,
+      "realneg_v1": 400
+    }
+  },
+  "trained_at": "2026-07-01T18:27:04Z"
+}

@@ -121,7 +121,7 @@ def pair_feature_text(row: dict[str, Any], *, include_metadata: bool = False, in
                 diff_texts.append(
                     " ".join(
                         compact_ws(diff.get(key))
-                        for key in ("slot", "proposal", "existing", "reason")
+                        for key in ("slot", "proposal", "existing")
                     )
                 )
         parts.extend(["__SLOT_DIFFS__", " ".join(diff_texts)])
