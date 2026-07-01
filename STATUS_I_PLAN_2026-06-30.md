@@ -91,6 +91,13 @@ Primer:
 ```powershell
 python .\prepare_annotation_snippets.py "D:\putanja\predlog.pdf" --out-dir annotation_snippets --articles-per-snippet 6 --max-snippet-chars 30000
 ```
+- Dodat je `generate_weak_negative_pairs.py` za automatsko pravljenje `weak_no_conflict` / hard-negative parova iz važećih propisa i realnih predloga.
+
+Primer:
+
+```powershell
+python .\generate_weak_negative_pairs.py --proposal-dir "D:\putanja\predlozi" --out-dir hf_weak_negatives --existing-doc-limit 50 --assertions-per-doc 4 --pairs-per-assertion 15 --overwrite
+```
 
 ## 3. Sta jos nije zavrseno
 

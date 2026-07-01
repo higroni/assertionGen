@@ -16,6 +16,7 @@ phase8_retrieval_index/assertions.jsonl
 ui_runs/
 ui_analyses.db*
 annotation_snippets*/
+hf_weak_negatives*/
 synthetic_proposals_v1/eval_results/
 synthetic_proposals_v1/smoke_results/
 
