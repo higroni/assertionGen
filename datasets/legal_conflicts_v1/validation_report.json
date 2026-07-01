@@ -1,0 +1,99 @@
+{
+  "validated_at": "2026-07-01T18:12:39Z",
+  "stats": {
+    "total_rows": 1989,
+    "by_split": {
+      "train": {
+        "rows": 1432,
+        "labels": {
+          "no_conflict": 720,
+          "conflict": 712
+        },
+        "categories": {
+          "hierarchical": 234,
+          "scope": 151,
+          "procedural": 217,
+          "definitional": 218,
+          "interpretive": 28,
+          "implementation": 78,
+          "normative": 294,
+          "temporal": 212
+        },
+        "sources": {
+          "hneg_v1": 320,
+          "pos_v2": 359,
+          "pos_v3": 353,
+          "realneg_v1": 400
+        }
+      },
+      "dev": {
+        "rows": 159,
+        "labels": {
+          "no_conflict": 80,
+          "conflict": 79
+        },
+        "categories": {
+          "normative": 65,
+          "definitional": 55,
+          "procedural": 12,
+          "implementation": 3,
+          "hierarchical": 12,
+          "temporal": 10,
+          "scope": 2
+        },
+        "sources": {
+          "hneg_v1": 59,
+          "pos_v2": 36,
+          "pos_v3": 43,
+          "realneg_v1": 21
+        }
+      },
+      "test": {
+        "rows": 398,
+        "labels": {
+          "no_conflict": 200,
+          "conflict": 198
+        },
+        "categories": {
+          "normative": 117,
+          "definitional": 63,
+          "implementation": 10,
+          "procedural": 52,
+          "scope": 62,
+          "hierarchical": 54,
+          "interpretive": 8,
+          "temporal": 32
+        },
+        "sources": {
+          "hneg_v1": 121,
+          "pos_v2": 105,
+          "pos_v3": 93,
+          "realneg_v1": 79
+        }
+      }
+    },
+    "labels": {
+      "no_conflict": 1000,
+      "conflict": 989
+    },
+    "categories": {
+      "hierarchical": 300,
+      "scope": 215,
+      "procedural": 281,
+      "definitional": 336,
+      "interpretive": 36,
+      "implementation": 91,
+      "normative": 476,
+      "temporal": 254
+    },
+    "sources": {
+      "hneg_v1": 500,
+      "pos_v2": 500,
+      "pos_v3": 489,
+      "realneg_v1": 500
+    },
+    "unique_docs": 961,
+    "unique_anchors": 1390
+  },
+  "issues": []
+}

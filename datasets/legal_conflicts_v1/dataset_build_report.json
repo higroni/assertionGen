@@ -1,0 +1,219 @@
+{
+  "dataset_id": "legal_conflicts_v1",
+  "built_at": "2026-07-01T18:12:30Z",
+  "out_dir": "datasets\\legal_conflicts_v1",
+  "total_rows": 1989,
+  "label_counts": {
+    "no_conflict": 1000,
+    "conflict": 989
+  },
+  "category_counts": {
+    "hierarchical": 300,
+    "normative": 476,
+    "scope": 215,
+    "procedural": 281,
+    "definitional": 336,
+    "interpretive": 36,
+    "implementation": 91,
+    "temporal": 254
+  },
+  "source_counts": {
+    "hneg_v1": 500,
+    "pos_v2": 500,
+    "pos_v3": 489,
+    "realneg_v1": 500
+  },
+  "source_reports": [
+    {
+      "alias": "pos_v2",
+      "jsonl": "llm_positive_conflicts_v2_batch25/positive_conflict_pairs.jsonl",
+      "review_db": "llm_positive_conflicts_v2_batch25/silver_review.db",
+      "input_rows": 500,
+      "review_rows": 500,
+      "kept_rows": 500,
+      "skipped_rows": 0,
+      "missing_reviews": 0,
+      "review_verdict_counts": {
+        "confirmed": 500
+      }
+    },
+    {
+      "alias": "pos_v3",
+      "jsonl": "llm_positive_conflicts_v3_batch25/positive_conflict_pairs.jsonl",
+      "review_db": "llm_positive_conflicts_v3_batch25/silver_review.db",
+      "input_rows": 500,
+      "review_rows": 500,
+      "kept_rows": 500,
+      "skipped_rows": 0,
+      "missing_reviews": 0,
+      "review_verdict_counts": {
+        "confirmed": 500
+      }
+    },
+    {
+      "alias": "hneg_v1",
+      "jsonl": "llm_hard_negatives_v1_batch25/hard_negative_pairs.jsonl",
+      "review_db": "llm_hard_negatives_v1_batch25/hard_negative_review.db",
+      "input_rows": 500,
+      "review_rows": 500,
+      "kept_rows": 500,
+      "skipped_rows": 0,
+      "missing_reviews": 0,
+      "review_verdict_counts": {
+        "confirmed": 500
+      }
+    },
+    {
+      "alias": "realneg_v1",
+      "jsonl": "real_no_conflicts_v1/real_no_conflict_pairs.jsonl",
+      "review_db": "real_no_conflicts_v1/real_no_conflict_review.db",
+      "input_rows": 500,
+      "review_rows": 500,
+      "kept_rows": 500,
+      "skipped_rows": 0,
+      "missing_reviews": 0,
+      "review_verdict_counts": {
+        "confirmed": 500
+      }
+    }
+  ],
+  "duplicates_dropped": 11,
+  "duplicates_sample": [
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0006_normative_conflicting_standard",
+      "kept_case_id": "pos_v2__LLMPOS_0131_temporal_statute_of_limitations_conflict",
+      "hash": "e89b8469668df54d2e55e1c035f1c439669b9d9a",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0164_temporal_validity_period_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0143_temporal_reporting_frequency_conflict",
+      "hash": "72a31420ae3ee9481477945e39229813ad3f0621",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0181_temporal_conflicting_effective_date",
+      "kept_case_id": "pos_v2__LLMPOS_0165_temporal_waiting_period_conflict",
+      "hash": "3cc9ab0c70a397266965fdfe4418a456e95f03c3",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0156_temporal_prescription_period_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0134_temporal_validity_period_conflict",
+      "hash": "1de05a27a3650316d44fe7f5ecb87f93f1ae5dcf",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0191_temporal_statute_of_limitations_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0033_normative_conflicting_authorization",
+      "hash": "a1d4c2c8f5d015e90f7db16b1b21b0f1a9bcd02d",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0194_temporal_validity_period_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0121_temporal_conflicting_effective_date",
+      "hash": "70004423250bc2aa1c7cefa618ac5f938d715cae",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0173_temporal_reporting_frequency_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0063_normative_incompatible_procedure",
+      "hash": "fa625494f337ff0dada0e2619dcc93c8f4646f7d",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0131_temporal_statute_of_limitations_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0128_temporal_reporting_frequency_conflict",
+      "hash": "41bf9fe31a15acd9b45bcb69c5c1fb28de2f59c1",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0058_normative_contradictory_prohibition",
+      "kept_case_id": "pos_v2__LLMPOS_0173_temporal_reporting_frequency_conflict",
+      "hash": "d6f6440bfff67809bbe6904bbdf27c098c70c692",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0145_temporal_review_cycle_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0077_normative_incompatible_certification",
+      "hash": "fd5663bb61f411ca5b3787e72ccc8fa55a4ef9d5",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    },
+    {
+      "dropped_case_id": "pos_v3__LLMPOS_0188_temporal_reporting_frequency_conflict",
+      "kept_case_id": "pos_v2__LLMPOS_0192_temporal_suspension_period_conflict",
+      "hash": "59af93561fef2549a7ac12fffaf9b7f495fff005",
+      "dropped_label": "conflict",
+      "kept_label": "conflict"
+    }
+  ],
+  "split_counts": {
+    "train": {
+      "rows": 1432,
+      "labels": {
+        "no_conflict": 720,
+        "conflict": 712
+      },
+      "categories": {
+        "hierarchical": 234,
+        "scope": 151,
+        "procedural": 217,
+        "definitional": 218,
+        "interpretive": 28,
+        "implementation": 78,
+        "normative": 294,
+        "temporal": 212
+      }
+    },
+    "dev": {
+      "rows": 159,
+      "labels": {
+        "no_conflict": 80,
+        "conflict": 79
+      },
+      "categories": {
+        "normative": 65,
+        "definitional": 55,
+        "procedural": 12,
+        "implementation": 3,
+        "hierarchical": 12,
+        "temporal": 10,
+        "scope": 2
+      }
+    },
+    "test": {
+      "rows": 398,
+      "labels": {
+        "no_conflict": 200,
+        "conflict": 198
+      },
+      "categories": {
+        "normative": 117,
+        "definitional": 63,
+        "implementation": 10,
+        "procedural": 52,
+        "scope": 62,
+        "hierarchical": 54,
+        "interpretive": 8,
+        "temporal": 32
+      }
+    }
+  },
+  "manual_gold": {
+    "path": "manual_gold_conflicts.json",
+    "locked_gold_test": "datasets\\legal_conflicts_v1\\final\\locked_gold_test.json",
+    "document_eval": "datasets\\legal_conflicts_v1\\final\\document_eval.json",
+    "documents": 7,
+    "expected_conflicts": 28
+  }
+}

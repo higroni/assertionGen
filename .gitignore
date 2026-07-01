@@ -17,6 +17,10 @@ ui_runs/
 ui_analyses.db*
 annotation_snippets*/
 hf_weak_negatives*/
+llm_positive_conflicts*/
+llm_hard_negatives*/
+datasets/*/interim/
+real_no_conflicts*/_tmp/
 synthetic_proposals_v1/eval_results/
 synthetic_proposals_v1/smoke_results/
 

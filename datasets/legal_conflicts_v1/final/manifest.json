@@ -1,0 +1,50 @@
+{
+  "dataset_id": "legal_conflicts_v1",
+  "built_at": "2026-07-01T18:12:30Z",
+  "seed": 20260701,
+  "split_ratios": {
+    "train": 0.72,
+    "dev": 0.08,
+    "test": 0.2
+  },
+  "sources": [
+    {
+      "alias": "pos_v2",
+      "jsonl": "llm_positive_conflicts_v2_batch25/positive_conflict_pairs.jsonl",
+      "review_db": "llm_positive_conflicts_v2_batch25/silver_review.db",
+      "source_kind": "reviewed_silver_positive_v2",
+      "default_label": "conflict"
+    },
+    {
+      "alias": "pos_v3",
+      "jsonl": "llm_positive_conflicts_v3_batch25/positive_conflict_pairs.jsonl",
+      "review_db": "llm_positive_conflicts_v3_batch25/silver_review.db",
+      "source_kind": "reviewed_silver_positive_v3",
+      "default_label": "conflict"
+    },
+    {
+      "alias": "hneg_v1",
+      "jsonl": "llm_hard_negatives_v1_batch25/hard_negative_pairs.jsonl",
+      "review_db": "llm_hard_negatives_v1_batch25/hard_negative_review.db",
+      "source_kind": "reviewed_silver_hard_negative_v1",
+      "default_label": "no_conflict"
+    },
+    {
+      "alias": "realneg_v1",
+      "jsonl": "real_no_conflicts_v1/real_no_conflict_pairs.jsonl",
+      "review_db": "real_no_conflicts_v1/real_no_conflict_review.db",
+      "source_kind": "reviewed_real_no_conflict_v1",
+      "default_label": "no_conflict",
+      "optional": true
+    }
+  ],
+  "files": {
+    "normalized_pairs": "datasets\\legal_conflicts_v1\\interim\\normalized_pairs.jsonl",
+    "train": "datasets\\legal_conflicts_v1\\final\\train.jsonl",
+    "dev": "datasets\\legal_conflicts_v1\\final\\dev.jsonl",
+    "validation": "datasets\\legal_conflicts_v1\\final\\validation.jsonl",
+    "test": "datasets\\legal_conflicts_v1\\final\\test.jsonl",
+    "locked_gold_test": "datasets\\legal_conflicts_v1\\final\\locked_gold_test.json",
+    "document_eval": "datasets\\legal_conflicts_v1\\final\\document_eval.json"
+  }
+}

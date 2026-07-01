@@ -1,0 +1,286 @@
+{
+  "schema_version": 2,
+  "description": "Manual reviewed gold labels for real proposal conflict tests.",
+  "match_policy": "proposal_article + existing_doc_id + existing_article; conflict_type is checked when present",
+  "source_review_export": "C:\\Users\\brank\\Downloads\\manual_gold_reviewed.json",
+  "documents": [
+    {
+      "doc_id": "000084k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000084k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "11_000084",
+          "existing_article": "7",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "10",
+          "existing_doc_id": "11_000084",
+          "existing_article": "10",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "drugačija rola"
+        }
+      ]
+    },
+    {
+      "doc_id": "000215k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000215k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "4",
+          "existing_doc_id": "10_000215",
+          "existing_article": "4",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "11",
+          "existing_doc_id": "10_000215",
+          "existing_article": "11",
+          "conflict_type": "changed_norm_subject",
+          "rule_id": "NORM_SUBJECT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "10_000215",
+          "existing_article": "14",
+          "conflict_type": "sanction_changed",
+          "rule_id": "SANCTION_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "10_000215",
+          "existing_article": "17",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "10_000215",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        }
+      ]
+    },
+    {
+      "doc_id": "000218k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000218k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "3_000218",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "3",
+          "existing_doc_id": "3_000218",
+          "existing_article": "3",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "Primena Ustava umesto Zakonika o krivi?nom postupku menja primenjivi procesni re?im."
+        }
+      ]
+    },
+    {
+      "doc_id": "000262k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000262k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "2",
+          "existing_doc_id": "2_000262",
+          "existing_article": "2",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "11",
+          "existing_doc_id": "2_000262",
+          "existing_article": "11",
+          "conflict_type": "deadline_conflict",
+          "rule_id": "DEADLINE_CONFLICT_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "16",
+          "existing_doc_id": "2_000262",
+          "existing_article": "16",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        }
+      ]
+    },
+    {
+      "doc_id": "000332k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000332k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "9_000332",
+          "existing_article": "14",
+          "conflict_type": "contradictory_obligation",
+          "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "15",
+          "existing_doc_id": "9_000332",
+          "existing_article": "15",
+          "conflict_type": "contradictory_obligation",
+          "rule_id": "POLARITY_OBLIGATION_PROHIBITION_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
+        },
+        {
+          "proposal_article": "17",
+          "existing_doc_id": "9_000332",
+          "existing_article": "17",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
+        }
+      ]
+    },
+    {
+      "doc_id": "000505k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000505k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "1",
+          "existing_doc_id": "9_000505",
+          "existing_article": "1",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "2",
+          "existing_doc_id": "9_000505",
+          "existing_article": "2",
+          "conflict_type": "definition_changed",
+          "rule_id": "DEFINITION_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "9_000505",
+          "existing_article": "14",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "7",
+          "existing_doc_id": "9_000505",
+          "existing_article": "7",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000505",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed",
+          "reviewer_note": "duplikat"
+        },
+        {
+          "proposal_article": "9",
+          "existing_doc_id": "9_000505",
+          "existing_article": "9",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "13",
+          "existing_doc_id": "9_000505",
+          "existing_article": "13",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        }
+      ]
+    },
+    {
+      "doc_id": "000517k",
+      "source_report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_p0fix\\000517k.conflict_report.json",
+      "review_status": "reviewed",
+      "expected_conflicts": [
+        {
+          "proposal_article": "8",
+          "existing_doc_id": "9_000517",
+          "existing_article": "8",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "11",
+          "existing_doc_id": "9_000517",
+          "existing_article": "11",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        },
+        {
+          "proposal_article": "4",
+          "existing_doc_id": "9_000517",
+          "existing_article": "4",
+          "conflict_type": "material_norm_text_changed",
+          "rule_id": "MATERIAL_TEXT_CHANGED_001",
+          "review_status": "confirmed"
+        }
+      ]
+    }
+  ]
+}

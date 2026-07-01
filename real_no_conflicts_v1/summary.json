@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-07-01T18:02:31Z",
+  "dataset": "real_no_conflicts_v1\\real_no_conflict_pairs.jsonl",
+  "review_db": "real_no_conflicts_v1\\real_no_conflict_review.db",
+  "total_rows": 500,
+  "duplicates_dropped": 8,
+  "review_status": "confirmed",
+  "label": "no_conflict",
+  "label_strength": "weak_negative",
+  "counts": {
+    "real_proposal_files": 37,
+    "real_proposal_errors": 15,
+    "real_proposal_assertions": 128,
+    "pseudo_proposal_assertions": 1019,
+    "pseudo_pairs": 330,
+    "final_real_rows": 198,
+    "final_pseudo_rows": 302,
+    "by_category": {
+      "normative": 104,
+      "hierarchical": 91,
+      "definitional": 133,
+      "temporal": 107,
+      "procedural": 19,
+      "scope": 31,
+      "implementation": 15
+    },
+    "by_strategy": {
+      "medium_similarity": 164,
+      "easy_cross_topic": 143,
+      "low_medium_similarity": 193
+    }
+  },
+  "proposal_errors": [
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1624_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1625_26_Predlog_zakona.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1626_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1627_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1628_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1629_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1630_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1631_26 (1).pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1631_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1632_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1681_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1764_26_PZ.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1786_26_PZ.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-1986_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    },
+    {
+      "path": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\predlozi u proceduri\\011-2012_26.pdf",
+      "error": "PDF nema tekst koji se može ekstrahovati."
+    }
+  ],
+  "duplicates_sample": [
+    {
+      "case_id": "REALNEG_7234f225d60839ec",
+      "duplicate_of": "REALNEG_dad49fffe56f54b4",
+      "hash": "bf0b4f96090a646e57c4bbf5f1422969665be144"
+    },
+    {
+      "case_id": "REALNEG_e502914a0aa6821f",
+      "duplicate_of": "REALNEG_d51be0c0a7bda64e",
+      "hash": "b02ff388ca57862cee398d832112de547db416aa"
+    },
+    {
+      "case_id": "REALNEG_0b60b55ecac5dec3",
+      "duplicate_of": "REALNEG_ae975360b9566b79",
+      "hash": "2395fdb5bd427dbd69481351f7d6ed90d569ec48"
+    },
+    {
+      "case_id": "REALNEG_ede91a43f68810a8",
+      "duplicate_of": "REALNEG_6d406363c5b8a9f1",
+      "hash": "8800e0f1961429ed153edd4763367c7fbdbd4143"
+    },
+    {
+      "case_id": "REALNEG_805f7ce4ab482157",
+      "duplicate_of": "REALNEG_1288bfca4d9a74aa",
+      "hash": "f7e7116917f53429b0f41c19dbb4a69fbc220754"
+    },
+    {
+      "case_id": "REALNEG_26c8f9155cf0402e",
+      "duplicate_of": "REALNEG_d1c43b1d1f2c1c9a",
+      "hash": "cdd46ca51aec06d9dd9f5abc77181495673fa8bd"
+    },
+    {
+      "case_id": "REALNEG_d30c5c9cee291d07",
+      "duplicate_of": "REALNEG_e9acf0c6adb9f4ea",
+      "hash": "64bdbf735f1b3620c50bba527cfd1ebbd77b1747"
+    },
+    {
+      "case_id": "REALNEG_990e51cd7169b253",
+      "duplicate_of": "REALNEG_f5ae4630668ea825",
+      "hash": "b8975b994e04c7636402b03c7cfd3df751f606a3"
+    }
+  ],
+  "review_updated_at": "2026-07-01",
+  "review_verdict_counts": {
+    "confirmed": 500
+  },
+  "review_note": "bulk confirmed: quality accepted by user"
+}
