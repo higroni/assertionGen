@@ -21,6 +21,9 @@ DEFAULT_REPORTS = [
     "tfidf_slots_red=outputs/pair_structured_baseline_v1/pair_baseline_eval.test.red.json",
     "tfidf_slots_candidate=outputs/pair_structured_baseline_v1/pair_baseline_eval.test.candidate.json",
     "tfidf_slots_f1=outputs/pair_structured_baseline_v1/pair_baseline_eval.test.f1.json",
+    "tfidf_structured_fields_red=outputs/pair_structured_fields_baseline_v1/pair_baseline_eval.test.red.json",
+    "tfidf_structured_fields_candidate=outputs/pair_structured_fields_baseline_v1/pair_baseline_eval.test.candidate.json",
+    "tfidf_structured_fields_f1=outputs/pair_structured_fields_baseline_v1/pair_baseline_eval.test.f1.json",
 ]
 
 
@@ -60,9 +63,9 @@ def write_markdown(path: Path, comparison: dict[str, Any]) -> None:
             "",
             "## Takeaways",
             "",
-            "- `tfidf_slots_red` is the best high-precision red-flag mode so far.",
-            "- Structured slot values materially improve recall while keeping red precision above 95%.",
-            "- `tfidf_candidate` keeps much better precision than `lsa_candidate` at similar recall, but `tfidf_slots_candidate` improves it further.",
+            "- `tfidf_structured_fields_red` is the best high-precision red-flag mode so far.",
+            "- Structured legal-field tokens materially improve recall while keeping red precision near the target band.",
+            "- `tfidf_candidate` keeps much better precision than `lsa_candidate` at similar recall, but structured variants improve it further.",
             "- LSA compression loses useful lexical/legal distinctions on this dataset; keep it as a documented negative result, not the default.",
         ]
     )

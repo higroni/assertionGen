@@ -36,6 +36,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-recall", type=float, default=0.95)
     parser.add_argument("--include-metadata", action="store_true")
     parser.add_argument("--include-slot-diffs", action="store_true")
+    parser.add_argument("--include-structured-fields", action="store_true")
     return parser.parse_args()
 
 
@@ -121,11 +122,21 @@ def main() -> int:
     dev_rows = common.read_jsonl(args.dev)
 
     train_texts = [
-        common.pair_feature_text(row, include_metadata=args.include_metadata, include_slot_diffs=args.include_slot_diffs)
+        common.pair_feature_text(
+            row,
+            include_metadata=args.include_metadata,
+            include_slot_diffs=args.include_slot_diffs,
+            include_structured_fields=args.include_structured_fields,
+        )
         for row in train_rows
     ]
     dev_texts = [
-        common.pair_feature_text(row, include_metadata=args.include_metadata, include_slot_diffs=args.include_slot_diffs)
+        common.pair_feature_text(
+            row,
+            include_metadata=args.include_metadata,
+            include_slot_diffs=args.include_slot_diffs,
+            include_structured_fields=args.include_structured_fields,
+        )
         for row in dev_rows
     ]
     y_train = common.labels(train_rows)
@@ -144,6 +155,15 @@ def main() -> int:
     metadata_path = args.out_dir / f"{args.model_name}.metadata.json"
     joblib.dump(model, model_path)
 
+    notes = [
+        "Default features use proposal/existing text plus generic numeric/modal markers.",
+        "source_dataset and label_strength are intentionally excluded to avoid provenance leakage.",
+    ]
+    if args.include_slot_diffs:
+        notes.append("Slot diff feature text excludes meta/provenance slots such as source_similarity and document_scope.")
+    if args.include_structured_fields:
+        notes.append("Structured field tokens encode polarity, temporal markers, sanctions, scope, institutions, roles and slot categories.")
+
     metadata = {
         "model_name": args.model_name,
         "model_path": str(model_path),
@@ -158,6 +178,7 @@ def main() -> int:
             "c": args.c,
             "include_metadata": args.include_metadata,
             "include_slot_diffs": args.include_slot_diffs,
+            "include_structured_fields": args.include_structured_fields,
         },
         "train_summary": dataset_summary(train_rows),
         "dev_summary": dataset_summary(dev_rows),
@@ -165,10 +186,7 @@ def main() -> int:
         "dev_metrics_red": common.metrics_for_scores(dev_rows, dev_scores, thresholds["red"]["threshold"]),
         "dev_metrics_candidate": common.metrics_for_scores(dev_rows, dev_scores, thresholds["candidate"]["threshold"]),
         "dev_metrics_f1": common.metrics_for_scores(dev_rows, dev_scores, thresholds["f1"]["threshold"]),
-        "notes": [
-            "Default features use proposal/existing text plus generic numeric/modal markers.",
-            "source_dataset and label_strength are intentionally excluded to avoid provenance leakage.",
-        ],
+        "notes": notes,
     }
     common.write_json(metadata_path, metadata)
     common.write_jsonl(args.out_dir / "dev_predictions.red.jsonl", common.prediction_rows(dev_rows, dev_scores, thresholds["red"]["threshold"]))

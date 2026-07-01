@@ -1,0 +1,158 @@
+{
+  "dev_metrics_candidate": {
+    "accuracy": 0.962264,
+    "f0_5": 0.948905,
+    "f1": 0.962963,
+    "fn": 1,
+    "fp": 5,
+    "precision": 0.939759,
+    "recall": 0.987342,
+    "specificity": 0.9375,
+    "threshold": 0.4763613131,
+    "tn": 75,
+    "total": 159,
+    "tp": 78
+  },
+  "dev_metrics_f1": {
+    "accuracy": 0.962264,
+    "f0_5": 0.948905,
+    "f1": 0.962963,
+    "fn": 1,
+    "fp": 5,
+    "precision": 0.939759,
+    "recall": 0.987342,
+    "specificity": 0.9375,
+    "threshold": 0.4795910022,
+    "tn": 75,
+    "total": 159,
+    "tp": 78
+  },
+  "dev_metrics_red": {
+    "accuracy": 0.949686,
+    "f0_5": 0.956072,
+    "f1": 0.948718,
+    "fn": 5,
+    "fp": 3,
+    "precision": 0.961039,
+    "recall": 0.936709,
+    "specificity": 0.9625,
+    "threshold": 0.5199362785,
+    "tn": 77,
+    "total": 159,
+    "tp": 74
+  },
+  "dev_path": "datasets\\legal_conflicts_v1\\final\\dev.jsonl",
+  "dev_summary": {
+    "categories": {
+      "definitional": 55,
+      "hierarchical": 12,
+      "implementation": 3,
+      "normative": 65,
+      "procedural": 12,
+      "scope": 2,
+      "temporal": 10
+    },
+    "labels": {
+      "conflict": 79,
+      "no_conflict": 80
+    },
+    "rows": 159,
+    "sources": {
+      "hneg_v1": 59,
+      "pos_v2": 36,
+      "pos_v3": 43,
+      "realneg_v1": 21
+    }
+  },
+  "feature_config": {
+    "c": 2.0,
+    "char_max_features": 80000,
+    "include_metadata": false,
+    "include_slot_diffs": true,
+    "include_structured_fields": true,
+    "min_df": 2,
+    "word_max_features": 80000
+  },
+  "model_name": "tfidf_structured_fields_logreg",
+  "model_path": "outputs\\pair_structured_fields_baseline_v1\\tfidf_structured_fields_logreg.joblib",
+  "notes": [
+    "Default features use proposal/existing text plus generic numeric/modal markers.",
+    "source_dataset and label_strength are intentionally excluded to avoid provenance leakage.",
+    "Slot diff feature text excludes meta/provenance slots such as source_similarity and document_scope.",
+    "Structured field tokens encode polarity, temporal markers, sanctions, scope, institutions, roles and slot categories."
+  ],
+  "sklearn_version": "1.9.0",
+  "thresholds": {
+    "candidate": {
+      "accuracy": 0.962264,
+      "f0_5": 0.948905,
+      "f1": 0.962963,
+      "fn": 1,
+      "fp": 5,
+      "mode": "target_recall_met",
+      "precision": 0.939759,
+      "recall": 0.987342,
+      "specificity": 0.9375,
+      "threshold": 0.4763613131,
+      "tn": 75,
+      "total": 159,
+      "tp": 78
+    },
+    "f1": {
+      "accuracy": 0.962264,
+      "f0_5": 0.948905,
+      "f1": 0.962963,
+      "fn": 1,
+      "fp": 5,
+      "precision": 0.939759,
+      "recall": 0.987342,
+      "specificity": 0.9375,
+      "threshold": 0.4795910022,
+      "tn": 75,
+      "total": 159,
+      "tp": 78
+    },
+    "red": {
+      "accuracy": 0.949686,
+      "f0_5": 0.956072,
+      "f1": 0.948718,
+      "fn": 5,
+      "fp": 3,
+      "mode": "target_precision_met",
+      "precision": 0.961039,
+      "recall": 0.936709,
+      "specificity": 0.9625,
+      "threshold": 0.5199362785,
+      "tn": 77,
+      "total": 159,
+      "tp": 74
+    },
+    "target_precision": 0.95,
+    "target_recall": 0.95
+  },
+  "train_path": "datasets\\legal_conflicts_v1\\final\\train.jsonl",
+  "train_summary": {
+    "categories": {
+      "definitional": 218,
+      "hierarchical": 234,
+      "implementation": 78,
+      "interpretive": 28,
+      "normative": 294,
+      "procedural": 217,
+      "scope": 151,
+      "temporal": 212
+    },
+    "labels": {
+      "conflict": 712,
+      "no_conflict": 720
+    },
+    "rows": 1432,
+    "sources": {
+      "hneg_v1": 320,
+      "pos_v2": 359,
+      "pos_v3": 353,
+      "realneg_v1": 400
+    }
+  },
+  "trained_at": "2026-07-01T18:39:43Z"
+}

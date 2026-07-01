@@ -30,6 +30,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--include-metadata", action="store_true")
     parser.add_argument("--include-slot-diffs", action="store_true")
+    parser.add_argument("--include-structured-fields", action="store_true")
     return parser.parse_args()
 
 
@@ -92,11 +93,17 @@ def main() -> int:
     feature_config = metadata.get("feature_config", {})
     include_metadata = args.include_metadata or bool(feature_config.get("include_metadata", False))
     include_slot_diffs = args.include_slot_diffs or bool(feature_config.get("include_slot_diffs", False))
+    include_structured_fields = args.include_structured_fields or bool(feature_config.get("include_structured_fields", False))
 
     model = joblib.load(args.model)
     rows = common.read_jsonl(args.dataset)
     texts = [
-        common.pair_feature_text(row, include_metadata=include_metadata, include_slot_diffs=include_slot_diffs)
+        common.pair_feature_text(
+            row,
+            include_metadata=include_metadata,
+            include_slot_diffs=include_slot_diffs,
+            include_structured_fields=include_structured_fields,
+        )
         for row in rows
     ]
     scores = common.score_vector(model, texts)

@@ -776,6 +776,8 @@ Implementirano:
 - `pair_sklearn_common.py`;
 - `train_pair_baseline.py`;
 - `evaluate_pair_baseline.py`;
+- `train_pair_lsa_baseline.py`;
+- `compare_pair_baselines.py`;
 - `requirements.txt` sa `scikit-learn` i `joblib`.
 
 Baseline:
@@ -807,14 +809,18 @@ Zakljucak:
 - samostalno nije dovoljan za visok recall uz precision 95%+;
 - false positives uglavnom dolaze iz hard negativa koji su tekstualno veoma slicni stvarnim konfliktima;
 - false negatives su cesto proceduralni, scope i hijerarhijski konflikti gde je razlika pravna, a ne samo tekstualna;
-- sledeci korak je dodati semanticki/embedding reranker i/ili model koji koristi strukturisane slot razlike.
+- zato je dodat i model koji koristi strukturisane slot razlike i deterministicke pravne feature-e.
 
-LSA/embedding baseline:
+LSA, slot i structured-fields baseline:
 
 - dodat je `train_pair_lsa_baseline.py`;
 - model je `TfidfVectorizer + TruncatedSVD + LogisticRegression`;
 - ovo je lokalni latent semantic analysis embedding baseline, ne transformer;
-- reporti su u `outputs/pair_lsa_baseline_v1`;
+- dodat je `TF-IDF + slot values` baseline u `outputs/pair_structured_baseline_v1`;
+- dodat je `TF-IDF + structured legal fields` baseline u `outputs/pair_structured_fields_baseline_v1`;
+- structured-fields model dodaje eksplicitne tokene za norm polarity, temporalne rokove/datume, sankcije, institucije/scope, role i tipove slot razlika;
+- meta slotovi kao `source_similarity` i `document_scope` se preskacu, da ne bi doslo do provenance leakage-a;
+- reporti su u `outputs/pair_lsa_baseline_v1`, `outputs/pair_structured_baseline_v1` i `outputs/pair_structured_fields_baseline_v1`;
 - poredjenje je u `outputs/PAIR_BASELINE_COMPARISON.md`.
 
 Test poredjenje:
@@ -827,14 +833,18 @@ Test poredjenje:
 | LSA | candidate | 0.6073 | 0.9293 | 0.7345 | 119 | 14 |
 | TF-IDF + slot values | red | 0.9560 | 0.7677 | 0.8515 | 7 | 46 |
 | TF-IDF + slot values | candidate | 0.8411 | 0.9091 | 0.8738 | 34 | 18 |
+| TF-IDF + structured fields | red | 0.9583 | 0.9293 | 0.9436 | 8 | 14 |
+| TF-IDF + structured fields | candidate | 0.9317 | 0.9646 | 0.9479 | 14 | 7 |
+| TF-IDF + structured fields | f1 | 0.9409 | 0.9646 | 0.9526 | 12 | 7 |
 
 Zakljucak iz poredjenja:
 
 - LSA kompresija gubi fine tekstualno-pravne razlike;
 - TF-IDF ostaje bolji lokalni baseline;
-- najkorisniji lokalni pomak dolazi od strukturisanih slot vrednosti;
+- najkorisniji lokalni pomak dolazi od strukturisanih pravnih feature-a iznad samog teksta;
 - `slot_diffs.reason` se ne koristi u feature tekstu da bi se izbegao label leakage;
-- sledeci semantic korak ne treba da bude LSA tuning, nego pravi sentence-transformer/ModernBERT reranker i dublje strukturisani feature model.
+- trenutni najbolji red rezim prelazi ciljanu precision granicu od 95% uz mnogo veci recall nego raniji baseline;
+- sledeci semantic korak ne treba da bude LSA tuning, nego pravi sentence-transformer/ModernBERT reranker i analiza preostalih false negative / false positive primera.
 
 ## 15. P1 target sastav dataseta
 
@@ -888,9 +898,10 @@ Zato:
 
 Nastavljamo ovim redom:
 
-1. Prosiriti strukturisani feature model na posebna polja za norm polarity, scope, temporal i sanction umesto samo tekstualnih slot vrednosti.
-2. Dodati pravi sentence-transformer/ModernBERT reranker kada bude smisleno povuci/hostovati model.
-3. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
-4. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
-5. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.
-6. Posle stabilne metrike razmatrati fine-tuning ili Hugging Face objavu.
+1. Analizirati preostale greske `tfidf_structured_fields_red`: 8 false positives i 14 false negatives.
+2. Integrisati structured-fields score u document-level pipeline kao dodatni lokalni verifier/ranker.
+3. Dodati pravi sentence-transformer/ModernBERT reranker kada bude smisleno povuci/hostovati model.
+4. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
+5. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
+6. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.
+7. Posle stabilne metrike razmatrati fine-tuning ili Hugging Face objavu.
