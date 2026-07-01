@@ -246,7 +246,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pair-model", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--pair-model-path", type=Path, default=DEFAULT_PAIR_MODEL)
     parser.add_argument("--pair-model-metadata", type=Path, default=DEFAULT_PAIR_MODEL_METADATA)
-    parser.add_argument("--pair-model-promote", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--pair-model-promote", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--out-json", type=Path, default=None)
     parser.add_argument("--out-md", type=Path, default=None)
     parser.add_argument("--max-md-findings", type=int, default=80)

@@ -900,9 +900,10 @@ Nastavljamo ovim redom:
 
 1. Analizirati preostale greske `tfidf_structured_fields_red`: 8 false positives i 14 false negatives.
 2. DONE 2026-07-02: integrisan je structured-fields score u `run_single_proposal_test.py` kao dodatni lokalni verifier/ranker; score se cuva u JSON/MD reportu, UI prikazu i feedback snapshot-u.
-3. Izmeriti document-level efekat pair modela na 7 rucnih/gold dokumenata i `synthetic_proposals_v1`.
-4. Dodati pravi sentence-transformer/ModernBERT reranker kada bude smisleno povuci/hostovati model.
-5. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
-6. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
-7. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.
-8. Posle stabilne metrike razmatrati fine-tuning ili Hugging Face objavu.
+3. DONE 2026-07-02: prvi manual gold test sa automatskom pair-model promocijom dao je recall 100%, ali neprihvatljiv FP skok (`tp=28 fp=133 fn=0`); zato je promocija iskljucena po defaultu dok se ne kalibrise document-level prag/policy.
+4. Izmeriti document-level efekat pair model score-a bez automatske promocije na 7 rucnih/gold dokumenata i `synthetic_proposals_v1`.
+5. Dodati pravi sentence-transformer/ModernBERT reranker kada bude smisleno povuci/hostovati model.
+6. Ukljuciti UI false positives kao dodatne hard negative cim ih bude dovoljno.
+7. Tek zatim raditi tuning retrieval/risk algoritma i LLM verifier-a.
+8. Locked gold document-level test koristiti za regresiju, ne za agresivno podesavanje pragova.
+9. Posle stabilne metrike razmatrati fine-tuning ili Hugging Face objavu.

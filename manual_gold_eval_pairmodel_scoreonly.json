@@ -1,0 +1,112 @@
+{
+  "gold": "manual_gold_conflicts.json",
+  "summary": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9642857142857143
+  },
+  "documents": [
+    {
+      "doc_id": "000084k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000084k.conflict_report.json",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000215k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000215k.conflict_report.json",
+      "expected": 5,
+      "predicted": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "proposal_article": "14",
+          "existing_doc_id": "10_000215",
+          "existing_article": "14",
+          "conflict_type": "sanction_changed",
+          "rule_id": "SANCTION_CHANGED_001",
+          "review_status": "confirmed"
+        }
+      ]
+    },
+    {
+      "doc_id": "000218k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000218k.conflict_report.json",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000262k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000262k.conflict_report.json",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000332k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000332k.conflict_report.json",
+      "expected": 5,
+      "predicted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000505k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000505k.conflict_report.json",
+      "expected": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "doc_id": "000517k",
+      "report": "D:\\POSAO\\OllamaProjects\\LEGALFILES\\test_data\\manual\\konflikti\\results_pairmodel_scoreonly\\000517k.conflict_report.json",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positives": [],
+      "false_negatives": []
+    }
+  ]
+}

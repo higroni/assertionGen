@@ -181,7 +181,8 @@ Trenutno:
 - `run_single_proposal_test.py` ga podrazumevano pokusava ucitati iz `outputs/pair_structured_fields_baseline_v1`;
 - ako `.joblib` nije prisutan, pipeline ne pada nego u report upisuje `pair_model.loaded = false`;
 - za svaki rule kandidat upisuje se `pair_model_assessment.score`, `bucket`, pragovi i model name;
-- ako kandidat ima bucket `red_conflict`, a prethodni status je bio `needs_verifier` ili `uncertain`, nalaz se konzervativno promovise u `conflict` sa `final_source = pair_model`;
+- podrazumevano pair model ne promovise nalaze u crveno; score se koristi za ranking, prikaz i buducu kalibraciju;
+- eksperimentalno se moze ukljuciti `--pair-model-promote`, ali prvi manual gold test je pokazao da pair-level red prag nije dovoljno kalibrisan za document-level automatsku promociju;
 - postojece crvene rule nalaze pair model u ovoj iteraciji ne demotuje.
 
 Aktuelni pair-level test rezultati najboljeg lokalnog modela:
@@ -193,6 +194,13 @@ Aktuelni pair-level test rezultati najboljeg lokalnog modela:
 | f1 | 0.9409 | 0.9646 | 0.9526 | 12 | 7 |
 
 Ovaj score se cuva u JSON reportu, Markdown reportu, UI prikazu i feedback snapshot-u, tako da kasnije mozemo meriti odnos `risk_algorithm_score`, `pair_model_score`, `llm_score` i ljudske ocene.
+
+Document-level sanity check 2026-07-02:
+
+- auto-promocija svih pair-model red kandidata na manual gold-u daje `tp=28 fp=133 fn=0`, pa nije bezbedna;
+- score-only default na manual gold-u daje `tp=27 fp=0 fn=1`;
+- score-only default na `synthetic_proposals_v1` daje strict precision `79.31%`, strict recall `25.56%`, surfaced recall `85.56%`;
+- detalji su u `PAIR_MODEL_DOCUMENT_EVAL.md`.
 
 ## 8. LLM verifier
 
@@ -209,7 +217,7 @@ Trenutno pravilo:
 U svakom UI findingu postoje cetiri sloja:
 
 - `algorithm_assessment`: risk/rule/final_source/final_status/confidence;
-- `pair_model_assessment`: score/bucket/pragovi i eventualna promocija iz kandidata u crveni nalaz;
+- `pair_model_assessment`: score/bucket/pragovi za ranking i buducu kalibraciju;
 - `llm_assessment`: verdict/confidence/type/explanation ako je LLM pokrenut;
 - `human feedback`: confirmed/false_positive/uncertain + komentar.
 

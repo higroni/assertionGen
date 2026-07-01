@@ -49,7 +49,7 @@ DEFAULT_ANALYSIS_OPTIONS = {
     "assertion_mode": "local_article_fallback",
     "char_similarity_limit": 10,
     "pair_model": "tfidf_structured_fields_logreg",
-    "pair_model_promote": True,
+    "pair_model_promote": False,
 }
 
 

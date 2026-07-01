@@ -23,6 +23,11 @@ llm_hard_negatives*/
 datasets/*/interim/
 real_no_conflicts*/_tmp/
 synthetic_proposals_v1/eval_results/
+synthetic_proposals_v1/eval_results*/assertions/
+synthetic_proposals_v1/eval_results*/logs/
+synthetic_proposals_v1/eval_results*/pipeline_output/
+synthetic_proposals_v1/eval_results*/reports/
+synthetic_proposals_v1/eval_results*/eval.json
 synthetic_proposals_v1/smoke_results/
 outputs/**/*.joblib
 outputs/**/*predictions*.jsonl
