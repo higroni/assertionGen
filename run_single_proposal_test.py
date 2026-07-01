@@ -44,6 +44,12 @@ from generate_assertions import (
     write_json,
 )
 from llm_verifier import assertion_view
+from pair_model_runtime import (
+    DEFAULT_PAIR_MODEL,
+    DEFAULT_PAIR_MODEL_METADATA,
+    PairModelScorer,
+    unavailable_pair_model_payload,
+)
 from rule_engine import analyze_pair
 
 
@@ -237,6 +243,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit-assertions", type=int, default=None)
     parser.add_argument("--as-of-date", default="2026-06-28")
     parser.add_argument("--verifier-json", action="append", type=Path, default=[])
+    parser.add_argument("--pair-model", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--pair-model-path", type=Path, default=DEFAULT_PAIR_MODEL)
+    parser.add_argument("--pair-model-metadata", type=Path, default=DEFAULT_PAIR_MODEL_METADATA)
+    parser.add_argument("--pair-model-promote", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--out-json", type=Path, default=None)
     parser.add_argument("--out-md", type=Path, default=None)
     parser.add_argument("--max-md-findings", type=int, default=80)
@@ -1433,6 +1443,33 @@ def load_or_generate_assertions(args: argparse.Namespace) -> tuple[Path, list[di
     return target_json, assertions, True
 
 
+def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | None, dict[str, Any]]:
+    if not args.pair_model:
+        return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "disabled_by_cli")
+    if not args.pair_model_path.exists():
+        return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "model_file_missing")
+    if not args.pair_model_metadata.exists():
+        return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "metadata_file_missing")
+    try:
+        scorer = PairModelScorer.load(args.pair_model_path, args.pair_model_metadata)
+    except Exception as exc:
+        return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, f"load_error: {exc}")
+    return scorer, {
+        "enabled": True,
+        "loaded": True,
+        "model_name": scorer.model_name,
+        "model_path": str(args.pair_model_path),
+        "metadata_path": str(args.pair_model_metadata),
+        "thresholds": {
+            key: (value or {}).get("threshold")
+            for key, value in (scorer.thresholds or {}).items()
+            if isinstance(value, dict)
+        },
+        "feature_config": scorer.feature_config,
+        "promote": bool(args.pair_model_promote),
+    }
+
+
 def finding_from_candidate(
     *,
     case_id: str,
@@ -1446,6 +1483,8 @@ def finding_from_candidate(
     auto_accepted: bool,
     auto_reason: str,
     verifier_cache: dict[str, dict[str, Any]],
+    pair_model_assessment: dict[str, Any] | None = None,
+    pair_model_promote: bool = True,
     sub_findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     route = route_rule_result(rule_result, auto_accepted)
@@ -1481,6 +1520,19 @@ def finding_from_candidate(
         final_reason = verifier_error
         final_source = "verifier"
 
+    if (
+        pair_model_promote
+        and pair_model_assessment
+        and pair_model_assessment.get("bucket") == "red_conflict"
+        and final_status in {"needs_verifier", "uncertain"}
+    ):
+        pair_model_assessment["pre_pair_model_status"] = final_status
+        pair_model_assessment["pre_pair_model_source"] = final_source
+        pair_model_assessment["pre_pair_model_reason"] = final_reason
+        final_status = "conflict"
+        final_source = "pair_model"
+        final_reason = "pair_model_score_gte_red_threshold"
+
     return {
         "case_id": case_id,
         "proposal_index": proposal_index,
@@ -1502,6 +1554,7 @@ def finding_from_candidate(
         "route": route,
         "auto_accepted": auto_accepted,
         "auto_reason": auto_reason,
+        "pair_model_assessment": pair_model_assessment or {},
         "rule_result": {
             "rule_id": rule_result.get("rule_id"),
             "preliminary_verdict": rule_result.get("preliminary_verdict"),
@@ -1530,6 +1583,7 @@ def evaluate_proposal_assertion(
     proposal_index: int,
     args: argparse.Namespace,
     verifier_cache: dict[str, dict[str, Any]],
+    pair_model_scorer: PairModelScorer | None,
     doc_priors: dict[str, float],
     retrieval_cache: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
@@ -1614,6 +1668,20 @@ def evaluate_proposal_assertion(
         if rule_result.get("preliminary_verdict") != "possible_conflict":
             continue
         phase_started = time.perf_counter()
+        pair_model_assessment: dict[str, Any] | None = None
+        if pair_model_scorer:
+            try:
+                pair_model_assessment = pair_model_scorer.score(proposal, existing, rule_result)
+            except Exception as exc:
+                pair_model_assessment = {"enabled": True, "loaded": True, "error": str(exc)}
+        timing.add_event(
+            "method.pair_model_score",
+            time.perf_counter() - phase_started,
+            case_id=case_id,
+            rank=rank,
+            bucket=(pair_model_assessment or {}).get("bucket") or "",
+        )
+        phase_started = time.perf_counter()
         sub_findings = raw_article_sub_findings(proposal, candidate_row, existing)
         timing.add_event("method.raw_article_sub_findings", time.perf_counter() - phase_started, case_id=case_id, rank=rank, count=len(sub_findings))
         phase_started = time.perf_counter()
@@ -1635,6 +1703,8 @@ def evaluate_proposal_assertion(
             auto_accepted=auto_accepted,
             auto_reason=auto_reason,
             verifier_cache=verifier_cache,
+            pair_model_assessment=pair_model_assessment,
+            pair_model_promote=args.pair_model_promote,
             sub_findings=sub_findings,
         )
         timing.add_event("method.finding_from_candidate", time.perf_counter() - phase_started, case_id=case_id, rank=rank)
@@ -1675,6 +1745,8 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
     finding_status_counts = Counter()
     needs_by_rule = Counter()
     conflicts_by_rule = Counter()
+    pair_model_buckets = Counter()
+    conflicts_by_source = Counter()
 
     for case in cases:
         status_counts[case["final_status"]] += 1
@@ -1690,17 +1762,23 @@ def summarize(cases: list[dict[str, Any]]) -> dict[str, Any]:
             if status == "conflict":
                 counts["conflict_findings"] += 1
                 conflicts_by_rule[rule_id] += 1
+                conflicts_by_source[str(finding.get("final_source") or "")] += 1
             if status == "duplicate_conflict":
                 counts["duplicate_conflict_findings"] += 1
             if status == "needs_verifier":
                 counts["needs_verifier_findings"] += 1
                 needs_by_rule[rule_id] += 1
+            pair_bucket = (finding.get("pair_model_assessment") or {}).get("bucket")
+            if pair_bucket:
+                pair_model_buckets[str(pair_bucket)] += 1
     return {
         "counts": dict(counts),
         "status_counts": dict(status_counts),
         "finding_status_counts": dict(finding_status_counts),
         "conflicts_by_rule": dict(conflicts_by_rule),
+        "conflicts_by_source": dict(conflicts_by_source),
         "needs_verifier_by_rule": dict(needs_by_rule),
+        "pair_model_buckets": dict(pair_model_buckets),
     }
 
 
@@ -1735,6 +1813,7 @@ def verifier_queue_payload(cases: list[dict[str, Any]]) -> dict[str, Any]:
                     "is_gold": False,
                     "auto_accepted": finding["auto_accepted"],
                     "decision_reason": finding["final_reason"],
+                    "pair_model_assessment": finding.get("pair_model_assessment") or {},
                     "rule_result": finding["rule_result"],
                     "proposal_assertion": finding["proposal"],
                     "existing_assertion": finding["existing"],
@@ -2241,10 +2320,36 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
         lines.extend(["", "## Conflicts By Rule", "", "| Rule | Count |", "| --- | ---: |"])
         for key, value in sorted(summary["conflicts_by_rule"].items(), key=lambda item: (-item[1], item[0])):
             lines.append(f"| {key} | {value} |")
+    if summary.get("conflicts_by_source"):
+        lines.extend(["", "## Conflicts By Source", "", "| Source | Count |", "| --- | ---: |"])
+        for key, value in sorted(summary["conflicts_by_source"].items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"| {key} | {value} |")
     if summary.get("needs_verifier_by_rule"):
         lines.extend(["", "## Needs Verifier By Rule", "", "| Rule | Count |", "| --- | ---: |"])
         for key, value in sorted(summary["needs_verifier_by_rule"].items(), key=lambda item: (-item[1], item[0])):
             lines.append(f"| {key} | {value} |")
+    if summary.get("pair_model_buckets"):
+        lines.extend(["", "## Pair Model Buckets", "", "| Bucket | Count |", "| --- | ---: |"])
+        for key, value in sorted(summary["pair_model_buckets"].items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"| {key} | {value} |")
+
+    pair_model = payload.get("pair_model") or {}
+    lines.extend(
+        [
+            "",
+            "## Pair Model",
+            "",
+            f"- enabled: `{pair_model.get('enabled')}`",
+            f"- loaded: `{pair_model.get('loaded')}`",
+            f"- model: `{pair_model.get('model_name') or pair_model.get('model_path') or ''}`",
+            f"- promote: `{pair_model.get('promote')}`",
+        ]
+    )
+    if pair_model.get("reason"):
+        lines.append(f"- reason: `{pair_model.get('reason')}`")
+    if pair_model.get("thresholds"):
+        thresholds = pair_model.get("thresholds") or {}
+        lines.append(f"- thresholds: red `{thresholds.get('red')}`, candidate `{thresholds.get('candidate')}`, f1 `{thresholds.get('f1')}`")
 
     timing_payload = payload.get("timing") or {}
     timing_by_name = timing_payload.get("by_name") or {}
@@ -2341,6 +2446,15 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
                 f"- verifier: verdict `{verifier.get('verdict')}` confidence `{verifier.get('confidence')}` "
                 f"type `{verifier.get('conflict_type')}`"
             )
+        pair_model_assessment = finding.get("pair_model_assessment") or {}
+        if pair_model_assessment:
+            thresholds = pair_model_assessment.get("thresholds") or {}
+            lines.append(
+                "- pair_model: "
+                f"score `{pair_model_assessment.get('score')}`; "
+                f"bucket `{pair_model_assessment.get('bucket')}`; "
+                f"red `{thresholds.get('red')}`; candidate `{thresholds.get('candidate')}`"
+            )
         for sub in finding.get("sub_findings") or []:
             lines.append(
                 "- sub_finding: "
@@ -2389,6 +2503,8 @@ def main() -> int:
         doc_priors, retrieval_cache = build_doc_context_priors(con, assertions, args, persistent_retrieval_cache)
     with timing.span("main.load_verifier_cache"):
         verifier_cache = load_verifier_cache(args.verifier_json)
+    with timing.span("main.load_pair_model"):
+        pair_model_scorer, pair_model_payload = load_pair_model_scorer(args)
     cases = []
     with timing.span("main.evaluate_assertions", count=len(assertions)):
         for idx, proposal in enumerate(assertions, 1):
@@ -2401,6 +2517,7 @@ def main() -> int:
                         idx,
                         args,
                         verifier_cache,
+                        pair_model_scorer,
                         doc_priors,
                         retrieval_cache,
                     )
@@ -2430,6 +2547,7 @@ def main() -> int:
         },
         "summary": summary,
         "formal_review": formal_review,
+        "pair_model": pair_model_payload,
         "timing": timing_payload,
         "cases": cases,
     }

@@ -40,7 +40,7 @@ RUN_ROOT = Path("ui_runs")
 ASSERTION_DB = Path("legal_assertions.db")
 HOST = "127.0.0.1"
 PORT = 8787
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-06-30.3"
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.1"
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
@@ -48,6 +48,8 @@ DEFAULT_ANALYSIS_OPTIONS = {
     "llm_scope": "candidates_only",
     "assertion_mode": "local_article_fallback",
     "char_similarity_limit": 10,
+    "pair_model": "tfidf_structured_fields_logreg",
+    "pair_model_promote": True,
 }
 
 
@@ -810,6 +812,7 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
             evidence = finding.get("evidence") or {}
             retrieval = finding.get("retrieval") or {}
             verifier = finding.get("verifier_result") or {}
+            pair_model = finding.get("pair_model_assessment") or {}
             proposal_article = (finding.get("proposal") or case.get("proposal") or {}).get("article_num") or ""
             proposal_assertion_id = str(case.get("proposal_assertion_id") or finding.get("proposal_assertion_id") or "")
             if not proposal_article and "_raw_article_" in proposal_assertion_id:
@@ -849,6 +852,16 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                     "explanation": verifier.get("explanation") or "",
                     "blocking_reason_if_no_conflict": verifier.get("blocking_reason_if_no_conflict") or "",
                     "cache_file": finding.get("verifier_cache_file") or "",
+                },
+                "pair_model_assessment": {
+                    "score": pair_model.get("score"),
+                    "bucket": pair_model.get("bucket") or "",
+                    "model_name": pair_model.get("model_name") or "",
+                    "thresholds": pair_model.get("thresholds") or {},
+                    "pre_pair_model_status": pair_model.get("pre_pair_model_status") or "",
+                    "pre_pair_model_source": pair_model.get("pre_pair_model_source") or "",
+                    "pre_pair_model_reason": pair_model.get("pre_pair_model_reason") or "",
+                    "error": pair_model.get("error") or "",
                 },
                 "proposal_quote": evidence.get("proposal_quote") or "",
                 "existing_quote": evidence.get("existing_quote") or "",
@@ -1462,8 +1475,10 @@ HTML = r"""<!doctype html>
       const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"", hints.proposal);
       const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"", hints.existing);
       const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
-      const alg=it.algorithm_assessment||{}, llm=it.llm_assessment||{};
-      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status||it.status||"-")} / ${esc(alg.final_source||"-")} / ${esc(alg.conflict_type||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}<br>LLM: ${esc(llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
+      const alg=it.algorithm_assessment||{}, llm=it.llm_assessment||{}, pm=it.pair_model_assessment||{};
+      const pmThresholds=pm.thresholds||{};
+      const pmLine=pm.score!=null?`<br>Pair model: score ${esc(pm.score)} / ${esc(pm.bucket||"-")} / red ${esc(pmThresholds.red??"-")} / candidate ${esc(pmThresholds.candidate??"-")}${pm.pre_pair_model_status?`<br>Promovisano iz: ${esc(pm.pre_pair_model_status)} / ${esc(pm.pre_pair_model_source||"-")}`:""}`:(pm.error?`<br>Pair model: ${esc(pm.error)}`:"");
+      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status||it.status||"-")} / ${esc(alg.final_source||"-")} / ${esc(alg.conflict_type||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}${pmLine}<br>LLM: ${esc(llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
       return `<article class="finding ${it.severity||'yellow'}">
         <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
         <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>

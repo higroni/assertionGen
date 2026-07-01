@@ -14,6 +14,7 @@ __pycache__/
 *.sqlite3
 phase8_retrieval_index/assertions.jsonl
 ui_runs/
+_tmp/
 ui_analyses.db*
 annotation_snippets*/
 hf_weak_negatives*/

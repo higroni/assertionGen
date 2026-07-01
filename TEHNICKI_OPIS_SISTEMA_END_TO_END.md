@@ -1,8 +1,8 @@
 # Tehnicki opis sistema end-to-end
 
-Datum preseka: 2026-06-30
+Datum preseka: 2026-07-02
 
-Ovaj dokument opisuje trenutno stanje sistema za detekciju konflikata izmedju predloga zakona i postojeceg korpusa vazecih propisa. Fokus je na stvarnom toku podataka koji danas radi: normativna baza, obrada predloga, retrieval, rule engine, opcioni LLM verifier kandidata, UI feedback i evaluacija.
+Ovaj dokument opisuje trenutno stanje sistema za detekciju konflikata izmedju predloga zakona i postojeceg korpusa vazecih propisa. Fokus je na stvarnom toku podataka koji danas radi: normativna baza, obrada predloga, retrieval, rule engine, lokalni pair-model verifier/ranker, opcioni LLM verifier kandidata, UI feedback i evaluacija.
 
 ## 1. Cilj sistema
 
@@ -21,9 +21,10 @@ Osnovno pravilo odluke:
 1. pronadji slicne i pravno relevantne postojece norme;
 2. proveri applicability: ista oblast, subjekti, institucije, teritorija, postupak, vreme, uslovi i izuzeci;
 3. primeni rule engine za poznate tipove konflikata;
-4. crvene nalaze prijavi samo kada su dovoljno jaki;
-5. ostale nalaze posalji u kandidate, eventualno kroz LLM analizu kandidata;
-6. konacna istina za tuning dolazi iz ljudskog feedbacka u UI-u.
+4. izracunaj lokalni pair-model score za svaki rule kandidat;
+5. crvene nalaze prijavi kada su dovoljno jaki po rule/policy ili kada pair model predje red prag;
+6. ostale nalaze posalji u kandidate, eventualno kroz LLM analizu kandidata;
+7. konacna istina za tuning dolazi iz ljudskog feedbacka u UI-u.
 
 ## 2. Glavni artefakti
 
@@ -49,6 +50,8 @@ Status korpusa:
 - UI run artefakti: `ui_runs/<analysis_id>/`
 - Feedback evaluator: `evaluate_ui_feedback.py`
 - Trenutni feedback izvestaj: `UI_FEEDBACK_EVAL.md`, `ui_feedback_eval.json`
+- Pair-model runtime: `pair_model_runtime.py`
+- Trenutni pair model: `outputs/pair_structured_fields_baseline_v1/tfidf_structured_fields_logreg.joblib` + metadata JSON
 
 `ui_analyses.db` i `ui_runs/` su lokalni runtime artefakti i nisu namenjeni za commit. Evaluacioni izvestaji se mogu commitovati kao snapshot.
 
@@ -69,7 +72,8 @@ flowchart TD
     G --> L["retrieval kandidata"]
     K --> L
     L --> M["applicability + rule_engine.py"]
-    M --> N{"risk/rule odluka"}
+    M --> PM["pair_model_runtime.py score"]
+    PM --> N{"risk/rule/pair odluka"}
     N -->|jako| O["crveni konflikt"]
     N -->|sumnjivo| P["zuti kandidat"]
     P --> Q{"LLM analiza kandidata?"}
@@ -166,7 +170,31 @@ Rule engine prepoznaje izmedju ostalog:
 - definicija promenjena;
 - sankcija promenjena.
 
-## 7. LLM verifier
+## 7. Pair-model verifier/ranker
+
+Lokalni pair model je dodat kao srednji sloj izmedju rule engine-a i opcionog LLM-a.
+
+Trenutno:
+
+- model je scikit-learn `TF-IDF word/char + structured legal fields + LogisticRegression`;
+- runtime helper je `pair_model_runtime.py`;
+- `run_single_proposal_test.py` ga podrazumevano pokusava ucitati iz `outputs/pair_structured_fields_baseline_v1`;
+- ako `.joblib` nije prisutan, pipeline ne pada nego u report upisuje `pair_model.loaded = false`;
+- za svaki rule kandidat upisuje se `pair_model_assessment.score`, `bucket`, pragovi i model name;
+- ako kandidat ima bucket `red_conflict`, a prethodni status je bio `needs_verifier` ili `uncertain`, nalaz se konzervativno promovise u `conflict` sa `final_source = pair_model`;
+- postojece crvene rule nalaze pair model u ovoj iteraciji ne demotuje.
+
+Aktuelni pair-level test rezultati najboljeg lokalnog modela:
+
+| Rezim | Precision | Recall | F1 | FP | FN |
+|---|---:|---:|---:|---:|---:|
+| red | 0.9583 | 0.9293 | 0.9436 | 8 | 14 |
+| candidate | 0.9317 | 0.9646 | 0.9479 | 14 | 7 |
+| f1 | 0.9409 | 0.9646 | 0.9526 | 12 | 7 |
+
+Ovaj score se cuva u JSON reportu, Markdown reportu, UI prikazu i feedback snapshot-u, tako da kasnije mozemo meriti odnos `risk_algorithm_score`, `pair_model_score`, `llm_score` i ljudske ocene.
+
+## 8. LLM verifier
 
 LLM verifier postoji, ali je u UI procesu namerno ogranicen.
 
@@ -178,13 +206,14 @@ Trenutno pravilo:
 - razlog: LLM je u testu odbacio neke realne konflikte, pa ne sme da ima pravo da "obori" jak rule/risk konflikt;
 - LLM moze pomoci da kandidat dobije dodatnu procenu, ali covek i rule/risk sloj ostaju odvojeni.
 
-U svakom UI findingu postoje tri sloja:
+U svakom UI findingu postoje cetiri sloja:
 
 - `algorithm_assessment`: risk/rule/final_source/final_status/confidence;
+- `pair_model_assessment`: score/bucket/pragovi i eventualna promocija iz kandidata u crveni nalaz;
 - `llm_assessment`: verdict/confidence/type/explanation ako je LLM pokrenut;
 - `human feedback`: confirmed/false_positive/uncertain + komentar.
 
-## 8. UI aplikacija
+## 9. UI aplikacija
 
 UI je lokalna single-page aplikacija na `http://127.0.0.1:8787/`.
 
@@ -206,6 +235,7 @@ UI podrzava:
 - pokretanje conflict analize;
 - opcioni checkbox `LLM analiza kandidata`;
 - prikaz crvenih konflikata i zutih kandidata;
+- prikaz pair-model score-a uz svaki sustinski nalaz;
 - formalni/metodoloski review;
 - twistie/details prikaz;
 - highlight razlicitih delova u `PREDLOG` i `VAZECI`;
@@ -219,7 +249,7 @@ Za UI analize predloga koristi se `local_article_fallback` assertion mode: siste
 
 Feedback tabela sada cuva i `finding_snapshot_json`, tako da ljudska ocena ostaje vezana za tacan nalaz koji je sluzbenik video, cak i ako se kasnije promeni algoritam ili grouping.
 
-## 9. UI feedback evaluacija
+## 10. UI feedback evaluacija
 
 Evaluator:
 
@@ -250,7 +280,7 @@ Human/LLM matrica iz poslednjeg snapshot-a:
 
 Zakljucak: LLM je korisna pomoc nad kandidatima, ali nije dovoljno pouzdan da automatski odbacuje konflikt. Zato je UI flow promenjen na LLM-only-for-candidates.
 
-## 10. Formal review
+## 11. Formal review
 
 Formalni deo je odvojen od sustinskog konflikta. Cilj je da se tekst predloga proverava i prema metodoloskim pravilima za izradu propisa.
 
@@ -265,7 +295,7 @@ Postojeci formalni nalazi ukljucuju:
 
 Formalni nalaz ne mora uvek biti pravni konflikt sa vazecim propisom. U UI-u se prikazuje odvojeno, jer sluzbeniku jeste koristan.
 
-## 11. Evaluacioni slojevi
+## 12. Evaluacioni slojevi
 
 Postoje sledeci evaluacioni artefakti:
 
@@ -314,7 +344,7 @@ Aktuelni lokalni baseline nad 100 sinteticno-mutiranih predloga, bez API/LLM poz
 
 `analyze_retrieval_misses.py` pokazuje da je broj retrieval miss-eva pao na 6. Svi preostali miss-evi postoje u FTS bazenu, a 83.33% se nadje tek u siroj rerank listi. Test globalnog sirenja na `top_k=300` nije prihvatljiv kao default: vreme je poraslo sa oko 24s na oko 559s, a recall dobitak je bio mali uz veliki rast zutih/noise kandidata. Zakljucak je da retrieval tuning mora biti selektivan, dok je glavni naredni rad policy kalibracija: sta ostaje kandidat, a sta sme automatski u crveno.
 
-## 12. Spoljni realni predlozi zakona
+## 13. Spoljni realni predlozi zakona
 
 Narodna skupstina na stranici "Zakoni u proceduri" objavljuje predloge zakona sa kolonama `Naziv`, `Datum`, `Predlagac`, `Preuzmi`, i za mnoge predloge nudi `PDF` i `DOC` fajlove.
 
@@ -330,7 +360,7 @@ Relevantnost:
 
 Preporuka: praviti "clean proposal corpus" od realnih predloga, pa na njemu kontrolisano ubrizgavati konfliktne izmene.
 
-## 13. Poznati rizici
+## 14. Poznati rizici
 
 - Mali broj rucno anotiranih primera moze dovesti do overfittinga.
 - LLM verifier je pokazao false negative rizik.
@@ -339,13 +369,14 @@ Preporuka: praviti "clean proposal corpus" od realnih predloga, pa na njemu kont
 - Broj clana se ne sme koristiti kao glavni match signal.
 - Role/procedure/person dictionary pokrivenost je jos ogranicena.
 
-## 14. Kratak status
+## 15. Kratak status
 
 Sistem danas ima:
 
 - kompletan assertion korpus vazecih propisa;
 - SQLite normativnu bazu;
 - retrieval + rule engine;
+- lokalni pair-model verifier/ranker integrisan u document-level pipeline;
 - UI za unos predloga;
 - formalni i sustinski report;
 - opcioni LLM samo za kandidate;
