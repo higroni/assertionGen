@@ -362,6 +362,11 @@ def write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def article_suffix(item: dict[str, Any]) -> str:
+    article = str(item.get("proposal_article") or "").strip()
+    return f" čl. {article}" if article else ""
+
+
 def write_markdown(path: Path, payload: dict[str, Any]) -> None:
     summary = payload["summary"]
     lines = [
@@ -448,7 +453,7 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         for item in false_positives[:30]:
             note = f" - {item['note']}" if item.get("note") else ""
             lines.append(
-                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']}{note}"
+                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']}{article_suffix(item)}{note}"
             )
 
     llm_rejected = payload.get("llm_rejected_human_confirmed") or []
@@ -457,7 +462,7 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         for item in llm_rejected[:30]:
             llm = item.get("llm_assessment") or {}
             lines.append(
-                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']} LLM `{llm.get('verdict')}`"
+                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']}{article_suffix(item)} LLM `{llm.get('verdict')}`"
             )
 
     llm_fp = payload.get("llm_confirmed_human_false_positive") or []
@@ -465,7 +470,7 @@ def write_markdown(path: Path, payload: dict[str, Any]) -> None:
         lines.extend(["", "## LLM Confirmed Human-FP", ""])
         for item in llm_fp[:30]:
             lines.append(
-                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']} čl. {item['proposal_article']}"
+                f"- `{item['analysis_id']}` `{item['finding_id']}` {item['ui_bucket']} {item['type']}{article_suffix(item)}"
             )
 
     unmatched = payload.get("unmatched_feedback") or []

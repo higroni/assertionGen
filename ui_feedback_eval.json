@@ -1,46 +1,48 @@
 {
   "summary": {
     "db": "ui_analyses.db",
-    "analyses_considered": 13,
-    "analyses_with_reports": 7,
-    "feedback_total": 48,
-    "feedback_matched_to_report_findings": 46,
+    "analyses_considered": 14,
+    "analyses_with_reports": 8,
+    "feedback_total": 64,
+    "feedback_matched_to_report_findings": 62,
     "feedback_unmatched": 2,
-    "feedback_with_pair_model": 0,
+    "feedback_with_pair_model": 12,
     "missing_report_count": 6,
     "verdicts": {
       "confirmed": 33,
-      "false_positive": 13,
+      "false_positive": 29,
       "uncertain": 2
     },
     "finding_kinds": {
-      "substantive": 30,
-      "formal": 18
+      "substantive": 42,
+      "formal": 22
     },
     "analysis_versions": {
       "legacy-before-versioning": 10,
       "ui-pipeline-2026-06-30.2": 1,
-      "ui-pipeline-2026-06-30.3": 2
+      "ui-pipeline-2026-06-30.3": 2,
+      "ui-pipeline-2026-07-02.1": 1
     },
     "feedback_by_algorithm_version": {
       "legacy-before-versioning": 34,
-      "ui-pipeline-2026-06-30.3": 14
+      "ui-pipeline-2026-06-30.3": 14,
+      "ui-pipeline-2026-07-02.1": 16
     },
     "feedback_by_llm_enabled": {
-      "false": 38,
+      "false": 54,
       "true": 10
     },
-    "red_precision_percent": 80.0,
-    "yellow_confirmation_rate_percent": 86.96,
-    "formal_confirmation_rate_percent": 50.0,
+    "red_precision_percent": 40.0,
+    "yellow_confirmation_rate_percent": 66.67,
+    "formal_confirmation_rate_percent": 40.0,
     "match_scopes": {
       "visible": 15,
       "raw_report": 7,
-      "feedback_snapshot": 24
+      "feedback_snapshot": 40
     },
     "llm_human_matrix": {
       "confirmed|not_run": 26,
-      "false_positive|not_run": 11,
+      "false_positive|not_run": 27,
       "confirmed|conflict": 1,
       "confirmed|no_conflict": 5,
       "false_positive|no_conflict": 1,
@@ -50,37 +52,45 @@
   "by_ui_bucket": {
     "candidates": {
       "confirmed": 20,
-      "false_positive": 3,
+      "false_positive": 10,
       "uncertain": 0,
       "other": 0,
-      "decided": 23,
-      "positive_rate_percent": 86.96
+      "decided": 30,
+      "positive_rate_percent": 66.67
     },
     "conflicts": {
       "confirmed": 4,
-      "false_positive": 1,
+      "false_positive": 6,
       "uncertain": 0,
       "other": 0,
-      "decided": 5,
-      "positive_rate_percent": 80.0
+      "decided": 10,
+      "positive_rate_percent": 40.0
     },
     "formal": {
       "confirmed": 8,
-      "false_positive": 8,
+      "false_positive": 12,
       "uncertain": 2,
       "other": 0,
-      "decided": 16,
-      "positive_rate_percent": 50.0
+      "decided": 20,
+      "positive_rate_percent": 40.0
     }
   },
   "by_type": {
+    "article_header_missing_period": {
+      "confirmed": 0,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 1,
+      "positive_rate_percent": 0.0
+    },
     "article_numbering_duplicate": {
       "confirmed": 0,
-      "false_positive": 0,
+      "false_positive": 1,
       "uncertain": 1,
       "other": 0,
-      "decided": 0,
-      "positive_rate_percent": null
+      "decided": 1,
+      "positive_rate_percent": 0.0
     },
     "article_numbering_gap": {
       "confirmed": 2,
@@ -122,6 +132,14 @@
       "decided": 3,
       "positive_rate_percent": 100.0
     },
+    "early_commencement_requires_reasoning": {
+      "confirmed": 0,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 1,
+      "positive_rate_percent": 0.0
+    },
     "effective_date_in_past": {
       "confirmed": 0,
       "false_positive": 8,
@@ -132,11 +150,11 @@
     },
     "material_norm_text_changed": {
       "confirmed": 10,
-      "false_positive": 3,
+      "false_positive": 15,
       "uncertain": 0,
       "other": 0,
-      "decided": 13,
-      "positive_rate_percent": 76.92
+      "decided": 25,
+      "positive_rate_percent": 40.0
     },
     "missing_commencement_clause": {
       "confirmed": 2,
@@ -148,11 +166,11 @@
     },
     "missing_explanatory_statement": {
       "confirmed": 3,
-      "false_positive": 0,
+      "false_positive": 1,
       "uncertain": 0,
       "other": 0,
-      "decided": 3,
-      "positive_rate_percent": 100.0
+      "decided": 4,
+      "positive_rate_percent": 75.0
     }
   },
   "by_rule_id": {
@@ -174,11 +192,11 @@
     },
     "MATERIAL_TEXT_CHANGED_001": {
       "confirmed": 10,
-      "false_positive": 3,
+      "false_positive": 15,
       "uncertain": 0,
       "other": 0,
-      "decided": 13,
-      "positive_rate_percent": 76.92
+      "decided": 25,
+      "positive_rate_percent": 40.0
     },
     "NORM_SUBJECT_CHANGED_001": {
       "confirmed": 7,
@@ -214,22 +232,38 @@
     },
     "Član 33": {
       "confirmed": 2,
-      "false_positive": 0,
+      "false_positive": 2,
       "uncertain": 2,
       "other": 0,
-      "decided": 2,
-      "positive_rate_percent": 100.0
+      "decided": 4,
+      "positive_rate_percent": 50.0
     },
     "Član 66": {
       "confirmed": 3,
-      "false_positive": 0,
+      "false_positive": 1,
       "uncertain": 0,
       "other": 0,
-      "decided": 3,
-      "positive_rate_percent": 100.0
+      "decided": 4,
+      "positive_rate_percent": 75.0
+    },
+    "Član 67 tačka 8": {
+      "confirmed": 0,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 1,
+      "positive_rate_percent": 0.0
     }
   },
   "by_pair_model_bucket": {
+    "below_candidate": {
+      "confirmed": 0,
+      "false_positive": 5,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 5,
+      "positive_rate_percent": 0.0
+    },
     "missing": {
       "confirmed": 24,
       "false_positive": 4,
@@ -237,9 +271,49 @@
       "other": 0,
       "decided": 28,
       "positive_rate_percent": 85.71
+    },
+    "red_conflict": {
+      "confirmed": 0,
+      "false_positive": 7,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 7,
+      "positive_rate_percent": 0.0
     }
   },
   "by_pair_model_score_range": {
+    "0.520-0.700": {
+      "confirmed": 0,
+      "false_positive": 2,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 2,
+      "positive_rate_percent": 0.0
+    },
+    "0.700-0.850": {
+      "confirmed": 0,
+      "false_positive": 4,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 4,
+      "positive_rate_percent": 0.0
+    },
+    "0.850-0.900": {
+      "confirmed": 0,
+      "false_positive": 1,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 1,
+      "positive_rate_percent": 0.0
+    },
+    "<0.476": {
+      "confirmed": 0,
+      "false_positive": 5,
+      "uncertain": 0,
+      "other": 0,
+      "decided": 5,
+      "positive_rate_percent": 0.0
+    },
     "missing": {
       "confirmed": 24,
       "false_positive": 4,
@@ -1852,6 +1926,750 @@
       "type": "article_numbering_gap",
       "rule_id": "Član 33",
       "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {},
+      "pair_model_assessment": {}
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0006",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "3",
+      "status": "strong_candidate",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.365992,
+        "bucket": "below_candidate",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0007",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "3a",
+      "status": "strong_candidate",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.334543,
+        "bucket": "below_candidate",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0008",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "4",
+      "status": "strong_candidate",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.264273,
+        "bucket": "below_candidate",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0014",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "6",
+      "status": "strong_candidate",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.289676,
+        "bucket": "below_candidate",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0016",
+      "finding_kind": "substantive",
+      "ui_bucket": "conflicts",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "9",
+      "status": "strong_candidate",
+      "severity": "red",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "no_material_delta_after_list_marker_normalization",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.760934,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0009",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "5",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.730386,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0015",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "8",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "no_material_delta_after_list_marker_normalization",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.631067,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0004",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "2",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "no_material_delta_after_list_marker_normalization",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.682116,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0013",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "6",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.257613,
+        "bucket": "below_candidate",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0017",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000171",
+      "existing_article": "15",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_candidate_not_in_dominant_document_context",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.799161,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0029",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "4",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "commencement_text_delta_not_substantive_conflict",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.891154,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "NEEDS_VERIFIER_0001",
+      "finding_kind": "substantive",
+      "ui_bucket": "candidates",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "material_norm_text_changed",
+      "rule_id": "MATERIAL_TEXT_CHANGED_001",
+      "proposal_article": "",
+      "existing_doc_id": "10_000169",
+      "existing_article": "1",
+      "status": "needs_verifier",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {
+        "final_status": "needs_verifier",
+        "final_source": "policy",
+        "final_reason": "candidate_requires_verifier",
+        "route": "verify",
+        "auto_accepted": false,
+        "auto_reason": "raw_article_without_specific_sub_findings",
+        "rule_id": "MATERIAL_TEXT_CHANGED_001",
+        "confidence": 0.82,
+        "conflict_type": "material_norm_text_changed"
+      },
+      "llm_assessment": {
+        "verdict": "",
+        "confidence": null,
+        "conflict_type": "",
+        "explanation": "",
+        "blocking_reason_if_no_conflict": "",
+        "cache_file": ""
+      },
+      "pair_model_assessment": {
+        "score": 0.75185,
+        "bucket": "red_conflict",
+        "model_name": "tfidf_structured_fields_logreg",
+        "thresholds": {
+          "red": 0.5199362785,
+          "candidate": 0.4763613131,
+          "f1": 0.4795910022
+        },
+        "pre_pair_model_status": "",
+        "pre_pair_model_source": "",
+        "pre_pair_model_reason": "",
+        "error": ""
+      }
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "FORMAL_0002",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "article_numbering_duplicate",
+      "rule_id": "Član 33",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {},
+      "pair_model_assessment": {}
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "FORMAL_0003",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "early_commencement_requires_reasoning",
+      "rule_id": "Član 67 tačka 8",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {},
+      "pair_model_assessment": {}
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "FORMAL_0004",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "missing_explanatory_statement",
+      "rule_id": "Član 66",
+      "proposal_article": "",
+      "existing_doc_id": "",
+      "existing_article": "",
+      "status": "needs_review",
+      "severity": "yellow",
+      "match_scope": "feedback_snapshot",
+      "algorithm_assessment": {},
+      "llm_assessment": {},
+      "pair_model_assessment": {}
+    },
+    {
+      "analysis_id": "1c25fb45541d",
+      "analysis_title": "putevi",
+      "algorithm_version": "ui-pipeline-2026-07-02.1",
+      "prompt_version": "prompt_assertions.txt:0c9bfe83151f",
+      "llm_model": "",
+      "llm_enabled": false,
+      "finding_id": "FORMAL_0001",
+      "finding_kind": "formal",
+      "ui_bucket": "formal",
+      "verdict": "false_positive",
+      "note": "",
+      "type": "article_header_missing_period",
+      "rule_id": "Član 33",
+      "proposal_article": "3a",
       "existing_doc_id": "",
       "existing_article": "",
       "status": "needs_review",

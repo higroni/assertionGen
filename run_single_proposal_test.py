@@ -387,14 +387,115 @@ def normalize_without_list_markers(value: str) -> str:
     return normalize_light(value)
 
 
+NOOP_EXTRA_TOKENS = {
+    "akt",
+    "akta",
+    "broj",
+    "clan",
+    "clana",
+    "drzavni",
+    "drzavnih",
+    "glasnik",
+    "glasniku",
+    "kategorizacija",
+    "motoputevi",
+    "nisu",
+    "odredbe",
+    "opis",
+    "oznaka",
+    "preciscen",
+    "prepis",
+    "put",
+    "puta",
+    "puteva",
+    "putevi",
+    "red",
+    "reda",
+    "redni",
+    "republike",
+    "rs",
+    "sluzbeni",
+    "sluzbenom",
+    "srbije",
+    "tekst",
+    "unete",
+}
+
+MATERIAL_EXTRA_MARKERS = (
+    "duzan",
+    "duzna",
+    "duzni",
+    "kazn",
+    "mora",
+    "moze",
+    "nadlez",
+    "ne moze",
+    "ne sme",
+    "obavezan",
+    "obavezna",
+    "propisuje",
+    "rok",
+    "stupa",
+    "utvrdjuje",
+    "zabran",
+)
+
+
+def normalize_material_delta_text(value: str) -> str:
+    normalized = normalize_without_list_markers(value)
+    normalized = re.sub(r"^\s*clan\s+\d+[a-z]?\b\s*", " ", normalized)
+    normalized = re.sub(r"\bredakcijski\s+preciscen\s+tekst\b", " ", normalized)
+    return compact_ws(normalized)
+
+
+def containment_extra(longer: str, shorter: str) -> str | None:
+    padded_longer = f" {longer} "
+    padded_shorter = f" {shorter} "
+    index = padded_longer.find(padded_shorter)
+    if index < 0:
+        return None
+    before = padded_longer[:index]
+    after = padded_longer[index + len(padded_shorter) :]
+    return compact_ws(f"{before} {after}")
+
+
+def is_non_material_extra(extra: str) -> bool:
+    extra = compact_ws(extra)
+    if not extra:
+        return True
+    if any(marker in extra for marker in MATERIAL_EXTRA_MARKERS):
+        return False
+    tokens = extra.split()
+    if "sluzbeni" in tokens and "glasnik" in tokens:
+        tokens = [token for token in tokens if not token.isdigit()]
+    if not tokens:
+        return True
+    return all(token in NOOP_EXTRA_TOKENS or re.fullmatch(r"[ivxlcdm]+[abm]?", token) for token in tokens)
+
+
+def source_text_contains_existing_norm(left: str, right: str) -> bool:
+    left_norm = normalize_material_delta_text(left)
+    right_norm = normalize_material_delta_text(right)
+    if not left_norm or not right_norm or left_norm == right_norm:
+        return False
+    return containment_extra(left_norm, right_norm) is not None
+
+
+def source_text_one_contains_other(left: str, right: str) -> bool:
+    return source_text_contains_existing_norm(left, right) or source_text_contains_existing_norm(right, left)
+
+
 def source_text_has_no_material_delta(left: str, right: str) -> bool:
-    left_norm = normalize_without_list_markers(left)
-    right_norm = normalize_without_list_markers(right)
+    left_norm = normalize_material_delta_text(left)
+    right_norm = normalize_material_delta_text(right)
     if not left_norm or not right_norm:
         return False
     if left_norm == right_norm:
         return True
     shorter, longer = sorted((left_norm, right_norm), key=len)
+    extra = containment_extra(longer, shorter)
+    if extra is not None:
+        return is_non_material_extra(extra)
     return len(shorter) >= 120 and shorter in longer
 
 
@@ -1319,7 +1420,18 @@ def adjust_auto_accept_with_retrieval(
         and source_sim < 0.95
     ):
         return False, "non_dominant_document_when_strong_context_prior"
-    if accepted and rule_id == "SANCTION_CHANGED_001" and source_sim < 0.70:
+    if (
+        accepted
+        and rule_id == "SANCTION_CHANGED_001"
+        and source_sim < 0.70
+        and not (
+            rank == 1
+            and proposal_article
+            and existing_article
+            and proposal_article == existing_article
+            and candidate_doc_prior >= args.provenance_gate_min_best_prior
+        )
+    ):
         return False, "source_similarity_below_0.70"
     if not sub_findings and source_text_has_no_material_delta(
         str(proposal.get("source_text") or ""),
@@ -1470,6 +1582,25 @@ def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | 
     }
 
 
+SUPPRESSED_CANDIDATE_REASONS = {
+    "age_limit_delta_not_deadline_or_material_conflict",
+    "commencement_text_delta_not_substantive_conflict",
+    "cross_article_commencement_routed_to_formal_review",
+    "high_similarity_text_delta_without_legal_marker",
+    "low_similarity_numeric_delta_without_marker",
+    "no_material_delta_after_list_marker_normalization",
+    "non_dominant_document_when_strong_context_prior",
+    "raw_article_without_specific_sub_findings",
+    "raw_candidate_not_in_dominant_document_context",
+    "raw_cross_article_weak_material_match",
+    "subject_change_numeric_delta_only",
+    "subject_parser_variation_high_text_similarity",
+    "weak_provenance_against_dominant_document_context",
+}
+
+SANCTION_SAME_ARTICLE_MIN_DOC_PRIOR = 8.0
+
+
 def finding_from_candidate(
     *,
     case_id: str,
@@ -1487,10 +1618,23 @@ def finding_from_candidate(
     pair_model_promote: bool = True,
     sub_findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
+    if auto_reason in SUPPRESSED_CANDIDATE_REASONS:
+        return None
+
     route = route_rule_result(rule_result, auto_accepted)
     if route["route"] in {"ignore", "no_conflict"}:
         if auto_reason not in {"prefix_omission_routed_to_formal_review", "weak_institution_marker_only"}:
             return None
+
+    rule_id = str(rule_result.get("rule_id") or "")
+    same_article_rank1_sanction = (
+        rule_id == "SANCTION_CHANGED_001"
+        and auto_accepted
+        and rank == 1
+        and proposal_article_number(proposal)
+        and proposal_article_number(proposal) == candidate_article_number(candidate)
+        and retrieval_float(candidate, "doc_prior_score") >= SANCTION_SAME_ARTICLE_MIN_DOC_PRIOR
+    )
 
     key = verifier_key(case_id, candidate["assertion_uid"], rank)
     cached = verifier_cache.get(key)
@@ -1500,7 +1644,11 @@ def finding_from_candidate(
     final_status = "needs_verifier"
     final_reason = route["reason"]
     final_source = "policy"
-    if route["route"] in {"ignore", "no_conflict"} and auto_reason in {
+    if same_article_rank1_sanction:
+        final_status = "conflict"
+        final_reason = "same_article_rank1_sanction_changed"
+        final_source = "rule"
+    elif route["route"] in {"ignore", "no_conflict"} and auto_reason in {
         "prefix_omission_routed_to_formal_review",
         "weak_institution_marker_only",
     }:
@@ -1666,6 +1814,24 @@ def evaluate_proposal_assertion(
             rule_id=rule_result.get("rule_id") or "",
         )
         if rule_result.get("preliminary_verdict") != "possible_conflict":
+            continue
+        if (
+            rule_result.get("rule_id") == "MATERIAL_TEXT_CHANGED_001"
+            and source_text_has_no_material_delta(
+                str(proposal.get("source_text") or ""),
+                str(existing.get("source_text") or ""),
+            )
+        ):
+            timing.add_event("method.skip_no_material_delta", 0.0, case_id=case_id, rank=rank)
+            continue
+        if (
+            rule_result.get("rule_id") in {"COMPETENCE_TRANSFER_001", "NORM_SUBJECT_CHANGED_001"}
+            and source_text_one_contains_other(
+                str(proposal.get("source_text") or ""),
+                str(existing.get("source_text") or ""),
+            )
+        ):
+            timing.add_event("method.skip_contained_existing_norm", 0.0, case_id=case_id, rank=rank)
             continue
         phase_started = time.perf_counter()
         pair_model_assessment: dict[str, Any] | None = None
@@ -2155,6 +2321,8 @@ def conflict_delta_key(finding: dict[str, Any]) -> Any:
     rule = finding.get("rule_result") or {}
     if rule.get("rule_id") == "DEADLINE_CONFLICT_001" or rule.get("conflict_type") == "deadline_conflict":
         return ("rule", "deadline_conflict")
+    if rule.get("rule_id") == "SANCTION_CHANGED_001" or rule.get("conflict_type") == "sanction_changed":
+        return ("rule", "sanction_changed")
     marker_names = tuple(
         sorted(
             {
