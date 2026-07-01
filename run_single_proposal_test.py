@@ -242,6 +242,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--provenance-gate-prior-margin", type=float, default=2.0)
     parser.add_argument("--limit-assertions", type=int, default=None)
     parser.add_argument("--as-of-date", default="2026-06-28")
+    parser.add_argument(
+        "--document-type",
+        choices=["proposal", "consolidated_test"],
+        default="proposal",
+        help="Input kind for formal review. Use consolidated_test for existing/consolidated acts used as no-conflict tests.",
+    )
     parser.add_argument("--verifier-json", action="append", type=Path, default=[])
     parser.add_argument("--pair-model", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--pair-model-path", type=Path, default=DEFAULT_PAIR_MODEL)
@@ -2032,6 +2038,19 @@ def build_formal_review(
     args: argparse.Namespace,
     proposal_text: str = "",
 ) -> dict[str, Any]:
+    document_type = str(getattr(args, "document_type", "proposal") or "proposal")
+    if document_type == "consolidated_test":
+        return {
+            "summary": {
+                "counts": {"findings": 0, "needs_review": 0},
+                "by_type": {},
+                "by_severity": {},
+                "document_type": document_type,
+                "skipped": True,
+                "skip_reason": "Formal proposal-methodology review is disabled for consolidated/existing-act test inputs.",
+            },
+            "findings": [],
+        }
     as_of = parse_as_of_date(args.as_of_date)
     findings: list[dict[str, Any]] = []
     seen: set[tuple[Any, ...]] = set()
@@ -2469,6 +2488,7 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
         "",
         f"- proposal_txt: `{args.proposal_txt or ''}`",
         f"- proposal_json: `{payload['proposal_json']}`",
+        f"- document_type: `{payload.get('document_type') or 'proposal'}`",
         f"- db: `{args.db.resolve()}`",
         f"- top_k: `{args.top_k}`",
         f"- max_rule_rank: `{args.max_rule_rank}`",
@@ -2705,6 +2725,7 @@ def main() -> int:
     payload = {
         "proposal_txt": str(args.proposal_txt or ""),
         "proposal_json": str(proposal_json),
+        "document_type": args.document_type,
         "generated_assertions": generated,
         "doc_context_priors": doc_priors,
         "retrieval_cache": {

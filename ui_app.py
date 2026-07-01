@@ -48,9 +48,17 @@ DEFAULT_ANALYSIS_OPTIONS = {
     "llm_scope": "candidates_only",
     "assertion_mode": "local_article_fallback",
     "char_similarity_limit": 10,
+    "document_type": "proposal",
     "pair_model": "tfidf_structured_fields_logreg",
     "pair_model_promote": False,
 }
+
+DOCUMENT_TYPES = {"proposal", "consolidated_test"}
+
+
+def normalize_document_type(value: Any) -> str:
+    value = str(value or "").strip()
+    return value if value in DOCUMENT_TYPES else "proposal"
 
 
 CYR_TO_LAT = str.maketrans(
@@ -153,10 +161,11 @@ def prompt_version() -> str:
     return file_hash_version(PROMPT_FILE)
 
 
-def analysis_options(llm_analysis: bool) -> dict[str, Any]:
+def analysis_options(llm_analysis: bool, document_type: str = "proposal") -> dict[str, Any]:
     return {
         **DEFAULT_ANALYSIS_OPTIONS,
         "llm_analysis": bool(llm_analysis),
+        "document_type": normalize_document_type(document_type),
         "algorithm_version": APP_ALGORITHM_VERSION,
         "prompt_version": prompt_version(),
         "llm_model": configured_model(),
@@ -517,6 +526,7 @@ def backfill_analysis_versions(con: sqlite3.Connection) -> None:
         options = {
             **DEFAULT_ANALYSIS_OPTIONS,
             "llm_analysis": llm_enabled,
+            "document_type": normalize_document_type(report_options.get("document_type")),
             "algorithm_version": version,
             "prompt_version": report_options.get("prompt_version") or prompt_version(),
             "llm_model": report_options.get("llm_model") or "",
@@ -550,6 +560,7 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
     data = row_to_dict(row)
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
     data["analysis_options"] = json.loads(data.pop("analysis_options_json") or "{}")
+    data["analysis_options"]["document_type"] = normalize_document_type(data["analysis_options"].get("document_type"))
     data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
     if not data["report"]:
         report_path = Path(data.get("run_dir") or "") / "conflict_report.json"
@@ -816,13 +827,14 @@ def create_analysis(
     description: str,
     filename: str,
     original_text: str,
+    document_type: str = "proposal",
     upload_warnings: list[str] | None = None,
 ) -> dict[str, Any]:
     cleaned, prep = preprocess_text(original_text)
     prep["warnings"] = list(prep.get("warnings") or []) + list(upload_warnings or [])
     analysis_id = uuid.uuid4().hex[:12]
     now = utc_now()
-    options = analysis_options(False)
+    options = analysis_options(False, document_type)
     with db_connect() as con:
         con.execute(
             """
@@ -854,10 +866,16 @@ def create_analysis(
         return load_analysis(con, analysis_id)
 
 
-def update_analysis_text(analysis_id: str, text: str, title: str = "", description: str = "") -> dict[str, Any]:
+def update_analysis_text(
+    analysis_id: str,
+    text: str,
+    title: str = "",
+    description: str = "",
+    document_type: str = "proposal",
+) -> dict[str, Any]:
     cleaned, prep = preprocess_text(text)
     now = utc_now()
-    options = analysis_options(False)
+    options = analysis_options(False, document_type)
     with db_connect() as con:
         con.execute(
             """
@@ -1074,6 +1092,7 @@ def analysis_command(
     proposal_json: Path | None = None,
     verifier_json: Path | None = None,
     generate: bool = False,
+    document_type: str = "proposal",
 ) -> list[str]:
     cmd = [
         sys.executable,
@@ -1094,6 +1113,8 @@ def analysis_command(
         "8",
         "--char-similarity-limit",
         "10",
+        "--document-type",
+        normalize_document_type(document_type),
     ]
     if proposal_json:
         cmd.extend(["--proposal-json", str(proposal_json)])
@@ -1104,10 +1125,13 @@ def analysis_command(
     return cmd
 
 
-def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]:
-    options = analysis_options(llm_analysis)
+def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: str | None = None) -> dict[str, Any]:
     with db_connect() as con:
         analysis = load_analysis(con, analysis_id)
+        selected_document_type = normalize_document_type(
+            document_type or (analysis.get("analysis_options") or {}).get("document_type")
+        )
+        options = analysis_options(llm_analysis, selected_document_type)
         run_dir = RUN_ROOT / analysis_id
         run_dir.mkdir(parents=True, exist_ok=True)
         proposal_txt = run_dir / "proposal.txt"
@@ -1135,7 +1159,15 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
             ),
         )
 
-    cmd = analysis_command(proposal_txt, run_dir, out_json, out_md, proposal_json=proposal_json, generate=False)
+    cmd = analysis_command(
+        proposal_txt,
+        run_dir,
+        out_json,
+        out_md,
+        proposal_json=proposal_json,
+        generate=False,
+        document_type=options["document_type"],
+    )
     started = time.perf_counter()
     try:
         proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
@@ -1186,6 +1218,7 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False) -> dict[str, Any]
                 proposal_json=proposal_json,
                 verifier_json=verifier_json,
                 generate=False,
+                document_type=options["document_type"],
             )
             rerun_proc = subprocess.run(
                 rerun_cmd,
@@ -1287,7 +1320,7 @@ def read_json_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     return json.loads(handler.rfile.read(length).decode("utf-8"))
 
 
-def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, list[str]]:
+def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, str, list[str]]:
     ctype = handler.headers.get("Content-Type", "")
     if ctype.startswith("multipart/form-data"):
         length = int(handler.headers.get("Content-Length") or "0")
@@ -1309,19 +1342,21 @@ def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str,
                 fields[name] = data.decode(charset, errors="replace")
         title = fields.get("title", "")
         description = fields.get("description", "")
+        document_type = normalize_document_type(fields.get("document_type"))
         text = fields.get("text", "")
         filename = ""
         warnings: list[str] = []
         if "file" in files:
             filename, data = files["file"]
             text, warnings = extract_upload_text(filename, data)
-        return title, description, filename, text, warnings
+        return title, description, filename, text, document_type, warnings
     payload = read_json_body(handler)
     return (
         str(payload.get("title") or ""),
         str(payload.get("description") or ""),
         str(payload.get("filename") or ""),
         str(payload.get("text") or ""),
+        normalize_document_type(payload.get("document_type")),
         [],
     )
 
@@ -1372,16 +1407,23 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         try:
             if parsed.path == "/api/analyses":
-                title, description, filename, text, warnings = read_create_payload(self)
+                title, description, filename, text, document_type, warnings = read_create_payload(self)
                 if not text.strip():
                     json_response(self, {"error": "Nema teksta za analizu."}, HTTPStatus.BAD_REQUEST)
                     return
-                json_response(self, create_analysis(title, description, filename, text, warnings), HTTPStatus.CREATED)
+                json_response(self, create_analysis(title, description, filename, text, document_type, warnings), HTTPStatus.CREATED)
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/analyze$", parsed.path)
             if match:
                 payload = read_json_body(self)
-                json_response(self, run_analysis(match.group(1), bool(payload.get("llm_analysis"))))
+                json_response(
+                    self,
+                    run_analysis(
+                        match.group(1),
+                        bool(payload.get("llm_analysis")),
+                        normalize_document_type(payload.get("document_type")),
+                    ),
+                )
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/text$", parsed.path)
             if match:
@@ -1393,6 +1435,7 @@ class Handler(BaseHTTPRequestHandler):
                         str(payload.get("text") or ""),
                         str(payload.get("title") or ""),
                         str(payload.get("description") or ""),
+                        normalize_document_type(payload.get("document_type")),
                     ),
                 )
                 return
@@ -1454,6 +1497,10 @@ HTML = r"""<!doctype html>
     <section class="pane">
       <div class="tools">
         <input id="title" type="text" placeholder="Naziv analize">
+        <select id="documentType" title="Tip ulaznog dokumenta">
+          <option value="proposal" selected>Predlog propisa</option>
+          <option value="consolidated_test">Važeći/prečišćen akt za test</option>
+        </select>
         <input id="file" type="file" accept=".txt,.docx,.pdf">
         <button id="createBtn">Pripremi</button>
         <button id="saveTextBtn">Sačuvaj tekst</button>
@@ -1535,6 +1582,7 @@ HTML = r"""<!doctype html>
     function normalized(){return current?.report?.ui_normalized || {conflicts:[],candidates:[],formal:[]};}
     function feedbackFor(id){return current?.feedback?.[id] || null;}
     function pctText(v){return v===null||v===undefined?"n/a":`${v}%`;}
+    function documentType(){return $("documentType")?.value || "proposal";}
     function renderDashboard(){
       const summary=dashboard?.summary||{};
       const byBucket=summary.by_bucket||{};
@@ -1556,6 +1604,7 @@ HTML = r"""<!doctype html>
     function render(){
       $("analysisId").textContent=current?`ID ${current.id}`:""; setStatus(current?.status||"Nije pokrenuto", current?.error||"");
       if(current){$("title").value=current.title||""; $("description").value=current.description||""; $("editor").value=current.cleaned_text||""; const p=current.preprocessing||{};
+        $("documentType").value=current.analysis_options?.document_type||"proposal";
         $("prepMeta").textContent=`Članova: ${p.article_count||0}; karaktera: ${p.cleaned_length||0}`+(p.transliterated?"; latinizovano":"")+(p.warnings?.length?`; upozorenja: ${p.warnings.join(" | ")}`:"");
       }
       renderResults(); loadHistory();
@@ -1587,12 +1636,12 @@ HTML = r"""<!doctype html>
     }
     async function createAnalysis(){
       setStatus("running");
-      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("text",$("editor").value);
+      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("document_type",documentType()); fd.append("text",$("editor").value);
       if($("file").files[0]) fd.append("file",$("file").files[0]);
       try{current=await api("/api/analyses",{method:"POST",body:fd}); render();}catch(e){setStatus("error",e.message);}
     }
-    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
-    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,document_type:documentType(),text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked,document_type:documentType()})}); render(); }catch(e){setStatus("error",e.message);} }
     async function sendFeedback(id,kind,verdict){ try{ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }catch(e){setStatus("error",e.message);} }
     async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
     async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
