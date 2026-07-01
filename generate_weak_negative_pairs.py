@@ -315,6 +315,7 @@ def main() -> int:
 
     pairs: list[dict[str, Any]] = []
     counts = Counter()
+    proposal_errors: list[dict[str, str]] = []
 
     existing_rows = selected_existing_assertions(con, args)
     counts["pseudo_proposal_assertions"] = len(existing_rows)
@@ -340,6 +341,7 @@ def main() -> int:
         except Exception as exc:
             print(f"ERROR proposal {path}: {exc}")
             counts["real_proposal_errors"] += 1
+            proposal_errors.append({"path": str(path), "error": str(exc)})
 
     unique: dict[str, dict[str, Any]] = {}
     for pair in pairs:
@@ -355,6 +357,7 @@ def main() -> int:
         "validation_pairs": len(splits["validation"]),
         "test_pairs": len(splits["test"]),
         "counts": dict(counts),
+        "proposal_errors": proposal_errors,
         "label": "weak_no_conflict",
         "label_strength": "weak",
         "review_warning": "Do not use these weak labels as final benchmark truth without human review.",
