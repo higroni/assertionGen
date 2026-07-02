@@ -40,7 +40,7 @@ RUN_ROOT = Path("ui_runs")
 ASSERTION_DB = Path("legal_assertions.db")
 HOST = "127.0.0.1"
 PORT = 8787
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.1"
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.2"
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
@@ -49,7 +49,7 @@ DEFAULT_ANALYSIS_OPTIONS = {
     "assertion_mode": "local_article_fallback",
     "char_similarity_limit": 10,
     "document_type": "proposal",
-    "pair_model": "tfidf_structured_fields_logreg",
+    "pair_model": "pair_score_stack_f1_with_tfidf_fallback",
     "pair_model_promote": False,
 }
 
@@ -646,7 +646,7 @@ def has_pair_model_data(pair_model: Any) -> bool:
         return False
     return any(
         pair_model.get(key) not in (None, "", {}, [])
-        for key in ("score", "bucket", "model_name", "error")
+        for key in ("score", "stack_score", "tfidf_score", "bert_score", "bucket", "model_name", "error")
     )
 
 
@@ -964,9 +964,19 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 },
                 "pair_model_assessment": {
                     "score": pair_model.get("score"),
+                    "score_kind": pair_model.get("score_kind") or "",
+                    "tfidf_score": pair_model.get("tfidf_score"),
+                    "bert_score": pair_model.get("bert_score"),
+                    "stack_score": pair_model.get("stack_score"),
+                    "stack_mode": pair_model.get("stack_mode") or "",
+                    "stack_strategy": pair_model.get("stack_strategy") or "",
+                    "stack_weight_bert": pair_model.get("stack_weight_bert"),
                     "bucket": pair_model.get("bucket") or "",
                     "model_name": pair_model.get("model_name") or "",
                     "thresholds": pair_model.get("thresholds") or {},
+                    "tfidf_model_name": pair_model.get("tfidf_model_name") or "",
+                    "bert_model_dir": pair_model.get("bert_model_dir") or "",
+                    "device": pair_model.get("device") or "",
                     "pre_pair_model_status": pair_model.get("pre_pair_model_status") or "",
                     "pre_pair_model_source": pair_model.get("pre_pair_model_source") or "",
                     "pre_pair_model_reason": pair_model.get("pre_pair_model_reason") or "",
@@ -1115,6 +1125,9 @@ def analysis_command(
         "10",
         "--document-type",
         normalize_document_type(document_type),
+        "--pair-stack",
+        "--pair-stack-mode",
+        "f1",
     ]
     if proposal_json:
         cmd.extend(["--proposal-json", str(proposal_json)])
@@ -1623,7 +1636,8 @@ HTML = r"""<!doctype html>
       const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
       const alg=it.algorithm_assessment||{}, llm=it.llm_assessment||{}, pm=it.pair_model_assessment||{};
       const pmThresholds=pm.thresholds||{};
-      const pmLine=pm.score!=null?`<br>Pair model: score ${esc(pm.score)} / ${esc(pm.bucket||"-")} / red ${esc(pmThresholds.red??"-")} / candidate ${esc(pmThresholds.candidate??"-")}${pm.pre_pair_model_status?`<br>Promovisano iz: ${esc(pm.pre_pair_model_status)} / ${esc(pm.pre_pair_model_source||"-")}`:""}`:(pm.error?`<br>Pair model: ${esc(pm.error)}`:"");
+      const pmScores=pm.score_kind==="stack"?`stack ${esc(pm.stack_score??pm.score)} / TF-IDF ${esc(pm.tfidf_score??"-")} / BERT ${esc(pm.bert_score??"-")}`:`score ${esc(pm.score)}`;
+      const pmLine=pm.score!=null?`<br>Pair model: ${pmScores} / ${esc(pm.bucket||"-")} / red ${esc(pmThresholds.red??"-")} / candidate ${esc(pmThresholds.candidate??"-")}${pm.pre_pair_model_status?`<br>Promovisano iz: ${esc(pm.pre_pair_model_status)} / ${esc(pm.pre_pair_model_source||"-")}`:""}`:(pm.error?`<br>Pair model: ${esc(pm.error)}`:"");
       const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status||it.status||"-")} / ${esc(alg.final_source||"-")} / ${esc(alg.conflict_type||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}${pmLine}<br>LLM: ${esc(llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
       return `<article class="finding ${it.severity||'yellow'}">
         <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>

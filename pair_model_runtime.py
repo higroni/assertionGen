@@ -14,6 +14,8 @@ import pair_sklearn_common as common
 
 DEFAULT_PAIR_MODEL = Path("outputs/pair_structured_fields_baseline_v1/tfidf_structured_fields_logreg.joblib")
 DEFAULT_PAIR_MODEL_METADATA = Path("outputs/pair_structured_fields_baseline_v1/tfidf_structured_fields_logreg.metadata.json")
+DEFAULT_PAIR_BERT_MODEL_DIR = Path("outputs/pair_bertic_evidence_v0_1/model")
+DEFAULT_PAIR_STACK_EVAL = Path("outputs/pair_score_stack_v0_1/pair_score_stack_eval.json")
 
 
 def _compact(value: Any) -> str:
@@ -41,6 +43,18 @@ def _subject_value(assertion: dict[str, Any]) -> str:
 def _legal_area(assertion: dict[str, Any]) -> str:
     metadata = assertion.get("document_metadata") if isinstance(assertion.get("document_metadata"), dict) else {}
     return _compact(assertion.get("legal_area") or metadata.get("legal_area"))
+
+
+def _score_bucket(score: float, red_threshold: float, candidate_threshold: float) -> str:
+    if score >= red_threshold:
+        return "red_conflict"
+    if score >= candidate_threshold:
+        return "yellow_candidate"
+    return "below_candidate"
+
+
+def _rounded_score(value: float) -> float:
+    return round(float(value), 6)
 
 
 class PairModelScorer:
@@ -107,29 +121,34 @@ class PairModelScorer:
             include_structured_fields=bool(self.feature_config.get("include_structured_fields", False)),
         )
 
+    def score_value(
+        self,
+        proposal: dict[str, Any],
+        existing: dict[str, Any],
+        rule_result: dict[str, Any] | None = None,
+    ) -> float:
+        text = self.feature_text(proposal, existing, rule_result)
+        return float(self.model.predict_proba([text])[0][1])
+
     def score(
         self,
         proposal: dict[str, Any],
         existing: dict[str, Any],
         rule_result: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        text = self.feature_text(proposal, existing, rule_result)
-        probability = float(self.model.predict_proba([text])[0][1])
+        probability = self.score_value(proposal, existing, rule_result)
         red_threshold = float((self.thresholds.get("red") or {}).get("threshold", 1.0))
         candidate_threshold = float((self.thresholds.get("candidate") or {}).get("threshold", red_threshold))
-        if probability >= red_threshold:
-            bucket = "red_conflict"
-        elif probability >= candidate_threshold:
-            bucket = "yellow_candidate"
-        else:
-            bucket = "below_candidate"
+        bucket = _score_bucket(probability, red_threshold, candidate_threshold)
         return {
             "enabled": True,
             "loaded": True,
             "model_name": self.model_name,
             "model_path": str(self.model_path),
             "metadata_path": str(self.metadata_path),
-            "score": round(probability, 6),
+            "score": _rounded_score(probability),
+            "score_kind": "tfidf_structured",
+            "tfidf_score": _rounded_score(probability),
             "bucket": bucket,
             "thresholds": {
                 "red": red_threshold,
@@ -141,6 +160,222 @@ class PairModelScorer:
                 "include_slot_diffs": bool(self.feature_config.get("include_slot_diffs", False)),
                 "include_structured_fields": bool(self.feature_config.get("include_structured_fields", False)),
             },
+        }
+
+
+def _evidence_slots(rule_result: dict[str, Any] | None) -> list[dict[str, str]]:
+    slots: list[dict[str, str]] = []
+    for item in (rule_result or {}).get("slot_diffs") or []:
+        if not isinstance(item, dict):
+            continue
+        slot = _compact(item.get("slot"))
+        proposal = _compact(item.get("proposal"))
+        existing = _compact(item.get("existing"))
+        if slot and (proposal or existing):
+            slots.append({"slot": slot, "proposal": proposal, "existing": existing})
+    return slots
+
+
+def _bert_pair_row(
+    proposal: dict[str, Any],
+    existing: dict[str, Any],
+    rule_result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    return {
+        "proposal_text": _compact(proposal.get("source_text")),
+        "existing_text": _compact(existing.get("source_text")),
+        "evidence_slots": _evidence_slots(rule_result),
+        "legal_area_public": _legal_area(proposal) or _legal_area(existing),
+        "existing_hierarchy_level": _compact(existing.get("hierarchy_level")),
+    }
+
+
+def _bert_input_texts(
+    row: dict[str, Any],
+    *,
+    include_evidence_slots: bool = True,
+    include_public_context: bool = True,
+) -> tuple[str, str]:
+    proposal_parts = [str(row.get("proposal_text") or "")]
+    existing_parts = [str(row.get("existing_text") or "")]
+
+    if include_evidence_slots:
+        proposal_slot_parts = []
+        existing_slot_parts = []
+        for item in row.get("evidence_slots") or []:
+            if not isinstance(item, dict):
+                continue
+            slot = str(item.get("slot") or "").strip()
+            proposal_value = str(item.get("proposal") or "").strip()
+            existing_value = str(item.get("existing") or "").strip()
+            if slot and (proposal_value or existing_value):
+                proposal_slot_parts.append(f"{slot}: {proposal_value}")
+                existing_slot_parts.append(f"{slot}: {existing_value}")
+        if proposal_slot_parts:
+            proposal_parts.append("Evidence slots: " + " | ".join(proposal_slot_parts))
+        if existing_slot_parts:
+            existing_parts.append("Evidence slots: " + " | ".join(existing_slot_parts))
+
+    if include_public_context:
+        legal_area = str(row.get("legal_area_public") or "").strip()
+        hierarchy = str(row.get("existing_hierarchy_level") or "").strip()
+        if legal_area:
+            proposal_parts.append(f"Legal area: {legal_area}")
+            existing_parts.append(f"Legal area: {legal_area}")
+        if hierarchy:
+            existing_parts.append(f"Existing hierarchy: {hierarchy}")
+
+    return "\n".join(part for part in proposal_parts if part), "\n".join(part for part in existing_parts if part)
+
+
+def _blend_score(tfidf_score: float, bert_score: float, *, strategy: str, weight_bert: float | None) -> float:
+    weight = float(weight_bert or 0.0)
+    if strategy == "tfidf":
+        return float(tfidf_score)
+    if strategy == "bert":
+        return float(bert_score)
+    if strategy == "weighted":
+        return (weight * float(bert_score)) + ((1.0 - weight) * float(tfidf_score))
+    if strategy == "max":
+        return max(float(tfidf_score), float(bert_score))
+    if strategy == "min":
+        return min(float(tfidf_score), float(bert_score))
+    if strategy == "product":
+        return float(tfidf_score) * float(bert_score)
+    if strategy == "logit_weighted":
+        import math
+
+        def clip(value: float) -> float:
+            return min(max(float(value), 1e-6), 1.0 - 1e-6)
+
+        tfidf_logit = math.log(clip(tfidf_score) / (1.0 - clip(tfidf_score)))
+        bert_logit = math.log(clip(bert_score) / (1.0 - clip(bert_score)))
+        blended_logit = (weight * bert_logit) + ((1.0 - weight) * tfidf_logit)
+        return 1.0 / (1.0 + math.exp(-blended_logit))
+    raise ValueError(f"Unknown pair stack strategy: {strategy}")
+
+
+class PairStackScorer:
+    def __init__(
+        self,
+        *,
+        tfidf_scorer: PairModelScorer,
+        bert_model_dir: Path,
+        stack_eval_path: Path,
+        selected_mode: str,
+        max_length: int = 384,
+    ) -> None:
+        self.tfidf_scorer = tfidf_scorer
+        self.bert_model_dir = bert_model_dir
+        self.stack_eval_path = stack_eval_path
+        self.selected_mode = selected_mode
+        self.max_length = max_length
+        self.stack_report = json.loads(stack_eval_path.read_text(encoding="utf-8"))
+        selected = (self.stack_report.get("selected") or {}).get(selected_mode)
+        if not isinstance(selected, dict):
+            raise ValueError(f"Pair stack mode not found in {stack_eval_path}: {selected_mode}")
+        self.selected = selected
+        self.strategy = str(selected.get("strategy") or "weighted")
+        self.weight_bert = selected.get("weight_bert")
+        dev = selected.get("dev") or {}
+        self.thresholds = {
+            "red": float((dev.get("red") or {}).get("threshold", 1.0)),
+            "candidate": float((dev.get("candidate") or {}).get("threshold", (dev.get("red") or {}).get("threshold", 1.0))),
+            "f1": float((dev.get("f1") or {}).get("threshold", (dev.get("red") or {}).get("threshold", 1.0))),
+        }
+        # Some tuned selectors can produce candidate > red. Keep bucket ordering stable at runtime.
+        self.thresholds["candidate"] = min(self.thresholds["candidate"], self.thresholds["red"])
+        self.model_name = f"pair_score_stack_{selected_mode}"
+
+        try:
+            import torch
+            from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        except ImportError as exc:
+            raise RuntimeError("missing_transformers_or_torch") from exc
+
+        self.torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(bert_model_dir, use_fast=True)
+        self.bert_model = AutoModelForSequenceClassification.from_pretrained(bert_model_dir)
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.bert_model.to(self.device)
+        self.bert_model.eval()
+
+    @classmethod
+    def load(
+        cls,
+        *,
+        tfidf_model_path: Path,
+        tfidf_metadata_path: Path,
+        bert_model_dir: Path,
+        stack_eval_path: Path,
+        selected_mode: str = "f1",
+        max_length: int = 384,
+    ) -> "PairStackScorer":
+        tfidf_scorer = PairModelScorer.load(tfidf_model_path, tfidf_metadata_path)
+        return cls(
+            tfidf_scorer=tfidf_scorer,
+            bert_model_dir=bert_model_dir,
+            stack_eval_path=stack_eval_path,
+            selected_mode=selected_mode,
+            max_length=max_length,
+        )
+
+    def bert_score_value(
+        self,
+        proposal: dict[str, Any],
+        existing: dict[str, Any],
+        rule_result: dict[str, Any] | None = None,
+    ) -> float:
+        proposal_input, existing_input = _bert_input_texts(_bert_pair_row(proposal, existing, rule_result))
+        encoded = self.tokenizer(
+            proposal_input,
+            existing_input,
+            truncation=True,
+            max_length=self.max_length,
+            return_tensors="pt",
+        )
+        encoded = {key: value.to(self.device) for key, value in encoded.items()}
+        with self.torch.no_grad():
+            logits = self.bert_model(**encoded).logits
+            probabilities = self.torch.softmax(logits, dim=-1)
+        return float(probabilities[0, 1].detach().cpu().item())
+
+    def score(
+        self,
+        proposal: dict[str, Any],
+        existing: dict[str, Any],
+        rule_result: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        tfidf_score = self.tfidf_scorer.score_value(proposal, existing, rule_result)
+        bert_score = self.bert_score_value(proposal, existing, rule_result)
+        stack_score = _blend_score(
+            tfidf_score,
+            bert_score,
+            strategy=self.strategy,
+            weight_bert=self.weight_bert,
+        )
+        bucket = _score_bucket(stack_score, self.thresholds["red"], self.thresholds["candidate"])
+        return {
+            "enabled": True,
+            "loaded": True,
+            "model_name": self.model_name,
+            "model_path": str(self.bert_model_dir),
+            "metadata_path": str(self.stack_eval_path),
+            "score": _rounded_score(stack_score),
+            "score_kind": "stack",
+            "bucket": bucket,
+            "thresholds": self.thresholds,
+            "tfidf_score": _rounded_score(tfidf_score),
+            "bert_score": _rounded_score(bert_score),
+            "stack_score": _rounded_score(stack_score),
+            "stack_mode": self.selected_mode,
+            "stack_strategy": self.strategy,
+            "stack_weight_bert": self.weight_bert,
+            "tfidf_model_name": self.tfidf_scorer.model_name,
+            "tfidf_model_path": str(self.tfidf_scorer.model_path),
+            "bert_model_dir": str(self.bert_model_dir),
+            "device": str(self.device),
+            "feature_config": self.tfidf_scorer.feature_config,
         }
 
 

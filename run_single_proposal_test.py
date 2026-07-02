@@ -45,9 +45,12 @@ from generate_assertions import (
 )
 from llm_verifier import assertion_view
 from pair_model_runtime import (
+    DEFAULT_PAIR_BERT_MODEL_DIR,
     DEFAULT_PAIR_MODEL,
     DEFAULT_PAIR_MODEL_METADATA,
+    DEFAULT_PAIR_STACK_EVAL,
     PairModelScorer,
+    PairStackScorer,
     unavailable_pair_model_payload,
 )
 from rule_engine import analyze_pair
@@ -253,6 +256,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pair-model-path", type=Path, default=DEFAULT_PAIR_MODEL)
     parser.add_argument("--pair-model-metadata", type=Path, default=DEFAULT_PAIR_MODEL_METADATA)
     parser.add_argument("--pair-model-promote", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--pair-stack", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--pair-stack-eval", type=Path, default=DEFAULT_PAIR_STACK_EVAL)
+    parser.add_argument("--pair-bert-model-dir", type=Path, default=DEFAULT_PAIR_BERT_MODEL_DIR)
+    parser.add_argument("--pair-stack-mode", choices=["red", "candidate", "f1"], default="f1")
+    parser.add_argument("--pair-bert-max-length", type=int, default=384)
     parser.add_argument("--out-json", type=Path, default=None)
     parser.add_argument("--out-md", type=Path, default=None)
     parser.add_argument("--max-md-findings", type=int, default=80)
@@ -1561,31 +1569,95 @@ def load_or_generate_assertions(args: argparse.Namespace) -> tuple[Path, list[di
     return target_json, assertions, True
 
 
-def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | None, dict[str, Any]]:
+def _pair_model_payload(
+    scorer: PairModelScorer | PairStackScorer,
+    args: argparse.Namespace,
+    *,
+    stack_requested: bool = False,
+    stack_loaded: bool = False,
+    stack_reason: str = "",
+) -> dict[str, Any]:
+    raw_thresholds = getattr(scorer, "thresholds", {}) or {}
+    thresholds = {
+        key: ((value or {}).get("threshold") if isinstance(value, dict) else value)
+        for key, value in raw_thresholds.items()
+    }
+    feature_config = getattr(scorer, "feature_config", {})
+    if isinstance(scorer, PairStackScorer):
+        feature_config = scorer.tfidf_scorer.feature_config
+    payload = {
+        "enabled": True,
+        "loaded": True,
+        "model_name": scorer.model_name,
+        "model_path": str(getattr(scorer, "model_path", args.pair_model_path)),
+        "metadata_path": str(getattr(scorer, "metadata_path", args.pair_model_metadata)),
+        "thresholds": thresholds,
+        "feature_config": feature_config,
+        "promote": bool(args.pair_model_promote),
+        "stack_requested": stack_requested,
+        "stack_loaded": stack_loaded,
+        "stack_reason": stack_reason,
+    }
+    if isinstance(scorer, PairStackScorer):
+        payload.update(
+            {
+                "model_path": str(scorer.bert_model_dir),
+                "metadata_path": str(scorer.stack_eval_path),
+                "stack_mode": scorer.selected_mode,
+                "stack_strategy": scorer.strategy,
+                "stack_weight_bert": scorer.weight_bert,
+                "tfidf_model_name": scorer.tfidf_scorer.model_name,
+                "tfidf_model_path": str(scorer.tfidf_scorer.model_path),
+                "bert_model_dir": str(scorer.bert_model_dir),
+                "device": str(scorer.device),
+            }
+        )
+    return payload
+
+
+def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | PairStackScorer | None, dict[str, Any]]:
     if not args.pair_model:
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "disabled_by_cli")
     if not args.pair_model_path.exists():
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "model_file_missing")
     if not args.pair_model_metadata.exists():
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "metadata_file_missing")
+    stack_reason = ""
+    if args.pair_stack:
+        if not args.pair_stack_eval.exists():
+            stack_reason = "stack_eval_file_missing"
+        elif not args.pair_bert_model_dir.exists():
+            stack_reason = "bert_model_dir_missing"
+        else:
+            try:
+                stack_scorer = PairStackScorer.load(
+                    tfidf_model_path=args.pair_model_path,
+                    tfidf_metadata_path=args.pair_model_metadata,
+                    bert_model_dir=args.pair_bert_model_dir,
+                    stack_eval_path=args.pair_stack_eval,
+                    selected_mode=args.pair_stack_mode,
+                    max_length=args.pair_bert_max_length,
+                )
+            except Exception as exc:
+                stack_reason = f"stack_load_error: {exc}"
+            else:
+                return stack_scorer, _pair_model_payload(
+                    stack_scorer,
+                    args,
+                    stack_requested=True,
+                    stack_loaded=True,
+                )
     try:
         scorer = PairModelScorer.load(args.pair_model_path, args.pair_model_metadata)
     except Exception as exc:
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, f"load_error: {exc}")
-    return scorer, {
-        "enabled": True,
-        "loaded": True,
-        "model_name": scorer.model_name,
-        "model_path": str(args.pair_model_path),
-        "metadata_path": str(args.pair_model_metadata),
-        "thresholds": {
-            key: (value or {}).get("threshold")
-            for key, value in (scorer.thresholds or {}).items()
-            if isinstance(value, dict)
-        },
-        "feature_config": scorer.feature_config,
-        "promote": bool(args.pair_model_promote),
-    }
+    return scorer, _pair_model_payload(
+        scorer,
+        args,
+        stack_requested=bool(args.pair_stack),
+        stack_loaded=False,
+        stack_reason=stack_reason,
+    )
 
 
 SUPPRESSED_CANDIDATE_REASONS = {
@@ -1737,7 +1809,7 @@ def evaluate_proposal_assertion(
     proposal_index: int,
     args: argparse.Namespace,
     verifier_cache: dict[str, dict[str, Any]],
-    pair_model_scorer: PairModelScorer | None,
+    pair_model_scorer: PairModelScorer | PairStackScorer | None,
     doc_priors: dict[str, float],
     retrieval_cache: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
@@ -2637,12 +2709,22 @@ def write_report(path: Path, payload: dict[str, Any], args: argparse.Namespace) 
         pair_model_assessment = finding.get("pair_model_assessment") or {}
         if pair_model_assessment:
             thresholds = pair_model_assessment.get("thresholds") or {}
-            lines.append(
-                "- pair_model: "
-                f"score `{pair_model_assessment.get('score')}`; "
-                f"bucket `{pair_model_assessment.get('bucket')}`; "
-                f"red `{thresholds.get('red')}`; candidate `{thresholds.get('candidate')}`"
-            )
+            if pair_model_assessment.get("score_kind") == "stack":
+                lines.append(
+                    "- pair_model: "
+                    f"stack `{pair_model_assessment.get('stack_score')}`; "
+                    f"tfidf `{pair_model_assessment.get('tfidf_score')}`; "
+                    f"bert `{pair_model_assessment.get('bert_score')}`; "
+                    f"bucket `{pair_model_assessment.get('bucket')}`; "
+                    f"red `{thresholds.get('red')}`; candidate `{thresholds.get('candidate')}`"
+                )
+            else:
+                lines.append(
+                    "- pair_model: "
+                    f"score `{pair_model_assessment.get('score')}`; "
+                    f"bucket `{pair_model_assessment.get('bucket')}`; "
+                    f"red `{thresholds.get('red')}`; candidate `{thresholds.get('candidate')}`"
+                )
         for sub in finding.get("sub_findings") or []:
             lines.append(
                 "- sub_finding: "

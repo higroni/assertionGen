@@ -90,7 +90,7 @@ def has_pair_model_data(pair_model: Any) -> bool:
         return False
     return any(
         pair_model.get(key) not in (None, "", {}, [])
-        for key in ("score", "bucket", "model_name", "error")
+        for key in ("score", "stack_score", "tfidf_score", "bert_score", "bucket", "model_name", "error")
     )
 
 
@@ -164,9 +164,19 @@ def raw_finding_index(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "doc_prior_score": retrieval.get("doc_prior_score"),
                 "pair_model_assessment": {
                     "score": pair_model.get("score") if isinstance(pair_model, dict) else None,
+                    "score_kind": pair_model.get("score_kind") if isinstance(pair_model, dict) else "",
+                    "tfidf_score": pair_model.get("tfidf_score") if isinstance(pair_model, dict) else None,
+                    "bert_score": pair_model.get("bert_score") if isinstance(pair_model, dict) else None,
+                    "stack_score": pair_model.get("stack_score") if isinstance(pair_model, dict) else None,
+                    "stack_mode": pair_model.get("stack_mode") if isinstance(pair_model, dict) else "",
+                    "stack_strategy": pair_model.get("stack_strategy") if isinstance(pair_model, dict) else "",
+                    "stack_weight_bert": pair_model.get("stack_weight_bert") if isinstance(pair_model, dict) else None,
                     "bucket": pair_model.get("bucket") if isinstance(pair_model, dict) else "",
                     "model_name": pair_model.get("model_name") if isinstance(pair_model, dict) else "",
                     "thresholds": pair_model.get("thresholds") if isinstance(pair_model, dict) else {},
+                    "tfidf_model_name": pair_model.get("tfidf_model_name") if isinstance(pair_model, dict) else "",
+                    "bert_model_dir": pair_model.get("bert_model_dir") if isinstance(pair_model, dict) else "",
+                    "device": pair_model.get("device") if isinstance(pair_model, dict) else "",
                     "error": pair_model.get("error") if isinstance(pair_model, dict) else "",
                 },
             }
