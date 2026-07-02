@@ -202,17 +202,63 @@ def error_samples(rows: list[dict[str, Any]], scores: list[float], threshold: fl
     }
 
 
-def rows_to_dataset(rows: list[dict[str, Any]], Dataset: Any) -> Any:
+def input_texts(row: dict[str, Any], *, include_evidence_slots: bool, include_public_context: bool) -> tuple[str, str]:
+    proposal = str(row.get("proposal_text") or "")
+    existing = str(row.get("existing_text") or "")
+    proposal_parts = [proposal]
+    existing_parts = [existing]
+
+    if include_evidence_slots:
+        proposal_slot_parts = []
+        existing_slot_parts = []
+        for item in row.get("evidence_slots") or []:
+            if not isinstance(item, dict):
+                continue
+            slot = str(item.get("slot") or "").strip()
+            proposal_value = str(item.get("proposal") or "").strip()
+            existing_value = str(item.get("existing") or "").strip()
+            if slot and (proposal_value or existing_value):
+                proposal_slot_parts.append(f"{slot}: {proposal_value}")
+                existing_slot_parts.append(f"{slot}: {existing_value}")
+        if proposal_slot_parts:
+            proposal_parts.append("Evidence slots: " + " | ".join(proposal_slot_parts))
+        if existing_slot_parts:
+            existing_parts.append("Evidence slots: " + " | ".join(existing_slot_parts))
+
+    if include_public_context:
+        legal_area = str(row.get("legal_area_public") or "").strip()
+        hierarchy = str(row.get("existing_hierarchy_level") or "").strip()
+        if legal_area:
+            proposal_parts.append(f"Legal area: {legal_area}")
+            existing_parts.append(f"Legal area: {legal_area}")
+        if hierarchy:
+            existing_parts.append(f"Existing hierarchy: {hierarchy}")
+
+    return "\n".join(part for part in proposal_parts if part), "\n".join(part for part in existing_parts if part)
+
+
+def rows_to_dataset(
+    rows: list[dict[str, Any]],
+    Dataset: Any,
+    *,
+    include_evidence_slots: bool,
+    include_public_context: bool,
+) -> Any:
     return Dataset.from_list(
-        [
-            {
-                "pair_id": row["pair_id"],
-                "proposal_text": row["proposal_text"],
-                "existing_text": row["existing_text"],
-                "label": LABEL_TO_ID[row["label"]],
-            }
-            for row in rows
-        ]
+        [{
+            "pair_id": row["pair_id"],
+            "proposal_input": input_texts(
+                row,
+                include_evidence_slots=include_evidence_slots,
+                include_public_context=include_public_context,
+            )[0],
+            "existing_input": input_texts(
+                row,
+                include_evidence_slots=include_evidence_slots,
+                include_public_context=include_public_context,
+            )[1],
+            "label": LABEL_TO_ID[row["label"]],
+        } for row in rows]
     )
 
 
@@ -266,6 +312,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=20260702)
     parser.add_argument("--target-precision", type=float, default=0.95)
     parser.add_argument("--target-recall", type=float, default=0.95)
+    parser.add_argument("--fp16", action="store_true")
+    parser.add_argument("--bf16", action="store_true")
+    parser.add_argument("--include-evidence-slots", action="store_true")
+    parser.add_argument("--include-public-context", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Load data/tokenizer and write a plan without training.")
     return parser.parse_args()
 
@@ -298,18 +348,22 @@ def main() -> int:
 
     def tokenize(batch: dict[str, list[Any]]) -> dict[str, Any]:
         return tokenizer(
-            batch["proposal_text"],
-            batch["existing_text"],
+            batch["proposal_input"],
+            batch["existing_input"],
             truncation=True,
             max_length=args.max_length,
         )
 
-    train_ds = rows_to_dataset(train_rows, Dataset).map(tokenize, batched=True)
-    dev_ds = rows_to_dataset(dev_rows, Dataset).map(tokenize, batched=True)
-    test_ds = rows_to_dataset(test_rows, Dataset).map(tokenize, batched=True)
-    train_ds = train_ds.remove_columns(["proposal_text", "existing_text", "pair_id"])
-    dev_ds = dev_ds.remove_columns(["proposal_text", "existing_text", "pair_id"])
-    test_ds = test_ds.remove_columns(["proposal_text", "existing_text", "pair_id"])
+    dataset_kwargs = {
+        "include_evidence_slots": args.include_evidence_slots,
+        "include_public_context": args.include_public_context,
+    }
+    train_ds = rows_to_dataset(train_rows, Dataset, **dataset_kwargs).map(tokenize, batched=True)
+    dev_ds = rows_to_dataset(dev_rows, Dataset, **dataset_kwargs).map(tokenize, batched=True)
+    test_ds = rows_to_dataset(test_rows, Dataset, **dataset_kwargs).map(tokenize, batched=True)
+    train_ds = train_ds.remove_columns(["proposal_input", "existing_input", "pair_id"])
+    dev_ds = dev_ds.remove_columns(["proposal_input", "existing_input", "pair_id"])
+    test_ds = test_ds.remove_columns(["proposal_input", "existing_input", "pair_id"])
 
     if args.dry_run:
         report = {
@@ -321,6 +375,8 @@ def main() -> int:
             "output_dir": str(args.out_dir),
             "dataset_summary": dataset_summary,
             "max_length": args.max_length,
+            "include_evidence_slots": args.include_evidence_slots,
+            "include_public_context": args.include_public_context,
             "message": "Dry run loaded dataset and tokenizer; no model was trained.",
         }
         write_json(args.out_dir / "bert_training_dry_run.json", report)
@@ -359,6 +415,8 @@ def main() -> int:
         "greater_is_better": True,
         "seed": args.seed,
         "report_to": [],
+        "fp16": args.fp16,
+        "bf16": args.bf16,
     }
     training_signature = inspect.signature(TrainingArguments.__init__)
     if "eval_strategy" in training_signature.parameters:
@@ -367,15 +425,20 @@ def main() -> int:
         training_kwargs["evaluation_strategy"] = "epoch"
     training_args = TrainingArguments(**training_kwargs)
 
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=train_ds,
-        eval_dataset=dev_ds,
-        tokenizer=tokenizer,
-        data_collator=DataCollatorWithPadding(tokenizer),
-        compute_metrics=compute_metrics,
-    )
+    trainer_kwargs = {
+        "model": model,
+        "args": training_args,
+        "train_dataset": train_ds,
+        "eval_dataset": dev_ds,
+        "data_collator": DataCollatorWithPadding(tokenizer),
+        "compute_metrics": compute_metrics,
+    }
+    trainer_signature = inspect.signature(Trainer.__init__)
+    if "processing_class" in trainer_signature.parameters:
+        trainer_kwargs["processing_class"] = tokenizer
+    else:
+        trainer_kwargs["tokenizer"] = tokenizer
+    trainer = Trainer(**trainer_kwargs)
     trainer.train()
     trainer.save_model(str(args.out_dir / "model"))
     tokenizer.save_pretrained(str(args.out_dir / "model"))
@@ -410,6 +473,10 @@ def main() -> int:
             "weight_decay": args.weight_decay,
             "warmup_ratio": args.warmup_ratio,
             "seed": args.seed,
+            "fp16": args.fp16,
+            "bf16": args.bf16,
+            "include_evidence_slots": args.include_evidence_slots,
+            "include_public_context": args.include_public_context,
         },
         "thresholds": thresholds,
         "test_metrics": test_metrics,

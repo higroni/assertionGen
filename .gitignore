@@ -1,6 +1,7 @@
 .env
 __pycache__/
 *.py[cod]
+.venv*/
 
 # Local secrets/config
 .env.*
@@ -33,6 +34,9 @@ outputs/**/*.joblib
 outputs/**/*predictions*.jsonl
 outputs/**/*errors*.json
 outputs/**/pair_baseline_eval*.json
+outputs/pair_bert*/checkpoints/
+outputs/pair_bert*/model/
+outputs/pair_bert*/*dry_run*.json
 
 # Runtime logs and caches
 *.log

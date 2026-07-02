@@ -1,0 +1,289 @@
+{
+  "base_model": "classla/bcms-bertic",
+  "dataset_dir": "public_artifacts\\serbian_legal_conflict_pairs_v0_1",
+  "dataset_summary": {
+    "dev": {
+      "labels": {
+        "conflict": 79,
+        "no_conflict": 80
+      },
+      "rows": 159
+    },
+    "test": {
+      "labels": {
+        "conflict": 198,
+        "no_conflict": 200
+      },
+      "rows": 398
+    },
+    "train": {
+      "labels": {
+        "conflict": 712,
+        "no_conflict": 720
+      },
+      "rows": 1432
+    }
+  },
+  "model_preset": "bertic",
+  "output_dir": "outputs\\pair_bertic_evidence_v0_1",
+  "test_by_family_red": {
+    "definition": {
+      "accuracy": 0.875,
+      "f1": 0.9333333333333333,
+      "fn": 3,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.875,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 24,
+      "tp": 21
+    },
+    "hierarchy": {
+      "accuracy": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "fn": 3,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 21,
+      "tp": 18
+    },
+    "implementation_or_transition": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 6,
+      "tp": 6
+    },
+    "interpretation": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 4,
+      "tp": 4
+    },
+    "no_conflict": {
+      "accuracy": 0.95,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 190,
+      "total": 200,
+      "tp": 0
+    },
+    "norm_substance": {
+      "accuracy": 0.921875,
+      "f1": 0.959349593495935,
+      "fn": 5,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.921875,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 64,
+      "tp": 59
+    },
+    "procedure": {
+      "accuracy": 0.8461538461538461,
+      "f1": 0.9166666666666666,
+      "fn": 4,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8461538461538461,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 26,
+      "tp": 22
+    },
+    "scope_or_role": {
+      "accuracy": 0.9117647058823529,
+      "f1": 0.9538461538461539,
+      "fn": 3,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.9117647058823529,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 34,
+      "tp": 31
+    },
+    "temporal_scope": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 19,
+      "tp": 19
+    }
+  },
+  "test_by_label_source_red": {
+    "reviewed_real_no_conflict": {
+      "accuracy": 1.0,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 79,
+      "total": 79,
+      "tp": 0
+    },
+    "reviewed_silver_hard_negative": {
+      "accuracy": 0.9173553719008265,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 111,
+      "total": 121,
+      "tp": 0
+    },
+    "reviewed_silver_positive": {
+      "accuracy": 0.9090909090909091,
+      "f1": 0.9523809523809523,
+      "fn": 18,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "roc_auc": NaN,
+      "threshold": 0.9237988591194153,
+      "tn": 0,
+      "total": 198,
+      "tp": 180
+    }
+  },
+  "test_metrics": {
+    "candidate": {
+      "accuracy": 0.9346733668341709,
+      "f1": 0.9346733668341709,
+      "fn": 12,
+      "fp": 14,
+      "precision": 0.93,
+      "recall": 0.9393939393939394,
+      "roc_auc": 0.9866287878787879,
+      "threshold": 0.4540371298789978,
+      "tn": 186,
+      "total": 398,
+      "tp": 186
+    },
+    "f1": {
+      "accuracy": 0.9296482412060302,
+      "f1": 0.9306930693069307,
+      "fn": 10,
+      "fp": 18,
+      "precision": 0.912621359223301,
+      "recall": 0.9494949494949495,
+      "roc_auc": 0.9866287878787879,
+      "threshold": 0.26645269989967346,
+      "tn": 182,
+      "total": 398,
+      "tp": 188
+    },
+    "red": {
+      "accuracy": 0.9296482412060302,
+      "f1": 0.9278350515463918,
+      "fn": 18,
+      "fp": 10,
+      "precision": 0.9473684210526315,
+      "recall": 0.9090909090909091,
+      "roc_auc": 0.9866287878787879,
+      "threshold": 0.9237988591194153,
+      "tn": 190,
+      "total": 398,
+      "tp": 180
+    }
+  },
+  "thresholds": {
+    "candidate": {
+      "accuracy": 0.9371069182389937,
+      "f1": 0.9390243902439024,
+      "fn": 2,
+      "fp": 8,
+      "mode": "target_recall",
+      "precision": 0.9058823529411765,
+      "recall": 0.9746835443037974,
+      "roc_auc": 0.9857594936708861,
+      "threshold": 0.4540371298789978,
+      "tn": 72,
+      "total": 159,
+      "tp": 77
+    },
+    "f1": {
+      "accuracy": 0.9433962264150944,
+      "f1": 0.9461077844311377,
+      "fn": 0,
+      "fp": 9,
+      "mode": "max_f1",
+      "precision": 0.8977272727272727,
+      "recall": 1.0,
+      "roc_auc": 0.9857594936708861,
+      "threshold": 0.26645269989967346,
+      "tn": 71,
+      "total": 159,
+      "tp": 79
+    },
+    "red": {
+      "accuracy": 0.9371069182389937,
+      "f1": 0.9342105263157895,
+      "fn": 8,
+      "fp": 2,
+      "mode": "target_precision",
+      "precision": 0.9726027397260274,
+      "recall": 0.8987341772151899,
+      "roc_auc": 0.9857594936708861,
+      "threshold": 0.9237988591194153,
+      "tn": 78,
+      "total": 159,
+      "tp": 71
+    }
+  },
+  "trained_at": "2026-07-02T05:53:19Z",
+  "training_args": {
+    "bf16": false,
+    "epochs": 3.0,
+    "eval_batch_size": 16,
+    "fp16": true,
+    "include_evidence_slots": true,
+    "include_public_context": true,
+    "learning_rate": 2e-05,
+    "max_length": 512,
+    "seed": 20260702,
+    "train_batch_size": 8,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01
+  }
+}

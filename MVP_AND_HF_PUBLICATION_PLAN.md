@@ -31,6 +31,10 @@ Vec postoji dosta materijala za MVP/public artefakt:
   - `conflict`: 989;
   - `no_conflict`: 1.000;
   - validation: 0 critical, 0 warning, 0 private path/secret hits, 0 mojibake rows.
+- Prvi BERTic benchmark je uradjen:
+  - text-only BERTic: test AUC 0.962, F1 prag 0.898;
+  - evidence+context BERTic: test AUC 0.987, F1 prag 0.931;
+  - structured TF-IDF baseline je i dalje jaci na ovom pair datasetu u F1 modu, sto znaci da BERT model treba pozicionirati kao evidence-aware reranker/verifier, ne kao raw text-only classifier.
 - Planovi i dokumentacija:
   - `DATA_PLAN.MD`
   - `publish_plan.MD`
