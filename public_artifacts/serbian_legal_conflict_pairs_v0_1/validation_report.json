@@ -1,0 +1,32 @@
+{
+  "critical_count": 0,
+  "issue_count": 0,
+  "issues": [],
+  "stats": {
+    "families": {
+      "definition": 122,
+      "hierarchy": 121,
+      "implementation_or_transition": 58,
+      "interpretation": 20,
+      "no_conflict": 1000,
+      "norm_substance": 239,
+      "procedure": 160,
+      "scope_or_role": 122,
+      "temporal_scope": 147
+    },
+    "label_sources": {
+      "reviewed_real_no_conflict": 500,
+      "reviewed_silver_hard_negative": 500,
+      "reviewed_silver_positive": 989
+    },
+    "labels": {
+      "conflict": 989,
+      "no_conflict": 1000
+    },
+    "mojibake_rows": 0,
+    "private_hits": 0,
+    "rows": 1989
+  },
+  "validated_at": "2026-07-02T05:40:52Z",
+  "warning_count": 0
+}

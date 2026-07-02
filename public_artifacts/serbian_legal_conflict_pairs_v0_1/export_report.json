@@ -1,0 +1,71 @@
+{
+  "dataset_id": "serbian_legal_conflict_pairs_v0_1",
+  "exported_at": "2026-07-02T05:40:52Z",
+  "out_dir": "public_artifacts\\serbian_legal_conflict_pairs_v0_1",
+  "private_fields_removed": [
+    "source_file",
+    "source location fields",
+    "assertion_uid",
+    "assertion_id",
+    "original_case_id",
+    "review.note",
+    "internal rule ids"
+  ],
+  "schema_version": "public_pair_v0.1",
+  "source_dataset_dir": "datasets\\legal_conflicts_v1",
+  "splits": {
+    "dev": {
+      "labels": {
+        "conflict": 79,
+        "no_conflict": 80
+      },
+      "rows": 159
+    },
+    "test": {
+      "labels": {
+        "conflict": 198,
+        "no_conflict": 200
+      },
+      "rows": 398
+    },
+    "train": {
+      "labels": {
+        "conflict": 712,
+        "no_conflict": 720
+      },
+      "rows": 1432
+    }
+  },
+  "validation": {
+    "critical_count": 0,
+    "issue_count": 0,
+    "issues": [],
+    "stats": {
+      "families": {
+        "definition": 122,
+        "hierarchy": 121,
+        "implementation_or_transition": 58,
+        "interpretation": 20,
+        "no_conflict": 1000,
+        "norm_substance": 239,
+        "procedure": 160,
+        "scope_or_role": 122,
+        "temporal_scope": 147
+      },
+      "label_sources": {
+        "reviewed_real_no_conflict": 500,
+        "reviewed_silver_hard_negative": 500,
+        "reviewed_silver_positive": 989
+      },
+      "labels": {
+        "conflict": 989,
+        "no_conflict": 1000
+      },
+      "mojibake_rows": 0,
+      "private_hits": 0,
+      "rows": 1989
+    },
+    "validated_at": "2026-07-02T05:40:52Z",
+    "warning_count": 0
+  }
+}
