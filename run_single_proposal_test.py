@@ -51,6 +51,7 @@ from pair_model_runtime import (
     DEFAULT_PAIR_STACK_EVAL,
     PairModelScorer,
     PairStackScorer,
+    PairStackServiceClient,
     unavailable_pair_model_payload,
 )
 from rule_engine import analyze_pair
@@ -261,6 +262,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pair-bert-model-dir", type=Path, default=DEFAULT_PAIR_BERT_MODEL_DIR)
     parser.add_argument("--pair-stack-mode", choices=["red", "candidate", "f1"], default="f1")
     parser.add_argument("--pair-bert-max-length", type=int, default=384)
+    parser.add_argument("--pair-stack-service-url", default="")
+    parser.add_argument("--pair-stack-service-timeout", type=float, default=60.0)
     parser.add_argument("--out-json", type=Path, default=None)
     parser.add_argument("--out-md", type=Path, default=None)
     parser.add_argument("--max-md-findings", type=int, default=80)
@@ -1570,7 +1573,7 @@ def load_or_generate_assertions(args: argparse.Namespace) -> tuple[Path, list[di
 
 
 def _pair_model_payload(
-    scorer: PairModelScorer | PairStackScorer,
+    scorer: PairModelScorer | PairStackScorer | PairStackServiceClient,
     args: argparse.Namespace,
     *,
     stack_requested: bool = False,
@@ -1585,6 +1588,8 @@ def _pair_model_payload(
     feature_config = getattr(scorer, "feature_config", {})
     if isinstance(scorer, PairStackScorer):
         feature_config = scorer.tfidf_scorer.feature_config
+    elif isinstance(scorer, PairStackServiceClient):
+        feature_config = scorer.feature_config
     payload = {
         "enabled": True,
         "loaded": True,
@@ -1612,10 +1617,25 @@ def _pair_model_payload(
                 "device": str(scorer.device),
             }
         )
+    elif isinstance(scorer, PairStackServiceClient):
+        payload.update(
+            {
+                "model_path": str(scorer.model_path),
+                "metadata_path": str(scorer.metadata_path),
+                "stack_mode": scorer.selected_mode,
+                "stack_strategy": scorer.strategy,
+                "stack_weight_bert": scorer.weight_bert,
+                "bert_model_dir": str(scorer.health.get("bert_model_dir") or ""),
+                "device": scorer.device,
+                "loaded_via_service": True,
+                "service_url": scorer.service_url,
+                "service_pid": scorer.health.get("pid"),
+            }
+        )
     return payload
 
 
-def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | PairStackScorer | None, dict[str, Any]]:
+def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | PairStackScorer | PairStackServiceClient | None, dict[str, Any]]:
     if not args.pair_model:
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "disabled_by_cli")
     if not args.pair_model_path.exists():
@@ -1624,6 +1644,21 @@ def load_pair_model_scorer(args: argparse.Namespace) -> tuple[PairModelScorer | 
         return None, unavailable_pair_model_payload(args.pair_model_path, args.pair_model_metadata, "metadata_file_missing")
     stack_reason = ""
     if args.pair_stack:
+        if args.pair_stack_service_url:
+            try:
+                service_scorer = PairStackServiceClient.load(
+                    args.pair_stack_service_url,
+                    timeout=args.pair_stack_service_timeout,
+                )
+            except Exception as exc:
+                stack_reason = f"service_load_error: {exc}"
+            else:
+                return service_scorer, _pair_model_payload(
+                    service_scorer,
+                    args,
+                    stack_requested=True,
+                    stack_loaded=True,
+                )
         if not args.pair_stack_eval.exists():
             stack_reason = "stack_eval_file_missing"
         elif not args.pair_bert_model_dir.exists():
@@ -1809,7 +1844,7 @@ def evaluate_proposal_assertion(
     proposal_index: int,
     args: argparse.Namespace,
     verifier_cache: dict[str, dict[str, Any]],
-    pair_model_scorer: PairModelScorer | PairStackScorer | None,
+    pair_model_scorer: PairModelScorer | PairStackScorer | PairStackServiceClient | None,
     doc_priors: dict[str, float],
     retrieval_cache: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:

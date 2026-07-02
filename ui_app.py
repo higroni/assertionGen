@@ -10,7 +10,9 @@ Open:
 
 from __future__ import annotations
 
+import atexit
 import argparse
+import http.client
 from email import policy
 from email.parser import BytesParser
 import hashlib
@@ -34,13 +36,17 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 from xml.etree import ElementTree
 
+from pair_model_runtime import DEFAULT_PAIR_STACK_SERVICE_URL
+
 
 APP_DB = Path("ui_analyses.db")
 RUN_ROOT = Path("ui_runs")
 ASSERTION_DB = Path("legal_assertions.db")
 HOST = "127.0.0.1"
 PORT = 8787
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.2"
+PAIR_STACK_SERVICE_URL = os.getenv("PAIR_STACK_SERVICE_URL", DEFAULT_PAIR_STACK_SERVICE_URL)
+PAIR_STACK_SERVICE_PROC: subprocess.Popen[str] | None = None
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.3"
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
@@ -1093,6 +1099,75 @@ def canonicalize_substantive_items(items: list[dict[str, Any]]) -> list[dict[str
     )
 
 
+def pair_stack_service_health(timeout: float = 1.0) -> dict[str, Any] | None:
+    parsed = urlparse(PAIR_STACK_SERVICE_URL.rstrip("/") + "/health")
+    if parsed.scheme != "http" or not parsed.hostname:
+        return None
+    connection = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+    try:
+        connection.request("GET", parsed.path or "/health", headers={"Accept": "application/json"})
+        response = connection.getresponse()
+        if response.status >= 400:
+            return None
+        payload = json.loads(response.read().decode("utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    finally:
+        connection.close()
+    return payload if isinstance(payload, dict) and payload.get("loaded") else None
+
+
+def ensure_pair_stack_service() -> str:
+    global PAIR_STACK_SERVICE_PROC
+    if pair_stack_service_health(timeout=0.75):
+        return PAIR_STACK_SERVICE_URL
+
+    if PAIR_STACK_SERVICE_PROC is None or PAIR_STACK_SERVICE_PROC.poll() is not None:
+        RUN_ROOT.mkdir(parents=True, exist_ok=True)
+        log_path = RUN_ROOT / "pair_stack_service.log"
+        log_file = log_path.open("a", encoding="utf-8")
+        try:
+            PAIR_STACK_SERVICE_PROC = subprocess.Popen(
+                [
+                    sys.executable,
+                    str(Path(__file__).with_name("pair_stack_service.py")),
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    PAIR_STACK_SERVICE_URL.rsplit(":", 1)[-1].split("/", 1)[0],
+                    "--pair-stack-mode",
+                    "f1",
+                ],
+                cwd=Path(__file__).parent,
+                stdout=log_file,
+                stderr=log_file,
+                text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        finally:
+            log_file.close()
+
+    deadline = time.perf_counter() + 90.0
+    while time.perf_counter() < deadline:
+        health = pair_stack_service_health(timeout=1.0)
+        if health:
+            return PAIR_STACK_SERVICE_URL
+        if PAIR_STACK_SERVICE_PROC and PAIR_STACK_SERVICE_PROC.poll() is not None:
+            raise RuntimeError(f"Pair stack service stopped during startup. See {RUN_ROOT / 'pair_stack_service.log'}")
+        time.sleep(0.5)
+    raise RuntimeError(f"Pair stack service did not become ready. See {RUN_ROOT / 'pair_stack_service.log'}")
+
+
+def stop_pair_stack_service() -> None:
+    global PAIR_STACK_SERVICE_PROC
+    if PAIR_STACK_SERVICE_PROC and PAIR_STACK_SERVICE_PROC.poll() is None:
+        PAIR_STACK_SERVICE_PROC.terminate()
+    PAIR_STACK_SERVICE_PROC = None
+
+
+atexit.register(stop_pair_stack_service)
+
+
 def analysis_command(
     proposal_txt: Path,
     run_dir: Path,
@@ -1103,6 +1178,7 @@ def analysis_command(
     verifier_json: Path | None = None,
     generate: bool = False,
     document_type: str = "proposal",
+    pair_stack_service_url: str = "",
 ) -> list[str]:
     cmd = [
         sys.executable,
@@ -1129,6 +1205,8 @@ def analysis_command(
         "--pair-stack-mode",
         "f1",
     ]
+    if pair_stack_service_url:
+        cmd.extend(["--pair-stack-service-url", pair_stack_service_url])
     if proposal_json:
         cmd.extend(["--proposal-json", str(proposal_json)])
     if generate:
@@ -1172,6 +1250,14 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
             ),
         )
 
+    started = time.perf_counter()
+    pair_stack_service_url = ""
+    pair_stack_service_error = ""
+    try:
+        pair_stack_service_url = ensure_pair_stack_service()
+    except Exception as exc:
+        pair_stack_service_error = str(exc)
+
     cmd = analysis_command(
         proposal_txt,
         run_dir,
@@ -1180,8 +1266,8 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
         proposal_json=proposal_json,
         generate=False,
         document_type=options["document_type"],
+        pair_stack_service_url=pair_stack_service_url,
     )
-    started = time.perf_counter()
     try:
         proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
         elapsed = round(time.perf_counter() - started, 2)
@@ -1232,6 +1318,7 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
                 verifier_json=verifier_json,
                 generate=False,
                 document_type=options["document_type"],
+                pair_stack_service_url=pair_stack_service_url,
             )
             rerun_proc = subprocess.run(
                 rerun_cmd,
@@ -1246,6 +1333,11 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
             elapsed = round(time.perf_counter() - started, 2)
         report = json.loads(out_json.read_text(encoding="utf-8"))
         report["ui_options"] = options
+        report["pair_stack_service"] = {
+            "url": pair_stack_service_url,
+            "error": pair_stack_service_error,
+            "enabled": bool(pair_stack_service_url),
+        }
         report["ui_normalized"] = normalize_report(report)
         md = out_md.read_text(encoding="utf-8") if out_md.exists() else ""
         with db_connect() as con:
@@ -1271,7 +1363,8 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
             )
             result = load_analysis(con, analysis_id)
             result["last_run_seconds"] = elapsed
-            result["stdout"] = ((verifier_stdout + "\n") if verifier_stdout else "") + proc.stdout[-4000:]
+            service_stdout = f"pair_stack_service_error: {pair_stack_service_error}\n" if pair_stack_service_error else ""
+            result["stdout"] = service_stdout + ((verifier_stdout + "\n") if verifier_stdout else "") + proc.stdout[-4000:]
             return result
     except Exception as exc:
         with db_connect() as con:

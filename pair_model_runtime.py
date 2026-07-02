@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import json
+import http.client
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import joblib
 
@@ -16,6 +18,7 @@ DEFAULT_PAIR_MODEL = Path("outputs/pair_structured_fields_baseline_v1/tfidf_stru
 DEFAULT_PAIR_MODEL_METADATA = Path("outputs/pair_structured_fields_baseline_v1/tfidf_structured_fields_logreg.metadata.json")
 DEFAULT_PAIR_BERT_MODEL_DIR = Path("outputs/pair_bertic_evidence_v0_1/model")
 DEFAULT_PAIR_STACK_EVAL = Path("outputs/pair_score_stack_v0_1/pair_score_stack_eval.json")
+DEFAULT_PAIR_STACK_SERVICE_URL = "http://127.0.0.1:8798"
 
 
 def _compact(value: Any) -> str:
@@ -377,6 +380,84 @@ class PairStackScorer:
             "device": str(self.device),
             "feature_config": self.tfidf_scorer.feature_config,
         }
+
+
+class PairStackServiceClient:
+    def __init__(self, service_url: str, health: dict[str, Any], *, timeout: float = 60.0) -> None:
+        self.service_url = service_url.rstrip("/")
+        self.health = health
+        self.timeout = timeout
+        self.model_name = str(health.get("model_name") or "pair_score_stack_service")
+        self.model_path = str(health.get("model_path") or health.get("bert_model_dir") or self.service_url)
+        self.metadata_path = str(health.get("metadata_path") or health.get("stack_eval_path") or "")
+        self.thresholds = health.get("thresholds") or {}
+        self.feature_config = health.get("feature_config") or {}
+        self.selected_mode = str(health.get("stack_mode") or "")
+        self.strategy = str(health.get("stack_strategy") or "")
+        self.weight_bert = health.get("stack_weight_bert")
+        self.device = str(health.get("device") or "")
+
+    @classmethod
+    def load(cls, service_url: str, *, timeout: float = 60.0) -> "PairStackServiceClient":
+        payload = _http_json("GET", service_url.rstrip("/") + "/health", timeout=timeout)
+        if not payload.get("loaded"):
+            raise RuntimeError(str(payload.get("reason") or "pair_stack_service_not_loaded"))
+        return cls(service_url, payload, timeout=timeout)
+
+    def score(
+        self,
+        proposal: dict[str, Any],
+        existing: dict[str, Any],
+        rule_result: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        result = _http_json(
+            "POST",
+            self.service_url + "/score",
+            payload={
+                "proposal": proposal,
+                "existing": existing,
+                "rule_result": rule_result or {},
+            },
+            timeout=self.timeout,
+        )
+        result.setdefault("service_url", self.service_url)
+        result.setdefault("loaded_via_service", True)
+        return result
+
+
+def _http_json(method: str, url: str, *, payload: dict[str, Any] | None = None, timeout: float = 60.0) -> dict[str, Any]:
+    parsed = urlparse(url)
+    if parsed.scheme != "http" or not parsed.hostname:
+        raise RuntimeError(f"Unsupported pair stack service URL: {url}")
+    path = parsed.path or "/"
+    if parsed.query:
+        path += "?" + parsed.query
+    data = None
+    headers = {"Accept": "application/json"}
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json; charset=utf-8"
+        headers["Content-Length"] = str(len(data))
+    connection = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+    try:
+        connection.request(method, path, body=data, headers=headers)
+        response = connection.getresponse()
+        body = response.read().decode("utf-8")
+    except OSError as exc:
+        raise RuntimeError(f"pair_stack_service_unavailable: {exc}") from exc
+    finally:
+        connection.close()
+    if response.status >= 400:
+        raise RuntimeError(f"pair_stack_service_http_{response.status}: {body}")
+    try:
+        result = json.loads(body)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"pair_stack_service_invalid_json: {exc}") from exc
+    if not isinstance(result, dict):
+        raise RuntimeError("pair_stack_service_invalid_payload")
+    if result.get("error"):
+        raise RuntimeError(str(result.get("error")))
+    return result
 
 
 def unavailable_pair_model_payload(model_path: Path, metadata_path: Path, reason: str) -> dict[str, Any]:
