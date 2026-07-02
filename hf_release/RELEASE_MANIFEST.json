@@ -1,0 +1,58 @@
+{
+  "release_id": "serbian_legal_conflict_hf_v0_1",
+  "release_date": "2026-07-02",
+  "status": "research_preview",
+  "intended_public_assets": {
+    "dataset_repo_suggestion": "serbian-legal-conflict-pairs-v0.1",
+    "model_repo_suggestion": "serbian-legal-conflict-reranker-bertic-v0.1"
+  },
+  "source_paths": {
+    "public_dataset": "public_artifacts/serbian_legal_conflict_pairs_v0_1",
+    "bert_model": "outputs/pair_bertic_evidence_v0_1/model",
+    "bert_report": "outputs/pair_bertic_evidence_v0_1/PAIR_BERT_REPORT.md",
+    "bert_eval_json": "outputs/pair_bertic_evidence_v0_1/bert_eval_report.json",
+    "score_stack_report": "outputs/pair_score_stack_v0_1/PAIR_SCORE_STACK_EVAL.md",
+    "score_stack_json": "outputs/pair_score_stack_v0_1/pair_score_stack_eval.json"
+  },
+  "dataset_summary": {
+    "rows": 1989,
+    "train": 1432,
+    "dev": 159,
+    "test": 398,
+    "labels": {
+      "conflict": 989,
+      "no_conflict": 1000
+    }
+  },
+  "model_summary": {
+    "base_model": "classla/bcms-bertic",
+    "architecture": "ElectraForSequenceClassification",
+    "task": "pair-level legal conflict reranking",
+    "labels": [
+      "no_conflict",
+      "conflict"
+    ],
+    "test_roc_auc": 0.9866287878787879,
+    "test_red_precision": 0.9473684210526315,
+    "test_red_recall": 0.9090909090909091,
+    "test_red_f1": 0.9278350515463918
+  },
+  "stack_summary": {
+    "strategy": "weighted",
+    "weight_bert": 0.18,
+    "threshold": 0.5658835946,
+    "heldout_test_precision": 0.984211,
+    "heldout_test_recall": 0.944444,
+    "heldout_test_f1": 0.963918,
+    "heldout_test_fp": 3,
+    "heldout_test_fn": 11
+  },
+  "public_private_boundary": [
+    "No API keys or tokens",
+    "No .env files",
+    "No SQLite databases",
+    "No full local assertion corpus",
+    "No private UI feedback database",
+    "No full internal rule-engine heuristics"
+  ]
+}

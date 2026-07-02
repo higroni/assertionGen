@@ -37,6 +37,7 @@ outputs/**/pair_baseline_eval*.json
 outputs/pair_bert*/checkpoints/
 outputs/pair_bert*/model/
 outputs/pair_bert*/*dry_run*.json
+hf_release/_staging/
 
 # Runtime logs and caches
 *.log
