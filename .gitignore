@@ -22,6 +22,7 @@ hf_weak_negatives*/
 llm_positive_conflicts*/
 llm_hard_negatives*/
 datasets/*/interim/
+datasets/ui_feedback_pairs*/
 real_no_conflicts*/_tmp/
 synthetic_proposals_v1/eval_results/
 synthetic_proposals_v1/eval_results*/assertions/
