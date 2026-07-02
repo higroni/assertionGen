@@ -35,6 +35,11 @@ Vec postoji dosta materijala za MVP/public artefakt:
   - text-only BERTic: test AUC 0.962, F1 prag 0.898;
   - evidence+context BERTic: test AUC 0.987, F1 prag 0.931;
   - structured TF-IDF baseline je i dalje jaci na ovom pair datasetu u F1 modu, sto znaci da BERT model treba pozicionirati kao evidence-aware reranker/verifier, ne kao raw text-only classifier.
+- Prvi stacked score benchmark je uradjen:
+  - structured TF-IDF + evidence BERTic;
+  - najbolji dev-tuned F1/candidate stack: test precision 0.984, recall 0.944, F1 0.964, FP 3, FN 11;
+  - red stack: test precision 0.979, recall 0.944, F1 0.961, FP 4, FN 11;
+  - zakljucak: za MVP pipeline najbolji pravac je score-level stack, a za Hugging Face public asset BERTic evidence reranker ostaje profesionalni model artefakt.
 - Planovi i dokumentacija:
   - `DATA_PLAN.MD`
   - `publish_plan.MD`
