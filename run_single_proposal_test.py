@@ -1365,6 +1365,90 @@ def source_article_fallback_candidates(
     return out
 
 
+def is_public_interest_declaration(text: str) -> bool:
+    return "delatnost od opsteg interesa" in normalize_light(text)
+
+
+def is_risk_environment_clause(text: str) -> bool:
+    normalized = normalize_light(text)
+    return (
+        "na nacin kojim se obezbed" in normalized
+        and "najmanji rizik" in normalized
+        and "zivota i zdravlja ljudi" in normalized
+        and "zivotne sredine" in normalized
+    )
+
+
+def is_alignment_deadline_clause(text: str) -> bool:
+    normalized = normalize_light(text)
+    return (
+        "usklad" in normalized
+        and "odredbama ovog" in normalized
+        and "stupanja na snagu" in normalized
+    )
+
+
+def is_generic_adoption_deadline_clause(text: str) -> bool:
+    normalized = normalize_light(text)
+    return "donece se" in normalized and "roku" in normalized and "stupanja na snagu" in normalized
+
+
+def has_self_reference_exception(text: str) -> bool:
+    normalized = normalize_light(text)
+    return (
+        "osim ako ovim zakonom nije drukcije odredeno" in normalized
+        or "osim ako ovim zakonom nije drukcije odredjeno" in normalized
+        or "ako ovim zakonom nije drukcije odredeno" in normalized
+        or "ako ovim zakonom nije drukcije odredjeno" in normalized
+    )
+
+
+def is_scope_article_template(text: str) -> bool:
+    normalized = normalize_light(text)
+    return normalized.startswith("ovim zakonom ureduju se") or (
+        normalized.startswith("clan") and "ovim zakonom ureduju se" in normalized[:80]
+    )
+
+
+def generic_cross_act_boilerplate_reason(
+    proposal: dict[str, Any],
+    existing: dict[str, Any],
+    rule_result: dict[str, Any],
+    *,
+    best_doc_prior: float,
+    min_doc_prior: float,
+) -> str:
+    if proposal_assertion_origin(proposal) not in {"api_generated", "local_article_fallback"}:
+        return ""
+    if best_doc_prior >= min_doc_prior:
+        return ""
+    proposal_text = str(proposal.get("source_text") or "")
+    existing_text = str(existing.get("source_text") or "")
+    rule_id = str(rule_result.get("rule_id") or "")
+    if is_commencement_article_text(proposal_text) and is_commencement_article_text(existing_text):
+        return "generic_commencement_cross_act"
+    if is_self_referential_implementing_deadline(proposal_text) and (
+        is_self_referential_implementing_deadline(existing_text) or is_generic_adoption_deadline_clause(existing_text)
+    ):
+        return "generic_implementing_deadline_cross_act"
+    if is_alignment_deadline_clause(proposal_text) and (
+        is_alignment_deadline_clause(existing_text) or has_self_reference_exception(existing_text)
+    ):
+        if has_self_reference_exception(proposal_text) or rule_id in {
+            "MATERIAL_TEXT_CHANGED_001",
+            "DEADLINE_CONFLICT_001",
+            "NORM_SUBJECT_CHANGED_001",
+        }:
+            return "generic_alignment_deadline_cross_act"
+    if is_public_interest_declaration(proposal_text) and is_public_interest_declaration(existing_text):
+        return "generic_public_interest_declaration_cross_act"
+    if is_risk_environment_clause(proposal_text) and is_risk_environment_clause(existing_text):
+        return "generic_risk_environment_clause_cross_act"
+    if is_scope_article_template(proposal_text) and is_scope_article_template(existing_text):
+        return "generic_scope_article_cross_act"
+    return ""
+
+
 def adjust_auto_accept_with_retrieval(
     proposal: dict[str, Any],
     candidate: dict[str, Any],
@@ -1427,6 +1511,15 @@ def adjust_auto_accept_with_retrieval(
         and (not has_numeric_sub_finding or is_commencement_article_text(str(proposal.get("source_text") or "")))
         and not has_negation_sub_finding
     )
+    generic_boilerplate_reason = generic_cross_act_boilerplate_reason(
+        proposal,
+        existing,
+        rule_result,
+        best_doc_prior=best_doc_prior,
+        min_doc_prior=args.provenance_gate_min_best_prior,
+    )
+    if generic_boilerplate_reason:
+        return False, generic_boilerplate_reason
     if accepted and raw_without_specific_sub_findings:
         return False, "raw_article_without_specific_sub_findings"
     if raw_cross_article_weak_match:
@@ -1760,12 +1853,50 @@ SUPPRESSED_CANDIDATE_REASONS = {
     "raw_article_without_specific_sub_findings",
     "raw_candidate_not_in_dominant_document_context",
     "raw_cross_article_weak_material_match",
+    "source_similarity_below_0.70",
+    "generic_commencement_cross_act",
+    "generic_implementing_deadline_cross_act",
+    "generic_alignment_deadline_cross_act",
+    "generic_public_interest_declaration_cross_act",
+    "generic_risk_environment_clause_cross_act",
+    "generic_scope_article_cross_act",
     "subject_change_numeric_delta_only",
     "subject_parser_variation_high_text_similarity",
     "weak_provenance_against_dominant_document_context",
 }
 
 SANCTION_SAME_ARTICLE_MIN_DOC_PRIOR = 8.0
+
+
+def is_self_referential_implementing_deadline(text: str) -> bool:
+    normalized = normalize_light(text)
+    if "propisi" not in normalized or "ovog zakona" not in normalized or "donece se" not in normalized:
+        return False
+    if not any(marker in normalized for marker in ("u roku", "dana", "mesec", "godin")):
+        return False
+    return (
+        "donose na osnovu ovog zakona" in normalized
+        or "donose na osnovu ovlascenja iz ovog zakona" in normalized
+        or "za sprovodjenje ovog zakona" in normalized
+        or "za sprovodenje ovog zakona" in normalized
+        or re.search(r"\bpropisi iz cl", normalized) is not None
+    )
+
+
+def should_reject_cross_act_self_reference_deadline(
+    proposal: dict[str, Any],
+    candidate: dict[str, Any],
+    existing: dict[str, Any],
+    rule_result: dict[str, Any],
+) -> bool:
+    rule_id = str(rule_result.get("rule_id") or "")
+    if rule_id not in {"MATERIAL_TEXT_CHANGED_001", "DEADLINE_CONFLICT_001"}:
+        return False
+    if retrieval_float(candidate, "doc_prior_score") >= SANCTION_SAME_ARTICLE_MIN_DOC_PRIOR:
+        return False
+    proposal_text = str(proposal.get("source_text") or "")
+    existing_text = str(existing.get("source_text") or "")
+    return is_self_referential_implementing_deadline(proposal_text) and is_self_referential_implementing_deadline(existing_text)
 
 
 def finding_from_candidate(
@@ -1831,6 +1962,12 @@ def finding_from_candidate(
         final_status = gate["final_status"]
         final_reason = gate["reason"]
         final_source = "verifier"
+        if final_status == "conflict" and should_reject_cross_act_self_reference_deadline(
+            proposal, candidate, existing, rule_result
+        ):
+            final_status = "no_final_conflict"
+            final_reason = "self_referential_implementing_deadline_different_act"
+            final_source = "policy"
     elif route["route"] == "verify" and verifier_error:
         final_status = "verifier_error"
         final_reason = verifier_error
@@ -1849,6 +1986,12 @@ def finding_from_candidate(
             final_status = gate["final_status"]
             final_reason = gate["reason"]
             final_source = "verifier"
+            if final_status == "conflict" and should_reject_cross_act_self_reference_deadline(
+                proposal, candidate, existing, rule_result
+            ):
+                final_status = "no_final_conflict"
+                final_reason = "self_referential_implementing_deadline_different_act"
+                final_source = "policy"
         else:
             final_status = "needs_verifier"
             final_reason = "api_generated_rule_requires_verifier"
@@ -2332,7 +2475,10 @@ def build_formal_review(
                     },
                 )
 
-        if len(article_headers) < 20 and re.search(r"(?im)^\s*(deo\s+\w+|glava\s+[ivxlcdm]+|[0-9]+\.\s+\S+)", clean_text):
+        if len(article_headers) < 20 and re.search(
+            r"(?im)^\s*(deo\s+\w+|glava\s+[ivxlcdm]+|[ivxlcdm]+\.\s+\S+|[0-9]+\.\s+\S+)",
+            clean_text,
+        ):
             add_formal_finding(
                 findings,
                 seen,

@@ -80,6 +80,7 @@ DISPLAY_LABELS = {
     "verifier_conflict_passed_final_gate": "LLM je potvrdio konflikt i nalaz je prošao završnu proveru",
     "verifier_did_not_return_conflict": "LLM nije potvrdio konflikt",
     "rule_requires_verifier": "pravilo zahteva dodatnu proveru",
+    "self_referential_implementing_deadline_different_act": "rok za donošenje propisa odnosi se na drugi, samoreferencijalni akt",
     "applicability_score_below_0.7": "ocena primenljivosti je ispod praga 0.7",
     "material_norm_text_changed": "materijalna izmena norme",
     "definition_changed": "promenjena definicija",
@@ -1124,7 +1125,9 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
     for case in report.get("cases") or []:
         for finding in case.get("findings") or []:
             status = finding.get("final_status") or ""
-            if status not in {"conflict", "needs_verifier", "uncertain", "no_final_conflict", "verifier_error"}:
+            if status == "no_final_conflict":
+                continue
+            if status not in {"conflict", "needs_verifier", "uncertain", "verifier_error"}:
                 continue
             rule = finding.get("rule_result") or {}
             src = finding.get("existing_source") or {}
