@@ -46,7 +46,7 @@ HOST = "127.0.0.1"
 PORT = 8787
 PAIR_STACK_SERVICE_URL = os.getenv("PAIR_STACK_SERVICE_URL", DEFAULT_PAIR_STACK_SERVICE_URL)
 PAIR_STACK_SERVICE_PROC: subprocess.Popen[str] | None = None
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.3"
+APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.5"
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
@@ -60,11 +60,204 @@ DEFAULT_ANALYSIS_OPTIONS = {
 }
 
 DOCUMENT_TYPES = {"proposal", "consolidated_test"}
+ASSERTION_MODES = {"local_article_fallback", "api_assertions"}
+
+DISPLAY_LABELS = {
+    "conflict": "konflikt",
+    "needs_verifier": "kandidat za proveru",
+    "needs_review": "potrebna provera",
+    "uncertain": "neizvesno",
+    "no_final_conflict": "nije potvrđen konflikt",
+    "verifier_error": "greška LLM provere",
+    "strong_candidate": "jak kandidat",
+    "rule": "pravilo",
+    "verifier": "LLM provera",
+    "pair_model": "pair model",
+    "verify": "provera",
+    "auto_final": "automatska odluka",
+    "high_precision_rule_auto_accepted": "automatski prihvaćen nalaz visokog poverenja",
+    "candidate_requires_verifier": "potrebna je LLM ili ručna provera kandidata",
+    "verifier_conflict_passed_final_gate": "LLM je potvrdio konflikt i nalaz je prošao završnu proveru",
+    "verifier_did_not_return_conflict": "LLM nije potvrdio konflikt",
+    "rule_requires_verifier": "pravilo zahteva dodatnu proveru",
+    "applicability_score_below_0.7": "ocena primenljivosti je ispod praga 0.7",
+    "material_norm_text_changed": "materijalna izmena norme",
+    "definition_changed": "promenjena definicija",
+    "changed_norm_subject": "promenjena rola/adresat norme",
+    "changed_competent_institution": "promenjena nadležna institucija",
+    "competence_transfer": "preneta ili promenjena nadležnost",
+    "deadline_conflict": "konflikt roka",
+    "sanction_changed": "promenjena sankcija",
+    "contradictory_obligation": "kontradiktorna obaveza",
+    "obligation_to_prohibition": "obaveza nasuprot zabrani",
+    "permission_to_prohibition": "dozvola nasuprot zabrani",
+    "prohibition_to_permission": "zabrana nasuprot dozvoli",
+    "condition_removed": "uklonjen uslov",
+    "exception_removed": "uklonjen izuzetak",
+    "source_text": "tekst norme",
+    "numeric_signature": "brojčane vrednosti",
+    "text_similarity": "sličnost teksta",
+    "deadline_days": "rok u danima",
+    "deadline_text": "tekst roka",
+    "institution_ids": "institucije",
+    "subject": "subjekt/adresat",
+    "object.normalized": "predmet norme",
+    "norm_polarity": "normativni polaritet",
+    "sanction": "sankcija",
+    "conditions": "uslovi",
+    "exceptions": "izuzeci",
+    "article_header_missing_period": "oznaka člana bez tačke",
+    "article_numbering_not_starting_at_one": "numeracija članova ne počinje od 1",
+    "article_numbering_gap": "preskočen broj člana",
+    "article_numbering_duplicate": "dupliran broj člana",
+    "broad_classification_under_20_articles": "šire klasifikacije u kratkom propisu",
+    "missing_commencement_clause": "nedostaje odredba o stupanju na snagu",
+    "missing_explanatory_statement": "nedostaje obrazloženje",
+    "effective_date_in_past": "datum primene je u prošlosti",
+    "early_commencement_requires_reasoning": "prerano stupanje na snagu traži obrazloženje",
+}
+
+DISPLAY_TEXTS = {
+    "Material norm text differs for a highly similar proposal/existing assertion.": "Materijalni tekst norme razlikuje se od veoma slične važeće norme.",
+    "Norm text differs for a highly similar assertion.": "Tekst norme se razlikuje od veoma slične važeće norme.",
+    "Numeric values differ.": "Brojčane vrednosti se razlikuju.",
+    "Different deadlines for the same obligation/procedure.": "Rokovi se razlikuju za istu obavezu ili postupak.",
+    "Deadline differs for the same case.": "Rok se razlikuje za isti pravni slučaj.",
+    "Competence assigned to different institutions.": "Nadležnost je dodeljena različitim institucijama.",
+    "Competence appears to be transferred to a different institution.": "Nadležnost izgleda preneta na drugu instituciju.",
+    "Same/similar norm text assigns the rule to a different subject/addressat.": "Ista ili slična norma dodeljuje pravilo drugom subjektu ili adresatu.",
+    "Subject/addressat differs for the same or highly similar norm.": "Subjekt ili adresat se razlikuje kod iste ili veoma slične norme.",
+    "Existing condition appears removed.": "Postojeći uslov izgleda uklonjen.",
+    "Existing exception appears removed.": "Postojeći izuzetak izgleda uklonjen.",
+    "Proposal removes an existing condition.": "Predlog uklanja postojeći uslov.",
+    "Proposal removes an existing exception.": "Predlog uklanja postojeći izuzetak.",
+    "Different definition content for the same/similar term.": "Sadržaj definicije se razlikuje za isti ili sličan pojam.",
+    "Definition content differs.": "Sadržaj definicije se razlikuje.",
+    "Different sanction for same/similar violation.": "Sankcija se razlikuje za isti ili sličan prekršaj/povredu.",
+    "Sanction differs.": "Sankcija se razlikuje.",
+    "Permission/prohibition contradiction.": "Dozvola i zabrana su u kontradikciji.",
+    "Permission and prohibition cannot both govern the same case.": "Dozvola i zabrana ne mogu istovremeno važiti za isti slučaj.",
+    "Obligation/prohibition contradiction.": "Obaveza i zabrana su u kontradikciji.",
+    "Obligation and prohibition collide for the same case.": "Obaveza i zabrana se sudaraju za isti slučaj.",
+    "Applicability filter found blocking differences.": "Filter primenljivosti je našao razlike koje blokiraju konflikt.",
+    "Existing assertion is not valid on as_of_date.": "Važeća norma nije validna na datum analize.",
+    "Proposal and existing assertion have identical normalized source text.": "Predlog i važeća norma imaju isti normalizovani tekst.",
+    "No high-precision rule matched.": "Nijedno pravilo visokog poverenja nije pronašlo konflikt.",
+    "Proposal adds an exception/special case.": "Predlog dodaje izuzetak ili poseban slučaj.",
+    "Proposal appears to add an exception rather than contradict the general rule.": "Predlog izgleda dodaje izuzetak, umesto da protivreči opštem pravilu.",
+    "Proposal narrows the case by adding a condition.": "Predlog sužava slučaj dodavanjem uslova.",
+    "Proposal appears to regulate a narrower conditioned case.": "Predlog izgleda uređuje uži, uslovljeni slučaj.",
+}
 
 
 def normalize_document_type(value: Any) -> str:
     value = str(value or "").strip()
     return value if value in DOCUMENT_TYPES else "proposal"
+
+
+def normalize_assertion_mode(value: Any) -> str:
+    value = str(value or "").strip()
+    return value if value in ASSERTION_MODES else "local_article_fallback"
+
+
+def display_label(value: Any) -> str:
+    text = str(value or "")
+    return DISPLAY_LABELS.get(text, text)
+
+
+def display_text(value: Any) -> str:
+    text = str(value or "")
+    if not text:
+        return ""
+    if text in DISPLAY_TEXTS:
+        return DISPLAY_TEXTS[text]
+    if text in DISPLAY_LABELS:
+        return DISPLAY_LABELS[text]
+    match = re.fullmatch(r"applicability_score_below_([0-9.]+)", text)
+    if match:
+        return f"ocena primenljivosti je ispod praga {match.group(1)}"
+    return text
+
+
+def display_slot_diff(diff: dict[str, Any]) -> dict[str, Any]:
+    item = dict(diff)
+    item["slot_label"] = display_label(item.get("slot"))
+    item["reason"] = display_text(item.get("reason"))
+    return item
+
+
+def truthy_marker(value: Any) -> bool:
+    return str(value).strip().lower() in {"1", "true", "yes", "da"}
+
+
+def marker_role_summary(finding: dict[str, Any]) -> tuple[list[str], list[str]]:
+    proposal_only: list[str] = []
+    existing_only: list[str] = []
+    seen_proposal: set[str] = set()
+    seen_existing: set[str] = set()
+    for sub in finding.get("sub_findings") or []:
+        reasons = set(str(item) for item in (sub.get("reasons") or []))
+        if sub.get("type") not in {"raw_article_sentence_delta", "raw_article_marker_delta"} and "named_marker_delta" not in reasons:
+            continue
+        for marker in sub.get("marker_diffs") or []:
+            text = str(marker.get("marker") or "").strip()
+            if not text:
+                continue
+            if truthy_marker(marker.get("proposal_has")) and not truthy_marker(marker.get("existing_has")):
+                if text not in seen_proposal:
+                    proposal_only.append(text)
+                    seen_proposal.add(text)
+            if truthy_marker(marker.get("existing_has")) and not truthy_marker(marker.get("proposal_has")):
+                if text not in seen_existing:
+                    existing_only.append(text)
+                    seen_existing.add(text)
+    return proposal_only, existing_only
+
+
+def institution_like_marker(value: str) -> bool:
+    normalized = value.lower()
+    return any(
+        token in normalized
+        for token in (
+            "ministarstvo",
+            "sud",
+            "tužilaštvo",
+            "tuzilastvo",
+            "agencija",
+            "vlada",
+            "skupština",
+            "skupstina",
+            "registrator",
+        )
+    )
+
+
+def display_type_override(rule: dict[str, Any], finding: dict[str, Any]) -> dict[str, Any]:
+    conflict_type = str(rule.get("conflict_type") or rule.get("rule_id") or "")
+    if conflict_type != "material_norm_text_changed":
+        return {}
+    proposal_markers, existing_markers = marker_role_summary(finding)
+    if not proposal_markers and not existing_markers:
+        return {}
+    combined = proposal_markers + existing_markers
+    display_type = "changed_competent_institution" if any(institution_like_marker(item) for item in combined) else "changed_norm_subject"
+    slot_label = "institucija" if display_type == "changed_competent_institution" else "rola/adresat"
+    reason = (
+        f"Promenjena je {slot_label} norme: u predlogu "
+        f"{', '.join(proposal_markers) or 'nije jasno navedeno'}, "
+        f"a u važećem tekstu {', '.join(existing_markers) or 'nije jasno navedeno'}."
+    )
+    return {
+        "display_type": display_type,
+        "reason": reason,
+        "slot_diff": {
+            "slot": "institution_ids" if display_type == "changed_competent_institution" else "subject",
+            "slot_label": "institucije" if display_type == "changed_competent_institution" else "rola/adresat",
+            "proposal": ", ".join(proposal_markers),
+            "existing": ", ".join(existing_markers),
+            "reason": reason,
+        },
+    }
 
 
 CYR_TO_LAT = str.maketrans(
@@ -167,11 +360,16 @@ def prompt_version() -> str:
     return file_hash_version(PROMPT_FILE)
 
 
-def analysis_options(llm_analysis: bool, document_type: str = "proposal") -> dict[str, Any]:
+def analysis_options(
+    llm_analysis: bool,
+    document_type: str = "proposal",
+    assertion_mode: str = "local_article_fallback",
+) -> dict[str, Any]:
     return {
         **DEFAULT_ANALYSIS_OPTIONS,
         "llm_analysis": bool(llm_analysis),
         "document_type": normalize_document_type(document_type),
+        "assertion_mode": normalize_assertion_mode(assertion_mode),
         "algorithm_version": APP_ALGORITHM_VERSION,
         "prompt_version": prompt_version(),
         "llm_model": configured_model(),
@@ -368,6 +566,7 @@ def write_local_proposal_assertions(path: Path, text: str, analysis_id: str, sou
                 "source_text": article_text,
                 "article_num": article_num,
                 "raw_source_fallback": True,
+                "proposal_assertion_origin": "local_article_fallback",
                 "subject": structured["subject"],
                 "action": structured["action"],
                 "object": structured["object"],
@@ -392,6 +591,7 @@ def write_local_proposal_assertions(path: Path, text: str, analysis_id: str, sou
                 "source_text": compact_ws(text),
                 "article_num": "1",
                 "raw_source_fallback": True,
+                "proposal_assertion_origin": "local_article_fallback",
                 "subject": structured["subject"],
                 "action": structured["action"],
                 "object": structured["object"],
@@ -533,6 +733,7 @@ def backfill_analysis_versions(con: sqlite3.Connection) -> None:
             **DEFAULT_ANALYSIS_OPTIONS,
             "llm_analysis": llm_enabled,
             "document_type": normalize_document_type(report_options.get("document_type")),
+            "assertion_mode": normalize_assertion_mode(report_options.get("assertion_mode")),
             "algorithm_version": version,
             "prompt_version": report_options.get("prompt_version") or prompt_version(),
             "llm_model": report_options.get("llm_model") or "",
@@ -567,6 +768,7 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
     data["analysis_options"] = json.loads(data.pop("analysis_options_json") or "{}")
     data["analysis_options"]["document_type"] = normalize_document_type(data["analysis_options"].get("document_type"))
+    data["analysis_options"]["assertion_mode"] = normalize_assertion_mode(data["analysis_options"].get("assertion_mode"))
     data["report"] = json.loads(data["report_json"]) if data.get("report_json") else None
     if not data["report"]:
         report_path = Path(data.get("run_dir") or "") / "conflict_report.json"
@@ -834,13 +1036,14 @@ def create_analysis(
     filename: str,
     original_text: str,
     document_type: str = "proposal",
+    assertion_mode: str = "local_article_fallback",
     upload_warnings: list[str] | None = None,
 ) -> dict[str, Any]:
     cleaned, prep = preprocess_text(original_text)
     prep["warnings"] = list(prep.get("warnings") or []) + list(upload_warnings or [])
     analysis_id = uuid.uuid4().hex[:12]
     now = utc_now()
-    options = analysis_options(False, document_type)
+    options = analysis_options(False, document_type, assertion_mode)
     with db_connect() as con:
         con.execute(
             """
@@ -878,10 +1081,11 @@ def update_analysis_text(
     title: str = "",
     description: str = "",
     document_type: str = "proposal",
+    assertion_mode: str = "local_article_fallback",
 ) -> dict[str, Any]:
     cleaned, prep = preprocess_text(text)
     now = utc_now()
-    options = analysis_options(False, document_type)
+    options = analysis_options(False, document_type, assertion_mode)
     with db_connect() as con:
         con.execute(
             """
@@ -936,36 +1140,53 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 article_match = re.search(r"_([0-9]+[A-Za-z]?)_\d+(?:_|$)", proposal_assertion_id)
                 if article_match:
                     proposal_article = article_match.group(1)
+            raw_type = rule.get("conflict_type") or rule.get("rule_id") or ""
+            display_override = display_type_override(rule, finding)
+            display_type = display_override.get("display_type") or raw_type
+            display_reason = display_override.get("reason") or display_text(rule.get("reason") or finding.get("final_reason") or "")
+            slot_diffs = [display_slot_diff(diff) for diff in (rule.get("slot_diffs") or [])]
+            if display_override.get("slot_diff"):
+                slot_diffs.insert(0, display_override["slot_diff"])
             item = {
                 "id": f"{status.upper()}_{len(conflicts_raw) + len(candidates_raw) + 1:04d}",
                 "kind": "substantive",
                 "status": status,
+                "status_label": display_label(status),
                 "severity": "red" if status == "conflict" else "yellow",
                 "proposal_assertion_id": proposal_assertion_id,
                 "proposal_article": proposal_article,
                 "existing_doc_id": src.get("doc_id") or "",
                 "existing_article": src.get("article_num") or "",
-                "type": rule.get("conflict_type") or rule.get("rule_id") or "",
+                "type": raw_type,
+                "display_type": display_type,
+                "type_label": display_label(display_type),
                 "rule_id": rule.get("rule_id") or "",
-                "reason": rule.get("reason") or finding.get("final_reason") or "",
-                "auto_reason": finding.get("auto_reason") or "",
+                "reason": display_reason,
+                "reason_raw": rule.get("reason") or finding.get("final_reason") or "",
+                "auto_reason": display_text(finding.get("auto_reason") or ""),
                 "algorithm_assessment": {
                     "final_status": finding.get("final_status") or "",
+                    "final_status_label": display_label(finding.get("final_status") or ""),
                     "final_source": finding.get("final_source") or "",
-                    "final_reason": finding.get("final_reason") or "",
+                    "final_source_label": display_label(finding.get("final_source") or ""),
+                    "final_reason": display_text(finding.get("final_reason") or ""),
                     "route": (finding.get("route") or {}).get("route") or "",
+                    "route_label": display_label((finding.get("route") or {}).get("route") or ""),
                     "auto_accepted": bool(finding.get("auto_accepted")),
-                    "auto_reason": finding.get("auto_reason") or "",
+                    "auto_reason": display_text(finding.get("auto_reason") or ""),
                     "rule_id": rule.get("rule_id") or "",
                     "confidence": rule.get("confidence"),
                     "conflict_type": rule.get("conflict_type") or "",
+                    "conflict_type_label": display_label(display_type),
                 },
                 "llm_assessment": {
                     "verdict": verifier.get("verdict") or "",
+                    "verdict_label": display_label(verifier.get("verdict") or ""),
                     "confidence": verifier.get("confidence"),
                     "conflict_type": verifier.get("conflict_type") or "",
-                    "explanation": verifier.get("explanation") or "",
-                    "blocking_reason_if_no_conflict": verifier.get("blocking_reason_if_no_conflict") or "",
+                    "conflict_type_label": display_label(verifier.get("conflict_type") or ""),
+                    "explanation": display_text(verifier.get("explanation") or ""),
+                    "blocking_reason_if_no_conflict": display_text(verifier.get("blocking_reason_if_no_conflict") or ""),
                     "cache_file": finding.get("verifier_cache_file") or "",
                 },
                 "pair_model_assessment": {
@@ -991,7 +1212,8 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 "proposal_quote": evidence.get("proposal_quote") or "",
                 "existing_quote": evidence.get("existing_quote") or "",
                 "source_path": src.get("source_path") or "",
-                "slot_diffs": rule.get("slot_diffs") or [],
+                "slot_diffs": slot_diffs,
+                "sub_findings": finding.get("sub_findings") or [],
                 "rank": finding.get("rank"),
                 "source_similarity": retrieval.get("source_similarity_score"),
                 "score": retrieval.get("score"),
@@ -1009,13 +1231,15 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 "id": finding.get("id") or f"FORMAL_{index:04d}",
                 "kind": "formal",
                 "status": finding.get("status") or "needs_review",
+                "status_label": display_label(finding.get("status") or "needs_review"),
                 "severity": "yellow",
                 "proposal_article": finding.get("proposal_article") or "",
                 "existing_doc_id": finding.get("existing_doc_id") or "",
                 "existing_article": finding.get("existing_article") or "",
                 "type": finding.get("type") or "",
+                "type_label": display_label(finding.get("type") or ""),
                 "rule_id": finding.get("methodology_article") or "",
-                "reason": finding.get("reason") or "",
+                "reason": display_text(finding.get("reason") or ""),
                 "proposal_quote": finding.get("proposal_quote") or "",
                 "existing_quote": finding.get("existing_quote") or finding.get("date_iso") or "",
                 "slot_diffs": [],
@@ -1060,7 +1284,7 @@ def canonicalize_substantive_items(items: list[dict[str, Any]]) -> list[dict[str
     for item in items:
         key = (
             str(item.get("proposal_article") or ""),
-            str(item.get("type") or item.get("rule_id") or ""),
+            str(item.get("display_type") or item.get("type") or item.get("rule_id") or ""),
             normalized_finding_text(str(item.get("proposal_quote") or ""), str(item.get("proposal_article") or "")),
         )
         groups.setdefault(key, []).append(item)
@@ -1178,6 +1402,7 @@ def analysis_command(
     verifier_json: Path | None = None,
     generate: bool = False,
     document_type: str = "proposal",
+    assertion_mode: str = "local_article_fallback",
     pair_stack_service_url: str = "",
 ) -> list[str]:
     cmd = [
@@ -1201,6 +1426,9 @@ def analysis_command(
         "10",
         "--document-type",
         normalize_document_type(document_type),
+        "--proposal-assertion-origin",
+        "api" if normalize_assertion_mode(assertion_mode) == "api_assertions" else "local",
+        "--no-api-generated-auto-final",
         "--pair-stack",
         "--pair-stack-mode",
         "f1",
@@ -1216,13 +1444,21 @@ def analysis_command(
     return cmd
 
 
-def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: str | None = None) -> dict[str, Any]:
+def run_analysis(
+    analysis_id: str,
+    llm_analysis: bool = False,
+    document_type: str | None = None,
+    assertion_mode: str | None = None,
+) -> dict[str, Any]:
     with db_connect() as con:
         analysis = load_analysis(con, analysis_id)
         selected_document_type = normalize_document_type(
             document_type or (analysis.get("analysis_options") or {}).get("document_type")
         )
-        options = analysis_options(llm_analysis, selected_document_type)
+        selected_assertion_mode = normalize_assertion_mode(
+            assertion_mode or (analysis.get("analysis_options") or {}).get("assertion_mode")
+        )
+        options = analysis_options(llm_analysis, selected_document_type, selected_assertion_mode)
         run_dir = RUN_ROOT / analysis_id
         run_dir.mkdir(parents=True, exist_ok=True)
         proposal_txt = run_dir / "proposal.txt"
@@ -1230,7 +1466,8 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
         out_json = run_dir / "conflict_report.json"
         out_md = run_dir / "conflict_report.md"
         proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
-        write_local_proposal_assertions(proposal_json, analysis["cleaned_text"], analysis_id, proposal_txt)
+        if options["assertion_mode"] == "local_article_fallback":
+            write_local_proposal_assertions(proposal_json, analysis["cleaned_text"], analysis_id, proposal_txt)
         con.execute(
             """
             UPDATE analyses
@@ -1264,8 +1501,9 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
         out_json,
         out_md,
         proposal_json=proposal_json,
-        generate=False,
+        generate=options["assertion_mode"] == "api_assertions",
         document_type=options["document_type"],
+        assertion_mode=options["assertion_mode"],
         pair_stack_service_url=pair_stack_service_url,
     )
     try:
@@ -1318,6 +1556,7 @@ def run_analysis(analysis_id: str, llm_analysis: bool = False, document_type: st
                 verifier_json=verifier_json,
                 generate=False,
                 document_type=options["document_type"],
+                assertion_mode=options["assertion_mode"],
                 pair_stack_service_url=pair_stack_service_url,
             )
             rerun_proc = subprocess.run(
@@ -1426,7 +1665,7 @@ def read_json_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     return json.loads(handler.rfile.read(length).decode("utf-8"))
 
 
-def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, str, list[str]]:
+def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, str, str, list[str]]:
     ctype = handler.headers.get("Content-Type", "")
     if ctype.startswith("multipart/form-data"):
         length = int(handler.headers.get("Content-Length") or "0")
@@ -1449,13 +1688,14 @@ def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str,
         title = fields.get("title", "")
         description = fields.get("description", "")
         document_type = normalize_document_type(fields.get("document_type"))
+        assertion_mode = normalize_assertion_mode(fields.get("assertion_mode"))
         text = fields.get("text", "")
         filename = ""
         warnings: list[str] = []
         if "file" in files:
             filename, data = files["file"]
             text, warnings = extract_upload_text(filename, data)
-        return title, description, filename, text, document_type, warnings
+        return title, description, filename, text, document_type, assertion_mode, warnings
     payload = read_json_body(handler)
     return (
         str(payload.get("title") or ""),
@@ -1463,6 +1703,7 @@ def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str,
         str(payload.get("filename") or ""),
         str(payload.get("text") or ""),
         normalize_document_type(payload.get("document_type")),
+        normalize_assertion_mode(payload.get("assertion_mode")),
         [],
     )
 
@@ -1513,11 +1754,15 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         try:
             if parsed.path == "/api/analyses":
-                title, description, filename, text, document_type, warnings = read_create_payload(self)
+                title, description, filename, text, document_type, assertion_mode, warnings = read_create_payload(self)
                 if not text.strip():
                     json_response(self, {"error": "Nema teksta za analizu."}, HTTPStatus.BAD_REQUEST)
                     return
-                json_response(self, create_analysis(title, description, filename, text, document_type, warnings), HTTPStatus.CREATED)
+                json_response(
+                    self,
+                    create_analysis(title, description, filename, text, document_type, assertion_mode, warnings),
+                    HTTPStatus.CREATED,
+                )
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/analyze$", parsed.path)
             if match:
@@ -1528,6 +1773,7 @@ class Handler(BaseHTTPRequestHandler):
                         match.group(1),
                         bool(payload.get("llm_analysis")),
                         normalize_document_type(payload.get("document_type")),
+                        normalize_assertion_mode(payload.get("assertion_mode")),
                     ),
                 )
                 return
@@ -1542,6 +1788,7 @@ class Handler(BaseHTTPRequestHandler):
                         str(payload.get("title") or ""),
                         str(payload.get("description") or ""),
                         normalize_document_type(payload.get("document_type")),
+                        normalize_assertion_mode(payload.get("assertion_mode")),
                     ),
                 )
                 return
@@ -1573,25 +1820,27 @@ HTML = r"""<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analiza predloga propisa</title>
   <style>
-    *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#202428;background:#f5f6f8}
-    header{height:56px;background:#fff;border-bottom:1px solid #d8dee4;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:3}
-    h1{font-size:17px;margin:0}.status{font-weight:700;padding:4px 9px;border-radius:999px;background:#eaeef2;color:#57606a}.status.done{background:#dafbe1;color:#116329}.status.error{background:#ffebe9;color:#82071e}.status.running,.status.running_llm{background:#fff8c5;color:#7d4e00}
-    main{display:grid;grid-template-columns:minmax(360px,48%) 1fr;gap:14px;padding:14px;min-height:calc(100vh - 56px)}
-    section{background:#fff;border:1px solid #d8dee4;border-radius:6px;min-width:0}.pane{display:flex;flex-direction:column;min-height:calc(100vh - 84px)}
-    .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d8dee4}.tools input[type=text]{flex:1;min-width:180px}
-    .check{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#3b434b}
-    .descrow{display:flex;gap:8px;padding:0 10px 10px;border-bottom:1px solid #d8dee4}.descrow textarea{min-height:54px}
-    button{border:1px solid #afb8c1;background:#fff;border-radius:5px;padding:7px 10px;font-weight:700;cursor:pointer}button.primary{background:#0969da;border-color:#0969da;color:#fff}button.danger{background:#cf222e;border-color:#cf222e;color:#fff}button.good{background:#1a7f37;border-color:#1a7f37;color:#fff}button.warn{background:#bf8700;border-color:#bf8700;color:#fff}
-    input,textarea,select{font:inherit;border:1px solid #d8dee4;border-radius:5px;padding:7px;background:#fff}textarea{width:100%;resize:vertical}
-    #editor{flex:1;min-height:520px;border:0;border-radius:0;padding:14px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;white-space:pre-wrap}
-    .tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid #d8dee4}.tab.active{background:#24292f;color:#fff;border-color:#24292f}
-    .results{padding:10px;overflow:auto}.finding{border:1px solid #d8dee4;border-radius:6px;margin-bottom:10px;overflow:hidden;background:#fff}.finding.red{border-left:5px solid #cf222e}.finding.yellow{border-left:5px solid #bf8700}
-    .fh{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 10px;background:#f6f8fa;border-bottom:1px solid #d8dee4}.fid{font-weight:900}.badge{font-size:12px;background:#eaeef2;color:#3b434b;border-radius:4px;padding:2px 6px}.spacer{margin-left:auto}
-    details{padding:10px}summary{font-weight:700;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.quote{border:1px solid #d8dee4;border-radius:5px;min-width:0}.ql{font-weight:800;font-size:11px;text-transform:uppercase;background:#f6f8fa;border-bottom:1px solid #d8dee4;padding:5px 7px}.qt{padding:7px;white-space:pre-wrap;max-height:220px;overflow:auto}.hl{background:#fff59d;border-radius:2px;padding:0 1px}
-    .diff{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin:6px 0;font-size:12px}.diff div{background:#f6f8fa;padding:6px;border-radius:4px;word-break:break-word}.reason{background:#fff8c5;border:1px solid #eac54f;border-radius:5px;padding:7px;margin:8px 0}.feedback{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.feedback textarea{min-height:34px;flex:1;min-width:240px}
-    .history{max-height:160px;overflow:auto;border-top:1px solid #d8dee4}.history button{display:block;width:100%;border:0;border-bottom:1px solid #edf0f2;border-radius:0;text-align:left;background:#fff}.meta{font-size:12px;color:#57606a;padding:8px 10px}.empty{padding:24px;color:#57606a;text-align:center}
-    .quality{border-bottom:1px solid #d8dee4;background:#fff;padding:9px 10px}.qualitybar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.metric{font-size:12px;border:1px solid #d8dee4;border-radius:5px;padding:4px 7px;background:#f6f8fa}.policylist{display:grid;gap:4px;margin-top:7px;font-size:12px}.policyrow{display:grid;grid-template-columns:minmax(120px,1fr) 70px 78px 1fr;gap:6px;align-items:center}.policyrow span{background:#f6f8fa;border-radius:4px;padding:4px 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-    @media(max-width:980px){main{grid-template-columns:1fr}.pane{min-height:auto}#editor{min-height:360px}.quotegrid,.diff{grid-template-columns:1fr}}
+    :root{--ink:#1f2933;--muted:#64707d;--line:#d7dee8;--panel:#ffffff;--panel-soft:#f7f9fc;--page:#eef2f6;--blue:#155eef;--blue-deep:#0f2f5f;--green:#18794e;--red:#c81e1e;--red-soft:#fff1f1;--yellow:#b7791f;--yellow-soft:#fff8df;--shadow:0 18px 42px rgba(25,36,54,.08)}
+    *{box-sizing:border-box} body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--page)}
+    header{height:64px;background:#111827;color:#fff;border-bottom:1px solid #0b111c;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:3;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+    h1{font-size:18px;margin:0;font-weight:800} h1:after{content:"private MVP";margin-left:10px;font-size:11px;font-weight:800;text-transform:uppercase;color:#b8c7dc;background:#243244;border:1px solid #34455c;border-radius:999px;padding:3px 8px}
+    .status{font-weight:800;padding:5px 10px;border-radius:999px;background:#263447;color:#dbe6f3}.status.done{background:#123f2a;color:#c7f6d9}.status.error{background:#5b1518;color:#ffd4d4}.status.running,.status.running_llm{background:#563b06;color:#ffe3a3}
+    main{display:grid;grid-template-columns:minmax(420px,46vw) 1fr;gap:18px;padding:18px;min-height:calc(100vh - 64px)}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;box-shadow:var(--shadow)}.pane{display:flex;flex-direction:column;min-height:calc(100vh - 100px);overflow:hidden}
+    .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line);background:var(--panel-soft)}.tools input[type=text]{flex:1;min-width:190px}
+    .check{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#344255;background:#eef3f8;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+    .descrow{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfcfe}.descrow textarea{min-height:54px}
+    button{border:1px solid #aeb8c5;background:#fff;border-radius:6px;padding:7px 11px;font-weight:800;cursor:pointer;color:#263241;transition:background .12s ease,border-color .12s ease,transform .12s ease}button:hover{background:#f3f6fa;border-color:#8d99a8}button:active{transform:translateY(1px)}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.primary:hover{background:#0f4fd0}button.danger{background:var(--red);border-color:var(--red);color:#fff}button.good{background:var(--green);border-color:var(--green);color:#fff}button.warn{background:var(--yellow);border-color:var(--yellow);color:#fff}
+    input,textarea,select{font:inherit;border:1px solid #cfd8e3;border-radius:6px;padding:7px;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid rgba(21,94,239,.18);border-color:#7aa2f7}textarea{width:100%;resize:vertical}
+    #editor{flex:1;min-height:540px;border:0;border-radius:0;padding:16px 18px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.58;white-space:pre-wrap;background:#fff}
+    .tabs{display:flex;gap:7px;padding:11px;border-bottom:1px solid var(--line);background:var(--panel-soft)}.tab.active{background:#1f2937;color:#fff;border-color:#1f2937}
+    .results{padding:12px;overflow:auto}.finding{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden;background:#fff;box-shadow:0 8px 20px rgba(25,36,54,.05)}.finding.red{border-left:6px solid var(--red);background:linear-gradient(90deg,var(--red-soft),#fff 18%)}.finding.yellow{border-left:6px solid var(--yellow);background:linear-gradient(90deg,var(--yellow-soft),#fff 18%)}
+    .fh{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:rgba(247,249,252,.86);border-bottom:1px solid var(--line)}.fid{font-weight:900;color:#111827}.badge{font-size:12px;background:#e9eef5;color:#334155;border:1px solid #d5deea;border-radius:5px;padding:2px 7px}.spacer{margin-left:auto}
+    details{padding:11px 12px}summary{font-weight:800;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.quote{border:1px solid var(--line);border-radius:7px;min-width:0;background:#fff}.ql{font-weight:900;font-size:11px;text-transform:uppercase;background:#eef3f8;border-bottom:1px solid var(--line);padding:6px 8px;color:#465569}.qt{padding:9px;white-space:pre-wrap;max-height:250px;overflow:auto}.hl{background:#fff176;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px rgba(183,121,31,.12)}
+    .diff{display:grid;grid-template-columns:140px 1fr 1fr;gap:7px;margin:7px 0;font-size:12px}.diff div{background:#f3f6fa;padding:7px;border-radius:6px;word-break:break-word;border:1px solid #e1e7ef}.reason{background:#fff8df;border:1px solid #e8c35b;border-radius:7px;padding:8px 9px;margin:9px 0}.feedback{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.feedback textarea{min-height:36px;flex:1;min-width:240px}
+    .history{max-height:180px;overflow:auto;border-top:1px solid var(--line);background:#fbfcfe}.history button{display:block;width:100%;border:0;border-bottom:1px solid #e8edf4;border-radius:0;text-align:left;background:#fbfcfe;padding:9px 12px}.history button:hover{background:#f0f4f8}.meta{font-size:12px;color:var(--muted);padding:8px 10px}.empty{padding:28px;color:var(--muted);text-align:center}
+    .quality{border-bottom:1px solid var(--line);background:#fff;padding:10px 12px}.qualitybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.metric{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 7px;background:#f3f6fa}.policylist{display:grid;gap:5px;margin-top:8px;font-size:12px}.policyrow{display:grid;grid-template-columns:minmax(140px,1fr) 72px 82px 1fr;gap:7px;align-items:center}.policyrow span{background:#f3f6fa;border:1px solid #e1e7ef;border-radius:5px;padding:5px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    @media(max-width:980px){header{height:auto;min-height:62px;gap:10px;align-items:flex-start;flex-direction:column;padding:12px 14px}main{grid-template-columns:1fr;padding:12px}.pane{min-height:auto}#editor{min-height:380px}.quotegrid,.diff{grid-template-columns:1fr}.policyrow{grid-template-columns:1fr 72px 82px}}
   </style>
 </head>
 <body>
@@ -1606,6 +1855,10 @@ HTML = r"""<!doctype html>
         <select id="documentType" title="Tip ulaznog dokumenta">
           <option value="proposal" selected>Predlog propisa</option>
           <option value="consolidated_test">Važeći/prečišćen akt za test</option>
+        </select>
+        <select id="assertionMode" title="Nacin assertivizacije">
+          <option value="local_article_fallback" selected>Brzi parser</option>
+          <option value="api_assertions">API parser</option>
         </select>
         <input id="file" type="file" accept=".txt,.docx,.pdf">
         <button id="createBtn">Pripremi</button>
@@ -1689,6 +1942,7 @@ HTML = r"""<!doctype html>
     function feedbackFor(id){return current?.feedback?.[id] || null;}
     function pctText(v){return v===null||v===undefined?"n/a":`${v}%`;}
     function documentType(){return $("documentType")?.value || "proposal";}
+    function assertionMode(){return $("assertionMode")?.value || "local_article_fallback";}
     function renderDashboard(){
       const summary=dashboard?.summary||{};
       const byBucket=summary.by_bucket||{};
@@ -1711,6 +1965,7 @@ HTML = r"""<!doctype html>
       $("analysisId").textContent=current?`ID ${current.id}`:""; setStatus(current?.status||"Nije pokrenuto", current?.error||"");
       if(current){$("title").value=current.title||""; $("description").value=current.description||""; $("editor").value=current.cleaned_text||""; const p=current.preprocessing||{};
         $("documentType").value=current.analysis_options?.document_type||"proposal";
+        $("assertionMode").value=current.analysis_options?.assertion_mode||"local_article_fallback";
         $("prepMeta").textContent=`Članova: ${p.article_count||0}; karaktera: ${p.cleaned_length||0}`+(p.transliterated?"; latinizovano":"")+(p.warnings?.length?`; upozorenja: ${p.warnings.join(" | ")}`:"");
       }
       renderResults(); loadHistory();
@@ -1721,7 +1976,7 @@ HTML = r"""<!doctype html>
       root.innerHTML=items.map((it,i)=>findingHtml(it,i)).join("");
     }
     function findingHtml(it,i){
-      const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot)}</b></div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
+      const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot_label||d.slot)}</b>${d.reason?`<br><span class="meta">${esc(d.reason)}</span>`:""}</div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
       const sd=sourceDiff(it);
       const hints=highlightHints(it);
       const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"", hints.proposal);
@@ -1731,9 +1986,9 @@ HTML = r"""<!doctype html>
       const pmThresholds=pm.thresholds||{};
       const pmScores=pm.score_kind==="stack"?`stack ${esc(pm.stack_score??pm.score)} / TF-IDF ${esc(pm.tfidf_score??"-")} / BERT ${esc(pm.bert_score??"-")}`:`score ${esc(pm.score)}`;
       const pmLine=pm.score!=null?`<br>Pair model: ${pmScores} / ${esc(pm.bucket||"-")} / red ${esc(pmThresholds.red??"-")} / candidate ${esc(pmThresholds.candidate??"-")}${pm.pre_pair_model_status?`<br>Promovisano iz: ${esc(pm.pre_pair_model_status)} / ${esc(pm.pre_pair_model_source||"-")}`:""}`:(pm.error?`<br>Pair model: ${esc(pm.error)}`:"");
-      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status||it.status||"-")} / ${esc(alg.final_source||"-")} / ${esc(alg.conflict_type||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}${pmLine}<br>LLM: ${esc(llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
+      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status_label||alg.final_status||it.status_label||it.status||"-")} / ${esc(alg.final_source_label||alg.final_source||"-")} / ${esc(alg.conflict_type_label||alg.conflict_type||it.type_label||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}${pmLine}<br>LLM: ${esc(llm.verdict_label||llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type_label||llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}${llm.blocking_reason_if_no_conflict?`<br>Razlog za odbijanje: ${esc(llm.blocking_reason_if_no_conflict)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
       return `<article class="finding ${it.severity||'yellow'}">
-        <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type||"-")}</span><span class="badge">${esc(it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
+        <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type_label||it.type||"-")}</span><span class="badge">${esc(it.status_label||it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
         <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>
           <div class="reason">${esc(it.reason||"")}</div>
           <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${proposalHtml}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${existingHtml}</div></div></div>
@@ -1743,12 +1998,12 @@ HTML = r"""<!doctype html>
     }
     async function createAnalysis(){
       setStatus("running");
-      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("document_type",documentType()); fd.append("text",$("editor").value);
+      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("document_type",documentType()); fd.append("assertion_mode",assertionMode()); fd.append("text",$("editor").value);
       if($("file").files[0]) fd.append("file",$("file").files[0]);
       try{current=await api("/api/analyses",{method:"POST",body:fd}); render();}catch(e){setStatus("error",e.message);}
     }
-    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,document_type:documentType(),text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
-    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked,document_type:documentType()})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,document_type:documentType(),assertion_mode:assertionMode(),text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
+    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked,document_type:documentType(),assertion_mode:assertionMode()})}); render(); }catch(e){setStatus("error",e.message);} }
     async function sendFeedback(id,kind,verdict){ try{ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }catch(e){setStatus("error",e.message);} }
     async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
     async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }

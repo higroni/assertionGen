@@ -37,6 +37,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-rule-rank", type=int, default=8)
     parser.add_argument("--retrieve-internal-pool", type=int, default=160)
     parser.add_argument("--char-similarity-limit", type=int, default=80)
+    parser.add_argument(
+        "--proposal-assertion-origin",
+        choices=["auto", "trusted", "api", "local"],
+        default="auto",
+    )
+    parser.add_argument("--api-generated-auto-final", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--pair-stack", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--pair-stack-mode", choices=["red", "candidate", "f1"], default="f1")
+    parser.add_argument("--pair-stack-service-url", default="")
     parser.add_argument("--no-retrieval-cache", action="store_true")
     parser.add_argument("--timing-detail", choices=["none", "phase", "assertion"], default="phase")
     parser.add_argument("--show-worker-output", action="store_true")
@@ -68,9 +77,19 @@ def run_doc(stem: str, args: argparse.Namespace) -> dict[str, Any]:
         str(args.retrieve_internal_pool),
         "--char-similarity-limit",
         str(args.char_similarity_limit),
+        "--proposal-assertion-origin",
+        args.proposal_assertion_origin,
         "--timing-detail",
         args.timing_detail,
     ]
+    if args.api_generated_auto_final:
+        cmd.append("--api-generated-auto-final")
+    else:
+        cmd.append("--no-api-generated-auto-final")
+    if args.pair_stack:
+        cmd.extend(["--pair-stack", "--pair-stack-mode", args.pair_stack_mode])
+        if args.pair_stack_service_url:
+            cmd.extend(["--pair-stack-service-url", args.pair_stack_service_url])
     if args.no_retrieval_cache:
         cmd.append("--no-retrieval-cache")
     proc = subprocess.run(cmd, text=True, capture_output=True)
@@ -82,6 +101,10 @@ def run_doc(stem: str, args: argparse.Namespace) -> dict[str, Any]:
         "stdout": proc.stdout.strip(),
         "stderr": proc.stderr.strip(),
     }
+
+
+def output_path(root: Path, path: Path) -> Path:
+    return path if path.is_absolute() else root / path
 
 
 def main() -> int:
@@ -116,9 +139,9 @@ def main() -> int:
         "--report-root",
         str(args.out_root),
         "--out-json",
-        str(args.out_json),
+        str(output_path(args.out_root, args.out_json)),
         "--out-md",
-        str(args.out_md),
+        str(output_path(args.out_root, args.out_md)),
     ]
     eval_proc = subprocess.run(eval_cmd, text=True, capture_output=True)
     if eval_proc.stdout.strip():
@@ -139,9 +162,9 @@ def main() -> int:
             "--report-root",
             str(args.out_root),
             "--out-json",
-            str(args.formal_out_json),
+            str(output_path(args.out_root, args.formal_out_json)),
             "--out-md",
-            str(args.formal_out_md),
+            str(output_path(args.out_root, args.formal_out_md)),
         ]
         formal_eval_proc = subprocess.run(formal_eval_cmd, text=True, capture_output=True)
         if formal_eval_proc.stdout.strip():

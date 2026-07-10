@@ -62,6 +62,8 @@ Pravila:
 - Ne izmisljaj citate, institucije, datume ili pravne razloge.
 - Ne potvrdjuj conflict samo zato sto rule engine ima possible_conflict; rule_result je signal, a ne dokaz.
 - Ako su procedure, teritorija, institucije ili legal_role nejasni ili ne poklapaju se jasno u citatima, budi konzervativan i vrati no_conflict ili uncertain.
+- Sve tekstualne vrednosti u JSON-u pisi na srpskom jeziku latinicom. JSON kljucevi ostaju tacno kako su navedeni.
+- Polja explanation, blocking_reason_if_no_conflict, evidence.reason i slot_diffs moraju biti razumljiva sluzbeniku i ne smeju biti na engleskom.
 """
 
 

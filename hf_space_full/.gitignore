@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+ui_runs/
+ui_analyses.db-shm
+ui_analyses.db-wal
+*.log

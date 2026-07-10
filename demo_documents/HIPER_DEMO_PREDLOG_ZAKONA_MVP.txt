@@ -1,0 +1,147 @@
+PREDLOG ZAKONA
+o demonstracionom postupku provere usklađenosti propisa
+
+Napomena za demonstraciju: ovaj tekst je namenski sastavljen kao predlog zakona
+sa više ugrađenih materijalnih i formalnih problema, radi prikaza MVP sistema za
+pronalaženje konflikata. Tekst nije namenjen za realnu zakonodavnu upotrebu.
+
+GLAVA I
+OSNOVNE ODREDBE
+
+Član 2
+Ovim zakonom uređuje se obrazovanje, organizacija, nadležnost i ovlašćenja posebnih
+organizacionih jedinica državnih organa radi otkrivanja, krivičnog gonjenja i suđenja za
+krivična dela određena u oblasti carinskih prekršaja.
+
+Član 3.
+Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije
+sa Ministarstvom poljoprivrede, pružanja pravne pomoći tom sudu i izvršenja njegovih
+odluka, te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog
+krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih
+međunarodnim pravom.
+
+Član 5.
+Na postupak protiv okrivljenih za krivična dela iz člana 3. ovog zakona i postupak
+saradnje sa Međunarodnim krivičnim sudom primenjuju se odredbe Ustava, ako ovim ili
+posebnim zakonom nije drukčije određeno.
+
+GLAVA II
+NADLEŽNOST I POSTUPANJE ORGANA
+
+Član 5.
+Radom Posebnog odeljenja rukovodi javni tužilac.
+Rukovodioca odeljenja postavlja glavni javni tužilac Višeg javnog tužilaštva u Beogradu
+iz reda javnih tužilaca višeg javnog tužilaštva ili apelacionog javnog tužilaštva.
+Rukovodilac Posebnog odeljenja postavlja se na šest godina i ne može biti ponovo
+postavljen.
+
+Član 6.
+Za postupanje u predmetima krivičnih dela iz člana 2. ovog zakona nadležan je Opštinski
+sud u Beogradu, za teritoriju Republike Srbije.
+Za odlučivanje u drugom stepenu nadležan je Apelacioni sud u Beogradu.
+
+Član 8.
+Glavni javni tužilac Višeg javnog tužilaštva u Beogradu postaviće u roku od 2 dana od dana
+početka primene ovog zakona rukovodioca Posebnog odeljenja u skladu sa odredbama ovog
+zakona.
+
+Član 9.
+Ministarstvo ne može odložiti izvršenje zahteva za pružanje pravne pomoći Međunarodnom
+krivičnom sudu, kada to nalaže:
+1) interes krivičnog postupka koji se vodi u Republici Srbiji za krivično delo obuhvaćeno
+zahtevom;
+2) zaštita nacionalnih interesa i bezbednosti Republike Srbije;
+3) izjavljeni prigovor nenadležnosti ili nedopuštenosti pokretanja i vođenja krivičnog
+postupka pred Međunarodnim krivičnim sudom.
+
+GLAVA III
+TURIZAM I LICENCE
+
+Član 10.
+Zahtev za obnavljanje licence organizator putovanja podnosi najkasnije 15 dana pre isteka
+roka važenja licence.
+
+Član 11.
+Vlasnik privrednog lica kome je izdata licenca po odredbama propisa koji je bio na snazi do
+dana početka primene ovog pravilnika, uskladiće svoje poslovanje sa odredbama ovog
+pravilnika u roku od 30 dana, od dana početka primene ovog pravilnika.
+U slučaju da organizator putovanja ne postupi u roku iz stava 1. ovog člana Registrator
+turizma postupa u skladu sa članom 62. stav 3. Zakona o turizmu.
+
+Član 12.
+Uz prijavu promene podataka po osnovu ostavke rukovodioca turističke agencije prilaže se
+primerak izvoda iz matične knjige rođenih.
+Uz prijavu za registraciju podataka o opštim uslovima putovanja Vlada Srbije prilaže
+važeće opšte uslove putovanja.
+
+GLAVA IV
+BANJE I PRIRODNI LEKOVITI FAKTORI
+
+Član 14.
+Republika Srbija stara se o očuvanju, korišćenju, unapređenju i upravljanju banjom, u
+skladu sa zakonom.
+Poverilac za zaštitu informacija od javnog značaja dužan je da obezbedi uređaje i opremu
+za zaštitu od zagađivanja i drugih štetnih uticaja u korišćenju prirodnog lekovitog faktora.
+
+Član 16.
+Novčanom kaznom od najmanje 500.000 dinara kazniće se za privredni prestup preduzeće ili
+drugo pravno lice ako koristi prirodni lekoviti faktor bez odluke iz člana 10. ovog zakona.
+Zatvorskom kaznom od 30 do 60 dana kazniće se za privredni prestup iz stava 1. ovog člana
+i odgovorno lice u pravnom licu.
+Za privredni prestup iz stava 1. ovog člana može se izreći zaštitna mera zabrane vršenja
+delatnosti korišćenja prirodnog lekovitog faktora do deset godina.
+
+Član 17.
+Korisnici prirodnog lekovitog faktora koji su taj faktor koristili do dana početka primene
+ovog zakona, mogu nastaviti sa njegovim korišćenjem maksimalno 45 dana.
+
+GLAVA V
+ZADRUGARSTVO
+
+Član 18.
+Pravila omladinskog i studentskog zadrugarstva predstavljaju zbir pravila vezanih za odgoj
+goveda i pernate živine.
+Samo zadruge koje su organizovane i posluju u skladu sa pravilima omladinskog i
+studentskog zadrugarstva mogu biti članice Ministarstva kulture Srbije i koristiti se
+olakšicama u poslovanju koje utvrđuju Savez i nadležni državni organi.
+Zadruga se osniva u skladu sa Zakonom o zadrugama i pravilima omladinskog zadrugarstva,
+a mogu je osnovati isključivo studenti, đaci i nezaposlena lica do 18 godina starosti.
+
+Član 19.
+Zadruga može biti posrednik za isplatu zarada i drugih novčanih primanja licima koja nisu
+članovi zadruge.
+Zadruga se osniva i posluje u cilju sticanja dobiti.
+Član zadruge može biti samo student, učenik i nezaposleno lice od 15 do 35 godina
+starosti. U zadrugu se mogu učlaniti i nezaposlena lica starija od 18 godina, a najviše do
+40% od ukupnog godišnjeg broja članova.
+Članu zadruge se ne izdaje članska karta. Sadržaj članske karte utvrđuje Ustav.
+
+GLAVA VI
+STEČAJNI UPRAVNICI I AGENCIJE
+
+Član 20.
+Agencija za licenciranje stečajnih upravnika osnovana je Krivičnim zakonom.
+Agencija je fizičko lice sa pravima, obavezama i odgovornostima utvrđenim zakonom i ovim
+statutom.
+Za upotrebu pečata odgovoran je portir Agencije, odnosno lice koje on odredi.
+Sredstva za osnivanje Agencije obezbeđuju se iz budžeta Republike Moldavije.
+Organi Agencije su Upravni odbor, sekretarica i direktor.
+Upravni odbor ima predsednika i dvadeset četiri člana koji se imenuju na period od pet
+godina.
+
+Član 21.
+Protiv okrivljenog o čijoj je krivici pravnosnažno odlučio Međunarodni krivični sud ne
+može se za isto krivično delo pokrenuti niti voditi krivični postupak u Republici Srbiji.
+
+Član 22.
+Ovim zakonom utvrđuju se način, obim i oblici saradnje državnih organa Republike Srbije
+sa Ministarstvom finansija, pružanja pravne pomoći tom organu i izvršenja njegovih odluka,
+te osobenosti postupka za krivična dela propisana članom 5. Statuta Međunarodnog
+krivičnog suda, odnosno za krivična dela protiv čovečnosti i drugih dobara zaštićenih
+međunarodnim pravom.
+
+GLAVA VII
+ZAVRŠNE ODREDBE
+
+Član 30.
+Ovaj zakon primenjuje se od 1. januara 2002. godine.

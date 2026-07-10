@@ -39,6 +39,7 @@ outputs/pair_bert*/checkpoints/
 outputs/pair_bert*/model/
 outputs/pair_bert*/*dry_run*.json
 hf_release/_staging/
+hf_space_full/_bundle/
 
 # Runtime logs and caches
 *.log
