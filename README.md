@@ -49,7 +49,7 @@ Glavne komponente:
 
 | Faza | Ulaz | Proces | Izlaz |
 | --- | --- | --- | --- |
-| 1. Source korpus | `D:\POSAO\OllamaProjects\LEGALFILES\zakoni_txt` | Rekurzivno citanje vazecih propisa u `.txt` formatu. | Lista izvornih dokumenata. |
+| 1. Source korpus | Kolekcija aktivnih propisa u PDF formatu | Ekstrakcija i normalizacija teksta iz vazecih propisa. | Lista izvornih dokumenata. |
 | 2. Assertion generation | Izvorni `.txt`, `prompt_assertions.txt`, LLM API | Ekstrakcija normativnih tvrdnji po dokumentu. | `zakoni_assertgen/*.json` |
 | 3. Schema migration | Sirovi assertion JSON | Dodavanje `conditions`, `exceptions`, `scope`, `temporal`, `validity`, `sanction`, metadata. | Prosireni assertion JSON. |
 | 4. Normalizacija | Prosireni assertion JSON | Canonical vrednosti, ciscenje mojibake-a, popravke conditions/temporal bez API-ja. | Phase3 JSON + audit report. |
@@ -341,4 +341,3 @@ Quality gates:
 ## Status
 
 Trenutni status: lokalni MVP radi end-to-end za unos predloga, retrieval nad normativnom bazom, rule/pair-model analizu, opcioni LLM verifier kandidata, formalni review i UI feedback.
-
