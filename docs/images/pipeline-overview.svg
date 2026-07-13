@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="AssertionGen pipeline overview">
+  <defs>
+    <style>
+      .bg{fill:#f6f8fb}.box{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:12}.dark{fill:#111827}.title{font:700 28px Segoe UI,Arial,sans-serif;fill:#111827}.h{font:700 17px Segoe UI,Arial,sans-serif;fill:#111827}.t{font:13px Segoe UI,Arial,sans-serif;fill:#475569}.small{font:12px Segoe UI,Arial,sans-serif;fill:#64748b}.arrow{stroke:#2563eb;stroke-width:3;fill:none;marker-end:url(#m)}.green{fill:#ecfdf5;stroke:#34d399}.yellow{fill:#fffbeb;stroke:#f59e0b}.red{fill:#fef2f2;stroke:#ef4444}.blue{fill:#eff6ff;stroke:#60a5fa}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="620"/>
+  <text x="40" y="54" class="title">End-to-end tok obrade</text>
+  <text x="40" y="82" class="t">Od vazecih propisa i ulaznog predloga do konflikata, kandidata, formalnog izvestaja i ljudskog feedback-a.</text>
+
+  <rect x="40" y="130" width="190" height="110" class="box blue"/>
+  <text x="60" y="160" class="h">1. Korpus</text>
+  <text x="60" y="187" class="t">zakoni_txt</text>
+  <text x="60" y="207" class="t">7053 fajla</text>
+  <text x="60" y="227" class="small">trenutno vazeci akti</text>
+
+  <rect x="280" y="130" width="190" height="110" class="box blue"/>
+  <text x="300" y="160" class="h">2. Assertion-i</text>
+  <text x="300" y="187" class="t">LLM extraction</text>
+  <text x="300" y="207" class="t">migracija + fix</text>
+  <text x="300" y="227" class="small">conditions, temporal, scope</text>
+
+  <rect x="520" y="130" width="190" height="110" class="box blue"/>
+  <text x="540" y="160" class="h">3. Normalizacija</text>
+  <text x="540" y="187" class="t">recnici + canonical</text>
+  <text x="540" y="207" class="t">phase3/5/6</text>
+  <text x="540" y="227" class="small">source spans + enrichment</text>
+
+  <rect x="760" y="130" width="190" height="110" class="box green"/>
+  <text x="780" y="160" class="h">4. SQLite baza</text>
+  <text x="780" y="187" class="t">legal_assertions.db</text>
+  <text x="780" y="207" class="t">74314 assertion-a</text>
+  <text x="780" y="227" class="small">FTS5 + metadata links</text>
+
+  <rect x="40" y="335" width="190" height="110" class="box yellow"/>
+  <text x="60" y="365" class="h">5. Predlog</text>
+  <text x="60" y="392" class="t">paste / txt / docx / pdf</text>
+  <text x="60" y="412" class="t">latinica + ciscenje</text>
+  <text x="60" y="432" class="small">article-level fallback</text>
+
+  <rect x="280" y="335" width="190" height="110" class="box yellow"/>
+  <text x="300" y="365" class="h">6. Retrieval</text>
+  <text x="300" y="392" class="t">SQLite FTS + score</text>
+  <text x="300" y="412" class="t">source_text fallback</text>
+  <text x="300" y="432" class="small">broj clana nije glavni match</text>
+
+  <rect x="520" y="335" width="190" height="110" class="box yellow"/>
+  <text x="540" y="365" class="h">7. Pravila</text>
+  <text x="540" y="392" class="t">applicability filter</text>
+  <text x="540" y="412" class="t">rule_engine</text>
+  <text x="540" y="432" class="small">tip konflikta + evidence</text>
+
+  <rect x="760" y="335" width="190" height="110" class="box yellow"/>
+  <text x="780" y="365" class="h">8. Model score</text>
+  <text x="780" y="392" class="t">TF-IDF + fields</text>
+  <text x="780" y="412" class="t">BERTic evidence</text>
+  <text x="780" y="432" class="small">ranking, ne auto istina</text>
+
+  <rect x="1000" y="335" width="160" height="110" class="box red"/>
+  <text x="1020" y="365" class="h">9. UI report</text>
+  <text x="1020" y="392" class="t">crveno / zuto</text>
+  <text x="1020" y="412" class="t">formalno</text>
+  <text x="1020" y="432" class="small">feedback u SQLite</text>
+
+  <path class="arrow" d="M230 185 H280"/>
+  <path class="arrow" d="M470 185 H520"/>
+  <path class="arrow" d="M710 185 H760"/>
+  <path class="arrow" d="M855 240 V305"/>
+  <path class="arrow" d="M230 390 H280"/>
+  <path class="arrow" d="M470 390 H520"/>
+  <path class="arrow" d="M710 390 H760"/>
+  <path class="arrow" d="M950 390 H1000"/>
+  <path class="arrow" d="M855 305 H135 V335"/>
+</svg>

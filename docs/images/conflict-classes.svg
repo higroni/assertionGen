@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+  <title id="title">Klase konflikata u AssertionGen sistemu</title>
+  <desc id="desc">Dijagram prikazuje devet internih klasa konflikata, njihovo mapiranje na javne dataset familije i izlaz u korisnickom interfejsu.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .panel { fill: #ffffff; stroke: #d7dde8; stroke-width: 1.3; rx: 10; }
+      .head { fill: #26364d; font: 700 24px Arial, sans-serif; }
+      .sub { fill: #5b677a; font: 15px Arial, sans-serif; }
+      .label { fill: #1f2c40; font: 700 16px Arial, sans-serif; }
+      .small { fill: #506176; font: 13px Arial, sans-serif; }
+      .chip { stroke-width: 1.2; rx: 8; }
+      .chipText { fill: #1f2c40; font: 700 13px Arial, sans-serif; }
+      .arrow { stroke: #7c8ca5; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .note { fill: #6d7788; font: 12px Arial, sans-serif; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#7c8ca5" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="560"/>
+  <text class="head" x="48" y="52">Klase konflikata</text>
+  <text class="sub" x="48" y="78">Interna taksonomija ima 131 tip konflikta grupisan u 9 klasa; javni artefakti koriste grublje familije.</text>
+
+  <rect class="panel" x="40" y="112" width="455" height="370"/>
+  <text class="label" x="66" y="145">Interna pravna taksonomija</text>
+  <text class="small" x="66" y="169">Koristi se u rule engine-u, evaluaciji i analizi gresaka.</text>
+
+  <g transform="translate(66,200)">
+    <rect class="chip" x="0" y="0" width="190" height="34" fill="#fff0df" stroke="#e8b16a"/>
+    <text class="chipText" x="14" y="22">1. normative</text>
+    <rect class="chip" x="210" y="0" width="190" height="34" fill="#e9f4ff" stroke="#79aee3"/>
+    <text class="chipText" x="224" y="22">2. temporal</text>
+
+    <rect class="chip" x="0" y="50" width="190" height="34" fill="#f0ecff" stroke="#9b87d9"/>
+    <text class="chipText" x="14" y="72">3. hierarchical</text>
+    <rect class="chip" x="210" y="50" width="190" height="34" fill="#eaf8ef" stroke="#77bf8c"/>
+    <text class="chipText" x="224" y="72">4. procedural</text>
+
+    <rect class="chip" x="0" y="100" width="190" height="34" fill="#fff7d8" stroke="#d8bd4e"/>
+    <text class="chipText" x="14" y="122">5. definitional</text>
+    <rect class="chip" x="210" y="100" width="190" height="34" fill="#e8f7f7" stroke="#6abfc0"/>
+    <text class="chipText" x="224" y="122">6. scope</text>
+
+    <rect class="chip" x="0" y="150" width="190" height="34" fill="#fdecef" stroke="#dd8291"/>
+    <text class="chipText" x="14" y="172">7. interpretive</text>
+    <rect class="chip" x="210" y="150" width="190" height="34" fill="#edf0f5" stroke="#9aa8ba"/>
+    <text class="chipText" x="224" y="172">8. implementation</text>
+
+    <rect class="chip" x="104" y="200" width="190" height="34" fill="#f3f3f3" stroke="#b0b0b0"/>
+    <text class="chipText" x="118" y="222">9. other / semantic</text>
+  </g>
+
+  <path class="arrow" d="M505 295 C555 295, 565 295, 605 295"/>
+
+  <rect class="panel" x="620" y="112" width="410" height="172"/>
+  <text class="label" x="646" y="145">Javne dataset familije</text>
+  <text class="small" x="646" y="169">Dovoljne za benchmark, bez otkrivanja pune interne mape pravila.</text>
+  <text class="small" x="646" y="201">definition, hierarchy, implementation_or_transition</text>
+  <text class="small" x="646" y="225">interpretation, norm_substance, procedure</text>
+  <text class="small" x="646" y="249">scope_or_role, temporal_scope, no_conflict</text>
+
+  <path class="arrow" d="M825 294 C825 322, 825 338, 825 362"/>
+
+  <rect class="panel" x="620" y="372" width="410" height="110"/>
+  <text class="label" x="646" y="405">UI izlaz</text>
+  <text class="small" x="646" y="431">Crveno: verovatni konflikt</text>
+  <text class="small" x="646" y="454">Zuto: kandidat za verifier / ljudsku proveru</text>
+  <text class="small" x="646" y="477">Formalno: metodoloska pravila izrade propisa</text>
+
+  <text class="note" x="48" y="523">Napomena: trenutni MVP eksplicitno prikazuje pokrivene rule tipove, dok 131-tipna taksonomija ostaje osnova za dalju kalibraciju i prosirenje.</text>
+</svg>

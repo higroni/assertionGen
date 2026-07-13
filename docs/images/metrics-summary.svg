@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Metrics summary">
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.card{fill:#fff;stroke:#d6dee8;stroke-width:2;rx:14}.green{fill:#ecfdf5;stroke:#10b981}.amber{fill:#fffbeb;stroke:#f59e0b}.blue{fill:#eff6ff;stroke:#3b82f6}.purple{fill:#f5f3ff;stroke:#8b5cf6}.title{font:700 28px Segoe UI,Arial,sans-serif;fill:#111827}.h{font:700 17px Segoe UI,Arial,sans-serif;fill:#111827}.big{font:800 34px Segoe UI,Arial,sans-serif;fill:#0f172a}.t{font:13px Segoe UI,Arial,sans-serif;fill:#475569}.small{font:12px Segoe UI,Arial,sans-serif;fill:#64748b}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="560"/>
+  <text x="40" y="54" class="title">Merljive performanse trenutnog MVP-a</text>
+  <text x="40" y="82" class="t">Brojke su snapshot iz lokalnih eval fajlova; manual gold je mali regresioni set, a pair modeli su pair-level benchmark.</text>
+
+  <rect x="55" y="125" width="250" height="150" class="card green"/>
+  <text x="80" y="158" class="h">Manual gold konflikti</text>
+  <text x="80" y="205" class="big">28 / 0 / 0</text>
+  <text x="80" y="235" class="t">TP / FP / FN</text>
+  <text x="80" y="258" class="small">Precision 1.00, Recall 1.00</text>
+
+  <rect x="335" y="125" width="250" height="150" class="card amber"/>
+  <text x="360" y="158" class="h">Formalni gold</text>
+  <text x="360" y="205" class="big">17 / 4 / 0</text>
+  <text x="360" y="235" class="t">TP / FP / FN</text>
+  <text x="360" y="258" class="small">Precision 0.8095, Recall 1.00</text>
+
+  <rect x="615" y="125" width="250" height="150" class="card blue"/>
+  <text x="640" y="158" class="h">SQLite normativna baza</text>
+  <text x="640" y="205" class="big">74,314</text>
+  <text x="640" y="235" class="t">assertion-a</text>
+  <text x="640" y="258" class="small">7,011 dokumenata, 131 conflict tip</text>
+
+  <rect x="895" y="125" width="250" height="150" class="card purple"/>
+  <text x="920" y="158" class="h">Pair stack benchmark</text>
+  <text x="920" y="205" class="big">0.962</text>
+  <text x="920" y="235" class="t">F1 na test setu</text>
+  <text x="920" y="258" class="small">weighted score, w_bert=0.07</text>
+
+  <rect x="55" y="325" width="530" height="150" class="card"/>
+  <text x="80" y="358" class="h">UI feedback snapshot</text>
+  <text x="80" y="392" class="t">74 ukupno ocene, 72 povezane sa nalazima, 21 sa pair-model score-om.</text>
+  <text x="80" y="420" class="t">Crveni precision u UI feedback-u: 68.42%.</text>
+  <text x="80" y="448" class="small">Ovo meri realne interakcije, ukljucujuci stare verzije algoritma.</text>
+
+  <rect x="615" y="325" width="530" height="150" class="card"/>
+  <text x="640" y="358" class="h">Pair-level modeli</text>
+  <text x="640" y="392" class="t">TF-IDF + structured fields red: precision 0.9583, recall 0.9293.</text>
+  <text x="640" y="420" class="t">BERTic evidence red: precision 0.9474, recall 0.9091, AUC 0.9866.</text>
+  <text x="640" y="448" class="small">Model score se koristi kao signal/ranker, ne kao samostalna pravna odluka.</text>
+</svg>

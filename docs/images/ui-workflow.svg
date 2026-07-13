@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="UI workflow">
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:14}.top{fill:#111827}.btn{fill:#eef2ff;stroke:#6366f1;rx:7}.red{fill:#fee2e2;stroke:#dc2626}.yellow{fill:#fef3c7;stroke:#d97706}.formal{fill:#e0f2fe;stroke:#0284c7}.h{font:700 18px Segoe UI,Arial,sans-serif;fill:#111827}.t{font:13px Segoe UI,Arial,sans-serif;fill:#475569}.white{font:700 17px Segoe UI,Arial,sans-serif;fill:white}.small{font:12px Segoe UI,Arial,sans-serif;fill:#64748b}.arrow{stroke:#2563eb;stroke-width:3;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="560"/>
+  <rect x="45" y="45" width="1110" height="470" class="panel"/>
+  <rect x="45" y="45" width="1110" height="54" class="top"/>
+  <text x="70" y="80" class="white">Analiza predloga propisa - UI tok</text>
+
+  <rect x="80" y="135" width="250" height="290" class="panel"/>
+  <text x="105" y="170" class="h">1. Ulaz</text>
+  <text x="105" y="200" class="t">- paste teksta</text>
+  <text x="105" y="225" class="t">- upload .txt / .docx / PDF</text>
+  <text x="105" y="250" class="t">- opis analize</text>
+  <text x="105" y="275" class="t">- tip dokumenta</text>
+  <rect x="105" y="315" width="185" height="42" class="btn"/>
+  <text x="125" y="341" class="t">Pripremi / Sacuvaj</text>
+
+  <rect x="475" y="135" width="250" height="290" class="panel"/>
+  <text x="500" y="170" class="h">2. Analiza</text>
+  <text x="500" y="200" class="t">- brzi parser po clanu</text>
+  <text x="500" y="225" class="t">- retrieval i rule engine</text>
+  <text x="500" y="250" class="t">- pair-model scoring</text>
+  <text x="500" y="275" class="t">- opcioni LLM za kandidate</text>
+  <rect x="500" y="315" width="185" height="42" class="btn"/>
+  <text x="520" y="341" class="t">Pokreni analizu</text>
+
+  <rect x="870" y="135" width="250" height="290" class="panel"/>
+  <text x="895" y="170" class="h">3. Report</text>
+  <rect x="895" y="195" width="180" height="42" class="red"/>
+  <text x="915" y="221" class="t">Crveni konflikti</text>
+  <rect x="895" y="250" width="180" height="42" class="yellow"/>
+  <text x="915" y="276" class="t">Zuti kandidati</text>
+  <rect x="895" y="305" width="180" height="42" class="formal"/>
+  <text x="915" y="331" class="t">Formalni nalazi</text>
+  <text x="895" y="382" class="small">Feedback: jeste / nije / proveriti</text>
+
+  <path class="arrow" d="M330 280 H475"/>
+  <path class="arrow" d="M725 280 H870"/>
+</svg>
