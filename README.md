@@ -4,7 +4,7 @@
 
 Grana `assertionGenMK` pokreće lokalnu proveru predloga propisa na makedonskom korpusu. Interfejs je dostupan na makedonskom i srpskom. Pretraga koristi SQLite FTS5, a nalaze daju lokalna pravila za sadržinske kolizije i formalne nedostatke.
 
-Iz korena repozitorijuma, uz Git i Python 3.10 ili noviji, pripremite bazu iz istog preseka [Lexifina korpusa](https://github.com/lexifina/north-macedonia-law) koji se koristi za demo:
+Iz korena repozitorijuma, uz Git i Python 3.12 ili noviji, pripremite bazu iz istog preseka [Lexifina korpusa](https://github.com/lexifina/north-macedonia-law) koji se koristi za demo:
 
 ```text
 git clone --no-checkout https://github.com/lexifina/north-macedonia-law.git corpus_sources/north-macedonia-law
@@ -16,6 +16,8 @@ python ui_app.py --host 127.0.0.1 --port 8788
 Uvoz pravi `legal_assertions_mk.db` i preskače akte koje izvor označava kao ukinute. Za uvoz u drugi fajl koristite opciju `--db`. Za učitavanje tekstualnih PDF-ova instalirajte `pypdf`. TXT i DOCX rade uz Python standardnu biblioteku.
 
 Otvorite [makedonski interfejs](http://127.0.0.1:8788/?lang=mk) ili [srpski interfejs](http://127.0.0.1:8788/?lang=sr). Ogledni nacrti su u `demo_documents/`. Provere rokova se pokreću komandama `python evaluate_mk_deadlines.py` i `python evaluate_mk_deadlines_corpus.py`.
+
+[Dijagram i opis faza analize](docs/assertiongen-mk-pipeline.md)
 
 ## Osnovni AssertionGen za srpski korpus
 

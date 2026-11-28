@@ -2026,6 +2026,7 @@ HTML = r"""<!doctype html>
     .finding-body {display:grid;gap:10px;padding:12px}
     .quotegrid,.diff-values {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
     .quotegrid.single {grid-template-columns:1fr}
+    .diff-values .source {grid-column:2;padding-inline:9px}
     .quote,.diff-value {min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
     .ql {padding:5px 9px;background:var(--tint);color:var(--navy);font-size:.79rem;font-weight:700}
     .qt,.diff-value {padding:8px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -2084,6 +2085,7 @@ HTML = r"""<!doctype html>
       .page-heading {padding-block:23px 19px}
       .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
       .quotegrid,.diff-values {grid-template-columns:1fr}
+      .diff-values .source {grid-column:1}
       .tab {gap:3px;font-size:.78rem}
       .tab-count {min-width:18px;height:18px}
       .finding summary {grid-template-columns:10px minmax(0,1fr);gap:6px}
@@ -2131,7 +2133,7 @@ HTML = r"""<!doctype html>
         <div class="analysis-summary" id="analysisSummary" hidden></div>
         <div class="stale-notice" id="staleNotice" hidden>Текстот е изменет. Започнете нова проверка за да ги ажурирате наодите.</div>
         <div class="tabs" role="tablist" aria-label="Наоди од анализата">
-          <button id="tabConflicts" role="tab" class="tab active" data-tab="conflicts" aria-selected="true" aria-controls="results"><span>Можни судири</span><span class="tab-count" hidden></span></button>
+          <button id="tabConflicts" role="tab" class="tab active" data-tab="conflicts" aria-selected="true" aria-controls="results"><span>Веројатни судири</span><span class="tab-count" hidden></span></button>
           <button id="tabCandidates" role="tab" class="tab" data-tab="candidates" aria-selected="false" aria-controls="results" tabindex="-1"><span>За проверка</span><span class="tab-count" hidden></span></button>
           <button id="tabFormal" role="tab" class="tab" data-tab="formal" aria-selected="false" aria-controls="results" tabindex="-1"><span>Формални наоди</span><span class="tab-count" hidden></span></button>
         </div>
@@ -2285,17 +2287,18 @@ HTML = r"""<!doctype html>
       }
       const proposal=highlightText(item.proposal_quote,diff.proposal,diff.existing,hints.proposal);
       const source=highlightText(item.existing_quote,diff.existing,diff.proposal,hints.existing);
+      const reference=[item.existing_title||item.existing_doc_id,
+        item.existing_article?`Чл. ${item.existing_article}`:"",item.corpus_status_label].filter(Boolean).map(esc).join(" · ");
+      const links=[sourceLink(item.source_path,"Изворен член"),sourceLink(item.official_url,"Службен извор")].filter(Boolean).join(" · ");
+      const citation=[reference,links].filter(Boolean).join(" · ");
       const quotes=`<div class="quotegrid ${formal?"single":""}">
         <div class="quote"><div class="ql">Предлог</div><div class="qt">${proposal||"—"}</div></div>
-        ${formal?"":`<div class="quote"><div class="ql">Референтна одредба</div><div class="qt">${source||"—"}</div></div>`}
+        ${formal?"":`<div class="quote"><div class="ql">Референтна одредба${citation?"*":""}</div><div class="qt">${source||"—"}</div></div>`}
       </div>`;
       const diffs=(item.slot_diffs||[]).map(slot=>`<div>
         <div class="diff-title">${esc(slot.slot_label||slot.slot)}</div>
         <div class="diff-values"><div class="diff-value">${esc(slot.proposal||"—")}</div><div class="diff-value">${esc(slot.existing||"—")}</div></div>
       </div>`).join("");
-      const reference=[item.existing_title||item.existing_doc_id,
-        item.existing_article?`Чл. ${item.existing_article}`:"",item.corpus_status_label].filter(Boolean).map(esc).join(" · ");
-      const links=[sourceLink(item.source_path,"Изворен член"),sourceLink(item.official_url,"Службен извор")].filter(Boolean).join(" · ");
       const note=notes.get(item.id)??feedback?.note??"";
       const buttons=[["confirmed","good","Потврди"],["false_positive","danger","Отфрли"],["uncertain","warn","Остави за проверка"]];
       return `<details class="finding ${formal?"formal":item.severity==="red"?"red":"yellow"}" data-id="${esc(item.id)}" data-kind="${esc(item.kind)}" ${open?"open":""}>
@@ -2308,7 +2311,7 @@ HTML = r"""<!doctype html>
         <div class="finding-body">
           ${formal?(item.detail?`<p class="reason">${esc(item.reason)}: ${esc(item.detail)}</p>`:""):`<p class="reason">${esc(item.reason||"")}</p>`}
           ${quotes}${diffs}
-          ${reference||links?`<p class="source">${reference}${reference&&links?" · ":""}${links}</p>`:""}
+          ${!formal&&citation?`<div class="diff-values"><p class="source">* ${citation}</p></div>`:""}
           <div class="feedback">
             ${buttons.map(([verdict,style,label])=>`<button type="button" class="${style}" data-verdict="${verdict}" aria-pressed="${feedback?.verdict===verdict}">${label}</button>`).join("")}
             <textarea rows="1" aria-label="Забелешка" placeholder="Забелешка">${esc(note)}</textarea>
