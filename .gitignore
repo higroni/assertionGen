@@ -8,6 +8,8 @@ __pycache__/
 !.env.example
 
 # Local/generated databases and indexes
+/corpus_sources/
+/.mk-import-*/
 *.db
 *.db-shm
 *.db-wal

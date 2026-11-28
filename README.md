@@ -1,5 +1,24 @@
 # AssertionGen
 
+## AssertionGen MK
+
+Grana `assertionGenMK` pokreće lokalnu proveru predloga propisa na makedonskom korpusu. Interfejs je dostupan na makedonskom i srpskom. Pretraga koristi SQLite FTS5, a nalaze daju lokalna pravila za sadržinske kolizije i formalne nedostatke.
+
+Iz korena repozitorijuma, uz Git i Python 3.10 ili noviji, pripremite bazu iz istog preseka [Lexifina korpusa](https://github.com/lexifina/north-macedonia-law) koji se koristi za demo:
+
+```text
+git clone --no-checkout https://github.com/lexifina/north-macedonia-law.git corpus_sources/north-macedonia-law
+git -C corpus_sources/north-macedonia-law checkout --detach 85e022cfcc83d67695dcbdadf88f85bfff5cf03e
+python import_mk_corpus.py
+python ui_app.py --host 127.0.0.1 --port 8788
+```
+
+Uvoz pravi `legal_assertions_mk.db` i preskače akte koje izvor označava kao ukinute. Za uvoz u drugi fajl koristite opciju `--db`. Za učitavanje tekstualnih PDF-ova instalirajte `pypdf`. TXT i DOCX rade uz Python standardnu biblioteku.
+
+Otvorite [makedonski interfejs](http://127.0.0.1:8788/?lang=mk) ili [srpski interfejs](http://127.0.0.1:8788/?lang=sr). Ogledni nacrti su u `demo_documents/`. Provere rokova se pokreću komandama `python evaluate_mk_deadlines.py` i `python evaluate_mk_deadlines_corpus.py`.
+
+## Osnovni AssertionGen za srpski korpus
+
 AssertionGen je eksperimentalni legal-tech sistem za rano otkrivanje konflikata izmedju predloga propisa i postojeceg korpusa vazecih propisa Republike Srbije. Projekat kombinuje normativnu bazu assertion-a, SQLite/FTS retrieval, rule engine, lokalne pair modele, opcioni LLM verifier kandidata i UI za ljudski feedback.
 
 Cilj nije da LLM sam "presudi" konflikt, vec da sistem pronadje relevantne postojece norme, proveri da li se odnose na isti pravni slucaj, objasni razliku i ostavi sluzbeniku pregledan, proverljiv trag odluke.

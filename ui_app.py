@@ -5,7 +5,7 @@ Run:
     python ui_app.py
 
 Open:
-    http://127.0.0.1:8787/
+    http://127.0.0.1:8788/
 """
 
 from __future__ import annotations
@@ -24,10 +24,13 @@ import re
 import sqlite3
 import subprocess
 import sys
+from threading import Lock
 import time
 import uuid
 import zipfile
 from collections import Counter, defaultdict
+from contextlib import closing
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -36,17 +39,36 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 from xml.etree import ElementTree
 
-from pair_model_runtime import DEFAULT_PAIR_STACK_SERVICE_URL
-
+from mk_conflict_analysis import (
+    ALGORITHM_VERSION as MK_ALGORITHM_VERSION,
+    AMENDMENT_REASON,
+    DEADLINE_REASON,
+    DEADLINE_UNIT_REASON,
+    DEADLINE_MODIFIER_REASON,
+    DEADLINE_EVENT_REASON,
+    DEADLINE_BOUND_REASON,
+    DEADLINE_PARAPHRASE_REASON,
+    VERSION_REASON,
+    analyze_conflicts,
+    FIELD_REASON,
+    FIELD_AMENDMENT_REASON,
+    HIERARCHY_REASON,
+    article_sections,
+)
 
 APP_DB = Path("ui_analyses.db")
 RUN_ROOT = Path("ui_runs")
-ASSERTION_DB = Path("legal_assertions.db")
+ASSERTION_DB = Path("legal_assertions_mk.db")
 HOST = "127.0.0.1"
-PORT = 8787
-PAIR_STACK_SERVICE_URL = os.getenv("PAIR_STACK_SERVICE_URL", DEFAULT_PAIR_STACK_SERVICE_URL)
+PORT = 8788
+PAIR_STACK_SERVICE_URL = os.getenv("PAIR_STACK_SERVICE_URL", "http://127.0.0.1:8799")
 PAIR_STACK_SERVICE_PROC: subprocess.Popen[str] | None = None
-APP_ALGORITHM_VERSION = "ui-pipeline-2026-07-02.5"
+DESKTOP_SAVE_LOCK = Lock()
+UI_LANGUAGE = ContextVar("ui_language", default="mk")
+SERBIAN = json.loads(Path(__file__).with_name("ui_sr.json").read_text(encoding="utf-8"))
+CORPUS_PENDING = "Македонскиот корпус сè уште не е индексиран."
+ANALYSIS_PENDING = "Корпусот е индексиран. Анализата е локална и опфаќа споредба на рокови."
+APP_ALGORITHM_VERSION = MK_ALGORITHM_VERSION
 PROMPT_FILE = Path("prompt_assertions.txt")
 DEFAULT_ANALYSIS_OPTIONS = {
     "max_rule_rank": 8,
@@ -63,92 +85,181 @@ DOCUMENT_TYPES = {"proposal", "consolidated_test"}
 ASSERTION_MODES = {"local_article_fallback", "api_assertions"}
 
 DISPLAY_LABELS = {
-    "conflict": "konflikt",
-    "needs_verifier": "kandidat za proveru",
-    "needs_review": "potrebna provera",
-    "uncertain": "neizvesno",
-    "no_final_conflict": "nije potvrđen konflikt",
-    "verifier_error": "greška LLM provere",
-    "strong_candidate": "jak kandidat",
-    "rule": "pravilo",
-    "verifier": "LLM provera",
-    "pair_model": "pair model",
-    "verify": "provera",
-    "auto_final": "automatska odluka",
-    "high_precision_rule_auto_accepted": "automatski prihvaćen nalaz visokog poverenja",
-    "candidate_requires_verifier": "potrebna je LLM ili ručna provera kandidata",
-    "verifier_conflict_passed_final_gate": "LLM je potvrdio konflikt i nalaz je prošao završnu proveru",
-    "verifier_did_not_return_conflict": "LLM nije potvrdio konflikt",
-    "rule_requires_verifier": "pravilo zahteva dodatnu proveru",
-    "self_referential_implementing_deadline_different_act": "rok za donošenje propisa odnosi se na drugi, samoreferencijalni akt",
-    "applicability_score_below_0.7": "ocena primenljivosti je ispod praga 0.7",
-    "material_norm_text_changed": "materijalna izmena norme",
-    "definition_changed": "promenjena definicija",
-    "changed_norm_subject": "promenjena rola/adresat norme",
-    "changed_competent_institution": "promenjena nadležna institucija",
-    "competence_transfer": "preneta ili promenjena nadležnost",
-    "deadline_conflict": "konflikt roka",
-    "sanction_changed": "promenjena sankcija",
-    "contradictory_obligation": "kontradiktorna obaveza",
-    "obligation_to_prohibition": "obaveza nasuprot zabrani",
-    "permission_to_prohibition": "dozvola nasuprot zabrani",
-    "prohibition_to_permission": "zabrana nasuprot dozvoli",
-    "condition_removed": "uklonjen uslov",
-    "exception_removed": "uklonjen izuzetak",
-    "source_text": "tekst norme",
-    "numeric_signature": "brojčane vrednosti",
-    "text_similarity": "sličnost teksta",
-    "deadline_days": "rok u danima",
-    "deadline_text": "tekst roka",
-    "institution_ids": "institucije",
-    "subject": "subjekt/adresat",
-    "object.normalized": "predmet norme",
-    "norm_polarity": "normativni polaritet",
-    "sanction": "sankcija",
-    "conditions": "uslovi",
-    "exceptions": "izuzeci",
-    "article_header_missing_period": "oznaka člana bez tačke",
-    "article_numbering_not_starting_at_one": "numeracija članova ne počinje od 1",
-    "article_numbering_gap": "preskočen broj člana",
-    "article_numbering_duplicate": "dupliran broj člana",
-    "broad_classification_under_20_articles": "šire klasifikacije u kratkom propisu",
-    "missing_commencement_clause": "nedostaje odredba o stupanju na snagu",
-    "missing_explanatory_statement": "nedostaje obrazloženje",
-    "effective_date_in_past": "datum primene je u prošlosti",
-    "early_commencement_requires_reasoning": "prerano stupanje na snagu traži obrazloženje",
+    "contradictory_permission": "спротивставена дозвола и забрана",
+    "conflicting_jurisdiction": "различен надлежен орган",
+    "sanction_conflict": "различна санкција",
+    "contradictory_requirement": "различен услов",
+    "conflicting_exception": "различен исклучок",
+    "territorial_scope_conflict": "различен територијален опфат",
+    "personal_scope_conflict": "различен круг на лица",
+    "material_scope_conflict": "различен предметен опфат",
+    "incompatible_procedure": "различен редослед на постапката",
+    "conflicting_effective_date": "различен датум на влегување во сила или примена",
+    "cross_reference_conflict": "различно упатување на член",
+    "literal_purposive_conflict": "буквално наспроти целно толкување",
+    "narrow_broad_conflict": "тесно наспроти широко толкување",
+    "threshold_definition_conflict": "различен бројчен праг",
+    "term_definition_conflict": "различна дефиниција на поимот",
+    "constitutional_violation": "можен судир со Уставот",
+    "statute_of_limitations_conflict": "различен рок на застарување",
+    "transitional_period_conflict": "различен преоден период",
+    "grace_period_conflict": "различен дополнителен рок",
+    "waiting_period_conflict": "различен период на чекање",
+    "notice_period_conflict": "различен рок за претходно известување",
+    "renewal_conflict": "различен рок за обновување",
+    "suspension_period_conflict": "различен рок на суспензија",
+    "expiration_conflict": "различен рок за истекување",
+    "validity_period_conflict": "различен период на важност",
+    "implementation_timeline_conflict": "различен рок за спроведување",
+    "review_cycle_conflict": "различен период за редовен преглед",
+    "dispute_resolution_conflict": "различна постапка за решавање спор",
+    "appeal_procedure_conflict": "различна жалбена постапка",
+    "complaint_procedure_conflict": "различна постапка по приговор",
+    "registration_procedure_conflict": "различна постапка за регистрација",
+    "notification_procedure_conflict": "различна постапка за известување",
+    "consultation_procedure_conflict": "различна постапка за консултација",
+    "hearing_procedure_conflict": "различна постапка за сослушување",
+    "investigation_procedure_conflict": "различна истражна постапка",
+    "inspection_procedure_conflict": "различна постапка за инспекциски надзор",
+    "audit_procedure_conflict": "различна ревизорска постапка",
+    "application_procedure_conflict": "различна постапка за поднесување барање",
+    "approval_procedure_conflict": "различна постапка за одобрување",
+    "decision_procedure_conflict": "различна постапка за одлучување",
+    "enforcement_procedure_conflict": "различна постапка за извршување",
+    "remediation_procedure_conflict": "различна постапка за исправка",
+    "territory": "територија",
+    "procedure": "постапка",
+    "time": "датум",
+    "reference": "упатување",
+    "interpretation": "толкување",
+    "definition": "дефиниција",
+    "conflict": "можен судир",
+    "needs_verifier": "кандидат за проверка",
+    "needs_review": "потребна е проверка",
+    "uncertain": "неизвесно",
+    "no_final_conflict": "судирот не е потврден",
+    "verifier_error": "грешка при LLM проверка",
+    "strong_candidate": "силен кандидат",
+    "rule": "правило",
+    "verifier": "LLM проверка",
+    "pair_model": "модел за споредба",
+    "verify": "проверка",
+    "auto_final": "автоматска одлука",
+    "high_precision_rule_auto_accepted": "автоматски прифатен наод со висока доверба",
+    "candidate_requires_verifier": "потребна е LLM или рачна проверка",
+    "verifier_conflict_passed_final_gate": "LLM го потврди судирот и наодот ја помина завршната проверка",
+    "verifier_did_not_return_conflict": "LLM не го потврди судирот",
+    "rule_requires_verifier": "правилото бара дополнителна проверка",
+    "self_referential_implementing_deadline_different_act": "рокот за донесување пропис се однесува на друг акт",
+    "applicability_score_below_0.7": "оценката на применливост е под прагот 0,7",
+    "material_norm_text_changed": "суштинска промена на одредбата",
+    "definition_changed": "изменета дефиниција",
+    "changed_norm_subject": "изменет адресат на одредбата",
+    "changed_competent_institution": "изменет надлежен орган",
+    "competence_transfer": "пренесена или изменета надлежност",
+    "deadline_conflict": "различен рок",
+    "proposed_deadline_change": "предложена измена на рок",
+    "in force": "во сила според изворот",
+    "amended, not consolidated": "изменет, без пречистен текст",
+    "corrected, not consolidated": "исправен, без пречистен текст",
+    "cited later, not consolidated": "подоцна цитиран, без пречистен текст",
+    "sanction_changed": "изменета санкција",
+    "contradictory_obligation": "спротивставени обврски",
+    "obligation_to_prohibition": "обврска наспроти забрана",
+    "permission_to_prohibition": "дозвола наспроти забрана",
+    "prohibition_to_permission": "забрана наспроти дозвола",
+    "condition_removed": "отстранет услов",
+    "exception_removed": "отстранет исклучок",
+    "source_text": "текст на одредбата",
+    "numeric_signature": "бројчени вредности",
+    "text_similarity": "сличност на текстот",
+    "deadline_days": "рок во денови",
+    "deadline_text": "текст на рокот",
+    "deadline_start_event": "почетен настан за рокот",
+    "institution_ids": "институции",
+    "subject": "субјект или адресат",
+    "object.normalized": "предмет на одредбата",
+    "norm_polarity": "вид правно дејство",
+    "sanction": "санкција",
+    "conditions": "услови",
+    "exceptions": "исклучоци",
+    "article_header_missing_period": "ознака на членот без точка",
+    "article_numbering_not_starting_at_one": "нумерацијата на членовите не започнува од 1",
+    "article_numbering_gap": "прескокнат број на член",
+    "paragraph_numbering_gap": "прескокнат број на став",
+    "item_numbering_duplicate": "повторен број на точка",
+    "missing_internal_article_reference": "упатување на непостоен член",
+    "article_numbering_duplicate": "повторен број на член",
+    "broad_classification_under_20_articles": "широки поделби во краток пропис",
+    "missing_commencement_clause": "недостига одредба за влегување во сила",
+    "missing_explanatory_statement": "недостига образложение",
+    "effective_date_in_past": "датумот на примена е во минатото",
+    "early_commencement_requires_reasoning": "за рано влегување во сила е потребно образложение",
 }
 
 DISPLAY_TEXTS = {
-    "Material norm text differs for a highly similar proposal/existing assertion.": "Materijalni tekst norme razlikuje se od veoma slične važeće norme.",
-    "Norm text differs for a highly similar assertion.": "Tekst norme se razlikuje od veoma slične važeće norme.",
-    "Numeric values differ.": "Brojčane vrednosti se razlikuju.",
-    "Different deadlines for the same obligation/procedure.": "Rokovi se razlikuju za istu obavezu ili postupak.",
-    "Deadline differs for the same case.": "Rok se razlikuje za isti pravni slučaj.",
-    "Competence assigned to different institutions.": "Nadležnost je dodeljena različitim institucijama.",
-    "Competence appears to be transferred to a different institution.": "Nadležnost izgleda preneta na drugu instituciju.",
-    "Same/similar norm text assigns the rule to a different subject/addressat.": "Ista ili slična norma dodeljuje pravilo drugom subjektu ili adresatu.",
-    "Subject/addressat differs for the same or highly similar norm.": "Subjekt ili adresat se razlikuje kod iste ili veoma slične norme.",
-    "Existing condition appears removed.": "Postojeći uslov izgleda uklonjen.",
-    "Existing exception appears removed.": "Postojeći izuzetak izgleda uklonjen.",
-    "Proposal removes an existing condition.": "Predlog uklanja postojeći uslov.",
-    "Proposal removes an existing exception.": "Predlog uklanja postojeći izuzetak.",
-    "Different definition content for the same/similar term.": "Sadržaj definicije se razlikuje za isti ili sličan pojam.",
-    "Definition content differs.": "Sadržaj definicije se razlikuje.",
-    "Different sanction for same/similar violation.": "Sankcija se razlikuje za isti ili sličan prekršaj/povredu.",
-    "Sanction differs.": "Sankcija se razlikuje.",
-    "Permission/prohibition contradiction.": "Dozvola i zabrana su u kontradikciji.",
-    "Permission and prohibition cannot both govern the same case.": "Dozvola i zabrana ne mogu istovremeno važiti za isti slučaj.",
-    "Obligation/prohibition contradiction.": "Obaveza i zabrana su u kontradikciji.",
-    "Obligation and prohibition collide for the same case.": "Obaveza i zabrana se sudaraju za isti slučaj.",
-    "Applicability filter found blocking differences.": "Filter primenljivosti je našao razlike koje blokiraju konflikt.",
-    "Existing assertion is not valid on as_of_date.": "Važeća norma nije validna na datum analize.",
-    "Proposal and existing assertion have identical normalized source text.": "Predlog i važeća norma imaju isti normalizovani tekst.",
-    "No high-precision rule matched.": "Nijedno pravilo visokog poverenja nije pronašlo konflikt.",
-    "Proposal adds an exception/special case.": "Predlog dodaje izuzetak ili poseban slučaj.",
-    "Proposal appears to add an exception rather than contradict the general rule.": "Predlog izgleda dodaje izuzetak, umesto da protivreči opštem pravilu.",
-    "Proposal narrows the case by adding a condition.": "Predlog sužava slučaj dodavanjem uslova.",
-    "Proposal appears to regulate a narrower conditioned case.": "Predlog izgleda uređuje uži, uslovljeni slučaj.",
+    FIELD_REASON: "Споредливиот текст има различна вредност. Проверете дали двете одредби го уредуваат истиот случај.",
+    FIELD_AMENDMENT_REASON: "Предлогот е означен како измена. Споредете ја измената со изворната одредба.",
+    HIERARCHY_REASON: "Утврден е можен судир со уставна одредба. Потребна е правна проверка.",
+    DEADLINE_REASON: "Текстот околу рокот е ист, а бројот е различен.",
+    DEADLINE_UNIT_REASON: "Роковите се изразени во различни единици. Проверете како се пресметуваат од релевантниот датум.",
+    DEADLINE_MODIFIER_REASON: "Роковите имаат различен вид денови или временски единици. Проверете го начинот на пресметување.",
+    DEADLINE_EVENT_REASON: "Роковите почнуваат од различни настани или се бројат во различна насока.",
+    DEADLINE_BOUND_REASON: "Одредбите користат различна долна или горна граница на рокот.",
+    DEADLINE_PARAPHRASE_REASON: "Текстот е споредлив по усогласување на познати синоними. Проверете ги различните рокови.",
+    AMENDMENT_REASON: "Предлогот е означен како измена и го менува рокот.",
+    VERSION_REASON: "Изворниот текст не е пречистен. Проверете ја применливата верзија пред да донесете заклучок.",
+    "Material norm text differs for a highly similar proposal/existing assertion.": "Текстот на одредбата се разликува од многу слична важечка одредба.",
+    "Norm text differs for a highly similar assertion.": "Текстот на одредбата се разликува од многу слична важечка одредба.",
+    "Numeric values differ.": "Бројчените вредности се разликуваат.",
+    "Different deadlines for the same obligation/procedure.": "Роковите се разликуваат за иста обврска или постапка.",
+    "Deadline differs for the same case.": "Рокот се разликува за истиот правен случај.",
+    "Competence assigned to different institutions.": "Надлежноста им е доделена на различни институции.",
+    "Competence appears to be transferred to a different institution.": "Се чини дека надлежноста е пренесена на друга институција.",
+    "Same/similar norm text assigns the rule to a different subject/addressat.": "Истата или слична одредба се однесува на друг субјект или адресат.",
+    "Subject/addressat differs for the same or highly similar norm.": "Субјектот или адресатот се разликува кај иста или многу слична одредба.",
+    "Existing condition appears removed.": "Се чини дека постојниот услов е отстранет.",
+    "Existing exception appears removed.": "Се чини дека постојниот исклучок е отстранет.",
+    "Proposal removes an existing condition.": "Предлогот отстранува постоен услов.",
+    "Proposal removes an existing exception.": "Предлогот отстранува постоен исклучок.",
+    "Different definition content for the same/similar term.": "Дефинициите за ист или сличен поим се разликуваат.",
+    "Definition content differs.": "Содржината на дефиницијата се разликува.",
+    "Different sanction for same/similar violation.": "Санкциите се разликуваат за иста или слична повреда.",
+    "Sanction differs.": "Санкцијата се разликува.",
+    "Permission/prohibition contradiction.": "Дозволата и забраната се спротивставени.",
+    "Permission and prohibition cannot both govern the same case.": "Дозволата и забраната не можат да важат истовремено за истиот случај.",
+    "Obligation/prohibition contradiction.": "Обврската и забраната се спротивставени.",
+    "Obligation and prohibition collide for the same case.": "Обврската и забраната се судираат во истиот случај.",
+    "Applicability filter found blocking differences.": "Проверката на применливоста утврди суштински разлики меѓу одредбите.",
+    "Existing assertion is not valid on as_of_date.": "Референтната одредба не важи на датумот на анализа.",
+    "Proposal and existing assertion have identical normalized source text.": "Предлогот и референтната одредба имаат ист нормализиран текст.",
+    "No high-precision rule matched.": "Правилата со висока доверба не утврдија судир.",
+    "Proposal adds an exception/special case.": "Предлогот додава исклучок или посебен случај.",
+    "Proposal appears to add an exception rather than contradict the general rule.": "Се чини дека предлогот додава исклучок од општото правило.",
+    "Proposal narrows the case by adding a condition.": "Предлогот го стеснува опфатот со додавање услов.",
+    "Proposal appears to regulate a narrower conditioned case.": "Се чини дека предлогот уредува потесен случај со дополнителен услов.",
 }
+
+
+def localize_interface(text: str) -> str:
+    return SERBIAN["interface"].get(text, text) if UI_LANGUAGE.get() == "sr" else text
+
+
+def corpus_status() -> tuple[bool, bool]:
+    if not ASSERTION_DB.is_file():
+        return False, False
+    try:
+        uri = f"{ASSERTION_DB.resolve().as_uri()}?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as connection:
+            marker = connection.execute(
+                "SELECT value FROM meta WHERE key = 'jurisdiction'"
+            ).fetchone()
+            if marker is None or marker[0] != '"MK"':
+                return False, False
+            indexed = connection.execute("SELECT 1 FROM corpus_units LIMIT 1").fetchone() is not None
+            return indexed, indexed
+    except sqlite3.Error:
+        return False, False
 
 
 def normalize_document_type(value: Any) -> str:
@@ -163,20 +274,23 @@ def normalize_assertion_mode(value: Any) -> str:
 
 def display_label(value: Any) -> str:
     text = str(value or "")
-    return DISPLAY_LABELS.get(text, text)
+    labels = SERBIAN["DISPLAY_LABELS"] if UI_LANGUAGE.get() == "sr" else DISPLAY_LABELS
+    return labels.get(text, text)
 
 
 def display_text(value: Any) -> str:
     text = str(value or "")
     if not text:
         return ""
-    if text in DISPLAY_TEXTS:
-        return DISPLAY_TEXTS[text]
+    labels = SERBIAN["DISPLAY_TEXTS"] if UI_LANGUAGE.get() == "sr" else DISPLAY_TEXTS
+    if text in labels:
+        return labels[text]
     if text in DISPLAY_LABELS:
-        return DISPLAY_LABELS[text]
+        return display_label(text)
     match = re.fullmatch(r"applicability_score_below_([0-9.]+)", text)
     if match:
-        return f"ocena primenljivosti je ispod praga {match.group(1)}"
+        prefix = "ocena primenljivosti je ispod praga" if UI_LANGUAGE.get() == "sr" else "оценката на применливост е под прагот"
+        return f"{prefix} {match.group(1)}"
     return text
 
 
@@ -416,7 +530,7 @@ def extract_pdf(path: Path) -> str:
     pages = [(page.extract_text() or "").strip() for page in reader.pages]
     text = "\n\n".join(page for page in pages if page)
     if not text.strip():
-        raise RuntimeError("PDF nema tekst koji se može ekstrahovati.")
+        raise RuntimeError("PDF датотеката нема текст што може да се извлече.")
     return text
 
 
@@ -445,7 +559,7 @@ def extract_upload_text(filename: str, data: bytes) -> tuple[str, list[str]]:
         except OSError:
             pass
     if not text.strip():
-        raise RuntimeError("Iz fajla nije izvučen tekst. Probaj .txt/.docx verziju ili nalepi tekst ručno.")
+        raise RuntimeError("Не е извлечен текст. Користете TXT или DOCX или залепете го текстот.")
     return text, warnings
 
 
@@ -611,16 +725,18 @@ def write_local_proposal_assertions(path: Path, text: str, analysis_id: str, sou
 
 def preprocess_text(text: str) -> tuple[str, dict[str, Any]]:
     original = text or ""
-    latin, transliterated = latinize(original)
-    cleaned = clean_text(latin)
-    articles = article_map(cleaned)
+    cleaned = clean_text(original)
+    articles = [
+        {"article": number, "start": start, "end": end, "preview": compact_ws(cleaned[start:min(end, start + 260)])}
+        for number, start, end, _ in article_sections(cleaned)
+    ]
     warnings = []
     if len(cleaned) < 500:
-        warnings.append("Tekst je kratak za tipičan predlog propisa.")
+        warnings.append("Текстот е краток за предлог-пропис.")
     if not articles:
-        warnings.append("Nisu detektovani članovi.")
+        warnings.append("Не се препознаени членови.")
     return cleaned, {
-        "transliterated": transliterated,
+        "transliterated": False,
         "original_length": len(original),
         "cleaned_length": len(cleaned),
         "article_count": len(articles),
@@ -775,6 +891,7 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
         report_path = Path(data.get("run_dir") or "") / "conflict_report.json"
         if report_path.exists():
             data["report"] = json.loads(report_path.read_text(encoding="utf-8"))
+    data["preprocessing"]["warnings"] = [localize_interface(warning) for warning in data["preprocessing"].get("warnings", [])]
     if data["report"]:
         data["report"]["ui_normalized"] = normalize_report(data["report"])
     data["feedback"] = {
@@ -1159,6 +1276,9 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 "proposal_assertion_id": proposal_assertion_id,
                 "proposal_article": proposal_article,
                 "existing_doc_id": src.get("doc_id") or "",
+                "existing_title": src.get("title") or "",
+                "official_url": src.get("official_url") or "",
+                "corpus_status_label": display_label(src.get("corpus_status") or ""),
                 "existing_article": src.get("article_num") or "",
                 "type": raw_type,
                 "display_type": display_type,
@@ -1242,7 +1362,8 @@ def normalize_report(report: dict[str, Any]) -> dict[str, Any]:
                 "type": finding.get("type") or "",
                 "type_label": display_label(finding.get("type") or ""),
                 "rule_id": finding.get("methodology_article") or "",
-                "reason": display_text(finding.get("reason") or ""),
+                "reason": display_text(finding.get("reason") or finding.get("type")),
+                "detail": finding.get("detail") or "",
                 "proposal_quote": finding.get("proposal_quote") or "",
                 "existing_quote": finding.get("existing_quote") or finding.get("date_iso") or "",
                 "slot_diffs": [],
@@ -1447,174 +1568,59 @@ def analysis_command(
     return cmd
 
 
-def run_analysis(
-    analysis_id: str,
-    llm_analysis: bool = False,
-    document_type: str | None = None,
-    assertion_mode: str | None = None,
-) -> dict[str, Any]:
+def run_analysis(analysis_id: str, document_type: str | None = None) -> dict[str, Any]:
     with db_connect() as con:
-        analysis = load_analysis(con, analysis_id)
-        selected_document_type = normalize_document_type(
-            document_type or (analysis.get("analysis_options") or {}).get("document_type")
-        )
-        selected_assertion_mode = normalize_assertion_mode(
-            assertion_mode or (analysis.get("analysis_options") or {}).get("assertion_mode")
-        )
-        options = analysis_options(llm_analysis, selected_document_type, selected_assertion_mode)
-        run_dir = RUN_ROOT / analysis_id
-        run_dir.mkdir(parents=True, exist_ok=True)
-        proposal_txt = run_dir / "proposal.txt"
-        proposal_json = run_dir / "proposal.assertions.json"
-        out_json = run_dir / "conflict_report.json"
-        out_md = run_dir / "conflict_report.md"
-        proposal_txt.write_text(analysis["cleaned_text"], encoding="utf-8")
-        if options["assertion_mode"] == "local_article_fallback":
-            write_local_proposal_assertions(proposal_json, analysis["cleaned_text"], analysis_id, proposal_txt)
-        con.execute(
+        updated = con.execute(
             """
-            UPDATE analyses
-            SET status = 'running', error = '',
-                algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
-                analysis_options_json = ?, updated_at = ?
-            WHERE id = ?
+            UPDATE analyses SET status = 'running', error = '', updated_at = ?
+            WHERE id = ? AND status NOT IN ('running', 'running_llm')
             """,
-            (
-                options["algorithm_version"],
-                options["prompt_version"],
-                options["llm_model"],
-                int(options["llm_analysis"]),
-                json.dumps(options, ensure_ascii=False),
-                utc_now(),
-                analysis_id,
-            ),
+            (utc_now(), analysis_id),
         )
+        if not updated.rowcount:
+            return load_analysis(con, analysis_id)
+        analysis = load_analysis(con, analysis_id)
+    options = analysis_options(False, document_type or analysis["analysis_options"]["document_type"])
+    options.update(pair_model="disabled", prompt_version="", llm_model="")
 
     started = time.perf_counter()
-    pair_stack_service_url = ""
-    pair_stack_service_error = ""
     try:
-        pair_stack_service_url = ensure_pair_stack_service()
-    except Exception as exc:
-        pair_stack_service_error = str(exc)
-
-    cmd = analysis_command(
-        proposal_txt,
-        run_dir,
-        out_json,
-        out_md,
-        proposal_json=proposal_json,
-        generate=options["assertion_mode"] == "api_assertions",
-        document_type=options["document_type"],
-        assertion_mode=options["assertion_mode"],
-        pair_stack_service_url=pair_stack_service_url,
-    )
-    try:
-        proc = subprocess.run(cmd, cwd=Path(__file__).parent, text=True, capture_output=True, timeout=900)
-        elapsed = round(time.perf_counter() - started, 2)
-        if proc.returncode != 0:
-            raise RuntimeError((proc.stderr or proc.stdout or "Analiza nije uspela.").strip())
-        verifier_stdout = ""
-        if llm_analysis:
-            with db_connect() as con:
-                con.execute(
-                    "UPDATE analyses SET status = 'running_llm', error = '', updated_at = ? WHERE id = ?",
-                    (utc_now(), analysis_id),
-                )
-            verifier_json = run_dir / "proposal.llm_verifier.json"
-            verifier_md = run_dir / "proposal.llm_verifier.md"
-            verifier_cmd = [
-                sys.executable,
-                str(Path(__file__).with_name("llm_verifier.py")),
-                "--from-final-report",
-                str(out_json),
-                "--execute",
-                "--max-tasks",
-                "0",
-                "--db",
-                str(ASSERTION_DB),
-                "--env-file",
-                str(Path(__file__).with_name(".env")),
-                "--out-json",
-                str(verifier_json),
-                "--out-md",
-                str(verifier_md),
-            ]
-            verifier_proc = subprocess.run(
-                verifier_cmd,
-                cwd=Path(__file__).parent,
-                text=True,
-                capture_output=True,
-                timeout=1200,
-            )
-            if verifier_proc.returncode != 0:
-                raise RuntimeError((verifier_proc.stderr or verifier_proc.stdout or "LLM analiza nije uspela.").strip())
-            verifier_stdout = verifier_proc.stdout[-4000:]
-            rerun_cmd = analysis_command(
-                proposal_txt,
-                run_dir,
-                out_json,
-                out_md,
-                proposal_json=proposal_json,
-                verifier_json=verifier_json,
-                generate=False,
-                document_type=options["document_type"],
-                assertion_mode=options["assertion_mode"],
-                pair_stack_service_url=pair_stack_service_url,
-            )
-            rerun_proc = subprocess.run(
-                rerun_cmd,
-                cwd=Path(__file__).parent,
-                text=True,
-                capture_output=True,
-                timeout=900,
-            )
-            if rerun_proc.returncode != 0:
-                raise RuntimeError((rerun_proc.stderr or rerun_proc.stdout or "Analiza sa LLM rezultatima nije uspela.").strip())
-            proc = rerun_proc
-            elapsed = round(time.perf_counter() - started, 2)
-        report = json.loads(out_json.read_text(encoding="utf-8"))
+        # Use the original input for analyses saved before Cyrillic preservation was enabled.
+        proposal = clean_text(analysis["original_text"] or analysis["cleaned_text"])
+        report = analyze_conflicts(
+            ASSERTION_DB, proposal
+        )
         report["ui_options"] = options
-        report["pair_stack_service"] = {
-            "url": pair_stack_service_url,
-            "error": pair_stack_service_error,
-            "enabled": bool(pair_stack_service_url),
-        }
-        report["ui_normalized"] = normalize_report(report)
-        md = out_md.read_text(encoding="utf-8") if out_md.exists() else ""
+        report["timing"] = {"elapsed_seconds": round(time.perf_counter() - started, 2)}
+        run_dir = RUN_ROOT / analysis_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps(report, ensure_ascii=False, indent=2)
+        (run_dir / "proposal.txt").write_text(proposal, encoding="utf-8")
+        (run_dir / "proposal.assertions.json").write_text(
+            json.dumps(report["proposal_assertions"], ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        report_temp = run_dir / "conflict_report.json.tmp"
+        report_temp.write_text(payload, encoding="utf-8")
+        report_temp.replace(run_dir / "conflict_report.json")
         with db_connect() as con:
             con.execute(
                 """
                 UPDATE analyses
-                SET status = 'done', error = '', report_json = ?, report_md = ?,
-                    algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
+                SET status = 'done', error = '', report_json = ?, report_md = '',
+                    algorithm_version = ?, prompt_version = '', llm_model = '', llm_enabled = 0,
                     analysis_options_json = ?, updated_at = ?
                 WHERE id = ?
                 """,
-                (
-                    json.dumps(report, ensure_ascii=False),
-                    md,
-                    options["algorithm_version"],
-                    options["prompt_version"],
-                    options["llm_model"],
-                    int(options["llm_analysis"]),
-                    json.dumps(options, ensure_ascii=False),
-                    utc_now(),
-                    analysis_id,
-                ),
+                (payload, MK_ALGORITHM_VERSION, json.dumps(options, ensure_ascii=False), utc_now(), analysis_id),
             )
-            result = load_analysis(con, analysis_id)
-            result["last_run_seconds"] = elapsed
-            service_stdout = f"pair_stack_service_error: {pair_stack_service_error}\n" if pair_stack_service_error else ""
-            result["stdout"] = service_stdout + ((verifier_stdout + "\n") if verifier_stdout else "") + proc.stdout[-4000:]
-            return result
-    except Exception as exc:
+            return load_analysis(con, analysis_id)
+    except Exception:
         with db_connect() as con:
             con.execute(
                 "UPDATE analyses SET status = 'error', error = ?, updated_at = ? WHERE id = ?",
-                (str(exc), utc_now(), analysis_id),
+                ("Анализата не успеа.", utc_now(), analysis_id),
             )
-            return load_analysis(con, analysis_id)
+        raise
 
 
 def save_feedback(analysis_id: str, finding_id: str, kind: str, verdict: str, note: str) -> dict[str, Any]:
@@ -1719,9 +1725,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
+        UI_LANGUAGE.set("sr" if parse_qs(parsed.query).get("lang") == ["sr"] else "mk")
         try:
-            if parsed.path == "/":
-                text_response(self, HTML)
+            if parsed.path in {"/", "/settings"}:
+                text_response(self, render_html(settings=parsed.path == "/settings"))
                 return
             if parsed.path == "/api/analyses":
                 with db_connect() as con:
@@ -1742,6 +1749,22 @@ class Handler(BaseHTTPRequestHandler):
                 with db_connect() as con:
                     json_response(self, feedback_dashboard_payload(con))
                 return
+            progress_match = re.fullmatch(r"/api/analyses/([0-9a-f]{12})/progress", parsed.path)
+            if progress_match:
+                analysis_id = progress_match.group(1)
+                with db_connect() as con:
+                    row = con.execute("SELECT status FROM analyses WHERE id = ?", (analysis_id,)).fetchone()
+                if row is None:
+                    raise KeyError(analysis_id)
+                payload = {"status": row["status"]}
+                if row["status"] == "running_llm":
+                    progress_path = RUN_ROOT / analysis_id / "verifier_progress.log"
+                    if progress_path.is_file():
+                        matches = re.findall(r"(?m)^Verifying (\d+)/(\d+) ", progress_path.read_text(encoding="utf-8", errors="replace"))
+                        if matches:
+                            payload["candidate"], payload["candidate_total"] = map(int, matches[-1])
+                json_response(self, payload)
+                return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})$", parsed.path)
             if match:
                 with db_connect() as con:
@@ -1749,17 +1772,62 @@ class Handler(BaseHTTPRequestHandler):
                 return
             text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
         except KeyError:
-            json_response(self, {"error": "Analiza nije pronađena."}, HTTPStatus.NOT_FOUND)
+            json_response(self, {"error": localize_interface("Анализата не е пронајдена.")}, HTTPStatus.NOT_FOUND)
         except Exception as exc:
-            json_response(self, {"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+            json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def export_text_on_desktop(self) -> None:
+        port = self.server.server_port
+        allowed_origins = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
+        if (
+            os.name != "nt"
+            or self.client_address[0] != "127.0.0.1"
+            or self.headers.get("Origin") not in allowed_origins
+            or self.headers.get("Sec-Fetch-Site") != "same-origin"
+        ):
+            json_response(self, {"error": "Desktop save is unavailable."}, HTTPStatus.FORBIDDEN)
+            return
+        length = int(self.headers.get("Content-Length", "0"))
+        if not 0 < length <= 8 * 1024 * 1024:
+            json_response(self, {"error": "Invalid export size."}, HTTPStatus.BAD_REQUEST)
+            return
+        if not DESKTOP_SAVE_LOCK.acquire(blocking=False):
+            json_response(self, {"error": "A save dialog is already open."}, HTTPStatus.CONFLICT)
+            return
+        try:
+            payload = read_json_body(self)
+            content = payload.get("text")
+            if not isinstance(content, str) or not content.strip():
+                json_response(self, {"error": "No text to export."}, HTTPStatus.BAD_REQUEST)
+                return
+            supplied_name = str(payload.get("name") or "proposal.txt").replace("\\", "/")
+            name = re.sub(r'[<>:"|?*\x00-\x1f]', "_", supplied_name.rsplit("/", 1)[-1])[:200]
+            if not name.lower().endswith(".txt"):
+                name += ".txt"
+            result = subprocess.run(
+                [sys.executable, str(Path(__file__).with_name("desktop_save_txt.py"))],
+                input=json.dumps({"text": content, "name": name, "lang": UI_LANGUAGE.get()}),
+                capture_output=True,
+                encoding="utf-8",
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                timeout=600,
+                check=True,
+            )
+            json_response(self, json.loads(result.stdout))
+        finally:
+            DESKTOP_SAVE_LOCK.release()
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
+        UI_LANGUAGE.set("sr" if parse_qs(parsed.query).get("lang") == ["sr"] else "mk")
         try:
+            if parsed.path == "/api/export-txt":
+                self.export_text_on_desktop()
+                return
             if parsed.path == "/api/analyses":
                 title, description, filename, text, document_type, assertion_mode, warnings = read_create_payload(self)
                 if not text.strip():
-                    json_response(self, {"error": "Nema teksta za analizu."}, HTTPStatus.BAD_REQUEST)
+                    json_response(self, {"error": localize_interface("Нема текст за анализа.")}, HTTPStatus.BAD_REQUEST)
                     return
                 json_response(
                     self,
@@ -1769,14 +1837,17 @@ class Handler(BaseHTTPRequestHandler):
                 return
             match = re.match(r"^/api/analyses/([0-9a-f]{12})/analyze$", parsed.path)
             if match:
+                indexed, ready = corpus_status()
+                if not ready:
+                    message = ANALYSIS_PENDING if indexed else CORPUS_PENDING
+                    json_response(self, {"error": localize_interface(message)}, HTTPStatus.SERVICE_UNAVAILABLE)
+                    return
                 payload = read_json_body(self)
                 json_response(
                     self,
                     run_analysis(
                         match.group(1),
-                        bool(payload.get("llm_analysis")),
                         normalize_document_type(payload.get("document_type")),
-                        normalize_assertion_mode(payload.get("assertion_mode")),
                     ),
                 )
                 return
@@ -1811,92 +1882,287 @@ class Handler(BaseHTTPRequestHandler):
                 return
             text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
         except KeyError:
-            json_response(self, {"error": "Analiza nije pronađena."}, HTTPStatus.NOT_FOUND)
+            json_response(self, {"error": localize_interface("Анализата не е пронајдена.")}, HTTPStatus.NOT_FOUND)
         except Exception as exc:
-            json_response(self, {"error": str(exc)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+            json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
 
 HTML = r"""<!doctype html>
-<html lang="sr">
+<html lang="__UI_LANGUAGE__">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analiza predloga propisa</title>
+  <title>__PAGE_TITLE__ · AssertionGen MK</title>
   <style>
-    :root{--ink:#1f2933;--muted:#64707d;--line:#d7dee8;--panel:#ffffff;--panel-soft:#f7f9fc;--page:#eef2f6;--blue:#155eef;--blue-deep:#0f2f5f;--green:#18794e;--red:#c81e1e;--red-soft:#fff1f1;--yellow:#b7791f;--yellow-soft:#fff8df;--shadow:0 18px 42px rgba(25,36,54,.08)}
-    *{box-sizing:border-box} body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--page)}
-    header{height:64px;background:#111827;color:#fff;border-bottom:1px solid #0b111c;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:3;box-shadow:0 6px 22px rgba(0,0,0,.14)}
-    h1{font-size:18px;margin:0;font-weight:800} h1:after{content:"private MVP";margin-left:10px;font-size:11px;font-weight:800;text-transform:uppercase;color:#b8c7dc;background:#243244;border:1px solid #34455c;border-radius:999px;padding:3px 8px}
-    .status{font-weight:800;padding:5px 10px;border-radius:999px;background:#263447;color:#dbe6f3}.status.done{background:#123f2a;color:#c7f6d9}.status.error{background:#5b1518;color:#ffd4d4}.status.running,.status.running_llm{background:#563b06;color:#ffe3a3}
-    main{display:grid;grid-template-columns:minmax(420px,46vw) 1fr;gap:18px;padding:18px;min-height:calc(100vh - 64px)}
-    section{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;box-shadow:var(--shadow)}.pane{display:flex;flex-direction:column;min-height:calc(100vh - 100px);overflow:hidden}
-    .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line);background:var(--panel-soft)}.tools input[type=text]{flex:1;min-width:190px}
-    .check{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#344255;background:#eef3f8;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-    .descrow{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfcfe}.descrow textarea{min-height:54px}
-    button{border:1px solid #aeb8c5;background:#fff;border-radius:6px;padding:7px 11px;font-weight:800;cursor:pointer;color:#263241;transition:background .12s ease,border-color .12s ease,transform .12s ease}button:hover{background:#f3f6fa;border-color:#8d99a8}button:active{transform:translateY(1px)}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.primary:hover{background:#0f4fd0}button.danger{background:var(--red);border-color:var(--red);color:#fff}button.good{background:var(--green);border-color:var(--green);color:#fff}button.warn{background:var(--yellow);border-color:var(--yellow);color:#fff}
-    input,textarea,select{font:inherit;border:1px solid #cfd8e3;border-radius:6px;padding:7px;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid rgba(21,94,239,.18);border-color:#7aa2f7}textarea{width:100%;resize:vertical}
-    #editor{flex:1;min-height:540px;border:0;border-radius:0;padding:16px 18px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.58;white-space:pre-wrap;background:#fff}
-    .tabs{display:flex;gap:7px;padding:11px;border-bottom:1px solid var(--line);background:var(--panel-soft)}.tab.active{background:#1f2937;color:#fff;border-color:#1f2937}
-    .results{padding:12px;overflow:auto}.finding{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden;background:#fff;box-shadow:0 8px 20px rgba(25,36,54,.05)}.finding.red{border-left:6px solid var(--red);background:linear-gradient(90deg,var(--red-soft),#fff 18%)}.finding.yellow{border-left:6px solid var(--yellow);background:linear-gradient(90deg,var(--yellow-soft),#fff 18%)}
-    .fh{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:rgba(247,249,252,.86);border-bottom:1px solid var(--line)}.fid{font-weight:900;color:#111827}.badge{font-size:12px;background:#e9eef5;color:#334155;border:1px solid #d5deea;border-radius:5px;padding:2px 7px}.spacer{margin-left:auto}
-    details{padding:11px 12px}summary{font-weight:800;cursor:pointer}.quotegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.quote{border:1px solid var(--line);border-radius:7px;min-width:0;background:#fff}.ql{font-weight:900;font-size:11px;text-transform:uppercase;background:#eef3f8;border-bottom:1px solid var(--line);padding:6px 8px;color:#465569}.qt{padding:9px;white-space:pre-wrap;max-height:250px;overflow:auto}.hl{background:#fff176;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px rgba(183,121,31,.12)}
-    .diff{display:grid;grid-template-columns:140px 1fr 1fr;gap:7px;margin:7px 0;font-size:12px}.diff div{background:#f3f6fa;padding:7px;border-radius:6px;word-break:break-word;border:1px solid #e1e7ef}.reason{background:#fff8df;border:1px solid #e8c35b;border-radius:7px;padding:8px 9px;margin:9px 0}.feedback{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.feedback textarea{min-height:36px;flex:1;min-width:240px}
-    .history{max-height:180px;overflow:auto;border-top:1px solid var(--line);background:#fbfcfe}.history button{display:block;width:100%;border:0;border-bottom:1px solid #e8edf4;border-radius:0;text-align:left;background:#fbfcfe;padding:9px 12px}.history button:hover{background:#f0f4f8}.meta{font-size:12px;color:var(--muted);padding:8px 10px}.empty{padding:28px;color:var(--muted);text-align:center}
-    .quality{border-bottom:1px solid var(--line);background:#fff;padding:10px 12px}.qualitybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.metric{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 7px;background:#f3f6fa}.policylist{display:grid;gap:5px;margin-top:8px;font-size:12px}.policyrow{display:grid;grid-template-columns:minmax(140px,1fr) 72px 82px 1fr;gap:7px;align-items:center}.policyrow span{background:#f3f6fa;border:1px solid #e1e7ef;border-radius:5px;padding:5px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-    @media(max-width:980px){header{height:auto;min-height:62px;gap:10px;align-items:flex-start;flex-direction:column;padding:12px 14px}main{grid-template-columns:1fr;padding:12px}.pane{min-height:auto}#editor{min-height:380px}.quotegrid,.diff{grid-template-columns:1fr}.policyrow{grid-template-columns:1fr 72px 82px}}
+    :root {
+      color-scheme:light;
+      --navy:#142d4e; --navy-dark:#0b203a; --primary:#234d78;
+      --ink:#172839; --muted:#506175; --line:#d4dde6; --outline:#899db1;
+      --paper:#fff; --surface:#f3f6f9; --tint:#e8eff6;
+      --red:#8d303d; --amber:#75510c; --focus:#2376b1;
+      --gutter:clamp(14px,3.3vw,50px); --pane-pad:clamp(14px,1.7vw,23px);
+      --frame:1600px;
+    }
+    *,*::before,*::after {box-sizing:border-box}
+    [hidden] {display:none!important}
+    body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+    h1,h2,h3,p {margin:0}
+    h1 {font-size:clamp(1.7rem,3.3vw,2.45rem);line-height:1.16;letter-spacing:-.032em}
+    h2 {font-size:1.28rem;line-height:1.25;letter-spacing:-.015em}
+    button,input,textarea,select {font:inherit;color:inherit}
+    a {color:var(--primary);text-underline-offset:3px}
+    :focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+    button,.action-link,.pick-file {
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid var(--outline);border-radius:6px;background:var(--paper);
+      min-height:42px;padding:9px 14px;font-weight:700;cursor:pointer;text-decoration:none;line-height:1.25;
+    }
+    button:hover,.action-link:hover,.pick-file:hover {background:var(--tint)}
+    button:disabled {cursor:default}
+    button.primary,.pick-file {color:#fff;background:var(--navy);border-color:var(--navy)}
+    button.primary:hover:not(:disabled),.file-control:hover .pick-file {background:var(--primary);border-color:var(--primary)}
+    #analyzeBtn:disabled,#saveTextBtn:disabled,.feedback button:disabled {
+      background:var(--surface);color:var(--muted);border-color:var(--line);
+    }
+    .app-header {background:var(--navy);color:#fff;box-shadow:0 2px 8px #142d4e23}
+    .header-inner {
+      display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:var(--frame);
+      min-height:82px;margin:auto;padding:13px var(--gutter);
+    }
+    .brand {display:flex;align-items:center;gap:12px;font-size:1.2rem;font-weight:750;letter-spacing:.01em}
+    .brand-mark {
+      display:grid;place-items:center;width:42px;height:42px;
+      border:1px solid #ffffff83;border-radius:6px;background:#ffffff15;font-size:.88rem;letter-spacing:.04em;
+    }
+    .app-header nav {display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+    .app-header .action-link {border-color:#ffffff6b;background:transparent;color:#fff}
+    .app-header .action-link:hover {background:#ffffff22}
+    .app-header :focus-visible {outline-color:#aeceea}
+    .language {display:flex;align-items:center;gap:10px;color:#edf4fb;font-size:.85rem}
+    .language select {min-height:42px;padding:6px 8px;border:1px solid #ffffff6b;border-radius:6px;background:var(--navy-dark);color:#fff}
+    .workspace {max-width:var(--frame);margin:auto;padding:0 var(--gutter) 40px}
+    .page-heading {padding:28px 0 25px;text-align:center}
+    .page-heading h1 {color:var(--navy-dark)}
+    .status {
+      display:inline-flex;align-items:center;gap:7px;margin-top:8px;
+      color:var(--muted);font-size:.88rem;font-weight:650;
+    }
+    .status::before {content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#6c8198}
+    .status.done::before,.status.saved::before {background:var(--primary)}
+    .status.error {color:var(--red)}
+    .status.error::before {background:var(--red)}
+    .status.loading::before,.status.running::before,.status.running_llm::before {background:#946210}
+    .workspace-grid {display:grid;grid-template-columns:minmax(305px,5fr) minmax(0,6fr);gap:22px}
+    .pane,.settings-card {min-width:0;border:1px solid var(--outline);border-radius:11px;background:var(--paper);overflow:hidden}
+    .pane-head {padding:17px var(--pane-pad);border-bottom:1px solid var(--line);background:var(--surface);color:var(--navy-dark)}
+    .pane-head h2 {border-inline-start:3px solid var(--primary);padding-inline-start:10px}
+    .pane-head p {margin-top:4px;padding-inline-start:13px}
+    .muted,.analysis-summary,.prep-meta {color:var(--muted);font-size:.87rem}
+    .file-row {display:flex;align-items:center;gap:12px;min-width:0;margin:14px var(--pane-pad) 12px}
+    .file-name {min-width:0;overflow-wrap:anywhere;font-size:.8rem;line-height:1.4;color:var(--muted);font-weight:600}
+    .file-control {position:relative;flex:none}
+    .file-control input {position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}
+    .file-control:focus-within .pick-file {outline:3px solid var(--focus);outline-offset:3px}
+    .pick-file {white-space:nowrap}
+    .editor-wrap {padding:0 var(--pane-pad)}
+    #editor {
+      display:block;width:100%;min-height:290px;height:clamp(290px,45vh,620px);resize:vertical;
+      border:1px solid var(--outline);border-radius:7px;background:#fcfdfe;padding:14px;line-height:1.65;
+    }
+    #editor::placeholder {color:var(--muted)}
+    .prep-meta:not(:empty) {margin:6px var(--pane-pad) 0}
+    .editor-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px var(--pane-pad)}
+    #saveTextBtn {color:var(--navy);border-color:var(--outline)}
+    #analyzeBtn {padding-inline:18px}
+    .history-panel,.quality {border-top:1px solid var(--line);padding:11px var(--pane-pad);background:var(--surface)}
+    summary {cursor:pointer;font-weight:700}
+    .history-panel summary {color:var(--navy)}
+    .history {display:grid;gap:6px;margin-top:9px;max-height:230px;overflow:auto}
+    .history button {display:block;text-align:left;overflow-wrap:anywhere;border-color:var(--line);color:var(--navy)}
+    .history button span {display:block}
+    .corpus-notice,.stale-notice {
+      padding:9px var(--pane-pad);color:var(--amber);background:#fff7e5;
+      border-bottom:1px solid #eddab1;font-size:.9rem;
+    }
+    .analysis-summary {padding:11px var(--pane-pad) 0}
+    .tabs {
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+      margin:13px var(--pane-pad) 0;padding-bottom:8px;border-bottom:1px solid var(--line);
+    }
+    .tab {min-height:42px;padding:7px 6px;gap:6px;font-size:.86rem;color:var(--navy);border-color:var(--line)}
+    .tab.active {color:#fff;background:var(--navy);border-color:var(--navy)}
+    .tab-count {
+      display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 4px;border-radius:4px;
+      background:var(--tint);color:var(--navy);font-size:.76rem;font-variant-numeric:tabular-nums;
+    }
+    .tab.active .tab-count {background:#fff;color:var(--navy)}
+    .results-pane {display:flex;flex-direction:column}
+    .results-pane > :not(.results) {flex-shrink:0}
+    .results {
+      display:grid;gap:9px;align-content:start;flex:1 1 0;min-height:0;
+      padding:12px var(--pane-pad);overflow-y:auto;contain:size;grid-auto-rows:max-content;
+      overscroll-behavior-y:contain;scrollbar-gutter:stable;
+    }
+    .results:focus-visible {outline-offset:-4px}
+    .finding {width:100%;min-width:0;border:1px solid var(--outline);border-radius:7px;overflow:hidden}
+    .finding.red {border-inline-start:3px solid var(--red)}
+    .finding.yellow {border-inline-start:3px solid #a67727}
+    .finding summary {
+      display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:9px;
+      list-style:none;padding:11px 12px;color:var(--navy-dark);overflow-wrap:anywhere;
+    }
+    .finding summary::-webkit-details-marker {display:none}
+    .finding summary::before {content:"";width:7px;height:7px;border:solid var(--primary);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+    .finding summary:focus-visible {outline-offset:-4px}
+    .finding summary:hover,.finding[open] summary {background:var(--surface)}
+    .finding[open] summary {border-bottom:1px solid var(--line)}
+    .finding[open] summary::before {transform:rotate(45deg)}
+    .finding-meta {display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .article-chip,.review-chip {
+      display:inline-block;padding:2px 6px;border-radius:4px;color:var(--navy);background:var(--tint);
+      font-size:.73rem;font-weight:650;line-height:1.4;
+    }
+    .review-chip {background:var(--surface)}
+    .finding-body {display:grid;gap:10px;padding:12px}
+    .quotegrid,.diff-values {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .quotegrid.single {grid-template-columns:1fr}
+    .quote,.diff-value {min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+    .ql {padding:5px 9px;background:var(--tint);color:var(--navy);font-size:.79rem;font-weight:700}
+    .qt,.diff-value {padding:8px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .qt {max-height:235px;overflow:auto}
+    .hl {background:#f9e3af;color:#493412;border-radius:3px;box-decoration-break:clone}
+    .diff-title {margin-bottom:3px;color:var(--muted);font-size:.81rem;font-weight:700}
+    .diff-value {background:var(--surface)}
+    .reason,.source,.finding-note {color:var(--muted);font-size:.87rem;overflow-wrap:anywhere}
+    .feedback {display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+    .feedback button {min-height:38px;padding:6px 10px;font-size:.84rem}
+    .feedback .good {color:var(--navy);border-color:var(--outline);background:var(--tint)}
+    .feedback .danger {color:var(--red);border-color:#c99aa2;background:#fff5f5}
+    .feedback .warn {color:var(--amber);border-color:#cfb576;background:#fff7e5}
+    .feedback .good:hover:not(:disabled) {background:#d8e5f2}
+    .feedback .danger:hover:not(:disabled) {background:#f8e5e7}
+    .feedback .warn:hover:not(:disabled) {background:#f8ebc8}
+    .feedback button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-2px}
+    .feedback textarea {flex:1 1 155px;min-width:0;min-height:38px;padding:6px 8px;border:1px solid var(--outline);border-radius:6px;resize:vertical}
+    .empty {
+      display:grid;place-items:center;min-height:106px;padding:20px 12px;color:var(--muted);text-align:center;
+      background:var(--surface);border:1px dashed var(--outline);border-radius:7px;
+    }
+    .quality h3 {color:var(--navy);font-size:.96rem}
+    .stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:7px}
+    .stat {background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px;overflow-wrap:anywhere}
+    .stat span,.stat strong {display:block}
+    .stat span {font-size:.75rem;color:var(--muted)}
+    .stat strong {color:var(--navy);font-size:1.17rem;font-variant-numeric:tabular-nums}
+    .stat:nth-child(2) strong {color:var(--red)}
+    .stat:nth-child(3) strong {color:var(--amber)}
+    .settings-card {max-width:680px;margin:auto;padding:20px var(--pane-pad);border-top:3px solid var(--navy)}
+    .settings-card h2 {color:var(--navy)}
+    .settings-card p,.settings-card label {display:block;margin-top:9px}
+    .progress-block {
+      display:flex;align-items:center;gap:14px;padding:10px var(--pane-pad);margin:0 0 12px;
+      border:1px solid var(--outline);border-radius:7px;background:var(--surface);color:var(--navy);font-weight:650;
+    }
+    .progress-track {position:relative;overflow:hidden;flex:1;height:6px;border-radius:6px;background:#ccdbe9;min-width:60px}
+    .progress-track::after {content:"";position:absolute;inset:0 auto 0 0;width:32%;border-radius:inherit;background:var(--primary);animation:progress-slide 1.25s ease-in-out infinite alternate}
+    @keyframes progress-slide {from{transform:translateX(-30%)}to{transform:translateX(230%)}}
+    @media(prefers-reduced-motion:reduce) {.progress-track::after{animation:none;width:55%}}
+    @media(min-width:881px) and (max-height:820px) {
+      .header-inner {min-height:70px}
+      .page-heading {padding-block:22px 19px}
+      #editor {min-height:210px;height:clamp(210px,calc(100svh - 470px),350px)}
+    }
+    @media(max-width:880px) {
+      .workspace-grid {grid-template-columns:1fr}
+      .results {flex:0 1 auto;contain:none;min-height:145px;max-height:55vh}
+    }
+    @media(max-width:560px) {
+      .header-inner {flex-wrap:wrap;gap:10px}
+      .app-header nav {gap:8px}
+      .language {gap:6px}
+      .language span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .page-heading {padding-block:23px 19px}
+      .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .quotegrid,.diff-values {grid-template-columns:1fr}
+      .tab {gap:3px;font-size:.78rem}
+      .tab-count {min-width:18px;height:18px}
+      .finding summary {grid-template-columns:10px minmax(0,1fr);gap:6px}
+      .finding-meta {grid-column:2;justify-content:flex-start}
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Analiza predloga propisa</h1>
-    <div><span id="analysisId"></span> <span id="status" class="status">Nije pokrenuto</span></div>
+  <header class="app-header">
+    <div class="header-inner">
+      <strong class="brand"><span class="brand-mark" aria-hidden="true">AG</span>AssertionGen MK</strong>
+      <nav aria-label="Главна навигација">
+        <a class="action-link" id="workspaceLink" href="/" __SHOW_SETTINGS__>Работен простор</a>
+        <a class="action-link" id="settingsLink" href="/settings" __SHOW_WORKSPACE__>Поставки</a>
+        <label class="language" for="uiLanguage"><span>Јазик на интерфејсот</span> <select id="uiLanguage"><option value="mk">Македонски</option><option value="sr">Srpski</option></select></label>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="pane">
-      <div class="tools">
-        <input id="title" type="text" placeholder="Naziv analize">
-        <select id="documentType" title="Tip ulaznog dokumenta">
-          <option value="proposal" selected>Predlog propisa</option>
-          <option value="consolidated_test">Važeći/prečišćen akt za test</option>
-        </select>
-        <select id="assertionMode" title="Nacin assertivizacije">
-          <option value="local_article_fallback" selected>Brzi parser</option>
-          <option value="api_assertions">API parser</option>
-        </select>
-        <input id="file" type="file" accept=".txt,.docx,.pdf">
-        <button id="createBtn">Pripremi</button>
-        <button id="saveTextBtn">Sačuvaj tekst</button>
-        <label class="check"><input id="llmAnalysis" type="checkbox"> LLM analiza kandidata</label>
-        <button id="analyzeBtn" class="primary">Pokreni analizu</button>
-      </div>
-      <div class="descrow">
-        <textarea id="description" placeholder="Opis analize (opciono)"></textarea>
-      </div>
-      <textarea id="editor" placeholder="Nalepi tekst predloga propisa ili učitaj fajl..."></textarea>
-      <div class="meta" id="prepMeta"></div>
-      <div class="history" id="history"></div>
-    </section>
-    <section class="pane">
-      <div class="quality">
-        <div class="qualitybar">
-          <button id="qualityBtn">Osveži kvalitet</button>
-          <span id="qualitySummary" class="meta">Feedback nije učitan.</span>
+  <main class="workspace" __SHOW_WORKSPACE__>
+    <div class="page-heading"><h1>Анализа на предлог-пропис</h1><span id="status" class="status" role="status">Нема започната анализа</span></div>
+    <div class="progress-block" id="progressBlock" hidden>
+      <span id="progressLabel">Се анализира документот</span><div class="progress-track" role="progressbar" aria-labelledby="progressLabel"></div>
+    </div>
+    <div class="workspace-grid">
+      <section class="pane document-pane">
+        <div class="pane-head"><h2>Документ за анализа</h2><p class="muted">Изберете датотека или внесете го текстот.</p></div>
+        __CORPUS_NOTICE__
+        <div class="file-row">
+          <div class="file-control"><label class="pick-file" for="file">Отвори документ</label><input id="file" aria-label="Отвори документ" type="file" accept=".txt,.docx,.pdf"></div>
+          <div id="fileName" class="file-name">Нема избрана датотека</div>
         </div>
-        <div id="qualityDetails" class="policylist"></div>
-      </div>
-      <div class="tabs">
-        <button class="tab active" data-tab="conflicts">Konflikti</button>
-        <button class="tab" data-tab="candidates">Kandidati</button>
-        <button class="tab" data-tab="formal">Formalno</button>
-      </div>
-      <div class="results" id="results"><div class="empty">Rezultati će se prikazati ovde.</div></div>
+        <div class="editor-wrap"><textarea id="editor" aria-label="Текст на предлогот" placeholder="Залепете го текстот на предлогот или изберете датотека…" spellcheck="false"></textarea></div>
+        <div class="prep-meta" id="prepMeta"></div>
+        <div class="editor-actions">
+          <button id="saveTextBtn" type="button" data-desktop="__DESKTOP_SAVE__" disabled>Зачувај како TXT</button>
+          <button id="analyzeBtn" type="button" class="primary" data-corpus-ready="__CORPUS_READY__" disabled>Започни анализа</button>
+        </div>
+        <details class="history-panel">
+          <summary>Претходни анализи</summary>
+          <div class="history" id="history"></div>
+        </details>
+      </section>
+      <section class="pane results-pane">
+        <div class="pane-head"><h2>Наоди од анализата</h2><p class="muted">Македонска референтна база</p></div>
+        <div class="analysis-summary" id="analysisSummary" hidden></div>
+        <div class="stale-notice" id="staleNotice" hidden>Текстот е изменет. Започнете нова проверка за да ги ажурирате наодите.</div>
+        <div class="tabs" role="tablist" aria-label="Наоди од анализата">
+          <button id="tabConflicts" role="tab" class="tab active" data-tab="conflicts" aria-selected="true" aria-controls="results"><span>Можни судири</span><span class="tab-count" hidden></span></button>
+          <button id="tabCandidates" role="tab" class="tab" data-tab="candidates" aria-selected="false" aria-controls="results" tabindex="-1"><span>За проверка</span><span class="tab-count" hidden></span></button>
+          <button id="tabFormal" role="tab" class="tab" data-tab="formal" aria-selected="false" aria-controls="results" tabindex="-1"><span>Формални наоди</span><span class="tab-count" hidden></span></button>
+        </div>
+        <div class="results" id="results" role="tabpanel" aria-labelledby="tabConflicts" tabindex="0"><div class="empty">Наодите ќе се прикажат тука.</div></div>
+        <section class="quality" aria-labelledby="statsTitle">
+          <h3 id="statsTitle">Оценки на наодите</h3>
+          <div class="stats" aria-live="polite">
+            <div class="stat"><span>Потврдено</span><strong id="confirmedCount">0</strong></div>
+            <div class="stat"><span>Отфрлено</span><strong id="rejectedCount">0</strong></div>
+            <div class="stat"><span>За проверка</span><strong id="uncertainCount">0</strong></div>
+            <div class="stat"><span>Нема оценка</span><strong id="unratedCount">0</strong></div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <main class="workspace" __SHOW_SETTINGS__>
+    <div class="page-heading"><h1>Поставки</h1></div>
+    <section class="settings-card">
+      <h2>Автоматска анализа</h2>
+      <p>Проверката се извршува локално.</p>
+      <label><input type="checkbox" disabled> Обработка преку API</label>
+      <label><input type="checkbox" disabled> Дополнителна LLM проверка</label>
+      <p class="muted">Овие опции сè уште не се достапни во македонската верзија.</p>
     </section>
   </main>
   <script>
-    let current=null, tab="conflicts", dashboard=null;
+    let current=null, tab="conflicts";
     const $=id=>document.getElementById(id);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-    const normToken=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"dj").replace(/[^0-9a-z%]+/g," ").trim();
+    const normToken=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"dj").replace(/[^\p{L}\p{N}%]+/gu," ").trim();
     function diffTokenSet(a,b){
       const ta=normToken(a).split(/\s+/).filter(x=>(x.length>3||/^\d+$/.test(x)));
       const tb=new Set(normToken(b).split(/\s+/).filter(Boolean));
@@ -1915,10 +2181,13 @@ HTML = r"""<!doctype html>
     }
     function deadlinePhrase(value){
       if(value===null || value===undefined || value==="") return "";
-      return `${value} dana`;
+      return [`${value} дена`, `${value} ден`, `${value} dana`];
     }
     function highlightText(text, ownDiff, otherDiff, phrases=[]){
-      if((phrases||[]).length) return highlightPhrases(text, phrases);
+      if((phrases||[]).length){
+        const highlighted=highlightPhrases(text, phrases);
+        if(highlighted!==esc(text||"")) return highlighted;
+      }
       const own=String(ownDiff||text||""), other=String(otherDiff||"");
       const changed=diffTokenSet(own, other);
       if(!changed.size) return esc(text||"");
@@ -1929,7 +2198,7 @@ HTML = r"""<!doctype html>
     }
     function highlightHints(it){
       const deadline=(it.slot_diffs||[]).find(x=>x.slot==="deadline_days");
-      if(deadline) return {proposal:[deadlinePhrase(deadline.proposal)], existing:[deadlinePhrase(deadline.existing)]};
+      if(deadline) return {proposal:deadlinePhrase(deadline.proposal) || [], existing:deadlinePhrase(deadline.existing) || []};
       return {proposal:[], existing:[]};
     }
     function sourceDiff(it){
@@ -1937,85 +2206,382 @@ HTML = r"""<!doctype html>
       return d || {};
     }
     async function api(url, opts={}) {
-      const r=await fetch(url, opts); const d=await r.json().catch(()=>({error:"Nevažeći odgovor servera"}));
+      const requestUrl=new URL(url, location.origin);
+      requestUrl.searchParams.set("lang",document.documentElement.lang);
+      const r=await fetch(requestUrl, opts); const d=await r.json().catch(()=>({error:"Неважечки одговор од серверот"}));
       if(!r.ok) throw new Error(d.error||r.statusText); return d;
     }
-    function setStatus(s, err=""){const el=$("status"); el.textContent=err||s; el.className="status "+(s||"").toLowerCase();}
+    const statusLabels={loading:"Се подготвува документот", saved:"Текстот е зачуван", download:"Започна преземањето", idle:"Нема започната анализа", prepared:"Подготвено за анализа", running:"Се анализира документот", running_llm:"LLM ги проверува кандидатите", done:"Анализата заврши", error:"Анализата не успеа"};
+    function setStatus(status, description=""){
+      const el=$("status");
+      const label=statusLabels[status] || statusLabels.idle;
+      el.textContent=description ? `${label} · ${description}` : label;
+      el.className="status "+(status||"");
+      $("progressLabel").textContent=el.textContent;
+    }
     function normalized(){return current?.report?.ui_normalized || {conflicts:[],candidates:[],formal:[]};}
-    function feedbackFor(id){return current?.feedback?.[id] || null;}
-    function pctText(v){return v===null||v===undefined?"n/a":`${v}%`;}
-    function documentType(){return $("documentType")?.value || "proposal";}
-    function assertionMode(){return $("assertionMode")?.value || "local_article_fallback";}
-    function renderDashboard(){
-      const summary=dashboard?.summary||{};
-      const byBucket=summary.by_bucket||{};
-      const overall=summary.overall||{};
-      const q=$("qualitySummary"), d=$("qualityDetails");
-      if(!dashboard || !summary.feedback_total){q.textContent="Nema feedbacka."; d.innerHTML=""; return;}
-      const red=byBucket.conflicts||{}, yellow=byBucket.candidates||{}, formal=byBucket.formal||{};
-      q.innerHTML=`Feedback ${esc(summary.feedback_total)} · snapshot ${esc(summary.feedback_with_snapshot||0)} · pair ${esc(summary.feedback_with_pair_model||0)} · ukupno ${esc(pctText(overall.positive_rate_percent))} · crveno ${esc(pctText(red.positive_rate_percent))} · žuto ${esc(pctText(yellow.positive_rate_percent))} · formalno ${esc(pctText(formal.positive_rate_percent))}`;
-      const candidateRows=(dashboard.candidate_policy||[]).slice(0,5);
-      const pairRows=(dashboard.pair_model_policy||[]).slice(0,7);
-      const renderRows=(title,rows,key)=>
-        rows.length?`<div class="meta">${esc(title)}</div>`+rows.map(r=>`<div class="policyrow"><span title="${esc(r[key])}">${esc(r[key])}</span><span>${esc(r.confirmed)}/${esc(r.decided)}</span><span>${esc(pctText(r.positive_rate_percent))}</span><span>${esc(r.recommendation)}</span></div>`).join(""):"";
-      d.innerHTML=[
-        renderRows("Kandidati po rule/type",candidateRows,"rule_or_type"),
-        renderRows("Pair model score opsezi",pairRows,"score_range")
-      ].filter(Boolean).join("");
-    }
-    async function loadDashboard(){dashboard=await api("/api/feedback-dashboard").catch(()=>null); renderDashboard();}
-    function render(){
-      $("analysisId").textContent=current?`ID ${current.id}`:""; setStatus(current?.status||"Nije pokrenuto", current?.error||"");
-      if(current){$("title").value=current.title||""; $("description").value=current.description||""; $("editor").value=current.cleaned_text||""; const p=current.preprocessing||{};
-        $("documentType").value=current.analysis_options?.document_type||"proposal";
-        $("assertionMode").value=current.analysis_options?.assertion_mode||"local_article_fallback";
-        $("prepMeta").textContent=`Članova: ${p.article_count||0}; karaktera: ${p.cleaned_length||0}`+(p.transliterated?"; latinizovano":"")+(p.warnings?.length?`; upozorenja: ${p.warnings.join(" | ")}`:"");
+
+    const feedbackLabels={confirmed:"Потврдено", false_positive:"Отфрлено", uncertain:"За проверка"};
+    const editor=$("editor"), fileInput=$("file"), languageSelect=$("uiLanguage");
+    const tabs=[...document.querySelectorAll(".tab")];
+    const workspace=location.pathname!=="/settings";
+    let busy=false, loadedText="", feedbackPending=false, exporting=false;
+    const draftKey="assertiongen-workspace-draft-v2";
+
+    function dirty(){return editor.value!==loadedText;}
+    function updateControls(){
+      const hasText=Boolean(editor.value.trim());
+      $("analyzeBtn").disabled=busy||feedbackPending||!hasText||$("analyzeBtn").dataset.corpusReady!=="true";
+      $("saveTextBtn").disabled=busy||exporting||!hasText;
+      fileInput.disabled=busy||feedbackPending;
+      editor.readOnly=busy;
+      languageSelect.disabled=busy||feedbackPending;
+      $("staleNotice").hidden=!current?.report||!dirty();
+      $("analyzeBtn").textContent=current?.report ? "Провери повторно" : "Започни анализа";
+      for(const button of $("results").querySelectorAll("[data-verdict]")){
+        button.disabled=busy||dirty()||feedbackPending;
       }
-      renderResults(); loadHistory();
     }
-    function renderResults(){
-      const items=normalized()[tab]||[]; const root=$("results");
-      if(!items.length){root.innerHTML='<div class="empty">Nema nalaza za ovaj tab.</div>'; return;}
-      root.innerHTML=items.map((it,i)=>findingHtml(it,i)).join("");
+
+    function selectTab(button, focus=false){
+      tab=button.dataset.tab;
+      for(const item of tabs){
+        const active=item===button;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-selected",String(active));
+        item.tabIndex=active?0:-1;
+      }
+      $("results").setAttribute("aria-labelledby",button.id);
+      if(focus) button.focus();
+      renderResults();
     }
-    function findingHtml(it,i){
-      const fb=feedbackFor(it.id); const diffs=(it.slot_diffs||[]).map(d=>`<div class="diff"><div><b>${esc(d.slot_label||d.slot)}</b>${d.reason?`<br><span class="meta">${esc(d.reason)}</span>`:""}</div><div>${esc(d.proposal)}</div><div>${esc(d.existing)}</div></div>`).join("");
-      const sd=sourceDiff(it);
-      const hints=highlightHints(it);
-      const proposalHtml=highlightText(it.proposal_quote||"", sd.proposal||it.proposal_quote||"", sd.existing||it.existing_quote||"", hints.proposal);
-      const existingHtml=highlightText(it.existing_quote||"", sd.existing||it.existing_quote||"", sd.proposal||it.proposal_quote||"", hints.existing);
-      const alts=(it.alternatives||[]).length?`<div class="meta">Sakriveno sličnih/duplih nalaza: ${it.alternative_count}. ${it.alternatives.map(a=>`${esc(a.existing_doc_id)} čl. ${esc(a.existing_article)} r${esc(a.rank)}`).join("; ")}</div>`:"";
-      const alg=it.algorithm_assessment||{}, llm=it.llm_assessment||{}, pm=it.pair_model_assessment||{};
-      const pmThresholds=pm.thresholds||{};
-      const pmScores=pm.score_kind==="stack"?`stack ${esc(pm.stack_score??pm.score)} / TF-IDF ${esc(pm.tfidf_score??"-")} / BERT ${esc(pm.bert_score??"-")}`:`score ${esc(pm.score)}`;
-      const pmLine=pm.score!=null?`<br>Pair model: ${pmScores} / ${esc(pm.bucket||"-")} / red ${esc(pmThresholds.red??"-")} / candidate ${esc(pmThresholds.candidate??"-")}${pm.pre_pair_model_status?`<br>Promovisano iz: ${esc(pm.pre_pair_model_status)} / ${esc(pm.pre_pair_model_source||"-")}`:""}`:(pm.error?`<br>Pair model: ${esc(pm.error)}`:"");
-      const assessments=`<div class="meta">Algoritam: ${esc(alg.final_status_label||alg.final_status||it.status_label||it.status||"-")} / ${esc(alg.final_source_label||alg.final_source||"-")} / ${esc(alg.conflict_type_label||alg.conflict_type||it.type_label||it.type||"-")}${alg.confidence!=null?` / conf ${esc(alg.confidence)}`:""}${pmLine}<br>LLM: ${esc(llm.verdict_label||llm.verdict||"nije pokrenut")}${llm.confidence!=null?` / conf ${esc(llm.confidence)}`:""}${llm.conflict_type?` / ${esc(llm.conflict_type_label||llm.conflict_type)}`:""}${llm.explanation?`<br>${esc(llm.explanation)}`:""}${llm.blocking_reason_if_no_conflict?`<br>Razlog za odbijanje: ${esc(llm.blocking_reason_if_no_conflict)}`:""}<br>Čovek: ${fb?esc(fb.verdict):"nije ocenjeno"}${fb?.note?` / ${esc(fb.note)}`:""}</div>`;
-      return `<article class="finding ${it.severity||'yellow'}">
-        <div class="fh"><span class="fid">${esc(it.id)}</span><span class="badge">Čl. ${esc(it.proposal_article||"-")}</span><span class="badge">${esc(it.type_label||it.type||"-")}</span><span class="badge">${esc(it.status_label||it.status||"-")}</span><span class="spacer"></span>${fb?`<span class="badge">${esc(fb.verdict)}</span>`:""}</div>
-        <details ${i===0?"open":""}><summary>${esc(it.reason||it.rule_id||it.type||"Nalaz")}</summary>
-          <div class="reason">${esc(it.reason||"")}</div>
-          <div class="quotegrid"><div class="quote"><div class="ql">Predlog</div><div class="qt">${proposalHtml}</div></div><div class="quote"><div class="ql">Važeći / referenca</div><div class="qt">${existingHtml}</div></div></div>
-          ${diffs}${assessments}<div class="meta">${esc(it.existing_doc_id||"")} ${esc(it.existing_article||"")} ${esc(it.source_path||"")}</div>${alts}
-          <div class="feedback"><button class="good" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','confirmed')">Jeste</button><button class="danger" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','false_positive')">Nije</button><button class="warn" onclick="sendFeedback('${esc(it.id)}','${esc(it.kind)}','uncertain')">Proveriti</button><textarea id="note_${esc(it.id)}" placeholder="Komentar">${esc(fb?.note||"")}</textarea></div>
-        </details></article>`;
+
+    function renderStats(){
+      const counts={confirmed:0,false_positive:0,uncertain:0,unrated:0};
+      for(const item of Object.values(normalized()).filter(Array.isArray).flat()){
+        const verdict=current?.feedback?.[item.id]?.verdict;
+        counts[verdict in feedbackLabels?verdict:"unrated"]++;
+      }
+      for(const [verdict,id] of Object.entries({confirmed:"confirmedCount",false_positive:"rejectedCount",uncertain:"uncertainCount",unrated:"unratedCount"})){
+        $(id).textContent=counts[verdict];
+      }
     }
-    async function createAnalysis(){
+
+    function sourceLink(value,label){
+      try{
+        const url=new URL(value);
+        return url.protocol==="https:" ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : "";
+      }catch{return "";}
+    }
+
+    function findingHtml(item,open,notes){
+      const feedback=current?.feedback?.[item.id];
+      const formal=item.kind==="formal";
+      const diff=sourceDiff(item), hints=highlightHints(item);
+      if(diff.slot==="deadline_text"){
+        const changedEvent=(item.slot_diffs||[]).find(slot=>slot.slot==="deadline_start_event");
+        const primary=changedEvent||diff;
+        hints.proposal=[primary.proposal];hints.existing=[primary.existing];
+      }
+      const proposal=highlightText(item.proposal_quote,diff.proposal,diff.existing,hints.proposal);
+      const source=highlightText(item.existing_quote,diff.existing,diff.proposal,hints.existing);
+      const quotes=`<div class="quotegrid ${formal?"single":""}">
+        <div class="quote"><div class="ql">Предлог</div><div class="qt">${proposal||"—"}</div></div>
+        ${formal?"":`<div class="quote"><div class="ql">Референтна одредба</div><div class="qt">${source||"—"}</div></div>`}
+      </div>`;
+      const diffs=(item.slot_diffs||[]).map(slot=>`<div>
+        <div class="diff-title">${esc(slot.slot_label||slot.slot)}</div>
+        <div class="diff-values"><div class="diff-value">${esc(slot.proposal||"—")}</div><div class="diff-value">${esc(slot.existing||"—")}</div></div>
+      </div>`).join("");
+      const reference=[item.existing_title||item.existing_doc_id,
+        item.existing_article?`Чл. ${item.existing_article}`:"",item.corpus_status_label].filter(Boolean).map(esc).join(" · ");
+      const links=[sourceLink(item.source_path,"Изворен член"),sourceLink(item.official_url,"Службен извор")].filter(Boolean).join(" · ");
+      const note=notes.get(item.id)??feedback?.note??"";
+      const buttons=[["confirmed","good","Потврди"],["false_positive","danger","Отфрли"],["uncertain","warn","Остави за проверка"]];
+      return `<details class="finding ${formal?"formal":item.severity==="red"?"red":"yellow"}" data-id="${esc(item.id)}" data-kind="${esc(item.kind)}" ${open?"open":""}>
+        <summary><span class="finding-title">${esc(item.type_label||item.type||"Наод")}</span>
+          <span class="finding-meta">
+            ${item.proposal_article?`<span class="article-chip">Чл. ${esc(item.proposal_article)}</span>`:""}
+            ${feedback?`<span class="review-chip">${esc(feedbackLabels[feedback.verdict])}</span>`:""}
+          </span>
+        </summary>
+        <div class="finding-body">
+          ${formal?(item.detail?`<p class="reason">${esc(item.reason)}: ${esc(item.detail)}</p>`:""):`<p class="reason">${esc(item.reason||"")}</p>`}
+          ${quotes}${diffs}
+          ${reference||links?`<p class="source">${reference}${reference&&links?" · ":""}${links}</p>`:""}
+          <div class="feedback">
+            ${buttons.map(([verdict,style,label])=>`<button type="button" class="${style}" data-verdict="${verdict}" aria-pressed="${feedback?.verdict===verdict}">${label}</button>`).join("")}
+            <textarea rows="1" aria-label="Забелешка" placeholder="Забелешка">${esc(note)}</textarea>
+          </div>
+        </div>
+      </details>`;
+    }
+
+    function renderResults(preserve=false){
+      const root=$("results"), report=current?.report, summary=$("analysisSummary"), buckets=normalized();
+      const opened=new Set(), notes=new Map(), scroll=root.scrollTop;
+      if(preserve) for(const block of root.querySelectorAll(".finding")){
+        if(block.open) opened.add(block.dataset.id);
+        notes.set(block.dataset.id,block.querySelector(".feedback textarea").value);
+      }
+      summary.hidden=!report?.corpus;
+      if(report?.corpus){
+        summary.textContent=`Членови: ${report.summary.articles} · Пресек на корпусот: ${report.corpus.source_as_of.slice(0,10)}`;
+      }
+      for(const button of tabs){
+        const count=button.querySelector(".tab-count");
+        count.hidden=!report;
+        count.textContent=buckets[button.dataset.tab]?.length||0;
+      }
+      const items=buckets[tab]||[];
+      const empty=report?"Нема наоди во оваа категорија.":"Наодите ќе се прикажат тука.";
+      root.innerHTML=items.length
+        ? items.map(item=>findingHtml(item,opened.has(item.id),notes)).join("")
+        : `<p class="empty">${empty}</p>`;
+      if(preserve) root.scrollTop=scroll;
+      renderStats();
+      updateControls();
+    }
+
+    function renderAnalysis(row){
+      current=row;
+      editor.value=row.original_text??row.cleaned_text??"";
+      loadedText=editor.value;
+      $("fileName").textContent=row.filename||"Внесен текст";
+      const prep=row.preprocessing||{};
+      const warnings=prep.warnings?.length?` · ${prep.warnings.join(" | ")}`:"";
+      $("prepMeta").textContent=`Членови: ${prep.article_count||0}${warnings}`;
+      setStatus(row.status,row.error||"");
+      renderResults();
+    }
+
+    function setBusy(active){
+      busy=active;
+      $("progressBlock").hidden=!active;
+      $("results").setAttribute("aria-busy",String(active));
+      updateControls();
+    }
+
+    async function prepareFile(file){
+      if(!file||busy||feedbackPending) return;
+      if(dirty()&&!confirm("Да се замени текстот во уредувачот со избраната датотека?")) return;
+      setBusy(true);
+      setStatus("loading");
+      try{
+        const form=new FormData();
+        form.append("file",file);
+        renderAnalysis(await api("/api/analyses",{method:"POST",body:form}));
+        loadHistory();
+      }catch(error){setStatus("error",error.message);}
+      finally{setBusy(false);}
+    }
+
+    async function analyze(){
+      const text=editor.value;
+      if(busy||feedbackPending||!text.trim()) return;
+      setBusy(true);
       setStatus("running");
-      const fd=new FormData(); fd.append("title",$("title").value); fd.append("description",$("description").value); fd.append("document_type",documentType()); fd.append("assertion_mode",assertionMode()); fd.append("text",$("editor").value);
-      if($("file").files[0]) fd.append("file",$("file").files[0]);
-      try{current=await api("/api/analyses",{method:"POST",body:fd}); render();}catch(e){setStatus("error",e.message);}
+      let timer;
+      try{
+        if(!current||dirty()){
+          current=await api("/api/analyses",{
+            method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({text,filename:current?.filename||"",title:current?.title||"Нов предлог"})
+          });
+        }
+        const id=current.id;
+        timer=setInterval(async()=>{
+          try{
+            const progress=await api(`/api/analyses/${id}/progress`);
+            if(busy&&current?.id===id&&["running","running_llm"].includes(progress.status)){
+              setStatus(progress.status,progress.candidate?`Кандидат ${progress.candidate} од ${progress.candidate_total}`:"");
+            }
+          }catch{}
+        },1000);
+        const result=await api(`/api/analyses/${id}/analyze`,{
+          method:"POST",headers:{"Content-Type":"application/json"},body:"{}"
+        });
+        if(result.report){
+          const findings=result.report.ui_normalized;
+          const firstTab=["conflicts","candidates","formal"].find(key=>findings[key]?.length)||"conflicts";
+          selectTab(tabs.find(button=>button.dataset.tab===firstTab));
+        }
+        renderAnalysis(result);
+        loadHistory();
+      }catch(error){setStatus("error",error.message);}
+      finally{clearInterval(timer);setBusy(false);}
     }
-    async function saveText(){ try{ if(!current) return createAnalysis(); setStatus("running"); current=await api(`/api/analyses/${current.id}/text`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("title").value,description:$("description").value,document_type:documentType(),assertion_mode:assertionMode(),text:$("editor").value})}); render(); }catch(e){setStatus("error",e.message);} }
-    async function analyze(){ try{ if(!current) await createAnalysis(); if(!current) return; setStatus("running"); current=await api(`/api/analyses/${current.id}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({llm_analysis:$("llmAnalysis").checked,document_type:documentType(),assertion_mode:assertionMode()})}); render(); }catch(e){setStatus("error",e.message);} }
-    async function sendFeedback(id,kind,verdict){ try{ const note=$(`note_${id}`)?.value||""; current=await api(`/api/analyses/${current.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({finding_id:id,kind,verdict,note})}); renderResults(); loadDashboard(); }catch(e){setStatus("error",e.message);} }
-    async function loadHistory(){ const h=$("history"); const d=await api("/api/analyses").catch(()=>({analyses:[]})); h.innerHTML=d.analyses.map(a=>`<button onclick="openAnalysis('${a.id}')"><b>${esc(a.title)}</b>${a.description?`<br>${esc(a.description)}`:""}<br><span class="meta">${esc(a.status)} · ${esc(a.updated_at)}</span></button>`).join("");}
-    async function openAnalysis(id){ current=await api(`/api/analyses/${id}`); render(); }
-    document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b)); renderResults();});
-    $("createBtn").onclick=createAnalysis; $("saveTextBtn").onclick=saveText; $("analyzeBtn").onclick=analyze; $("qualityBtn").onclick=loadDashboard; loadHistory(); loadDashboard();
+
+    async function exportText(){
+      const content=editor.value;
+      if(!content.trim()) return;
+      const stem=(current?.filename||"Нов предлог").replace(/\.(txt|docx|pdf)$/i,"");
+      const name=`${stem}.txt`;
+      const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+      if($("saveTextBtn").dataset.desktop==="true"){
+        exporting=true;
+        updateControls();
+        try{
+          const saved=await api("/api/export-txt",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:content,name})
+          });
+          if(saved.saved) setStatus("saved");
+          return;
+        }catch{
+          // Continue with the browser download when the local dialog is unavailable.
+        }finally{
+          exporting=false;
+          updateControls();
+        }
+      }
+      if(typeof window.showSaveFilePicker==="function"){
+        let handle;
+        try{
+          handle=await window.showSaveFilePicker({
+            suggestedName:name,types:[{description:"Текстуална датотека",accept:{"text/plain":[".txt"]}}]
+          });
+        }catch(error){
+          if(error.name==="AbortError") return;
+          if(!["SecurityError","NotAllowedError"].includes(error.name)){setStatus("error",error.message);return;}
+        }
+        if(handle){
+          try{
+            const writable=await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            setStatus("saved");
+          }catch(error){setStatus("error",error.message);}
+          return;
+        }
+      }
+      const url=URL.createObjectURL(blob);
+      const anchor=document.createElement("a");
+      anchor.href=url;anchor.download=name;document.body.append(anchor);anchor.click();anchor.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      setStatus("download");
+    }
+
+    async function sendFeedback(button){
+      if(busy||dirty()||feedbackPending||!current) return;
+      const card=button.closest(".finding");
+      const note=card.querySelector("textarea").value;
+      feedbackPending=true;
+      updateControls();
+      try{
+        current=await api(`/api/analyses/${current.id}/feedback`,{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({finding_id:card.dataset.id,kind:card.dataset.kind,verdict:button.dataset.verdict,note})
+        });
+        renderResults(true);
+        const next=[...$("results").querySelectorAll("[data-verdict]")].find(b=>b.closest(".finding")?.dataset.id===card.dataset.id&&b.dataset.verdict===button.dataset.verdict);
+        feedbackPending=false;
+        updateControls();
+        next?.focus({preventScroll:true});
+      }catch(error){setStatus("error",error.message);}
+      finally{feedbackPending=false;updateControls();}
+    }
+
+    async function loadHistory(){
+      try{
+        const history=await api("/api/analyses");
+        $("history").innerHTML=history.analyses.map(row=>`<button type="button" data-id="${esc(row.id)}">
+          <strong>${esc(row.title)}</strong><span class="muted">${esc(new Date(row.updated_at).toLocaleString("mk-MK"))}</span>
+        </button>`).join("");
+      }catch{}
+    }
+
+    async function openAnalysis(id){
+      renderAnalysis(await api(`/api/analyses/${id}`));
+    }
+
+    function rememberDraft(){
+      sessionStorage.setItem(draftKey,JSON.stringify({text:editor.value,id:current?.id,tab}));
+    }
+
+    async function restoreDraft(){
+      const raw=sessionStorage.getItem(draftKey);
+      if(!raw) return;
+      sessionStorage.removeItem(draftKey);
+      try{
+        const saved=JSON.parse(raw);
+        if(saved.id) await openAnalysis(saved.id).catch(()=>null);
+        editor.value=saved.text??"";
+        selectTab(tabs.find(button=>button.dataset.tab===saved.tab)||tabs[0]);
+      }catch{}
+    }
+
+    const language=document.documentElement.lang;
+    for(const id of ["settingsLink","workspaceLink"]){
+      const anchor=$(id);
+      const url=new URL(anchor.href);
+      url.searchParams.set("lang",language);
+      anchor.href=url;
+    }
+    languageSelect.value=language;
+    languageSelect.onchange=()=>{
+      if(workspace) rememberDraft();
+      const url=new URL(location.href);
+      url.searchParams.set("lang",languageSelect.value);
+      location.assign(url);
+    };
+    if(workspace){
+      $("settingsLink").addEventListener("click",event=>{
+        if(busy||feedbackPending) event.preventDefault(); else rememberDraft();
+      });
+      editor.addEventListener("input",updateControls);
+      fileInput.addEventListener("change",()=>{
+        const [file]=fileInput.files;
+        fileInput.value="";
+        prepareFile(file);
+      });
+      $("analyzeBtn").onclick=analyze;
+      $("saveTextBtn").onclick=exportText;
+      $("results").addEventListener("click",event=>{
+        const button=event.target.closest("[data-verdict]");
+        if(button) sendFeedback(button);
+      });
+      $("history").addEventListener("click",event=>{
+        const button=event.target.closest("[data-id]");
+        if(busy||feedbackPending||!button||(dirty()&&!confirm("Да се отвори претходната анализа и да се замени текстот?"))) return;
+        openAnalysis(button.dataset.id).catch(error=>setStatus("error",error.message));
+      });
+      tabs.forEach((button,index)=>{
+        button.onclick=()=>selectTab(button);
+        button.onkeydown=event=>{
+          const positions={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+          if(event.key in positions){event.preventDefault();selectTab(tabs[positions[event.key]],true);}
+        };
+      });
+      restoreDraft();
+      loadHistory();
+    }
   </script>
 </body>
 </html>
 """
+
+
+SERBIAN_INTERFACE_PATTERN = re.compile(
+    "|".join(re.escape(key) for key in sorted(SERBIAN["interface"], key=len, reverse=True))
+)
+
+
+def render_html(*, settings: bool = False) -> str:
+    indexed, ready = corpus_status()
+    message = ANALYSIS_PENDING if indexed else CORPUS_PENDING
+    notice = "" if ready else f'<div class="corpus-notice">{message}</div>'
+    page = (
+        HTML.replace("__UI_LANGUAGE__", UI_LANGUAGE.get())
+        .replace("__CORPUS_NOTICE__", notice)
+        .replace("__CORPUS_READY__", "true" if ready else "false")
+        .replace("__DESKTOP_SAVE__", "true" if os.name == "nt" else "false")
+        .replace("__PAGE_TITLE__", "Поставки" if settings else "Анализа на предлог-пропис")
+        .replace("__SHOW_WORKSPACE__", "hidden" if settings else "")
+        .replace("__SHOW_SETTINGS__", "" if settings else "hidden")
+    )
+    if UI_LANGUAGE.get() == "sr":
+        return SERBIAN_INTERFACE_PATTERN.sub(lambda match: SERBIAN["interface"][match[0]], page)
+    return page
 
 
 def parse_args() -> argparse.Namespace:
@@ -2028,8 +2594,11 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     RUN_ROOT.mkdir(exist_ok=True)
-    with db_connect():
-        pass
+    with db_connect() as con:
+        con.execute(
+            "UPDATE analyses SET status = 'error', error = ? WHERE status IN ('running', 'running_llm')",
+            ("Анализата беше прекината.",),
+        )
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"UI running at http://{args.host}:{args.port}/", flush=True)
     try:
