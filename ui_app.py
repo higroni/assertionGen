@@ -51,6 +51,7 @@ from mk_conflict_analysis import (
     VERSION_REASON,
     analyze_conflicts,
     FIELD_REASON,
+    CONTRAST_REASON,
     FIELD_AMENDMENT_REASON,
     HIERARCHY_REASON,
     article_sections,
@@ -199,6 +200,7 @@ DISPLAY_LABELS = {
 
 DISPLAY_TEXTS = {
     FIELD_REASON: "Споредливиот текст има различна вредност. Проверете дали двете одредби го уредуваат истиот случај.",
+    CONTRAST_REASON: "Одредбите утврдуваат неспојливи барања за иста постапка.",
     FIELD_AMENDMENT_REASON: "Предлогот е означен како измена. Споредете ја измената со изворната одредба.",
     HIERARCHY_REASON: "Утврден е можен судир со уставна одредба. Потребна е правна проверка.",
     DEADLINE_REASON: "Текстот околу рокот е ист, а бројот е различен.",

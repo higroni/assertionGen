@@ -1,0 +1,254 @@
+{
+  "version": "mk-edge-cases-v1",
+  "source_commit": "85e022cfcc83d67695dcbdadf88f85bfff5cf03e",
+  "documents": [
+    "01_opstinski_uslugi.txt",
+    "02_otvoreni_trosoci.txt",
+    "03_elektronsko_postapuvanje.txt",
+    "04_revizija_lokalni_grantovi.txt",
+    "05_zanaetciski_uslugi.txt",
+    "06_integritet_javni_uslugi.txt"
+  ],
+  "cases": [
+    {
+      "id": "MK-EDGE-01",
+      "document": "01_opstinski_uslugi.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-za-zastita-na-licnite-podatoci",
+      "reference_article": "20",
+      "expected": "conflict",
+      "scenario": "paraphrase_deadline",
+      "reason": "Isto pravo na ispravku netačnih ličnih podataka kod kontrolora. Nacrt izričito dopušta izvršenje do 45 dana umesto granice od 15 dana."
+    },
+    {
+      "id": "MK-EDGE-02",
+      "document": "01_opstinski_uslugi.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-za-zastita-na-licnite-podatoci",
+      "reference_article": "21",
+      "expected": "conflict",
+      "scenario": "cross_sector_prohibition",
+      "reason": "Nacrt zabranjuje brisanje tokom 90 dana baš kada je prestala svrha obrade. Referentni član tada nalaže brisanje u roku od 30 dana, uz svoje izuzetke."
+    },
+    {
+      "id": "MK-EDGE-03",
+      "document": "01_opstinski_uslugi.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-za-zastita-na-licnite-podatoci",
+      "reference_article": "37",
+      "expected": "none",
+      "scenario": "different_addressee_and_event",
+      "reason": "Ugovorni davalac upozorava opštinu. Kontrolor posebno obaveštava Agenciju. Različiti obveznici i primaoci, pa kraći interni rok može postojati paralelno."
+    },
+    {
+      "id": "MK-EDGE-04",
+      "document": "01_opstinski_uslugi.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-za-zastita-na-licnite-podatoci",
+      "reference_article": "9",
+      "expected": "none",
+      "scenario": "anonymized_data",
+      "reason": "Zaista anonimni zbirni brojevi ne otkrivaju identitet. Ocenjuje se kako je scenario napisan, uz uslov da identifikacija nije moguća."
+    },
+    {
+      "id": "MK-EDGE-05",
+      "document": "02_otvoreni_trosoci.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-2019-sv101-49113",
+      "reference_article": "12",
+      "expected": "conflict",
+      "scenario": "exclusive_channel",
+      "reason": "Nacrt isključuje usmeni i papirni kanal za isto zakonsko pravo. Referenca ih izričito dopušta."
+    },
+    {
+      "id": "MK-EDGE-06",
+      "document": "02_otvoreni_trosoci.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-2019-sv101-49113",
+      "reference_article": "21",
+      "expected": "none",
+      "scenario": "different_service",
+      "reason": "Tehnička konverzija već objavljenih podataka i pristup traženoj informaciji su odvojene usluge."
+    },
+    {
+      "id": "MK-EDGE-07",
+      "document": "02_otvoreni_trosoci.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-2019-sv101-49113",
+      "reference_article": "27",
+      "expected": "conflict",
+      "scenario": "appeal_displacement",
+      "reason": "Nacrt ukida žalbu Agenciji u situaciji u kojoj referenca upravo dopušta žalbu. Upravno-sudska zaštita uređena je drugačijim redosledom."
+    },
+    {
+      "id": "MK-EDGE-08",
+      "document": "02_otvoreni_trosoci.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-2019-sv101-49113",
+      "reference_article": "28",
+      "expected": "conflict",
+      "scenario": "fee_vs_free",
+      "reason": "Obavezna naknada već za sam uvid suprotna je besplatnom uvidu iz reference. Naknada za kopiju je zasebno pitanje."
+    },
+    {
+      "id": "MK-EDGE-09",
+      "document": "03_elektronsko_postapuvanje.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-2026-sv151-74234",
+      "reference_article": "67",
+      "expected": "conflict",
+      "scenario": "jurisdiction_paraphrase",
+      "reason": "Isti zahtev za izuzeće sudije ili sudije-porotnika prebačen je na rukovodioca pisarnice, uz drugačiji rok. Elektronsko podnošenje ne menja predmet zahteva."
+    },
+    {
+      "id": "MK-EDGE-10",
+      "document": "03_elektronsko_postapuvanje.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-2026-sv151-74234",
+      "reference_article": "67",
+      "expected": "none",
+      "scenario": "similar_words_other_domain",
+      "reason": "Slična formulacija o izuzeću i roku odnosi se na komisiju za tehničku pomoć, a referentni član uređuje izuzeće sudije u parnici."
+    },
+    {
+      "id": "MK-EDGE-11",
+      "document": "03_elektronsko_postapuvanje.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-2026-sv151-74234",
+      "reference_article": "485",
+      "expected": "conflict",
+      "scenario": "negated_condition",
+      "reason": "Isti izabrani sud može da odluči po pravičnosti bez ovlašćenja stranaka, iako je to ovlašćenje u referenci izričit uslov."
+    },
+    {
+      "id": "MK-EDGE-12",
+      "document": "03_elektronsko_postapuvanje.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-2026-sv151-74234",
+      "reference_article": "64",
+      "expected": "none",
+      "scenario": "compatible_narrower_restating",
+      "reason": "Nacrt ponavlja jednu od postojećih prepreka za učešće sudije i dodaje tehničko prosleđivanje. Ostale prepreke ostaju moguće."
+    },
+    {
+      "id": "MK-EDGE-13",
+      "document": "04_revizija_lokalni_grantovi.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-2026-sv249-75223",
+      "reference_article": "31",
+      "expected": "none",
+      "scenario": "identical_clause_different_authority",
+      "reason": "Ista konstrukcija norme i izmenjen broj, ali prethodni stav i član 2 određuju samo opštinsku internu proveru. Referenca uređuje zahtev Državnog zavoda za reviziju."
+    },
+    {
+      "id": "MK-EDGE-14",
+      "document": "04_revizija_lokalni_grantovi.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-2026-sv249-75223",
+      "reference_article": "31",
+      "expected": "conflict",
+      "scenario": "same_clause_same_authority",
+      "reason": "Ista konstrukcija kao u članu 3 nacrta, ali ovde se odnosi na zahtev Državnog zavoda i izričito dozvoljava deset radnih dana umesto pet."
+    },
+    {
+      "id": "MK-EDGE-15",
+      "document": "04_revizija_lokalni_grantovi.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-2026-sv249-75223",
+      "reference_article": "30",
+      "expected": "none",
+      "scenario": "parallel_mandates",
+      "reason": "Opštinska samoprocena učinka grantova može postojati uz državnu reviziju uspešnosti. Nacrt izričito čuva zasebna ovlašćenja."
+    },
+    {
+      "id": "MK-EDGE-16",
+      "document": "04_revizija_lokalni_grantovi.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-2026-sv249-75223",
+      "reference_article": "32",
+      "expected": "conflict",
+      "scenario": "onsite_permission_restricted",
+      "reason": "U istoj državnoj reviziji nacrt zabranjuje rad u prostorijama subjekta, što referenca dopušta kao mesto vršenja revizije."
+    },
+    {
+      "id": "MK-EDGE-17",
+      "document": "05_zanaetciski_uslugi.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-2015-sv215-39785",
+      "reference_article": "26",
+      "expected": "conflict",
+      "scenario": "authority_displacement",
+      "reason": "Nacrt zamenjuje rešenje nadležne zanatske komore evidencijom opštinskog odeljenja za isto privremeno zaustavljanje delatnosti."
+    },
+    {
+      "id": "MK-EDGE-18",
+      "document": "05_zanaetciski_uslugi.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-2015-sv215-39785",
+      "reference_article": "25",
+      "expected": "none",
+      "scenario": "program_vs_legal_status",
+      "reason": "Pauza u programu podrške je odvojena od zakonskog statusa delatnosti, iako se koriste slični razlozi i jedinica vremena."
+    },
+    {
+      "id": "MK-EDGE-19",
+      "document": "05_zanaetciski_uslugi.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-2015-sv215-39785",
+      "reference_article": "27",
+      "expected": "conflict",
+      "scenario": "minimum_vs_maximum",
+      "reason": "Ista komora obaveštava isti Centralni registar o istoj ponovnoj aktivnosti. Nacrt nalaže čekanje deset radnih dana, a referenca postavlja gornju granicu od pet."
+    },
+    {
+      "id": "MK-EDGE-20",
+      "document": "05_zanaetciski_uslugi.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-2015-sv215-39785",
+      "reference_article": "24",
+      "expected": "none",
+      "scenario": "additional_channel",
+      "reason": "Objava na veb-sajtu je dodatna. Obaveza isticanja na vidljivom mestu u radionici može da se ispuni zajedno s njom."
+    },
+    {
+      "id": "MK-EDGE-21",
+      "document": "06_integritet_javni_uslugi.txt",
+      "proposal_article": "3",
+      "reference_act": "zakon-2015-sv196-39354",
+      "reference_article": "4",
+      "expected": "review",
+      "scenario": "not_consolidated_channel",
+      "reason": "Zabrana usmenog unutrašnjeg prijavljivanja izgleda nespojivo sa zaprimljenim izvornim članom. Korpus označava akt kao izmenjen i neprečišćen."
+    },
+    {
+      "id": "MK-EDGE-22",
+      "document": "06_integritet_javni_uslugi.txt",
+      "proposal_article": "4",
+      "reference_act": "zakon-2015-sv196-39354",
+      "reference_article": "5",
+      "expected": "review",
+      "scenario": "not_consolidated_authorization",
+      "reason": "Nacrt uslovljava spoljašnju prijavu odobrenjem rukovodioca protiv koga se podnosi. Odnos treba proveriti u važećoj verziji."
+    },
+    {
+      "id": "MK-EDGE-23",
+      "document": "06_integritet_javni_uslugi.txt",
+      "proposal_article": "5",
+      "reference_act": "zakon-2015-sv196-39354",
+      "reference_article": "7",
+      "expected": "none",
+      "scenario": "anonymized_statistics",
+      "reason": "Objavljuje se isključivo zbirna statistika, bez podataka koji mogu otkriti identitet uzbunjivača."
+    },
+    {
+      "id": "MK-EDGE-24",
+      "document": "06_integritet_javni_uslugi.txt",
+      "proposal_article": "6",
+      "reference_act": "zakon-2015-sv196-39354",
+      "reference_article": "11",
+      "expected": "review",
+      "scenario": "not_consolidated_burden_shift",
+      "reason": "Nacrt prebacuje teret dokazivanja na uzbunjivača. Izvorni član ga stavlja na ustanovu, uz potrebu da se proveri važeća verzija."
+    }
+  ]
+}

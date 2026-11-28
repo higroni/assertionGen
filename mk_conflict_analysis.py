@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing
 from dataclasses import asdict, dataclass
 from datetime import date
@@ -18,8 +18,11 @@ from mk_conflict_rules import (
 
 
 from mk_formal_review import formal_findings
+from mk_legal_context import (
+    STOP_WORDS, concept_queries, disjoint_audit_scope, draft_contrasts, matching_reference, prefix_query,
+)
 
-ALGORITHM_VERSION = "mk-local-conflicts-v6"
+ALGORITHM_VERSION = "mk-local-conflicts-v7"
 ARTICLE_HEADER = re.compile(
     r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?(?:Член|Član|Clan)[ \t]+"
     r"(?P<number>\d+(?:[-‐‑–]?[а-шѓќѕјљњџa-z])?)(?!\w)[ \t]*\.?(?=[ \t]|$)"
@@ -102,6 +105,7 @@ VERSION_REASON = "The source text is not consolidated. Check the applicable vers
 FIELD_REASON = "The comparable wording has a different value. Check whether both provisions govern the same case."
 FIELD_AMENDMENT_REASON = "The proposal is labelled as an amendment. Check the change against the source provision."
 HIERARCHY_REASON = "A possible contradiction was found against a constitutional provision. Legal review is required."
+CONTRAST_REASON = "The provisions prescribe incompatible requirements for the same procedure."
 REGISTRY = Path(__file__).resolve().parent / "conflict_type_suite" / "conflict_type_registry.json"
 SUPPORTED_TYPES = frozenset({
     "deadline_conflict", "contradictory_permission", "contradictory_obligation", "conflicting_jurisdiction",
@@ -216,19 +220,11 @@ def comparable_amounts(fact: DeadlineFact) -> tuple[int | None, int]:
         fact.amount * multiplier,
     )
 
-def find_reference_rows(con: sqlite3.Connection, context: str, as_of: str, *, definition: bool = False) -> list[sqlite3.Row]:
-    terms = dict.fromkeys(word for word in context.split() if len(word) >= 4 and not word.isnumeric())
-    ranked_terms = sorted(terms, key=len, reverse=True)
-    if definition:
-        query = f'"{context}"'
-    elif ranked_terms:
-        query = " AND ".join(f'"{word}"' for word in ranked_terms[:5])
-    else:
-        return []
+def query_reference_rows(con: sqlite3.Connection, query: str, as_of: str, limit: int) -> list[sqlite3.Row]:
     return con.execute(
         """
         SELECT u.act_id, u.article_num, u.act_title, u.markdown, u.source_url,
-               a.official_url, d.status, bm25(corpus_units_fts) AS rank
+               a.official_url, d.status, bm25(corpus_units_fts, 1.7, 1.3, 1.0) AS rank
         FROM corpus_units_fts
         JOIN corpus_units u ON u.id = corpus_units_fts.rowid
         JOIN corpus_acts a ON a.act_id = u.act_id
@@ -240,14 +236,50 @@ def find_reference_rows(con: sqlite3.Connection, context: str, as_of: str, *, de
           AND d.status IN ('in force', 'amended, not consolidated',
                            'corrected, not consolidated', 'cited later, not consolidated')
         ORDER BY rank, u.source_file
-        LIMIT 50
+        LIMIT ?
         """,
-        (query, as_of, as_of),
+        (query, as_of, as_of, limit),
     ).fetchall()
 
 
-def analyze_conflicts(database: Path, text: str, *, include_formal: bool = True) -> dict:
+def find_reference_rows(con: sqlite3.Connection, context: str, as_of: str, *, definition: bool = False) -> list[sqlite3.Row]:
+    terms = dict.fromkeys(word for word in context.split() if len(word) >= 4 and not word.isnumeric())
+    ranked_terms = sorted(terms, key=len, reverse=True)
+    if definition:
+        query = f'"{context}"'
+    elif ranked_terms:
+        query = " AND ".join(f'"{word}"' for word in ranked_terms[:5])
+    else:
+        return []
+    return query_reference_rows(con, query, as_of, 50)
+
+
+def article_queries(text: str) -> Iterator[str]:
+    yield from concept_queries(text)
+    for quote in provision_quotes(text):
+        terms = dict.fromkeys(
+            word for word in normalized_text(quote).split()
+            if len(word) >= 6 and word.isalpha() and word not in STOP_WORDS
+        )
+        anchors = sorted(terms, key=len, reverse=True)[:4]
+        if len(anchors) >= 3:
+            # One required anchor from each group keeps the fallback narrower than an OR over the article.
+            yield prefix_query((tuple(word[:-2] for word in anchors[:2]), tuple(word[:-2] for word in anchors[2:])))
+
+
+def incompatible_scope(article: str, draft_body: dict[str, str], row: sqlite3.Row, quote: str) -> bool:
+    return disjoint_audit_scope(draft_body.get(article, ""), row["act_title"] + " " + row["markdown"], quote)
+
+
+def analyze_conflicts(
+    database: Path, text: str, *, include_formal: bool = True,
+    candidate_observer: Callable[[str, list[sqlite3.Row]], None] | None = None,
+) -> dict:
     sections = list(article_sections(text))
+    article_counts = {}
+    for article, _, _, _ in sections:
+        article_counts[article] = article_counts.get(article, 0) + 1
+    draft_body = {article: body for article, _, _, body in sections if article_counts[article] == 1}
     facts = [fact for article, _, _, body in sections for fact in deadline_facts(article, body)]
     preamble = text[:sections[0][1]] if sections else text
     amendment = bool(AMENDMENT.search(preamble))
@@ -271,17 +303,35 @@ def analyze_conflicts(database: Path, text: str, *, include_formal: bool = True)
         as_of = date.fromisoformat(source_as_of[:10]).isoformat()
 
         retrieval_cache: dict[tuple[str, bool], list[sqlite3.Row]] = {}
+        fallback_cache: dict[str, list[sqlite3.Row]] = {}
+        supplemental: dict[str, list[sqlite3.Row]] = {}
         reference_cache = {}
 
-        def retrieve(context: str, definition: bool = False) -> list[sqlite3.Row]:
+        def retrieve(article: str, context: str, definition: bool = False) -> list[sqlite3.Row]:
             key = (context, definition)
             if key not in retrieval_cache:
                 retrieval_cache[key] = find_reference_rows(con, context, as_of, definition=definition)
-            return retrieval_cache[key]
+            rows = retrieval_cache[key]
+            if candidate_observer:
+                candidate_observer(article, rows)
+            return rows
+
+        # Run supplemental retrieval once per article and reuse the results for comparison.
+        for article, _, _, body in sections:
+            rows_by_source = {}
+            for query in dict.fromkeys(article_queries(body)):
+                if query not in fallback_cache:
+                    fallback_cache[query] = query_reference_rows(con, query, as_of, 20)
+                rows_by_source.update((row["source_url"], row) for row in fallback_cache[query])
+            supplemental[article] = list(rows_by_source.values())
+            if candidate_observer and rows_by_source:
+                candidate_observer(article, supplemental[article])
 
         for index, fact in enumerate(facts, start=1):
             findings = []
-            for row in retrieve(fact.retrieval_context):
+            for row in retrieve(fact.article, fact.retrieval_context):
+                if incompatible_scope(fact.article, draft_body, row, fact.quote):
+                    continue
                 for reference in deadline_facts(row["article_num"], row["markdown"]):
                     if fact.comparable_context != reference.comparable_context:
                         continue
@@ -355,7 +405,9 @@ def analyze_conflicts(database: Path, text: str, *, include_formal: bool = True)
 
         for index, fact in enumerate(norm_facts, start=1):
             findings = []
-            for row in retrieve(fact.context, fact.field == "definition"):
+            for row in retrieve(fact.article, fact.context, fact.field == "definition"):
+                if incompatible_scope(fact.article, draft_body, row, fact.quote):
+                    continue
                 cache_key = row["source_url"]
                 if cache_key not in reference_cache:
                     reference_cache[cache_key] = [
@@ -395,6 +447,41 @@ def analyze_conflicts(database: Path, text: str, *, include_formal: bool = True)
                 cases.append({
                     "proposal_assertion_id": f"mk-norm-{index}",
                     "proposal": {"article_num": fact.article},
+                    "findings": findings,
+                })
+
+        for article, body in draft_body.items():
+            findings = []
+            for rule, proposal in draft_contrasts(body):
+                for row in supplemental[article]:
+                    reference = matching_reference(rule, row["act_title"], row["markdown"])
+                    if reference is None:
+                        continue
+                    verified_version = row["status"] == "in force"
+                    reason = (
+                        FIELD_AMENDMENT_REASON if amendment else CONTRAST_REASON if verified_version else VERSION_REASON
+                    )
+                    findings.append({
+                        "final_status": "conflict" if verified_version and not amendment else "needs_verifier",
+                        "final_source": "rule",
+                        "rank": len(findings) + 1,
+                        "rule_result": {
+                            "rule_id": f"MK_CONTRAST_{rule.concept.upper()}",
+                            "conflict_type": rule.kind,
+                            "reason": reason,
+                            "slot_diffs": [],
+                        },
+                        "existing_source": {
+                            "doc_id": row["act_id"], "title": row["act_title"], "article_num": row["article_num"],
+                            "source_path": row["source_url"], "official_url": row["official_url"],
+                            "corpus_status": row["status"],
+                        },
+                        "evidence": {"proposal_quote": proposal, "existing_quote": reference},
+                    })
+            if findings:
+                cases.append({
+                    "proposal_assertion_id": f"mk-contrast-{article}",
+                    "proposal": {"article_num": article},
                     "findings": findings,
                 })
 
