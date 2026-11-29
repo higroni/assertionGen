@@ -1,35 +1,37 @@
 # AssertionGen MK — faze analize propisa
 
-AssertionGen MK pronalazi relevantne odredbe u makedonskom korpusu i sastavlja nalaze pomoću lokalnih pravila. Pune strelice prikazuju postojeći tok. Isprekidane označavaju predložene primene LLM-a.
-
 ```mermaid
 flowchart LR
-    source["Lexifina korpus"] --> ingest["1. Uvoz propisa"] --> index[("2. SQLite FTS5")]
-    upload["3. Učitavanje nacrta"] --> extract["4. Ekstrakcija normi"] --> retrieve["5. Pretraga kandidata"]
-    index --> retrieve --> compare["6. Poređenje odredbi"] --> report["8. Nalazi i izvori"] --> review(["Pregled pravnika"])
-    upload --> formal["7. Formalna provera"] --> report
-    extract -.-> llmExtract["LLM za dopunu ekstrakcije"]
-    retrieve -.-> llmRank["LLM za rangiranje kandidata"]
-    compare -.-> llmVerify["LLM za proveru spornih parova"]
+    subgraph corpus["Priprema referentne baze"]
+        source["Lexifina i zvanične dopune"] --> ingest["Uvoz akata"] --> index[("SQLite FTS5")]
+    end
+    subgraph analysis["Analiza predloga"]
+        upload["Učitavanje nacrta"] --> extract["Podela na članove i izdvajanje normi"]
+        extract --> retrieve["Pretraga referentnih odredbi"] --> compare["Poređenje lokalnim pravilima"]
+        extract --> formal["Formalna provera"]
+        compare --> report["Nalazi, citati i izvori"]
+        formal --> report
+        report --> review["Odluke pravnika"] --> export["Izvoz u Word"]
+    end
+    index --> retrieve
+    compare -.-> shortlist["Lokalno rangiranje kandidata"]
+    shortlist -.-> llm["Opciona LLM provera"]
+    shortlist -.-> llmExtract["Opciona LLM ekstrakcija normi"]
+    llmExtract -.-> llm
+    llm -.-> report
 ```
 
-Faze 1 i 2 pripremaju korpus. Faze 3 do 8 pokreću se pri radu na nacrtu. Formalna provera koristi tekst nacrta i radi bez pretrage korpusa.
+Pune strelice prikazuju podrazumevani tok iz interfejsa. Isprekidane strelice prikazuju faze koje se uključuju u Podešavanjima.
 
 | Faza | Šta se radi | Tehnologija |
 | --- | --- | --- |
-| 1. Uvoz propisa | Učitava se presek Lexifina korpusa. Preskaču se akti označeni kao ukinuti i čuvaju se datumi, statusi i veze do izvora. Demo presek od 9. novembra 2026. sadrži 16.428 akata. | Git, Python, Markdown i JSON u [uvozniku](../import_mk_corpus.py) |
-| 2. Indeksiranje | U indeks ulaze naslovi, zaglavlja i tekst. Isti presek sadrži 159.422 tekstualne jedinice, uključujući članske i druge delove akata. | SQLite FTS5 i tokenizer `unicode61` u [uvozniku](../import_mk_corpus.py) |
-| 3. Učitavanje nacrta | Učitava se TXT, DOCX, tekstualni PDF ili direktno unet tekst. Korisnik može da uredi tekst pre analize. | Python, `zipfile` i XML za DOCX, `pypdf` za PDF u [UI-ju](../ui_app.py) |
-| 4. Ekstrakcija normi | Tekst se deli na članove i odredbe i iz njih se izdvajaju podržana polja, među kojima su rok, početni događaj, institucija, obaveza, uslov i izuzetak. | Python `re` i normalizacija u [analizi](../mk_conflict_analysis.py) i [pravilima](../mk_conflict_rules.py) |
-| 5. Pretraga kandidata | Precizni upit koristi do pet termina, a dodatni prolaz pretražuje prefikse i poznate pravne pojmove iz celog člana. Rezultati se rangiraju i filtriraju prema datumu i statusu izvora. | FTS5 `MATCH`, BM25 i SQL filteri u [analizi](../mk_conflict_analysis.py), [pravni pojmovi](../mk_legal_context.py) |
-| 6. Poređenje odredbi | Porede se izdvojena polja, eksplicitni opseg i podržani parovi različitih formulacija. Na primer, poredi se besplatan uvid sa obaveznim plaćanjem samog uvida. Promena početka roka ili nekonsolidovan izvor mogu zahtevati proveru pravnika. | Python [pravila za rokove](../mk_conflict_analysis.py), [pravila za ostala polja](../mk_conflict_rules.py) i [provera pravnog konteksta](../mk_legal_context.py) |
-| 7. Formalna provera | Proveravaju se numeracija, duplikati, interna upućivanja kada je primenljivo i klauzula o stupanju na snagu. | Python `re` i [strukturna pravila](../mk_formal_review.py) |
-| 8. Nalazi i pregled | Prikazuju se citati, razlike, razlozi i izvori. Korisnik može da oceni nalaz, izmeni nacrt i ponovo pokrene proveru. | HTML, CSS, JavaScript, Python HTTP server, lokalni SQLite i JSON u [UI-ju](../ui_app.py) |
+| Uvoz propisa | Presek od 9. novembra 2026. i pet naknadno dodatih propisa daju 16.433 akta. Pri uvozu preseka preskočeno je 3.636 akata označenih kao ukinuti. Čuvaju se datumi, statusi i veze do izvora. | Git, Python, Markdown i JSON u [uvozniku](../import_mk_corpus.py) i [uvozniku dopuna](../import_mk_supplement.py) |
+| Indeksiranje | Indeks sadrži 160.476 tekstualnih jedinica, od kojih 130.653 imaju oznaku člana. Lokalni semantički indeks sadrži 130.653 vektora (multilingual MiniLM). | SQLite FTS5 i tokenizer `unicode61` |
+| Učitavanje nacrta | Učitava se TXT, DOCX, tekstualni PDF ili direktno unet tekst. Formatirani izvorni DOCX čuva se za kasniji izvoz. | Python, ZIP i XML za DOCX, `pypdf` za PDF u [UI-ju](../ui_app.py) |
+| Ekstrakcija normi | Tekst se deli na članove i izdvajaju se podržana polja, među kojima su rok, početni događaj, obveznik, obaveza i uslov. | Python `re` i normalizacija u [analizi](../mk_conflict_analysis.py) i [pravilima](../mk_conflict_rules.py) |
+| Pretraga kandidata | Precizni upiti po terminima dopunjuju se prefiksima i pravnim pojmovima iz člana. Rezultati se rangiraju i filtriraju prema datumu i statusu izvora. | FTS5 `MATCH`, BM25 i SQL filteri u [analizi](../mk_conflict_analysis.py) |
+| Poređenje i formalna provera | Porede se izdvojena polja i pravni kontekst. Zasebna formalna provera u predlogu traži nepravilnu numeraciju, duplikate, nepostojeća interna upućivanja i izostanak klauzule o stupanju na snagu. | [Lokalna pravila](../mk_conflict_rules.py), [pravila o pravnom kontekstu](../mk_legal_context.py) i [strukturna pravila](../mk_formal_review.py) |
+| Opciona LLM provera | Lokalno rangiranje pravi uži izbor do četiri već pronađene odredbe po članu. Model proverava parove i citate. Dodatno se može uključiti izdvajanje strukturisanih polja sa citatima pre LLM poređenja. | [Lokalno rangiranje i OpenAI provera](../mk_openai_review.py) |
+| Nalazi i pregled | Prikazuju se razlike, razlozi i izvori. Pravnik ocenjuje nalaze. Izvoz u Word zadržava formatiranje i beleži praćene izmene ili komentare prema ishodu. | HTML, CSS, JavaScript, Python i SQLite u [UI-ju](../ui_app.py), [Word izvoz](../word_review.py) |
 
-## Gde LLM može pomoći
-
-1. **Provera spornih parova.** Prvi pilot može proveravati samo nalaze iz taba „Za proveru“. Model dobija nacrt, pronađenu odredbu i njihove citate, pa procenjuje da li uređuju istog obveznika, postupak i uslove. Zaključak treba povezati sa tačnim citatima i ostaviti pravniku na pregled.
-2. **Dopuna ekstrakcije.** Kada su obaveza, uslov ili izuzetak raspoređeni kroz više rečenica, model može da predloži strukturisana polja i poveže ih sa izvornim tekstom. Poređenje trajanja i računanje rokova ostaju u kodu.
-3. **Dopuna pretrage.** Semantički vektori uz FTS5 mogu pronaći odredbe formulisane drugim rečima. Jezički model može dodatno rangirati objedinjenu listu kandidata. Provera i ponovno rangiranje rade samo nad članovima koji su već pronađeni.
-
-Za pilot treba meriti koliko nerelevantnih nalaza model uklanja, koliko stvarnih kolizija propušta i da li svaki zaključak ima odgovarajući citat.
+[Presek Lexifina korpusa](https://github.com/lexifina/north-macedonia-law/tree/85e022cfcc83d67695dcbdadf88f85bfff5cf03e) · [LDBIS](https://ldbis.pravda.gov.mk/)

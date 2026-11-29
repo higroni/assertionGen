@@ -27,7 +27,6 @@ import sys
 from threading import Lock
 import time
 import uuid
-import zipfile
 from collections import Counter, defaultdict
 from contextlib import closing
 from contextvars import ContextVar
@@ -36,11 +35,12 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
-from xml.etree import ElementTree
+from urllib.parse import parse_qs, quote, urlparse
+from io import BytesIO
 
 from mk_conflict_analysis import (
     ALGORITHM_VERSION as MK_ALGORITHM_VERSION,
+    REGISTRY as MK_CONFLICT_REGISTRY,
     AMENDMENT_REASON,
     DEADLINE_REASON,
     DEADLINE_UNIT_REASON,
@@ -57,6 +57,7 @@ from mk_conflict_analysis import (
     article_sections,
 )
 from mk_openai_review import LLM_TYPE, analyze_with_openai, credentials
+from word_review import extract_plain_text, reviewed_docx
 
 APP_DB = Path("ui_analyses.db")
 RUN_ROOT = Path("ui_runs")
@@ -506,23 +507,7 @@ def read_text_file(path: Path) -> str:
 
 
 def extract_docx(path: Path) -> str:
-    paragraphs: list[str] = []
-    with zipfile.ZipFile(path) as zf:
-        xml_names = ["word/document.xml"]
-        xml_names.extend(name for name in zf.namelist() if name.startswith("word/footnotes") and name.endswith(".xml"))
-        for name in xml_names:
-            if name not in zf.namelist():
-                continue
-            root = ElementTree.fromstring(zf.read(name))
-            for paragraph in root.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p"):
-                texts = [
-                    node.text or ""
-                    for node in paragraph.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t")
-                ]
-                line = "".join(texts).strip()
-                if line:
-                    paragraphs.append(line)
-    return "\n".join(paragraphs)
+    return extract_plain_text(path)
 
 
 def extract_pdf(path: Path) -> str:
@@ -782,6 +767,7 @@ def db_connect() -> sqlite3.Connection:
     if "description" not in columns:
         con.execute("ALTER TABLE analyses ADD COLUMN description TEXT NOT NULL DEFAULT ''")
     for column, ddl in {
+        "docx_source": "ALTER TABLE analyses ADD COLUMN docx_source BLOB",
         "algorithm_version": "ALTER TABLE analyses ADD COLUMN algorithm_version TEXT NOT NULL DEFAULT ''",
         "prompt_version": "ALTER TABLE analyses ADD COLUMN prompt_version TEXT NOT NULL DEFAULT ''",
         "llm_model": "ALTER TABLE analyses ADD COLUMN llm_model TEXT NOT NULL DEFAULT ''",
@@ -886,6 +872,8 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
     if not row:
         raise KeyError(analysis_id)
     data = row_to_dict(row)
+    docx_source = data.pop("docx_source")
+    data["has_docx_source"] = docx_source is not None
     data["preprocessing"] = json.loads(data.pop("preprocessing_json") or "{}")
     data["analysis_options"] = json.loads(data.pop("analysis_options_json") or "{}")
     data["analysis_options"]["document_type"] = normalize_document_type(data["analysis_options"].get("document_type"))
@@ -903,6 +891,28 @@ def load_analysis(con: sqlite3.Connection, analysis_id: str) -> dict[str, Any]:
         for item in con.execute("SELECT * FROM feedback WHERE analysis_id = ?", (analysis_id,))
     }
     return data
+
+
+def word_findings(analysis: dict[str, Any]) -> list[dict[str, Any]]:
+    normalized = (analysis.get("report") or {}).get("ui_normalized") or {}
+    return [finding for key in ("conflicts", "candidates", "formal") for finding in normalized.get(key, [])]
+
+
+def export_review_docx(analysis_id: str) -> tuple[str, bytes]:
+    with db_connect() as con:
+        con.execute("BEGIN")
+        row = con.execute("SELECT docx_source FROM analyses WHERE id = ?", (analysis_id,)).fetchone()
+        if row is None:
+            raise KeyError(analysis_id)
+        analysis = load_analysis(con, analysis_id)
+    source = row["docx_source"]
+    if not source or analysis["status"] != "done":
+        raise ValueError("Отворете го изворниот DOCX и завршете ја анализата пред зачувување.")
+    if analysis["original_text"].strip() != extract_plain_text(BytesIO(source)).strip():
+        raise ValueError("Текстот во уредувачот се разликува од изворниот DOCX. Отворете го DOCX и внесете ги измените во наодите.")
+    filename = Path(analysis["filename"]).stem or "Предлог"
+    data = reviewed_docx(source, word_findings(analysis), analysis["feedback"], UI_LANGUAGE.get())
+    return f"{filename}_review.docx", data
 
 
 def current_finding_snapshot(con: sqlite3.Connection, analysis_id: str, finding_id: str) -> str:
@@ -1160,6 +1170,8 @@ def create_analysis(
     document_type: str = "proposal",
     assertion_mode: str = "local_article_fallback",
     upload_warnings: list[str] | None = None,
+    docx_source: bytes | None = None,
+    source_id: str = "",
 ) -> dict[str, Any]:
     cleaned, prep = preprocess_text(original_text)
     prep["warnings"] = list(prep.get("warnings") or []) + list(upload_warnings or [])
@@ -1167,13 +1179,17 @@ def create_analysis(
     now = utc_now()
     options = analysis_options(False, document_type, assertion_mode)
     with db_connect() as con:
+        if docx_source is None and source_id:
+            row = con.execute("SELECT docx_source FROM analyses WHERE id = ?", (source_id,)).fetchone()
+            if row:
+                docx_source = row["docx_source"]
         con.execute(
             """
             INSERT INTO analyses (
                 id, title, description, filename, original_text, cleaned_text, preprocessing_json,
                 status, run_dir, algorithm_version, prompt_version, llm_model, llm_enabled,
-                analysis_options_json, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                analysis_options_json, created_at, updated_at, docx_source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 analysis_id,
@@ -1192,6 +1208,7 @@ def create_analysis(
                 json.dumps(options, ensure_ascii=False),
                 now,
                 now,
+                docx_source,
             ),
         )
         return load_analysis(con, analysis_id)
@@ -1648,8 +1665,11 @@ def run_analysis(
 def save_feedback(analysis_id: str, finding_id: str, kind: str, verdict: str, note: str) -> dict[str, Any]:
     now = utc_now()
     with db_connect() as con:
+        con.execute("BEGIN IMMEDIATE")
         if not con.execute("SELECT 1 FROM analyses WHERE id = ?", (analysis_id,)).fetchone():
             raise KeyError(analysis_id)
+        if verdict not in {"confirmed", "false_positive", "uncertain"}:
+            raise ValueError("Изберете оценка за наодот.")
         feedback_id = uuid.uuid4().hex
         snapshot_json = current_finding_snapshot(con, analysis_id, finding_id)
         con.execute(
@@ -1696,7 +1716,7 @@ def read_json_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     return json.loads(handler.rfile.read(length).decode("utf-8"))
 
 
-def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, str, str, list[str]]:
+def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str, str, str, str, list[str], bytes | None, str]:
     ctype = handler.headers.get("Content-Type", "")
     if ctype.startswith("multipart/form-data"):
         length = int(handler.headers.get("Content-Length") or "0")
@@ -1723,10 +1743,13 @@ def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str,
         text = fields.get("text", "")
         filename = ""
         warnings: list[str] = []
+        source = None
         if "file" in files:
             filename, data = files["file"]
             text, warnings = extract_upload_text(filename, data)
-        return title, description, filename, text, document_type, assertion_mode, warnings
+            if Path(filename).suffix.lower() == ".docx":
+                source = data
+        return title, description, filename, text, document_type, assertion_mode, warnings, source, ""
     payload = read_json_body(handler)
     return (
         str(payload.get("title") or ""),
@@ -1736,6 +1759,8 @@ def read_create_payload(handler: BaseHTTPRequestHandler) -> tuple[str, str, str,
         normalize_document_type(payload.get("document_type")),
         normalize_assertion_mode(payload.get("assertion_mode")),
         [],
+        None,
+        str(payload.get("source_id") or ""),
     )
 
 
@@ -1771,6 +1796,17 @@ class Handler(BaseHTTPRequestHandler):
                 with db_connect() as con:
                     json_response(self, feedback_dashboard_payload(con))
                 return
+            match = re.fullmatch(r"/api/analyses/([0-9a-f]{12})/review.docx", parsed.path)
+            if match:
+                filename, data = export_review_docx(match.group(1))
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(filename)}")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             progress_match = re.fullmatch(r"/api/analyses/([0-9a-f]{12})/progress", parsed.path)
             if progress_match:
                 analysis_id = progress_match.group(1)
@@ -1795,6 +1831,8 @@ class Handler(BaseHTTPRequestHandler):
             text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
         except KeyError:
             json_response(self, {"error": localize_interface("Анализата не е пронајдена.")}, HTTPStatus.NOT_FOUND)
+        except ValueError as exc:
+            json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.BAD_REQUEST)
         except Exception as exc:
             json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
@@ -1847,13 +1885,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.export_text_on_desktop()
                 return
             if parsed.path == "/api/analyses":
-                title, description, filename, text, document_type, assertion_mode, warnings = read_create_payload(self)
+                title, description, filename, text, document_type, assertion_mode, warnings, source, source_id = read_create_payload(self)
                 if not text.strip():
                     json_response(self, {"error": localize_interface("Нема текст за анализа.")}, HTTPStatus.BAD_REQUEST)
                     return
                 json_response(
                     self,
-                    create_analysis(title, description, filename, text, document_type, assertion_mode, warnings),
+                    create_analysis(title, description, filename, text, document_type, assertion_mode, warnings, source, source_id),
                     HTTPStatus.CREATED,
                 )
                 return
@@ -1915,6 +1953,8 @@ class Handler(BaseHTTPRequestHandler):
             text_response(self, "Not found", "text/plain; charset=utf-8", HTTPStatus.NOT_FOUND)
         except KeyError:
             json_response(self, {"error": localize_interface("Анализата не е пронајдена.")}, HTTPStatus.NOT_FOUND)
+        except ValueError as exc:
+            json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.BAD_REQUEST)
         except Exception as exc:
             json_response(self, {"error": localize_interface(str(exc))}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
@@ -1938,7 +1978,7 @@ HTML = r"""<!doctype html>
     *,*::before,*::after {box-sizing:border-box}
     [hidden] {display:none!important}
     body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
-    h1,h2,h3,p {margin:0}
+    h1,h2,h3,h4,p {margin:0}
     h1 {font-size:clamp(1.7rem,3.3vw,2.45rem);line-height:1.16;letter-spacing:-.032em}
     h2 {font-size:1.28rem;line-height:1.25;letter-spacing:-.015em}
     button,input,textarea,select {font:inherit;color:inherit}
@@ -1972,6 +2012,48 @@ HTML = r"""<!doctype html>
     .app-header :focus-visible {outline-color:#aeceea}
     .language {display:flex;align-items:center;gap:10px;color:#edf4fb;font-size:.85rem}
     .language select {min-height:42px;padding:6px 8px;border:1px solid #ffffff6b;border-radius:6px;background:var(--navy-dark);color:#fff}
+    .info-dialog {
+      width:min(960px,calc(100% - 26px));max-height:calc(100dvh - 32px);margin:auto;padding:0;
+      color:var(--ink);background:var(--paper);border:1px solid var(--outline);border-radius:12px;
+      box-shadow:0 22px 70px #0b203a55;
+    }
+    .info-dialog::backdrop {background:#0b203ab0}
+    .info-header {
+      position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:13px clamp(16px,3vw,30px);border-bottom:1px solid var(--line);background:var(--paper);
+    }
+    .info-header h2 {color:var(--navy-dark);font-size:clamp(1.25rem,3vw,1.65rem)}
+    .info-body {display:grid;gap:22px;padding:20px clamp(16px,3vw,30px) 24px}
+    .info-section {display:grid;gap:9px}
+    .info-section h3 {color:var(--navy);font-size:1.05rem}
+    .info-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+    .info-metrics div {display:flex;flex-direction:column;gap:2px;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+    .info-metrics dt {order:1;color:var(--muted);font-size:.82rem}
+    .info-metrics dd {margin:0;color:var(--navy-dark);font-size:1.5rem;font-weight:750;font-variant-numeric:tabular-nums}
+    .info-flow-title {margin-top:4px;color:var(--navy);font-size:.9rem}
+    .info-flow {display:flex;gap:19px;list-style:none;margin:0;padding:0}
+    .info-flow li {
+      position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;
+      padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);
+    }
+    .info-flow li+li::before {content:"→";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--primary);font-weight:750}
+    .info-flow small {color:var(--muted);font-size:.79rem;line-height:1.35}
+    .info-llm {padding:8px 10px;border:1px dashed var(--outline);border-radius:7px;background:var(--tint)}
+    .info-conflict-groups {display:grid;gap:6px}
+    .info-conflict-group {border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+    .info-conflict-group summary {cursor:pointer;padding:9px 12px;color:var(--navy);font-weight:700}
+    .info-conflict-group summary:focus-visible {outline-offset:-3px}
+    .info-conflict-group[open] summary {border-bottom:1px solid var(--line)}
+    .info-group-count {color:var(--muted);font-weight:500}
+    .info-conflict-group ul {margin:0;padding:8px 20px 10px 30px;columns:2;column-gap:28px}
+    .info-conflict-group li {break-inside:avoid;padding-block:2px}
+    .info-author {padding-top:10px;border-top:1px solid var(--line)}
+    @media (max-width:690px) {
+      .info-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .info-conflict-group ul {columns:1}
+      .info-flow {flex-direction:column;gap:17px}
+      .info-flow li+li::before {content:"↓";left:50%;top:-18px;transform:translateX(-50%);line-height:1}
+    }
     .workspace {max-width:var(--frame);margin:auto;padding:0 var(--gutter) 40px}
     .page-heading {padding:28px 0 25px;text-align:center}
     .page-heading h1 {color:var(--navy-dark)}
@@ -2076,6 +2158,8 @@ HTML = r"""<!doctype html>
     .feedback .danger:hover:not(:disabled) {background:#f8e5e7}
     .feedback .warn:hover:not(:disabled) {background:#f8ebc8}
     .feedback button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-2px}
+    .review-export {display:flex;justify-content:flex-end;margin-top:10px}
+    .review-error {color:var(--red);margin:0;font-size:.85rem}
     .feedback textarea {flex:1 1 155px;min-width:0;min-height:38px;padding:6px 8px;border:1px solid var(--outline);border-radius:6px;resize:vertical}
     .empty {
       display:grid;place-items:center;min-height:106px;padding:20px 12px;color:var(--muted);text-align:center;
@@ -2132,10 +2216,54 @@ HTML = r"""<!doctype html>
       <nav aria-label="Главна навигација">
         <a class="action-link" id="workspaceLink" href="/" __SHOW_SETTINGS__>Работен простор</a>
         <a class="action-link" id="settingsLink" href="/settings" __SHOW_WORKSPACE__>Поставки</a>
+        <button type="button" class="action-link" id="infoBtn" aria-haspopup="dialog" aria-controls="infoDialog">Info</button>
         <label class="language" for="uiLanguage"><span>Јазик на интерфејсот</span> <select id="uiLanguage"><option value="mk">Македонски</option><option value="sr">Srpski</option></select></label>
       </nav>
     </div>
   </header>
+  <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoTitle">
+    <header class="info-header">
+      <h2 id="infoTitle">За AssertionGen MK</h2>
+      <form method="dialog"><button type="submit" autofocus>Затвори</button></form>
+    </header>
+    <div class="info-body">
+      <section class="info-section" aria-labelledby="infoSources">
+        <h3 id="infoSources">Извори и опфат на корпусот</h3>
+        <dl class="info-metrics">
+          <div><dt>увезени акти</dt><dd>16.433</dd></div>
+          <div><dt>текстуални единици</dt><dd>160.476</dd></div>
+          <div><dt>членски единици</dt><dd>130.653</dd></div>
+          <div><dt>вектори во локалниот семантички индекс (multilingual MiniLM)</dt><dd>130.653</dd></div>
+        </dl>
+        <p>Пресек на Lexifina од 9 ноември 2026 година, дополнет со пет прописи од официјални изданија. При увозот се прескокнати 3.636 акти означени како укинати.</p>
+        <p>Базата чува текст на членови и други делови од актите. Структурираните норми се извлекуваат од предлогот при анализа.</p>
+        <p><a href="https://github.com/lexifina/north-macedonia-law/tree/85e022cfcc83d67695dcbdadf88f85bfff5cf03e" target="_blank" rel="noopener noreferrer">Пресек на Lexifina</a> · <a href="https://ldbis.pravda.gov.mk/" target="_blank" rel="noopener noreferrer">Официјална база ЛДБИС</a></p>
+      </section>
+      <section class="info-section" aria-labelledby="infoPipeline">
+        <h3 id="infoPipeline">Фази на обработка (RAG)</h3>
+        <h4 class="info-flow-title">Подготовка на референтната база</h4>
+        <ol class="info-flow" role="list">
+          <li><strong>Извори</strong><small>Lexifina и официјални дополнувања</small></li>
+          <li><strong>Увоз на актите</strong><small>Текст, верзии, статуси и врски до изворите</small></li>
+          <li><strong>Индексирање</strong><small>SQLite FTS5 за пребарување на целосен текст</small></li>
+        </ol>
+        <h4 class="info-flow-title">Анализа на предлогот</h4>
+        <ol class="info-flow" role="list">
+          <li><strong>Учитување</strong><small>TXT, DOCX, текстуален PDF или внесен текст</small></li>
+          <li><strong>Извлекување норми</strong><small>Членови, рокови, обврски и услови</small></li>
+          <li><strong>Пребарување</strong><small>Референтни одредби од FTS5, рангирани со BM25</small></li>
+          <li><strong>Проверки</strong><small>Споредба на одредби со правила. Паралелна формална проверка на предлогот.</small></li>
+          <li><strong>Наоди и преглед</strong><small>Цитати, одлуки на правникот и извоз во Word</small></li>
+        </ol>
+        <p class="info-llm"><strong>Опционална LLM проверка.</strong> По локалната анализа, моделот проверува до четири веќе пронајдени одредби по член. Во поставките може да се вклучи и дополнително извлекување норми со LLM.</p>
+      </section>
+      <section class="info-section" aria-labelledby="infoConflictTypes">
+        <h3 id="infoConflictTypes">Видови судири во регистарот</h3>
+        <div class="info-conflict-groups">__INFO_CONFLICTS__</div>
+      </section>
+      <p class="info-author"><strong>Автор</strong> · Бранко Тадиќ, 2026 (врз основа на пилот-платформата assertionGen за српски јазик)</p>
+    </div>
+  </dialog>
   <main class="workspace" __SHOW_WORKSPACE__>
     <div class="page-heading"><h1>Анализа на предлог-пропис</h1><span id="status" class="status" role="status">Нема започната анализа</span></div>
     <div class="progress-block" id="progressBlock" hidden>
@@ -2153,7 +2281,7 @@ HTML = r"""<!doctype html>
         <div class="prep-meta" id="prepMeta"></div>
         <div class="editor-actions">
           <button id="saveTextBtn" type="button" data-desktop="__DESKTOP_SAVE__" disabled>Зачувај како TXT</button>
-          <button id="analyzeBtn" type="button" class="primary" data-corpus-ready="__CORPUS_READY__" disabled>Започни анализа</button>
+          <button id="analyzeBtn" type="button" class="primary" data-corpus-ready="__CORPUS_READY__" disabled>Откривање судири</button>
         </div>
         <details class="history-panel">
           <summary>Претходни анализи</summary>
@@ -2175,9 +2303,10 @@ HTML = r"""<!doctype html>
           <div class="stats" aria-live="polite">
             <div class="stat"><span>Потврдено</span><strong id="confirmedCount">0</strong></div>
             <div class="stat"><span>Отфрлено</span><strong id="rejectedCount">0</strong></div>
-            <div class="stat"><span>За проверка</span><strong id="uncertainCount">0</strong></div>
+            <div class="stat"><span>Дополнителна проверка</span><strong id="uncertainCount">0</strong></div>
             <div class="stat"><span>Нема оценка</span><strong id="unratedCount">0</strong></div>
           </div>
+          <div class="review-export" id="wordExport" hidden><button type="button" id="saveDocxBtn">Зачувај како .DOCX</button></div>
         </section>
       </section>
     </div>
@@ -2257,7 +2386,7 @@ HTML = r"""<!doctype html>
     }
     function normalized(){return current?.report?.ui_normalized || {conflicts:[],candidates:[],formal:[]};}
 
-    const feedbackLabels={confirmed:"Потврдено", false_positive:"Отфрлено", uncertain:"За проверка"};
+    const feedbackLabels={confirmed:"Потврдено", false_positive:"Отфрлено", uncertain:"Дополнителна проверка"};
     const editor=$("editor"), fileInput=$("file"), languageSelect=$("uiLanguage");
     const tabs=[...document.querySelectorAll(".tab")];
     const workspace=location.pathname!=="/settings";
@@ -2289,7 +2418,8 @@ HTML = r"""<!doctype html>
       editor.readOnly=busy;
       languageSelect.disabled=busy||feedbackPending;
       $("staleNotice").hidden=!current?.report||!dirty();
-      $("analyzeBtn").textContent=current?.report ? "Провери повторно" : "Започни анализа";
+      $("wordExport").hidden=!(current?.has_docx_source&&current?.status==="done");
+      $("saveDocxBtn").disabled=busy||feedbackPending||exporting||dirty();
       for(const button of $("results").querySelectorAll("[data-verdict]")){
         button.disabled=busy||dirty()||feedbackPending;
       }
@@ -2350,7 +2480,7 @@ HTML = r"""<!doctype html>
         <div class="diff-values"><div class="diff-value">${esc(slot.proposal||"—")}</div><div class="diff-value">${esc(slot.existing||"—")}</div></div>
       </div>`).join("");
       const note=notes.get(item.id)??feedback?.note??"";
-      const buttons=[["confirmed","good","Потврди"],["false_positive","danger","Отфрли"],["uncertain","warn","Остави за проверка"]];
+      const buttons=[["confirmed","good","Потврди"],["false_positive","danger","Отфрли"],["uncertain","warn","Дополнителна проверка"]];
       return `<details class="finding ${formal?"formal":item.severity==="red"?"red":"yellow"}" data-id="${esc(item.id)}" data-kind="${esc(item.kind)}" ${open?"open":""}>
         <summary><span class="finding-title">${esc(item.type_label||item.type||"Наод")}</span>
           <span class="finding-meta">
@@ -2362,6 +2492,7 @@ HTML = r"""<!doctype html>
           ${formal?(item.detail?`<p class="reason">${esc(item.reason)}: ${esc(item.detail)}</p>`:""):`<p class="reason">${esc(item.reason||"")}</p>`}
           ${quotes}${diffs}
           ${!formal&&citation?`<div class="diff-values"><p class="source">* ${citation}</p></div>`:""}
+          <p class="review-error" role="alert" hidden></p>
           <div class="feedback">
             ${buttons.map(([verdict,style,label])=>`<button type="button" class="${style}" data-verdict="${verdict}" aria-pressed="${feedback?.verdict===verdict}">${label}</button>`).join("")}
             <textarea rows="1" aria-label="Забелешка" placeholder="Забелешка">${esc(note)}</textarea>
@@ -2442,7 +2573,7 @@ HTML = r"""<!doctype html>
         if(!current||dirty()){
           current=await api("/api/analyses",{
             method:"POST",headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({text,filename:current?.filename||"",title:current?.title||"Нов предлог"})
+            body:JSON.stringify({text,filename:current?.filename||"",title:current?.title||"Нов предлог",source_id:current?.id||""})
           });
         }
         const id=current.id;
@@ -2518,10 +2649,34 @@ HTML = r"""<!doctype html>
       setStatus("download");
     }
 
+    async function exportDocx(){
+      if($("saveDocxBtn").disabled||!current?.has_docx_source) return;
+      exporting=true;
+      updateControls();
+      try{
+        const url=new URL(`/api/analyses/${current.id}/review.docx`,location.origin);
+        url.searchParams.set("lang",document.documentElement.lang);
+        const result=await fetch(url);
+        if(!result.ok) throw new Error((await result.json()).error);
+        const fileUrl=URL.createObjectURL(await result.blob());
+        const anchor=document.createElement("a");
+        anchor.href=fileUrl;
+        anchor.download=(current.filename||"Предлог").replace(/\.docx$/i,"")+"_review.docx";
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(()=>URL.revokeObjectURL(fileUrl),30000);
+        setStatus("download");
+      }catch(error){setStatus("error",error.message);}
+      finally{exporting=false;updateControls();}
+    }
+
     async function sendFeedback(button){
       if(busy||dirty()||feedbackPending||!current) return;
       const card=button.closest(".finding");
-      const note=card.querySelector("textarea").value;
+      const note=card.querySelector(".feedback textarea").value;
+      const feedbackError=card.querySelector(".review-error");
+      feedbackError.hidden=true;
       feedbackPending=true;
       updateControls();
       try{
@@ -2534,8 +2689,10 @@ HTML = r"""<!doctype html>
         feedbackPending=false;
         updateControls();
         next?.focus({preventScroll:true});
-      }catch(error){setStatus("error",error.message);}
-      finally{feedbackPending=false;updateControls();}
+      }catch(error){
+        feedbackError.textContent=error.message;
+        feedbackError.hidden=false;
+      }finally{feedbackPending=false;updateControls();}
     }
 
     async function loadHistory(){
@@ -2574,6 +2731,7 @@ HTML = r"""<!doctype html>
       url.searchParams.set("lang",language);
       anchor.href=url;
     }
+    $("infoBtn").onclick=()=>$("infoDialog").showModal();
     languageSelect.value=language;
     languageSelect.onchange=()=>{
       if(workspace) rememberDraft();
@@ -2593,6 +2751,7 @@ HTML = r"""<!doctype html>
       });
       $("analyzeBtn").onclick=analyze;
       $("saveTextBtn").onclick=exportText;
+      $("saveDocxBtn").onclick=exportDocx;
       $("results").addEventListener("click",event=>{
         const button=event.target.closest("[data-verdict]");
         if(button) sendFeedback(button);
@@ -2623,6 +2782,33 @@ SERBIAN_INTERFACE_PATTERN = re.compile(
 )
 
 
+def render_info_conflicts() -> dict[str, str]:
+    catalog = json.loads(Path(__file__).with_name("ui_conflict_catalog.json").read_text(encoding="utf-8"))
+    registry = json.loads(MK_CONFLICT_REGISTRY.read_text(encoding="utf-8"))
+    categories: dict[str, list[str]] = defaultdict(list)
+    for type_id, entry in registry.items():
+        categories[entry["category"]].append(type_id)
+    panels = {}
+    for language in ("mk", "sr"):
+        groups = []
+        for category, type_ids in categories.items():
+            title = html.escape(catalog["categories"].get(category, {}).get(language, category))
+            items = "".join(
+                f'<li>{html.escape(catalog["types"].get(type_id, {}).get(language, type_id))}</li>'
+                for type_id in type_ids
+            )
+            groups.append(
+                '<details class="info-conflict-group">'
+                f'<summary>{title} <span class="info-group-count">({len(type_ids)})</span></summary>'
+                f'<ul>{items}</ul></details>'
+            )
+        panels[language] = "".join(groups)
+    return panels
+
+
+INFO_CONFLICTS = render_info_conflicts()
+
+
 def render_html(*, settings: bool = False) -> str:
     indexed, ready = corpus_status()
     openai_available = bool(credentials()[0])
@@ -2639,9 +2825,10 @@ def render_html(*, settings: bool = False) -> str:
         .replace("__OPENAI_DISABLED__", "" if openai_available else "disabled")
         .replace("__OPENAI_KEY_NOTICE__", "hidden" if openai_available else "")
     )
-    if UI_LANGUAGE.get() == "sr":
-        return SERBIAN_INTERFACE_PATTERN.sub(lambda match: SERBIAN["interface"][match[0]], page)
-    return page
+    language = UI_LANGUAGE.get()
+    if language == "sr":
+        page = SERBIAN_INTERFACE_PATTERN.sub(lambda match: SERBIAN["interface"][match[0]], page)
+    return page.replace("__INFO_CONFLICTS__", INFO_CONFLICTS[language])
 
 
 def parse_args() -> argparse.Namespace:
