@@ -56,6 +56,7 @@ from mk_conflict_analysis import (
     HIERARCHY_REASON,
     article_sections,
 )
+from mk_openai_review import LLM_TYPE, analyze_with_openai, credentials
 
 APP_DB = Path("ui_analyses.db")
 RUN_ROOT = Path("ui_runs")
@@ -86,6 +87,7 @@ DOCUMENT_TYPES = {"proposal", "consolidated_test"}
 ASSERTION_MODES = {"local_article_fallback", "api_assertions"}
 
 DISPLAY_LABELS = {
+    LLM_TYPE: "можен судир според LLM",
     "contradictory_permission": "спротивставена дозвола и забрана",
     "conflicting_jurisdiction": "различен надлежен орган",
     "sanction_conflict": "различна санкција",
@@ -1570,7 +1572,10 @@ def analysis_command(
     return cmd
 
 
-def run_analysis(analysis_id: str, document_type: str | None = None) -> dict[str, Any]:
+def run_analysis(
+    analysis_id: str, document_type: str | None = None, *, use_openai: bool = False,
+    extract_norms: bool = False,
+) -> dict[str, Any]:
     with db_connect() as con:
         updated = con.execute(
             """
@@ -1582,20 +1587,34 @@ def run_analysis(analysis_id: str, document_type: str | None = None) -> dict[str
         if not updated.rowcount:
             return load_analysis(con, analysis_id)
         analysis = load_analysis(con, analysis_id)
-    options = analysis_options(False, document_type or analysis["analysis_options"]["document_type"])
+    options = analysis_options(use_openai, document_type or analysis["analysis_options"]["document_type"])
     options.update(pair_model="disabled", prompt_version="", llm_model="")
 
     started = time.perf_counter()
     try:
         # Use the original input for analyses saved before Cyrillic preservation was enabled.
         proposal = clean_text(analysis["original_text"] or analysis["cleaned_text"])
-        report = analyze_conflicts(
-            ASSERTION_DB, proposal
-        )
-        report["ui_options"] = options
-        report["timing"] = {"elapsed_seconds": round(time.perf_counter() - started, 2)}
         run_dir = RUN_ROOT / analysis_id
         run_dir.mkdir(parents=True, exist_ok=True)
+        progress_path = run_dir / "verifier_progress.log"
+        progress_path.unlink(missing_ok=True)
+        if use_openai:
+            def progress(current: int, total: int) -> None:
+                progress_path.write_text(f"Verifying {current}/{total} articles\n", encoding="utf-8")
+                if current == 1:
+                    with db_connect() as con:
+                        con.execute("UPDATE analyses SET status = 'running_llm' WHERE id = ?", (analysis_id,))
+
+            report = analyze_with_openai(
+                ASSERTION_DB, proposal, language=UI_LANGUAGE.get(), progress=progress, extract_norms=extract_norms,
+            )
+            review = report["llm_review"]
+            options.update(llm_model=review["model"], prompt_version=review["prompt_version"])
+        else:
+            report = analyze_conflicts(ASSERTION_DB, proposal)
+        options["algorithm_version"] = report["algorithm"]
+        report["ui_options"] = options
+        report["timing"] = {"elapsed_seconds": round(time.perf_counter() - started, 2)}
         payload = json.dumps(report, ensure_ascii=False, indent=2)
         (run_dir / "proposal.txt").write_text(proposal, encoding="utf-8")
         (run_dir / "proposal.assertions.json").write_text(
@@ -1609,11 +1628,12 @@ def run_analysis(analysis_id: str, document_type: str | None = None) -> dict[str
                 """
                 UPDATE analyses
                 SET status = 'done', error = '', report_json = ?, report_md = '',
-                    algorithm_version = ?, prompt_version = '', llm_model = '', llm_enabled = 0,
+                    algorithm_version = ?, prompt_version = ?, llm_model = ?, llm_enabled = ?,
                     analysis_options_json = ?, updated_at = ?
                 WHERE id = ?
                 """,
-                (payload, MK_ALGORITHM_VERSION, json.dumps(options, ensure_ascii=False), utc_now(), analysis_id),
+                (payload, report["algorithm"], options["prompt_version"], options["llm_model"], int(use_openai),
+                 json.dumps(options, ensure_ascii=False), utc_now(), analysis_id),
             )
             return load_analysis(con, analysis_id)
     except Exception:
@@ -1845,11 +1865,21 @@ class Handler(BaseHTTPRequestHandler):
                     json_response(self, {"error": localize_interface(message)}, HTTPStatus.SERVICE_UNAVAILABLE)
                     return
                 payload = read_json_body(self)
+                use_openai = payload.get("use_openai") is True
+                origin = self.headers.get("Origin")
+                if use_openai and origin and origin not in {
+                    f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}",
+                }:
+                    json_response(self, {"error": localize_interface("За LLM проверка е потребно локално барање.")},
+                                  HTTPStatus.FORBIDDEN)
+                    return
                 json_response(
                     self,
                     run_analysis(
                         match.group(1),
                         normalize_document_type(payload.get("document_type")),
+                        use_openai=use_openai,
+                        extract_norms=use_openai and payload.get("extract_norms") is True,
                     ),
                 )
                 return
@@ -2156,10 +2186,12 @@ HTML = r"""<!doctype html>
     <div class="page-heading"><h1>Поставки</h1></div>
     <section class="settings-card">
       <h2>Автоматска анализа</h2>
-      <p>Проверката се извршува локално.</p>
-      <label><input type="checkbox" disabled> Обработка преку API</label>
-      <label><input type="checkbox" disabled> Дополнителна LLM проверка</label>
-      <p class="muted">Овие опции сè уште не се достапни во македонската верзија.</p>
+      <p>Основната анализа се извршува локално.</p>
+      <label><input type="checkbox" id="useOpenAI" __OPENAI_DISABLED__> Дополнителна LLM проверка</label>
+      <p class="muted">Кога е вклучена, извадоци од предлогот и референтните одредби се испраќаат до надворешен LLM сервис. Новите наоди се прикажуваат во „За проверка“.</p>
+      <label><input type="checkbox" id="extractNorms" disabled> Експериментално извлекување на норми пред споредба</label>
+      <p class="muted">Извлекувањето ги издвојува обврзниците, роковите, условите и исклучоците со цитати. Бара дополнителен LLM повик за секој проверен член.</p>
+      <p class="muted" __OPENAI_KEY_NOTICE__>API клучот за LLM сервисот не е поставен.</p>
     </section>
   </main>
   <script>
@@ -2231,6 +2263,22 @@ HTML = r"""<!doctype html>
     const workspace=location.pathname!=="/settings";
     let busy=false, loadedText="", feedbackPending=false, exporting=false;
     const draftKey="assertiongen-workspace-draft-v2";
+    const openAIKey="assertiongen-mk-openai-review";
+    const extractionKey="assertiongen-mk-openai-extraction";
+    const openAISetting=$("useOpenAI");
+    const extractionSetting=$("extractNorms");
+    function openAIEnabled(){return !openAISetting.disabled&&localStorage.getItem(openAIKey)==="1";}
+    function refreshOpenAISettings(){
+      openAISetting.checked=openAIEnabled();
+      extractionSetting.disabled=!openAISetting.checked;
+      extractionSetting.checked=openAISetting.checked&&localStorage.getItem(extractionKey)==="1";
+    }
+    refreshOpenAISettings();
+    openAISetting.onchange=()=>{
+      localStorage.setItem(openAIKey,openAISetting.checked?"1":"0");
+      refreshOpenAISettings();
+    };
+    extractionSetting.onchange=()=>localStorage.setItem(extractionKey,extractionSetting.checked?"1":"0");
 
     function dirty(){return editor.value!==loadedText;}
     function updateControls(){
@@ -2356,7 +2404,10 @@ HTML = r"""<!doctype html>
       const prep=row.preprocessing||{};
       const warnings=prep.warnings?.length?` · ${prep.warnings.join(" | ")}`:"";
       $("prepMeta").textContent=`Членови: ${prep.article_count||0}${warnings}`;
-      setStatus(row.status,row.error||"");
+      const review=row.report?.llm_review;
+      const reviewNotice=review?.status==="unavailable"?"LLM проверката не е достапна. Локалните наоди се прикажани."
+        :review?.status==="partial"?"LLM проверката е делумна. Локалните наоди се прикажани.":"";
+      setStatus(row.status,row.error||reviewNotice);
       renderResults();
     }
 
@@ -2399,12 +2450,13 @@ HTML = r"""<!doctype html>
           try{
             const progress=await api(`/api/analyses/${id}/progress`);
             if(busy&&current?.id===id&&["running","running_llm"].includes(progress.status)){
-              setStatus(progress.status,progress.candidate?`Кандидат ${progress.candidate} од ${progress.candidate_total}`:"");
+              setStatus(progress.status,progress.candidate?`${progress.candidate} / ${progress.candidate_total}`:"");
             }
           }catch{}
         },1000);
         const result=await api(`/api/analyses/${id}/analyze`,{
-          method:"POST",headers:{"Content-Type":"application/json"},body:"{}"
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({use_openai:openAIEnabled(),extract_norms:extractionSetting.checked})
         });
         if(result.report){
           const findings=result.report.ui_normalized;
@@ -2573,6 +2625,7 @@ SERBIAN_INTERFACE_PATTERN = re.compile(
 
 def render_html(*, settings: bool = False) -> str:
     indexed, ready = corpus_status()
+    openai_available = bool(credentials()[0])
     message = ANALYSIS_PENDING if indexed else CORPUS_PENDING
     notice = "" if ready else f'<div class="corpus-notice">{message}</div>'
     page = (
@@ -2583,6 +2636,8 @@ def render_html(*, settings: bool = False) -> str:
         .replace("__PAGE_TITLE__", "Поставки" if settings else "Анализа на предлог-пропис")
         .replace("__SHOW_WORKSPACE__", "hidden" if settings else "")
         .replace("__SHOW_SETTINGS__", "" if settings else "hidden")
+        .replace("__OPENAI_DISABLED__", "" if openai_available else "disabled")
+        .replace("__OPENAI_KEY_NOTICE__", "hidden" if openai_available else "")
     )
     if UI_LANGUAGE.get() == "sr":
         return SERBIAN_INTERFACE_PATTERN.sub(lambda match: SERBIAN["interface"][match[0]], page)

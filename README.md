@@ -19,6 +19,10 @@ Otvorite [makedonski interfejs](http://127.0.0.1:8788/?lang=mk) ili [srpski inte
 
 [Dijagram i opis faza analize](docs/assertiongen-mk-pipeline.md)
 
+U **Podešavanjima** može se uključiti **Dodatna LLM provera**. Podrazumevano je isključena. Kada je uključena, odlomci nacrta, njegov kontekst i do četiri već pronađena referentna člana po članu šalju se OpenAI-ju. Novi nalazi sa potvrđenim citatima prikazuju se u tabu **Za proveru**. Za proveru se koristi lokalni `OPENAI_API_KEY` iz ignorisanog `.env.local` ili iz okruženja. Podrazumevani model je `gpt-4.1-mini`, a može se zadati preko `OPENAI_MODEL`. Ako API provera ne uspe, aplikacija zadržava nalaze lokalnih pravila i prikazuje status API provere.
+
+Opcija **Eksperimentalno izdvajanje normi pre poređenja** dodaje jedan OpenAI zahtev po proveravanom članu. Izdvojena polja sa citatom iz odgovarajućeg izvora služe kao pomoć modelu pri poređenju i dostupna su u lokalnom JSON izveštaju. Ako ekstrakcija na članu ne uspe, član ide kroz postojeće direktno poređenje.
+
 ## Osnovni AssertionGen za srpski korpus
 
 AssertionGen je eksperimentalni legal-tech sistem za rano otkrivanje konflikata izmedju predloga propisa i postojeceg korpusa vazecih propisa Republike Srbije. Projekat kombinuje normativnu bazu assertion-a, SQLite/FTS retrieval, rule engine, lokalne pair modele, opcioni LLM verifier kandidata i UI za ljudski feedback.

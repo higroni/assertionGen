@@ -52,3 +52,39 @@ python evaluate_mk_edge_cases.py --reports-dir _tmp/mk-edge-llm --out _tmp/mk-ed
 ```
 
 Za izolovanje efekta LLM provere zadržati isti skup kandidata, pa posebno izmeriti varijantu sa proširenom pretragom. Uz spoljne izveštaje evaluator ocenjuje odluke. Za poređenje pretrage treba zabeležiti i listu pronađenih izvora pre odluke. Oznake ne treba uključivati u prompt. Pre podešavanja sistema na ovom skupu treba odvojiti drugi skup za završnu proveru.
+
+## Prvo merenje sa OpenAI-jem
+
+```powershell
+python evaluate_mk_edge_cases.py --openai --out _tmp/mk-edge-openai.json --write-reports _tmp/mk-edge-openai
+```
+
+Opcija `--openai` šalje šest fiktivnih nacrta po odlomcima. U prvom merenju `gpt-4.1-mini` je proverio 48 članova u 48 zahteva. Poređenje koristi isti korpus i postojeće kandidate iz verzije v7, sa najviše četiri još neprijavljena kandidata po članu.
+
+| Mera na označenim parovima | v7 | v7 + OpenAI |
+| --- | ---: | ---: |
+| Ispravno prijavljeni parovi | 8/14 | 10/14 |
+| Tačna kategorija | 18/24 | 19/24 |
+| Lažno pozitivni među označenim negativnim kontrolama | 0/10 | 0/10 |
+| Dodatni nalazi izvan označenih parova | 0 | 3 |
+
+Dva dodatna označena para su spor oko roka za ispravku ličnih podataka i prebacivanje tereta dokazivanja kod zaštićenog prijavljivanja. Svi novi nalazi modela ulaze u „Za proveru“. Šest predloga modela odbačeno je jer njihov izlaz nije prošao proveru kandidata i tačnog citata. Četiri propuštena označena izvora bila su u listi koju je model dobio. Tri izvan označenih parova čekaju ocenu. [Rezultati po slučaju](openai_v1.json)
+
+## Eksperiment sa ekstrakcijom normi
+
+```powershell
+python evaluate_mk_edge_cases.py --openai-extraction --out _tmp/mk-edge-extraction.json --write-reports _tmp/mk-edge-extraction
+```
+
+Model `gpt-4.1-mini` prvo izdvaja polja sa citatima iz nacrta i referentnih odredbi. Proverena polja zatim koristi kao dodatni kontekst u odvojenom pozivu za poređenje. Korpus, nacrti, oznake, izbor kandidata i njihov redosled bili su identični kao kod direktnog poređenja.
+
+| Mera | Direktno poređenje | Poređenje uz ekstrakciju |
+| --- | ---: | ---: |
+| Ispravno prijavljeni parovi | 10/14 | 10/14 |
+| Tačna kategorija | 19/24 | 19/24 |
+| Lažno pozitivni među negativnim kontrolama | 0/10 | 0/10 |
+| Dodatni nalazi van označenih parova | 3 | 4 |
+| Broj API zahteva | 48 | 96 |
+| Zbir vremena po nacrtima | 76 s | 430 s |
+
+Kategorija je ostala ista za svaki označeni par. Pri proveri ekstrakcije prihvaćeno je 176 polja, a 151 je odbačeno zbog provere formata ili citata. Vremena su zbir po nacrtima, koji su u eksperimentu proveravani paralelno, i služe kao orijentir. Opcija za ekstrakciju ostaje eksperimentalna i podrazumevano isključena. [Rezultati po slučaju](openai_extraction_v1.json)

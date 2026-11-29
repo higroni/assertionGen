@@ -146,6 +146,7 @@ def call_openai(
     user_message: str,
     timeout: int,
     max_output_tokens: int,
+    response_schema: dict[str, Any] | None = None,
 ) -> str:
     payload: dict[str, Any] = {
         "model": model,
@@ -155,6 +156,11 @@ def call_openai(
         ],
         "max_output_tokens": max_output_tokens,
     }
+    if response_schema is not None:
+        payload["store"] = False
+        payload["text"] = {"format": {
+            "type": "json_schema", "name": "mk_candidate_review", "strict": True, "schema": response_schema,
+        }}
 
     request = urllib.request.Request(
         api_url,
