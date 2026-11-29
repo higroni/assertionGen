@@ -13,6 +13,7 @@ __pycache__/
 *.db
 *.db-shm
 *.db-wal
+*.vectors.npz
 *.sqlite
 *.sqlite3
 phase8_retrieval_index/assertions.jsonl
@@ -53,3 +54,9 @@ hf_space_full/_bundle/
 # OS/editor noise
 .DS_Store
 Thumbs.db
+
+# Local reviewer annotations and case-level holdout results
+/demo_documents/mk_holdout_v1/annotation_*.json
+/demo_documents/mk_holdout_v1/holdout_*.json
+/demo_documents/mk_holdout_v1/labels.json
+/demo_documents/mk_holdout_v1/labels.base.json

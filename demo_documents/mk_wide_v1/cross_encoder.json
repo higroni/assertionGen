@@ -1,0 +1,835 @@
+{
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "device": "cuda",
+  "suites": [
+    {
+      "suite": "mk-wide-v1",
+      "source_commit": "85e022cfcc83d67695dcbdadf88f85bfff5cf03e",
+      "labels_sha256": "7d316ec6ea99bf1c6156358733429f1f9ddb74dbb994a1e9d91cde4297cb42ab",
+      "positives": 32,
+      "reported_by_rules": 0,
+      "eligible_retrieved": 22,
+      "shortlisted_positives": {
+        "retrieval": 14,
+        "lexical": 17,
+        "cross_encoder": 21,
+        "cross_encoder_with_lexical_slots": 18
+      },
+      "scored_candidates": 1886,
+      "model_seconds": 21.85,
+      "cases": [
+        {
+          "id": "MK-WIDE-01",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-02",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 6,
+            "lexical": null,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-03",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-04",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-05",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-06",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-07",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-WIDE-08",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 16,
+            "lexical": null,
+            "cross_encoder": 3,
+            "cross_encoder_with_lexical_slots": 5
+          }
+        },
+        {
+          "id": "MK-WIDE-09",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 8,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-10",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 11,
+            "lexical": 4,
+            "cross_encoder": 8,
+            "cross_encoder_with_lexical_slots": 10
+          }
+        },
+        {
+          "id": "MK-WIDE-11",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-12",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 8,
+            "lexical": 4,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-13",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-14",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-WIDE-15",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 4,
+            "lexical": null,
+            "cross_encoder": 4,
+            "cross_encoder_with_lexical_slots": 6
+          }
+        },
+        {
+          "id": "MK-WIDE-16",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 4,
+            "lexical": null,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 4
+          }
+        },
+        {
+          "id": "MK-WIDE-17",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-18",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-19",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 12,
+            "lexical": null,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-20",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-WIDE-21",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-22",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-WIDE-23",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-24",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-25",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-26",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-27",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 4,
+            "lexical": 4,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-28",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-WIDE-29",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-30",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-31",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 14,
+            "lexical": 3,
+            "cross_encoder": 10,
+            "cross_encoder_with_lexical_slots": 11
+          }
+        },
+        {
+          "id": "MK-WIDE-32",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 22,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-33",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-34",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 6,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-35",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-36",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-37",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-38",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-WIDE-39",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-WIDE-40",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-41",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-42",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-43",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-WIDE-44",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-WIDE-45",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 8,
+            "lexical": null,
+            "cross_encoder": 3,
+            "cross_encoder_with_lexical_slots": 5
+          }
+        },
+        {
+          "id": "MK-WIDE-46",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 6,
+            "lexical": null,
+            "cross_encoder": 3,
+            "cross_encoder_with_lexical_slots": 5
+          }
+        },
+        {
+          "id": "MK-WIDE-47",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 9,
+            "lexical": null,
+            "cross_encoder": 4,
+            "cross_encoder_with_lexical_slots": 6
+          }
+        },
+        {
+          "id": "MK-WIDE-48",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "mk-edge-cases-v1",
+      "source_commit": "85e022cfcc83d67695dcbdadf88f85bfff5cf03e",
+      "labels_sha256": "93161b1afc1b9f996d44e7d75b1dbc78c85d0132d7df5d1efbcd96dfd8ab0f3c",
+      "positives": 14,
+      "reported_by_rules": 8,
+      "eligible_retrieved": 6,
+      "shortlisted_positives": {
+        "retrieval": 6,
+        "lexical": 6,
+        "cross_encoder": 4,
+        "cross_encoder_with_lexical_slots": 6
+      },
+      "scored_candidates": 1253,
+      "model_seconds": 16.37,
+      "cases": [
+        {
+          "id": "MK-EDGE-01",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 7,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-EDGE-02",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 3,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-EDGE-03",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-04",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-05",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-06",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-07",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-08",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-09",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-10",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 7,
+            "lexical": null,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 4
+          }
+        },
+        {
+          "id": "MK-EDGE-11",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-12",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 5,
+            "lexical": null,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-EDGE-13",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 4
+          }
+        },
+        {
+          "id": "MK-EDGE-14",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-15",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 6,
+            "lexical": null,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 4
+          }
+        },
+        {
+          "id": "MK-EDGE-16",
+          "expected": "conflict",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-17",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-EDGE-18",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 3,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-EDGE-19",
+          "expected": "conflict",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        },
+        {
+          "id": "MK-EDGE-20",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 6,
+            "lexical": 4,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 3
+          }
+        },
+        {
+          "id": "MK-EDGE-21",
+          "expected": "review",
+          "reported_by_rules": true,
+          "ranks": {
+            "retrieval": null,
+            "lexical": null,
+            "cross_encoder": null,
+            "cross_encoder_with_lexical_slots": null
+          }
+        },
+        {
+          "id": "MK-EDGE-22",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 2,
+            "lexical": 2,
+            "cross_encoder": 1,
+            "cross_encoder_with_lexical_slots": 2
+          }
+        },
+        {
+          "id": "MK-EDGE-23",
+          "expected": "none",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 3,
+            "lexical": 4,
+            "cross_encoder": 2,
+            "cross_encoder_with_lexical_slots": 4
+          }
+        },
+        {
+          "id": "MK-EDGE-24",
+          "expected": "review",
+          "reported_by_rules": false,
+          "ranks": {
+            "retrieval": 1,
+            "lexical": 1,
+            "cross_encoder": 12,
+            "cross_encoder_with_lexical_slots": 1
+          }
+        }
+      ]
+    }
+  ]
+}

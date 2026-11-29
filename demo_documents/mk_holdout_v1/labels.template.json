@@ -1,0 +1,19 @@
+{
+  "version": "mk-holdout-v1",
+  "source_commit": "85e022cfcc83d67695dcbdadf88f85bfff5cf03e",
+  "documents": [
+    "01.txt",
+    "02.txt",
+    "03.txt",
+    "04.txt",
+    "05.txt",
+    "06.txt",
+    "07.txt",
+    "08.txt",
+    "09.txt",
+    "10.txt",
+    "11.txt",
+    "12.txt"
+  ],
+  "cases": []
+}

@@ -10,10 +10,11 @@ Iz korena repozitorijuma, uz Git i Python 3.12 ili noviji, pripremite bazu iz is
 git clone --no-checkout https://github.com/lexifina/north-macedonia-law.git corpus_sources/north-macedonia-law
 git -C corpus_sources/north-macedonia-law checkout --detach 85e022cfcc83d67695dcbdadf88f85bfff5cf03e
 python import_mk_corpus.py
+python import_mk_supplement.py
 python ui_app.py --host 127.0.0.1 --port 8788
 ```
 
-Uvoz pravi `legal_assertions_mk.db` i preskače akte koje izvor označava kao ukinute. Za uvoz u drugi fajl koristite opciju `--db`. Za učitavanje tekstualnih PDF-ova instalirajte `pypdf`. TXT i DOCX rade uz Python standardnu biblioteku.
+Uvoz pravi `legal_assertions_mk.db` i preskače akte koje izvor označava kao ukinute. Za uvoz u drugi fajl koristite opciju `--db`. Dopuna dodaje pet propisa sa izvornim izdanjima i vezama do stranica. Za postojeću bazu komanda `python import_mk_supplement.py --backup legal_assertions_mk_before_supplement.db` čuva rezervnu kopiju pre uvoza. [Dokumentacija stručne ocene](demo_documents/mk_holdout_v1/README.md). Za učitavanje tekstualnih PDF-ova instalirajte `pypdf`. TXT i DOCX rade uz Python standardnu biblioteku.
 
 Otvorite [makedonski interfejs](http://127.0.0.1:8788/?lang=mk) ili [srpski interfejs](http://127.0.0.1:8788/?lang=sr). Ogledni nacrti su u `demo_documents/`. Provere rokova se pokreću komandama `python evaluate_mk_deadlines.py` i `python evaluate_mk_deadlines_corpus.py`.
 

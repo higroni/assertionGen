@@ -1,0 +1,38 @@
+[
+  {
+    "id": "MK-EDGE-19",
+    "attempt": 1,
+    "flagged": true,
+    "invalid": 0
+  },
+  {
+    "id": "MK-EDGE-19",
+    "attempt": 2,
+    "flagged": true,
+    "invalid": 0
+  },
+  {
+    "id": "MK-EDGE-19",
+    "attempt": 3,
+    "flagged": false,
+    "invalid": 1
+  },
+  {
+    "id": "MK-EDGE-20",
+    "attempt": 1,
+    "flagged": false,
+    "invalid": 1
+  },
+  {
+    "id": "MK-EDGE-20",
+    "attempt": 2,
+    "flagged": true,
+    "invalid": 0
+  },
+  {
+    "id": "MK-EDGE-20",
+    "attempt": 3,
+    "flagged": false,
+    "invalid": 0
+  }
+]

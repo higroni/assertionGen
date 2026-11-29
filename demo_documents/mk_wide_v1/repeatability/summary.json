@@ -1,0 +1,107 @@
+{
+  "v10": {
+    "model": "gpt-4.1-mini",
+    "shortlists_identical": true,
+    "stable_document_shortlists": 8,
+    "runs": [
+      {
+        "true_positives": 22,
+        "false_positives": 0,
+        "unjudged": 6,
+        "exact_decisions": 38,
+        "requests": 64
+      },
+      {
+        "true_positives": 22,
+        "false_positives": 0,
+        "unjudged": 6,
+        "exact_decisions": 38,
+        "requests": 64
+      },
+      {
+        "true_positives": 22,
+        "false_positives": 0,
+        "unjudged": 5,
+        "exact_decisions": 38,
+        "requests": 64
+      }
+    ],
+    "positive_flagged_in_all_runs": 22,
+    "positive_flagged_in_any_run": 22,
+    "variable_pairs": []
+  },
+  "v11": {
+    "model": "gpt-4.1-mini",
+    "shortlists_identical": true,
+    "stable_document_shortlists": 8,
+    "runs": [
+      {
+        "true_positives": 23,
+        "false_positives": 0,
+        "unjudged": 5,
+        "exact_decisions": 39,
+        "requests": 64
+      },
+      {
+        "true_positives": 24,
+        "false_positives": 0,
+        "unjudged": 7,
+        "exact_decisions": 40,
+        "requests": 64
+      },
+      {
+        "true_positives": 24,
+        "false_positives": 0,
+        "unjudged": 5,
+        "exact_decisions": 40,
+        "requests": 64
+      }
+    ],
+    "positive_flagged_in_all_runs": 22,
+    "positive_flagged_in_any_run": 25,
+    "variable_pairs": [
+      {
+        "id": "MK-WIDE-14",
+        "expected": "review",
+        "decisions": [
+          "review",
+          "review",
+          "none"
+        ],
+        "shortlisted": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "MK-WIDE-33",
+        "expected": "review",
+        "decisions": [
+          "none",
+          "review",
+          "review"
+        ],
+        "shortlisted": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "MK-WIDE-39",
+        "expected": "review",
+        "decisions": [
+          "none",
+          "none",
+          "review"
+        ],
+        "shortlisted": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  }
+}

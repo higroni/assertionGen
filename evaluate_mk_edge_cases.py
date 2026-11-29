@@ -14,7 +14,6 @@ import mk_conflict_analysis as engine
 
 ROOT = Path(__file__).resolve().parent
 SUITE = ROOT / "demo_documents" / "mk_edge_cases"
-LABELS = SUITE / "labels.json"
 STATUS = {"conflict": "conflict", "needs_verifier": "review", "none": "none"}
 PRIORITY = {"none": 0, "review": 1, "conflict": 2}
 
@@ -27,18 +26,26 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def run_local(database, text, *, openai=False, extract_norms=False):
+def run_local(database, text, *, openai=False, extract_norms=False, rerank=True,
+              compatibility_check=False, candidate_selector=None, top_candidate_only=False,
+              scoped_retrieval=False, semantic_search=None, contextual_retrieval=False, frozen_shortlists=None, explicit_verdict=False):
     candidates = {}
 
     def record(article, rows):
-        candidates.setdefault(article, set()).update((row["act_id"], row["article_num"]) for row in rows)
+        candidates.setdefault(article, {}).update({(row["act_id"], row["article_num"]): None for row in rows})
 
     if openai:
         from mk_openai_review import analyze_with_openai
 
-        report = analyze_with_openai(database, text, candidate_observer=record, extract_norms=extract_norms)
+        report = analyze_with_openai(database, text, candidate_observer=record, extract_norms=extract_norms,
+                                     rerank=rerank, compatibility_check=compatibility_check,
+                                     candidate_selector=candidate_selector, top_candidate_only=top_candidate_only,
+                                     scoped_retrieval=scoped_retrieval, semantic_search=semantic_search,
+                                     contextual_retrieval=contextual_retrieval, frozen_shortlists=frozen_shortlists, explicit_verdict=explicit_verdict)
     else:
-        report = engine.analyze_conflicts(database, text, candidate_observer=record)
+        report = engine.analyze_conflicts(database, text, candidate_observer=record,
+                                          scoped_retrieval=scoped_retrieval, semantic_search=semantic_search,
+                                     contextual_retrieval=contextual_retrieval)
     return report, candidates
 
 
@@ -83,6 +90,11 @@ def load_references(database, suite):
         commit = json.loads(connection.execute("SELECT value FROM meta WHERE key='source_commit'").fetchone()[0])
         if commit != suite["source_commit"]:
             raise ValueError(f"Expected corpus {suite['source_commit']}, got {commit}")
+        if "source_supplement" in suite:
+            row = connection.execute("SELECT value FROM meta WHERE key='source_supplement'").fetchone()
+            supplement = json.loads(row[0]) if row else None
+            if suite["source_supplement"] != supplement:
+                raise ValueError(f"Expected corpus supplement {suite['source_supplement']}, got {supplement}")
         references = {}
         for label in suite["cases"]:
             key = label["reference_act"], label["reference_article"]
@@ -96,27 +108,81 @@ def load_references(database, suite):
     return references
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=ROOT / "legal_assertions_mk.db")
     parser.add_argument("--out", type=Path, help="Write scored results as JSON.")
+    parser.add_argument("--suite-dir", type=Path, default=SUITE, help="Directory containing labels.json and draft files.")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--reports-dir", type=Path, help="Score external JSON reports with the MK report schema.")
     source.add_argument("--openai", action="store_true", help="Submit the synthetic benchmark to OpenAI.")
     source.add_argument("--openai-extraction", action="store_true",
                         help="Run evidence-backed norm extraction before OpenAI review.")
+    prompts = parser.add_mutually_exclusive_group()
+    prompts.add_argument("--explicit-verdict", action="store_true")
+    prompts.add_argument("--compatibility-check", action="store_true", help="Use the experimental compatibility prompt.")
+    parser.add_argument("--legacy-ranking", action="store_true")
+    parser.add_argument("--cross-encoder", action="store_true", help="Use a locally cached cross-encoder with --openai.")
+    parser.add_argument("--top-candidate-only", action="store_true", help="Review only the first ranked candidate.")
+    parser.add_argument("--scoped-retrieval", action="store_true")
+    parser.add_argument("--semantic-index", type=Path)
+    parser.add_argument("--contextual-retrieval", action="store_true")
+    parser.add_argument("--replay-shortlists", type=Path, help="Reuse ordered pairs from a scored run.")
+    parser.add_argument("--include-shortlists", action="store_true", help="Record ordered LLM candidate pairs.")
     parser.add_argument("--write-reports", type=Path, help="Save generated reports for later comparison.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    suite = json.loads(LABELS.read_text(encoding="utf-8"))
+    if args.explicit_verdict and not args.openai:
+        parser.error("--explicit-verdict requires --openai")
+    if args.contextual_retrieval and not args.semantic_index:
+        parser.error("--contextual-retrieval requires --semantic-index")
+    semantic_search = None
+    if args.semantic_index:
+        from mk_semantic_index import SemanticIndex
+
+        semantic_search = SemanticIndex(args.db, args.semantic_index).search
+
+    if args.top_candidate_only and not args.openai:
+        parser.error("--top-candidate-only requires --openai")
+    frozen = {}
+    if args.replay_shortlists:
+        if not args.openai:
+            parser.error("--replay-shortlists requires --openai")
+        replay = json.loads(args.replay_shortlists.read_text(encoding="utf-8"))
+        frozen = {doc["name"]: doc for doc in replay["documents"]}
+    candidate_selector = None
+    if args.cross_encoder and not frozen:
+        if not args.openai or args.legacy_ranking:
+            parser.error("--cross-encoder requires --openai and its own candidate ranking")
+        from mk_cross_encoder import MODEL, REVISION, CrossEncoder
+
+        candidate_selector = CrossEncoder().rank
+
+    labels = args.suite_dir / "labels.json"
+    if not labels.is_file():
+        parser.error(f"Annotated labels are required at {labels}")
+    suite = json.loads(labels.read_text(encoding="utf-8"))
+    if not suite["cases"]:
+        parser.error("At least one annotated pair is required")
+    manifest_path = args.suite_dir / "manifest.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if set(manifest["documents"]) != set(suite["documents"]):
+            parser.error("Annotated documents differ from the frozen manifest")
+        for name, expected_digest in manifest["documents"].items():
+            if digest(args.suite_dir / name) != expected_digest:
+                parser.error(f"Draft has changed since the holdout was frozen: {name}")
     references = load_references(args.db, suite)
     use_openai = args.openai or args.openai_extraction
     extraction_runs = {}
+    if args.openai_extraction and (args.semantic_index or args.scoped_retrieval):
+        parser.error("Retrieval experiments require direct review or local rules")
     if args.openai_extraction:
         def evaluate_document(name):
             print(f"OpenAI extraction: {name}", flush=True)
-            text = (SUITE / name).read_text(encoding="utf-8")
-            result = run_local(args.db, text, openai=True, extract_norms=True)
+            text = (args.suite_dir / name).read_text(encoding="utf-8")
+            result = run_local(args.db, text, openai=True, extract_norms=True,
+                               rerank=not args.legacy_ranking, compatibility_check=args.compatibility_check)
             print(f"Finished: {name}", flush=True)
             return result
 
@@ -126,9 +192,12 @@ def main():
     if args.write_reports:
         args.write_reports.mkdir(parents=True, exist_ok=True)
     for name in suite["documents"]:
-        path = SUITE / name
+        path = args.suite_dir / name
         text = path.read_text(encoding="utf-8")
         report_name = f"{path.stem}.json"
+        frozen_document = frozen[name] if frozen else None
+        if frozen_document and frozen_document["sha256"] != digest(path):
+            parser.error(f"Draft differs from the frozen shortlist input: {name}")
         if args.reports_dir:
             report = json.loads((args.reports_dir / report_name).read_text(encoding="utf-8"))
             candidates = None
@@ -137,9 +206,22 @@ def main():
         else:
             if args.openai:
                 print(f"OpenAI review: {name}", flush=True)
-            report, candidates = run_local(args.db, text, openai=args.openai)
+            report, candidates = run_local(args.db, text, openai=args.openai, rerank=not args.legacy_ranking,
+                                           compatibility_check=args.compatibility_check,
+                                           candidate_selector=candidate_selector,
+                                           top_candidate_only=args.top_candidate_only,
+                                           scoped_retrieval=args.scoped_retrieval, semantic_search=semantic_search,
+                                           contextual_retrieval=args.contextual_retrieval,
+                                           frozen_shortlists=frozen_document["llm_review"]["shortlists"] if frozen_document else None,
+                                           explicit_verdict=args.explicit_verdict)
+        if frozen_document:
+            report["llm_review"]["candidate_ranking"] = frozen_document["llm_review"]["candidate_ranking"]
+        elif args.cross_encoder:
+            report["llm_review"]["candidate_ranking"] = f"{MODEL}@{REVISION}"
         if report["corpus"]["source_commit"] != suite["source_commit"]:
             raise ValueError(f"Wrong report corpus for {name}")
+        if "source_supplement" in suite and report["corpus"].get("source_supplement") != suite["source_supplement"]:
+            raise ValueError(f"Wrong report corpus supplement for {name}")
         if args.write_reports:
             write_json(args.write_reports / report_name, report)
         predictions = report_predictions(report)
@@ -155,6 +237,10 @@ def main():
             documents[-1]["llm_review"] = {
                 field: value for field, value in llm.items() if field != "shortlists"
             }
+            shortlists = json.dumps(llm["shortlists"], sort_keys=True, separators=(",", ":"))
+            documents[-1]["llm_review"]["shortlists_sha256"] = hashlib.sha256(shortlists.encode()).hexdigest()
+            if args.include_shortlists:
+                documents[-1]["llm_review"]["shortlists"] = llm["shortlists"]
         article_ids = {article for article, *_ in engine.article_sections(text)}
         for label in suite["cases"]:
             if label["document"] != name:
@@ -173,6 +259,12 @@ def main():
                 "candidate_count": len(candidates.get(article, ())) if candidates is not None else None,
                 "retrieved": target in candidates.get(article, set()) if candidates is not None else None,
                 "llm_shortlisted": list(target) in llm["shortlists"].get(article, []) if llm else None,
+                "llm_first": llm["shortlists"].get(article, [])[:1] == [list(target)] if llm else None,
+                "candidate_law_rank": next((rank for rank, (act, _) in
+                                            enumerate(candidates.get(article, {}), 1) if act == target[0]), None)
+                                      if candidates is not None else None,
+                "candidate_rank": (list(candidates[article]).index(target) + 1
+                                   if candidates is not None and target in candidates.get(article, {}) else None),
                 "actual": prediction["decision"] if prediction else "none",
                 "actual_type": prediction["type"] if prediction else None,
             })
@@ -193,12 +285,20 @@ def main():
         "likely_conflicts": score_cases(rows, threshold=2),
         "positive_queries_formed": sum(row["query_formed"] is True for row in positives) if not args.reports_dir else None,
         "positive_references_retrieved": sum(row["retrieved"] is True for row in positives) if not args.reports_dir else None,
+        "positive_laws_retrieved_by_rank": {
+            str(k): sum(0 < (row["candidate_law_rank"] or 0) <= k for row in positives) for k in (4, 10, 20, 30)
+        } if not args.reports_dir else None,
+        "positive_retrieved_by_rank": {
+            str(k): sum(0 < (row["candidate_rank"] or 0) <= k for row in positives) for k in (4, 10, 20, 30)
+        } if not args.reports_dir else None,
+        "positive_llm_shortlisted": sum(row["llm_shortlisted"] is True for row in positives) if use_openai else None,
         "unjudged_findings": len(unjudged),
     }
     result = {
         "suite": suite["version"],
-        "labels_sha256": digest(LABELS),
+        "labels_sha256": digest(labels),
         "source_commit": suite["source_commit"],
+        "source_supplement": suite.get("source_supplement"),
         "documents": documents,
         "metrics": metrics,
         "cases": rows,

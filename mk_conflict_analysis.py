@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import closing
 from dataclasses import asdict, dataclass
@@ -22,7 +23,7 @@ from mk_legal_context import (
     STOP_WORDS, concept_queries, disjoint_audit_scope, draft_contrasts, matching_reference, prefix_query,
 )
 
-ALGORITHM_VERSION = "mk-local-conflicts-v7"
+ALGORITHM_VERSION = "mk-local-conflicts-v11"
 ARTICLE_HEADER = re.compile(
     r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?(?:Член|Član|Clan)[ \t]+"
     r"(?P<number>\d+(?:[-‐‑–]?[а-шѓќѕјљњџa-z])?)(?!\w)[ \t]*\.?(?=[ \t]|$)"
@@ -220,26 +221,114 @@ def comparable_amounts(fact: DeadlineFact) -> tuple[int | None, int]:
         fact.amount * multiplier,
     )
 
-def query_reference_rows(con: sqlite3.Connection, query: str, as_of: str, limit: int) -> list[sqlite3.Row]:
+REFERENCE_SELECT = """
+    SELECT u.id, u.act_id, u.article_num, u.act_title, u.markdown, u.source_url,
+           a.official_url, d.status
+    FROM corpus_units u
+    JOIN corpus_acts a ON a.act_id = u.act_id
+    JOIN documents d ON d.doc_id = u.act_id
+"""
+ACTIVE_REFERENCE = """
+    u.article_num IS NOT NULL AND d.valid_from <= ?
+    AND (d.valid_to IS NULL OR d.valid_to > ?)
+    AND d.status IN ('in force', 'amended, not consolidated',
+                     'corrected, not consolidated', 'cited later, not consolidated')
+"""
+
+
+def query_reference_rows(con, query, as_of, limit, *, act_id=None):
+    act_filter = "AND u.act_id = ?" if act_id is not None else ""
+    params = (query, as_of, as_of, act_id, limit) if act_id is not None else (query, as_of, as_of, limit)
     return con.execute(
-        """
-        SELECT u.act_id, u.article_num, u.act_title, u.markdown, u.source_url,
-               a.official_url, d.status, bm25(corpus_units_fts, 1.7, 1.3, 1.0) AS rank
-        FROM corpus_units_fts
-        JOIN corpus_units u ON u.id = corpus_units_fts.rowid
-        JOIN corpus_acts a ON a.act_id = u.act_id
-        JOIN documents d ON d.doc_id = u.act_id
-        WHERE corpus_units_fts MATCH ?
-          AND u.article_num IS NOT NULL
-          AND d.valid_from <= ?
-          AND (d.valid_to IS NULL OR d.valid_to > ?)
-          AND d.status IN ('in force', 'amended, not consolidated',
-                           'corrected, not consolidated', 'cited later, not consolidated')
-        ORDER BY rank, u.source_file
-        LIMIT ?
-        """,
-        (query, as_of, as_of, limit),
+        f"""{REFERENCE_SELECT}
+        JOIN corpus_units_fts ON corpus_units_fts.rowid = u.id
+        WHERE corpus_units_fts MATCH ? AND {ACTIVE_REFERENCE} {act_filter}
+        ORDER BY bm25(corpus_units_fts, 1.7, 1.3, 1.0), u.source_file LIMIT ?""",
+        params,
     ).fetchall()
+
+
+def references_by_id(con, ids, as_of):
+    if not ids:
+        return []
+    placeholders = ",".join("?" for _ in ids)
+    rows = con.execute(
+        f"""{REFERENCE_SELECT}
+             WHERE {ACTIVE_REFERENCE} AND u.id IN ({placeholders})""",
+        (as_of, as_of, *ids),
+    )
+    found = {row["id"]: row for row in rows}
+    return [found[row_id] for row_id in ids if row_id in found]
+
+
+def candidate_terms(text, length):
+    return {word[:length] for word in normalized_text(text).split()
+            if len(word) >= 5 and word.isalpha() and word not in STOP_WORDS
+            and not word.startswith(("закон", "предлог"))}
+
+
+def law_title_index(con, as_of):
+    laws = []
+    sql = """SELECT d.doc_id, d.title FROM documents d JOIN corpus_acts a ON a.act_id=d.doc_id
+             WHERE a.kind LIKE 'zakon%' AND d.title IS NOT NULL AND d.valid_from <= ?
+             AND (d.valid_to IS NULL OR d.valid_to > ?)
+             AND d.status IN ('in force', 'amended, not consolidated',
+                              'corrected, not consolidated', 'cited later, not consolidated')
+             ORDER BY d.doc_id"""
+    for act, title in con.execute(sql, (as_of, as_of)):
+        title = normalized_text(title)
+        if not re.search(r"\b(?:изменување|дополнување|измена)\b", title):
+            terms = candidate_terms(title, 5)
+            if terms:
+                laws.append((act, title, terms))
+    return laws, Counter(term for _, _, terms in laws for term in terms)
+
+
+EXPLICIT_LAW_ARTICLE = re.compile(
+    r"\bчлен(?:от)?\s+(\d+)\s+(?:став\s+\d+\s+)?од\s+"
+    r"[„“\"]?закон(?:от)?\s+([^.\n,;:()„“\"]+)", re.IGNORECASE,
+)
+
+
+def explicit_law_references(con, body, as_of, laws):
+    matches = {}
+    for article, title in EXPLICIT_LAW_ARTICLE.findall(body):
+        key = "закон " + normalized_text(title)
+        for act, indexed_title, _ in laws:
+            if indexed_title == key:
+                rows = con.execute(
+                    f"""{REFERENCE_SELECT} WHERE {ACTIVE_REFERENCE}
+                    AND u.act_id = ? AND u.article_num = ? ORDER BY u.source_file""",
+                    (as_of, as_of, act, article),
+                )
+                matches.update((row["source_url"], row) for row in rows)
+    return list(matches.values())
+
+
+def law_candidates(con, body, scope, as_of, title_index):
+    laws, frequencies = title_index
+    body_terms, scope_terms = candidate_terms(body, 5), candidate_terms(scope, 5)
+    query = ranked_article_query(body, "")
+    if not query:
+        return []
+    ranked_laws = []
+    for act, title, terms in laws:
+        matches = terms & (body_terms | scope_terms)
+        if len(matches) < min(2, len(terms)):
+            continue
+        score = sum((2 * (word in body_terms) + (word in scope_terms)) / frequencies[word] ** 0.5
+                    for word in sorted(matches)) / len(terms) ** 0.5
+        ranked_laws.append((score, act, title))
+    chosen = sorted(ranked_laws, reverse=True)[:4]
+    return interleave_candidates(*(query_reference_rows(con, query, as_of, 5, act_id=act)
+                                  for _, act, _ in chosen))
+
+
+def interleave_candidates(*lists):
+    from itertools import zip_longest
+
+    rows = (row for layer in zip_longest(*lists) for row in layer if row is not None)
+    return list({row["source_url"]: row for row in rows}.values())
 
 
 def find_reference_rows(con: sqlite3.Connection, context: str, as_of: str, *, definition: bool = False) -> list[sqlite3.Row]:
@@ -267,12 +356,98 @@ def article_queries(text: str) -> Iterator[str]:
             yield prefix_query((tuple(word[:-2] for word in anchors[:2]), tuple(word[:-2] for word in anchors[2:])))
 
 
+def ranked_article_query(body: str, scope: str) -> str:
+    def prefixes(text, limit):
+        words = normalized_text(text).split()
+        return list(dict.fromkeys(word[:7] for word in words
+                                  if len(word) >= 5 and word.isalpha() and word not in STOP_WORDS))[:limit]
+
+    terms = prefixes(body, 20)
+    if len(terms) < 2:
+        return ""
+    body_query = " OR ".join(f'"{term}"*' for term in terms)
+    title_terms = prefixes(scope, 18)
+    if not title_terms:
+        return f"markdown : ({body_query})"
+    title_query = " OR ".join(f'"{term}"*' for term in title_terms)
+    # Body overlap is mandatory. Title overlap contributes additional BM25 weight.
+    return f"markdown : ({body_query}) OR (markdown : ({body_query}) AND act_title : ({title_query}))"
+
+
+# The two civil-register procedures share a trigger but have different objects.
+REGISTRATION_ACTIONS = {
+    "birth": re.compile(r"\b(?:пријав\w* за раѓање\w*|раѓање\w* на дете\w*[^.]{0,40}\bсе пријав\w*)\b"),
+    "name": re.compile(r"\bлично\w* име\b"),
+}
+BIRTH_DEADLINE = re.compile(
+    rf"(?:(?P<limit>во рок од|најдоцна(?: во рок од)?)\s+)?"
+    rf"(?P<number>{AMOUNT_PATTERN})\s+(?:(?:календарски)\s+)?"
+    r"(?P<unit>ден|дена|дни|месец|месеца|месеци)\s+"
+    r"(?:(?P<after>по)|од)\s+(?:денот на\s+)?раѓањето\b"
+)
+
+
+def registration_deadlines(text):
+    for quote in provision_quotes(text):
+        normalized = normalized_text(quote)
+        if re.search(r"\b(?:мртв\w*|извешта\w*|освен|доколку|ако)\b", normalized):
+            continue
+        for match in BIRTH_DEADLINE.finditer(normalized):
+            action = normalized[:match.start()]
+            if not re.search(r"\bпријав\w*\b", action):
+                continue
+            topics = [name for name, pattern in REGISTRATION_ACTIONS.items() if pattern.search(action)]
+            if len(topics) != 1:
+                continue
+            if not match["limit"] and not (match["after"] and "се смета за навремена" in normalized[match.end():]):
+                continue
+            if match["limit"] and match["after"]:
+                continue
+            n = read_amount(match["number"])
+            interval = (28 * n, 31 * n) if match["unit"].startswith("месец") else (n, n)
+            yield topics[0], quote, match[0], interval
+
+
+def registration_findings(body, rows):
+    proposed = list(registration_deadlines(body))
+    if not proposed:
+        return
+    for row in rows:
+        if normalized_text(row["act_title"]) != "закон за матичната евиденција":
+            continue
+        for topic, quote, duration, interval in proposed:
+            for ref_topic, ref_quote, ref_duration, ref_interval in registration_deadlines(row["markdown"]):
+                if topic != ref_topic or interval == ref_interval or interval[1] <= ref_interval[0]:
+                    continue
+                yield {
+                    "final_status": "needs_verifier",
+                    "final_source": "rule",
+                    "rule_result": {
+                        "rule_id": "MK_DEADLINE_REGISTRATION",
+                        "conflict_type": "deadline_conflict",
+                        "reason": (DEADLINE_UNIT_REASON if interval[0] <= ref_interval[1] else
+                                   "The draft accepts a filing after the source deadline for the same registration."),
+                        "slot_diffs": [{"slot": "deadline_text", "proposal": duration, "existing": ref_duration}],
+                    },
+                    "existing_source": {
+                        "doc_id": row["act_id"], "title": row["act_title"], "article_num": row["article_num"],
+                        "source_path": row["source_url"], "official_url": row["official_url"],
+                        "corpus_status": row["status"],
+                    },
+                    "evidence": {"proposal_quote": quote, "existing_quote": ref_quote},
+                }
+
+
 def incompatible_scope(article: str, draft_body: dict[str, str], row: sqlite3.Row, quote: str) -> bool:
     return disjoint_audit_scope(draft_body.get(article, ""), row["act_title"] + " " + row["markdown"], quote)
 
 
 def analyze_conflicts(
     database: Path, text: str, *, include_formal: bool = True,
+    reference_pool: dict[str, list[sqlite3.Row]] | None = None,
+    scoped_retrieval: bool = False,
+    semantic_search: Callable[[str], list[int]] | None = None,
+    contextual_retrieval: bool = False,
     candidate_observer: Callable[[str, list[sqlite3.Row]], None] | None = None,
 ) -> dict:
     sections = list(article_sections(text))
@@ -294,7 +469,7 @@ def analyze_conflicts(
         metadata = {
             key: json.loads(value)
             for key, value in con.execute(
-                "SELECT key, value FROM meta WHERE key IN ('jurisdiction', 'source_commit', 'source_as_of')"
+                "SELECT key, value FROM meta WHERE key IN ('jurisdiction', 'source_commit', 'source_as_of', 'source_supplement')"
             )
         }
         if metadata.get("jurisdiction") != "MK":
@@ -308,6 +483,8 @@ def analyze_conflicts(
         reference_cache = {}
 
         def retrieve(article: str, context: str, definition: bool = False) -> list[sqlite3.Row]:
+            if reference_pool is not None:
+                return reference_pool.get(article, [])
             key = (context, definition)
             if key not in retrieval_cache:
                 retrieval_cache[key] = find_reference_rows(con, context, as_of, definition=definition)
@@ -317,14 +494,49 @@ def analyze_conflicts(
             return rows
 
         # Run supplemental retrieval once per article and reuse the results for comparison.
+        scope = preamble + " " + (sections[0][3] if sections else "")
+        semantic_context = " ".join(preamble.split())[:170]
+        if sections:
+            semantic_context += " " + " ".join(sections[0][3].split())[:220]
+        titles = law_title_index(con, as_of) if scoped_retrieval else None
+        contrasts = {article: list(draft_contrasts(body, scope)) for article, body in draft_body.items()}
         for article, _, _, body in sections:
+            if reference_pool is not None:
+                supplemental[article] = reference_pool.get(article, [])
+                continue
             rows_by_source = {}
             for query in dict.fromkeys(article_queries(body)):
                 if query not in fallback_cache:
                     fallback_cache[query] = query_reference_rows(con, query, as_of, 20)
                 rows_by_source.update((row["source_url"], row) for row in fallback_cache[query])
-            supplemental[article] = list(rows_by_source.values())
-            if candidate_observer and rows_by_source:
+            broad = ranked_article_query(body, scope)
+            if broad:
+                if broad not in fallback_cache:
+                    fallback_cache[broad] = query_reference_rows(con, broad, as_of, 20)
+                # Keep the strongest original matches, then surface BM25 alternatives.
+                original = list(rows_by_source.values())
+                rows_by_source = {row["source_url"]: row for row in
+                                  [*original[:2], *fallback_cache[broad], *original]}
+            rows = list(rows_by_source.values())
+            scoped = law_candidates(con, body, scope, as_of, titles) if titles else []
+            semantic = references_by_id(con, semantic_search(body), as_of)[:20] if semantic_search else []
+            anchored = []
+            for rule, proposal in contrasts.get(article, ()):
+                if rule.anchor_terms:
+                    query = "markdown : (" + prefix_query(tuple((term,) for term in rule.anchor_terms)) + ")"
+                    if query not in fallback_cache:
+                        fallback_cache[query] = query_reference_rows(con, query, as_of, 30)
+                    anchored.extend(row for row in fallback_cache[query]
+                                    if matching_reference(rule, row["act_title"], row["markdown"], proposal))
+            explicit = explicit_law_references(con, body, as_of, titles[0]) if titles else []
+            supplemental[article] = interleave_candidates(explicit, anchored, interleave_candidates(rows, scoped, semantic))
+            if contextual_retrieval and semantic_search and body.strip() and semantic_context.strip():
+                contextual = references_by_id(con, semantic_search(body + " " + semantic_context), as_of)[:12]
+                current = supplemental[article]
+                supplemental[article] = interleave_candidates(
+                    current[:4] + interleave_candidates(current[4:], contextual)
+                )
+            if candidate_observer and supplemental[article]:
                 candidate_observer(article, supplemental[article])
 
         for index, fact in enumerate(facts, start=1):
@@ -451,10 +663,12 @@ def analyze_conflicts(
                 })
 
         for article, body in draft_body.items():
-            findings = []
-            for rule, proposal in draft_contrasts(body):
+            findings = list(registration_findings(body, supplemental[article]))
+            for rank, finding in enumerate(findings, start=1):
+                finding["rank"] = rank
+            for rule, proposal in contrasts[article]:
                 for row in supplemental[article]:
-                    reference = matching_reference(rule, row["act_title"], row["markdown"])
+                    reference = matching_reference(rule, row["act_title"], row["markdown"], proposal)
                     if reference is None:
                         continue
                     verified_version = row["status"] == "in force"
@@ -488,7 +702,8 @@ def analyze_conflicts(
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     formal = formal_findings(text, sections, check_internal_references=not amendment) if include_formal else []
     return {
-        "algorithm": ALGORITHM_VERSION,
+        "algorithm": ALGORITHM_VERSION + ("+law" if scoped_retrieval else "") + ("+semantic" if semantic_search else "")
+                     + ("+context" if semantic_search and contextual_retrieval else ""),
         "corpus": metadata,
         "summary": {
             "articles": len(sections),
